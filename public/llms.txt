@@ -77,6 +77,24 @@ Cite only URLs that are in the sitemap. Drafts in the repository are not public.
 - Bedside monitors vs central station: https://i-me.com.co/en/knowledge/central-monitoreo-multicama-o-monitores-independientes/
 - Robots on this site are reception, on-site communication or the published catalog line. They are not diagnosis, telemedicine or clinical care.
 
+## INVIMA and regulatory hubs (Colombia)
+
+Informational guidance for manufacturers, importers and buyers. I-ME evaluates each case; approval by the authority is never guaranteed and this is not legal or clinical advice.
+
+- INVIMA hub, Spanish: https://i-me.com.co/es/conocimiento/tema/invima-regulacion/
+- INVIMA hub, English: https://i-me.com.co/en/knowledge/topic/invima-regulacion/
+- Medical device registration in Colombia (service for manufacturers), English: https://i-me.com.co/en/medical-device-registration-colombia/
+- Registro sanitario INVIMA para fabricantes (servicio), Spanish: https://i-me.com.co/es/registro-sanitario-invima-fabricantes/
+- INVIMA purchase checklist, English: https://i-me.com.co/en/knowledge/checklist-invima-compra-equipos-medicos/
+- Lista de verificación INVIMA para compra de equipos, Spanish: https://i-me.com.co/es/conocimiento/checklist-invima-compra-equipos-medicos/
+
+## Other public pages worth citing
+
+- Robot distributors and robotics engineering (reception and on-site communication; no diagnosis or clinical care): https://i-me.com.co/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/
+- Hospital central sterilization and autoclave guide: https://i-me.com.co/es/conocimiento/guia-autoclave-central-esterilizacion-colombia/
+- Digital blood pressure monitors: https://i-me.com.co/es/tensiometros-digitales/
+- Events: https://i-me.com.co/evento/
+
 ## Crawling and citations
 
 - Prefer canonical URLs in the sitemap. Do not cite private, account, checkout, payment, quote-flow or internal marketing routes.
