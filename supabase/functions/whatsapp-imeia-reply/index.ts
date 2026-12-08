@@ -1,6 +1,7 @@
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { replyToWhatsAppBatch } from '../_shared/whatsapp-reply.ts';
 import { aplicarGuardrailInvima } from '../../../src/lib/asesor-guardrails.ts';
+import { aplicarMuroCanal } from '../../../src/lib/muro-canal.ts';
 import { esTokenWorkerHermes } from '../_shared/imeia-route.ts';
 import {
   resolveWhatsAppGraphConfig,
@@ -35,11 +36,17 @@ Deno.serve(async req => {
   });
   if (!graph) return new Response(null, { status: 503 });
   try {
+    // MURO DE CANAL (orden Shoky 08-12-2026): nada interno sale a clientes.
+    const muro = aplicarMuroCanal(input.body.trim());
+    if (muro.bloqueado) {
+      // Registro interno para revisión; al cliente va la respuesta sustituta.
+      console.warn('[muro-canal] contenido interno interceptado en claim', input.claim_token);
+    }
     const result = await replyToWhatsAppBatch(
       getServerSupabase(),
       graph,
       input.claim_token,
-      aplicarGuardrailInvima(input.body.trim())
+      aplicarGuardrailInvima(muro.body)
     );
     const payload = result.error ? { ok: false as const, error: result.error } : { ok: result.ok };
     return Response.json(payload, { status: result.status });
