@@ -1073,6 +1073,7 @@ const GUIAS_FAMILIA: Record<string, FamiliaGuide> = {
       'Document acceptance, inventory and support plan from the start.',
     ],
   },
+
 };
 
 export function getFamiliaGuide(slug: string, locale: Locale): string[] {
@@ -1179,6 +1180,12 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       label_es: 'Familia de neonatología',
       label_en: 'Neonatology family',
     },
+    {
+      href_es: '/es/conocimiento/mobiliario-hospitalario/',
+      href_en: '/en/knowledge/mobiliario-hospitalario/',
+      label_es: 'Guía de mobiliario hospitalario',
+      label_en: 'Hospital furniture guide',
+    },
   ],
   monitores: [
     {
@@ -1222,6 +1229,12 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       href_en: '/en/knowledge/central-monitoreo-multicama-o-monitores-independientes/',
       label_es: 'Central de monitoreo o monitores de cabecera',
       label_en: 'Central station or bedside monitors',
+    },
+    {
+      href_es: '/es/conocimiento/monitores-signos-vitales/',
+      href_en: '/en/knowledge/monitores-signos-vitales/',
+      label_es: 'Guía de monitores de signos vitales',
+      label_en: 'Vital signs monitors guide',
     },
   ],
   'sala-cirugia': [
@@ -1380,6 +1393,15 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       href_en: '/en/digital-blood-pressure-monitors/',
       label_es: 'Tensiómetros digitales con precio',
       label_en: 'Digital blood pressure monitors with price',
+    },
+  ],
+
+  'banco-sangre': [
+    {
+      href_es: '/es/conocimiento/equipos-banco-de-sangre/',
+      href_en: '/en/knowledge/equipos-banco-de-sangre/',
+      label_es: 'Guía de equipos de banco de sangre',
+      label_en: 'Blood bank equipment guide',
     },
   ],
 };
