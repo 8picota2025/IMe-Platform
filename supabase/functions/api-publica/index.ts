@@ -75,8 +75,8 @@ async function hashIp(ip: string): Promise<string> {
 /** 100 solicitudes por hora y por IP. Falla cerrado: si el limite no se puede comprobar, no atiende. */
 async function dentroDelLimite(ip: string): Promise<boolean> {
   const hash = await hashIp(ip);
-  const { data, error } = await db.rpc('consume_mcp_cliente_rate_limit', {
-    p_claves: [`apipub:ip:${hash}`],
+  const { data, error } = await db.rpc('consume_api_publica_rate_limit', {
+    p_clave: `apipub:ip:${hash}`,
     p_ventana_seg: 3600,
     p_maximo: LIMITE_HORA,
   });
@@ -84,8 +84,7 @@ async function dentroDelLimite(ip: string): Promise<boolean> {
     console.error('api-publica: rate limit', error.message);
     return false;
   }
-  const fila = Array.isArray(data) ? data[0] : data;
-  return fila?.permitido !== false && fila?.allowed !== false;
+  return data === true;
 }
 
 function texto(v: unknown): string | null {
