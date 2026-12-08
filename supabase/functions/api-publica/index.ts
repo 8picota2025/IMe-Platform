@@ -304,17 +304,21 @@ async function invima(registro: string) {
       error: 'I-ME no tiene un producto publicado con ese número de registro. Esto no afirma ni niega que el registro exista ante INVIMA.',
     });
   }
+  const estados = filas.map(f => texto(f.invima_estado) ?? 'pendiente');
+  const todosSinRegistro = estados.every(e => e === 'sin_registro');
   const body = {
     ok: true,
     registro: rs,
-    productos: filas.map(f => ({
+    productos: filas.map((f, i) => ({
       slug: String(f.slug),
       nombre: String(f.nombre_es ?? f.slug),
-      estado: texto(f.invima_estado) ?? 'pendiente',
+      estado: estados[i],
       vigencia: texto(f.invima_vigencia),
       url: `${SITIO}/es/productos/${f.slug}/`,
     })),
-    nota: 'Estado ya verificado por IMvima y publicado en la web. No es una consulta en línea al portal de INVIMA.',
+    nota: todosSinRegistro
+      ? 'I-ME no tiene un producto publicado con este número y registro vigente. El estado «sin_registro» es lo ya publicado en la web; no afirma ni niega que el registro exista ante INVIMA.'
+      : 'Estado ya verificado por IMvima y publicado en la web. No es una consulta en línea al portal de INVIMA.',
   };
   assertSinDatosInternos(body);
   return json(200, body);
