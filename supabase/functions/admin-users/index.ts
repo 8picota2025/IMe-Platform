@@ -92,6 +92,19 @@ Deno.serve(async req => {
 
     const body = (await req.json().catch(() => ({}))) as AdminUsersRequest;
     if (body.action === 'list') return jsonResponse(await listAdminUsers(supabase), origin);
+
+    // Crear, modificar o eliminar accesos: solo root (owner activo con email confirmado).
+    // Mismo criterio que public.is_root(), que protege la escritura en admin_profiles vía RLS.
+    if (!(await isRootUser(supabase, user))) {
+      return errorResponse(
+        {
+          code: 'FORBIDDEN',
+          message: 'Solo el usuario root puede crear, modificar o eliminar accesos.',
+        },
+        403,
+        origin
+      );
+    }
     if (body.action === 'delete') {
       const userId = typeof body.user_id === 'string' ? body.user_id.trim() : '';
       const email = normalizeEmail(body.email);
@@ -173,6 +186,23 @@ async function canManageUsers(supabase: ReturnType<typeof getServerSupabase>, us
   if (error) throw error;
   const profile = data as Row | null;
   return profile?.activo === true && (profile.rol === 'owner' || profile.rol === 'admin');
+}
+
+const ROOT_EMAIL = 'root@i-me.com.co';
+
+async function isRootUser(
+  supabase: ReturnType<typeof getServerSupabase>,
+  user: { id: string; email?: string | null; email_confirmed_at?: string | null }
+) {
+  if (normalizeEmail(user.email) !== ROOT_EMAIL || !user.email_confirmed_at) return false;
+  const { data, error } = await supabase
+    .from('admin_profiles')
+    .select('rol, activo')
+    .eq('user_id', user.id)
+    .maybeSingle();
+  if (error) throw error;
+  const profile = data as Row | null;
+  return profile?.activo === true && profile.rol === 'owner';
 }
 
 async function listAdminUsers(supabase: ReturnType<typeof getServerSupabase>) {
