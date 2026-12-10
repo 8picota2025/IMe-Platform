@@ -71,17 +71,17 @@ export interface InvimaFabricantesCopy {
 
 const ES: InvimaFabricantesCopy = {
   tag: 'Fabricantes · INVIMA',
-  title: 'Registro sanitario INVIMA para fabricantes de dispositivos médicos | I-ME',
+  title: 'Servicio de registro INVIMA para fabricantes | I-ME',
   description:
-    'Acompañamiento para fabricantes extranjeros que evalúan el registro sanitario INVIMA y el acceso regulatorio a Colombia. Solicite evaluación de su producto.',
-  h1: 'Registro sanitario INVIMA para fabricantes de dispositivos médicos',
-  lead: 'Si fabrica dispositivos médicos o equipos biomédicos fuera de Colombia y necesita determinar la ruta regulatoria, preparar el expediente y coordinar actores locales, I-ME le ayuda a reducir fricción y avanzar con claridad — sin confundir asesoría con la decisión de INVIMA.',
+    'Servicio de evaluación para fabricantes que preparan el registro INVIMA en Colombia. No es la guía ni el checklist. La aprobación no se garantiza.',
+  h1: 'Servicio de registro sanitario INVIMA para fabricantes',
+  lead: 'Esta página es el servicio de evaluación de I-ME para fabricantes que necesitan la ruta regulatoria, el expediente y los actores locales en Colombia. No es la guía de clase de riesgo ni el checklist del comprador. I-ME no es el INVIMA y no garantiza la aprobación, los plazos ni las tarifas oficiales. Solicite una evaluación: respondemos con el alcance y el siguiente paso.',
   primaryCta: 'Solicitar evaluación de mi producto',
   secondaryCta: 'Cotizar acompañamiento INVIMA',
   formTitle: 'Cuéntenos su producto y su objetivo de mercado',
   formIntro:
     'Indique empresa, país, fabricante, tipo de producto y número aproximado de referencias. Un asesor le responde con alcance y siguiente paso — no con un checklist genérico.',
-  problemTitle: 'Entrar a Colombia implica más que «obtener un certificado»',
+  problemTitle: '¿Registrar un dispositivo en Colombia es solo obtener un certificado?',
   problemBody:
     'En búsquedas aparece «certificación INVIMA», pero el acto aplicable suele ser un registro sanitario, un registro sanitario automático o un permiso de comercialización, según clasificación y tipo de tecnología. Un fabricante extranjero casi siempre necesita alinear titularidad, importador, autorización del fabricante y documentación legalizada — y eso cambia caso a caso.',
   barriers: [
@@ -98,7 +98,7 @@ const ES: InvimaFabricantesCopy = {
       body: 'CVL, pruebas de existencia, traducciones, calidad y evidencia clínica (cuando aplica) condicionan la preparación. Los plazos oficiales orientativos no son una promesa de aprobación ni de calendario fijo.',
     },
   ],
-  offerTitle: 'Qué ofrece I-ME en el acompañamiento INVIMA',
+  offerTitle: '¿Qué incluye el servicio de I-ME para fabricantes?',
   offerIntro:
     'Acompañamos proyectos de tecnología biomédica en Colombia con foco en claridad de requisitos, coordinación y preparación. El alcance se confirma tras una evaluación inicial de su producto.',
   offerItems: [
@@ -114,7 +114,7 @@ const ES: InvimaFabricantesCopy = {
     'La decisión, las tarifas oficiales y los actos administrativos corresponden a la autoridad sanitaria.',
     'No todos los productos siguen el mismo registro o permiso; la ruta se confirma por producto.',
   ],
-  processTitle: 'Proceso paso a paso',
+  processTitle: '¿Cómo es el acompañamiento, paso a paso?',
   processSteps: [
     {
       title: '1. Diagnóstico inicial',
@@ -185,7 +185,7 @@ const ES: InvimaFabricantesCopy = {
       note: 'Habilitación paralela del importador; no sustituye el registro o permiso del producto.',
     },
   ],
-  costsTitle: 'Plazos, costes y viabilidad',
+  costsTitle: '¿Cuánto cuesta y cuánto tarda el acompañamiento?',
   costsBody:
     'Los costes combinan tarifas oficiales INVIMA, preparación documental, traducciones, ensayos cuando apliquen, acompañamiento profesional y tiempo interno. Los plazos publicados (p. ej. orientativos para RSA o evaluación previa) asumen expediente completo y no garantizan aprobación. Cotizamos alcance y presupuesto de acompañamiento de forma individualizada tras la evaluación.',
   trustTitle: 'Confianza sin inventar resultados',
@@ -248,15 +248,15 @@ const ES: InvimaFabricantesCopy = {
   relatedTitle: 'Guías del Centro de Conocimiento',
   relatedGuides: [
     {
-      title: 'Tema INVIMA: regulación y consulta de registro',
+      title: 'Panorama: qué es el INVIMA para dispositivos médicos',
       href: '/es/conocimiento/tema/invima-regulacion/',
     },
     {
-      title: 'Registro sanitario INVIMA para equipos biomédicos',
+      title: 'Guía de clase de riesgo y expediente',
       href: '/es/conocimiento/registro-sanitario-invima-equipos-biomedicos/',
     },
     {
-      title: 'Checklist INVIMA al comprar equipos médicos',
+      title: 'Checklist del comprador antes de firmar',
       href: '/es/conocimiento/checklist-invima-compra-equipos-medicos/',
     },
   ],
@@ -293,13 +293,13 @@ const EN: InvimaFabricantesCopy = {
   title: INVIMA_REGISTRATION_EN.title,
   description: INVIMA_REGISTRATION_EN.description,
   h1: INVIMA_REGISTRATION_EN.h1,
-  lead: 'If you manufacture medical devices or biomedical equipment outside Colombia and need to determine the regulatory pathway, prepare the dossier and coordinate local actors, I-ME helps reduce friction and clarify next steps — without confusing advisory work with INVIMA’s decision.',
+  lead: 'This page is I-ME’s assessment service for foreign manufacturers who need a regulatory pathway, a dossier and local roles in Colombia. It is not the risk-class guide and it is not the buyer checklist. I-ME is not INVIMA and does not guarantee approval, timelines or official fees. Request an assessment and we reply with scope and a next step.',
   primaryCta: 'Request a product assessment',
   secondaryCta: 'Quote INVIMA support',
   formTitle: 'Tell us about your product and market goal',
   formIntro:
     'Share company, country, manufacturer, product type and approximate number of SKUs. An advisor replies with scope and next step — not a generic checklist.',
-  problemTitle: 'Entering Colombia is more than “getting a certificate”',
+  problemTitle: 'Is registering a medical device in Colombia just getting a certificate?',
   problemBody:
     'Search language often says “INVIMA certification”, but the applicable act is usually a sanitary registration, an automatic registration, or a marketing permit — depending on classification and technology type. Foreign manufacturers typically need aligned local roles, manufacturer authorization and legalized documentation. That varies by product.',
   barriers: [
@@ -316,7 +316,7 @@ const EN: InvimaFabricantesCopy = {
       body: 'Free sale certificates, existence proofs, translations, quality and clinical evidence (when applicable) drive preparation. Official indicative timelines are not an approval promise.',
     },
   ],
-  offerTitle: 'What I-ME provides',
+  offerTitle: 'What does the I-ME manufacturer service include?',
   offerIntro:
     'We support biomedical technology projects in Colombia with clarity on requirements, coordination and dossier preparation. Scope is confirmed after an initial product assessment.',
   offerItems: [
@@ -332,7 +332,7 @@ const EN: InvimaFabricantesCopy = {
     'Decisions, official fees and administrative acts belong to the health authority.',
     'Not every product follows the same registration or permit; the pathway is confirmed per product.',
   ],
-  processTitle: 'Step-by-step process',
+  processTitle: 'How does the assessment work, step by step?',
   processSteps: [
     {
       title: '1. Initial assessment',
@@ -403,7 +403,7 @@ const EN: InvimaFabricantesCopy = {
       note: 'Parallel importer capability certificate; does not replace the product act.',
     },
   ],
-  costsTitle: 'Timelines, costs and viability',
+  costsTitle: 'What does support cost, and how long does it take?',
   costsBody:
     'Costs combine official INVIMA fees, dossier preparation, translations, testing when needed, professional support and internal time. Published indicative timelines assume a complete file and do not guarantee approval. We quote support scope after assessment.',
   trustTitle: 'Trust without invented results',
@@ -466,15 +466,15 @@ const EN: InvimaFabricantesCopy = {
   relatedTitle: 'Knowledge Hub guides',
   relatedGuides: [
     {
-      title: 'INVIMA: medical device regulation in Colombia',
+      title: 'Overview: what INVIMA is for medical devices',
       href: '/en/knowledge/topic/invima-regulacion/',
     },
     {
-      title: 'Ask I-ME about INVIMA sanitary registration',
-      href: '/en/contact/',
+      title: 'Risk class and dossier guide',
+      href: '/en/knowledge/registro-sanitario-invima-equipos-biomedicos/',
     },
     {
-      title: 'INVIMA checklist for buying equipment',
+      title: 'Buyer checklist before purchase',
       href: '/en/knowledge/checklist-invima-compra-equipos-medicos/',
     },
   ],
