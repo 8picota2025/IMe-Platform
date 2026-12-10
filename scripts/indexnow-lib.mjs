@@ -32,6 +32,7 @@ export const INDEXNOW_PRIORITY_PATHS = [
   '/es/productos/aspirador-de-secreciones-portatil-ads100-ref-gmr-sm181/',
   '/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/',
   '/es/familias/robots/',
+  '/es/repuestos-equipos-biomedicos/',
   '/es/conocimiento/desfibrilador-bifasico-que-incluye/',
 ];
 

@@ -12,9 +12,15 @@ interface Props {
   locale: Locale;
   /** Fichas sin registro: no repetir el sello ni enlaces de registro INVIMA. */
   ocultarMencionesInvima?: boolean;
+  /** La pilar de repuestos no debe enlazar el slug de telepresencia. */
+  ocultarEnlaceTelepresencia?: boolean;
 }
 
-const { locale, ocultarMencionesInvima = false } = Astro.props;
+const {
+  locale,
+  ocultarMencionesInvima = false,
+  ocultarEnlaceTelepresencia = false,
+} = Astro.props;
 
 const familias = [
   { slug: 'monitores', label_es: 'Monitores de Signos Vitales', label_en: 'Patient Monitors' },
@@ -159,14 +165,20 @@ const legalLinks: Array<{ kind: LegalKind; label: string }> = [
   { kind: 'garantias', label: locale === 'en' ? 'Warranty' : 'Garantías' },
   { kind: 'copyright', label: t(locale, 'footer.copyright') },
 ];
-const gruposFooter = ocultarMencionesInvima
+const gruposFooter = (ocultarMencionesInvima
   ? gruposFooterBase
       .map(grupo => ({
         ...grupo,
         enlaces: grupo.enlaces.filter(enlace => !/invima/i.test(`${enlace.href} ${enlace.label}`)),
       }))
       .filter(grupo => grupo.enlaces.length > 0)
-  : gruposFooterBase;
+  : gruposFooterBase
+).map(grupo => ({
+  ...grupo,
+  enlaces: ocultarEnlaceTelepresencia
+    ? grupo.enlaces.filter(enlace => !enlace.href.includes('telepresencia'))
+    : grupo.enlaces,
+}));
 ---
 
 <footer class="footer" role="contentinfo">
