@@ -93,7 +93,6 @@ Informational guidance for manufacturers, importers and buyers. I-ME evaluates e
 - Robot distributors and robotics engineering (reception and on-site communication; no diagnosis or clinical care): https://i-me.com.co/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/
 - Hospital central sterilization and autoclave guide: https://i-me.com.co/es/conocimiento/guia-autoclave-central-esterilizacion-colombia/
 - Digital blood pressure monitors: https://i-me.com.co/es/tensiometros-digitales/
-- Events: https://i-me.com.co/evento/
 
 ## Crawling and citations
 

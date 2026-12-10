@@ -117,7 +117,7 @@ describe('sitemap-indexability', () => {
     ).toBe(true);
     expect(isIndexableSitemapUrl('https://i-me.com.co/es/lib/analytics')).toBe(false);
     expect(isIndexableSitemapUrl('https://i-me.com.co/assets/productos/x/ficha.pdf')).toBe(false);
-    expect(isIndexableSitemapUrl('https://i-me.com.co/evento/')).toBe(true);
+    expect(isIndexableSitemapUrl('https://i-me.com.co/evento/')).toBe(false);
     expect(isIndexableSitemapUrl('https://i-me.com.co/es/catalogo/pagina/2/')).toBe(false);
     expect(isIndexableSitemapUrl('https://i-me.com.co/es/familias/mobiliario/pagina/2/')).toBe(
       false
