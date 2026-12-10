@@ -4,6 +4,11 @@
  * DOM-069 no entra: es un equipo completo, no un repuesto.
  */
 import catalogoJson from './repuestos-publicos.json';
+import {
+  TEXTO_COTIZACION_REPUESTO,
+  TEXTO_PLAZO_REPUESTO,
+  precioCopDe,
+} from './repuestos-precio';
 
 export const PILAR_PATH = '/es/repuestos-equipos-biomedicos/';
 export const PILAR_TITLE = 'Repuestos de equipos biomédicos en Colombia | I-ME';
@@ -49,6 +54,8 @@ export interface RepuestoPublico {
   familiaLabel: string;
   ancla: string;
   orden: number;
+  /** PVP en COP con IVA incluido. Null si la lista no trae precio de fábrica. */
+  precioCop: number | null;
 }
 
 export interface PreguntaVisible {
@@ -88,7 +95,7 @@ export const FILTROS_REPUESTO: FiltroRepuesto[] = [
 export const RESPUESTAS_PILAR: PreguntaVisible[] = [
   {
     q: '¿Qué repuestos de equipos biomédicos puede cotizar I-ME?',
-    a: 'I-ME cotiza cables ECG, brazaletes NIBP, sensores SpO2, sondas de temperatura, baterías, kits de mantenimiento, transductores, piezas de vía de gas para ventilación y anestesia, y partes internas como placas, carcasas o cables. Cada ficha muestra el equipo compatible y el número de parte cuando consta. La disponibilidad es bajo cotización.',
+    a: 'I-ME publica el precio en pesos, con IVA incluido, de cables ECG, brazaletes NIBP, sensores SpO2, sondas de temperatura, baterías, kits, transductores, vía de gas y partes internas cuando la lista trae precio de fábrica. El plazo de entrega queda sujeto a disponibilidad tras el pedido. Si la ficha no trae ese precio, sigue bajo cotización.',
   },
   {
     q: '¿Para qué marcas y equipos tenemos repuestos?',
@@ -100,7 +107,7 @@ export const RESPUESTAS_PILAR: PreguntaVisible[] = [
   },
   {
     q: '¿Cómo cotizo y en cuánto tiempo recibo respuesta?',
-    a: 'Escriba por el formulario de contacto o por WhatsApp al +57 313 724 7353 e indique marca, modelo y número de parte. I-ME responde con disponibilidad bajo cotización. Esta página no publica un plazo de respuesta ni de entrega: ambos se confirman en la respuesta formal, cuando la referencia está completa.',
+    a: 'Escriba por el formulario de contacto o por WhatsApp al +57 313 724 7353 e indique marca, modelo y número de parte. El precio publicado incluye IVA. El plazo de entrega queda sujeto a disponibilidad tras el pedido. Esta página no publica un plazo en días: ese dato se confirma al pedir la referencia.',
   },
   {
     q: '¿Qué diferencia hay entre repuesto original, equivalente y compatible?',
@@ -187,6 +194,7 @@ function assertRepuesto(valor: unknown, indice: number): RepuestoPublico {
     familiaLabel: String(fila['familiaLabel'] ?? ''),
     ancla: String(fila['ancla'] ?? ''),
     orden: Number(fila['orden']),
+    precioCop: null,
   };
   if (!/^DOM-\d{3}$/.test(item.codigo) || item.codigo === 'DOM-069') {
     throw new Error(`Repuesto ${item.codigo || indice}: código no publicable`);
@@ -211,9 +219,51 @@ function assertRepuesto(valor: unknown, indice: number): RepuestoPublico {
   return item;
 }
 
+function metaConPlazo(meta: string, codigo: string): string {
+  const cola = `${TEXTO_PLAZO_REPUESTO}. I-ME, Medellín.`;
+  const lead = meta
+    .replace(` ${cola}`, '')
+    .replace('Disponibilidad bajo cotización. Solicite precio a I-ME, Medellín.', '')
+    .replace('Disponibilidad bajo cotización.', '')
+    .trim()
+    .replace(/[.]+$/u, '')
+    .trim();
+  const maximo = 155 - cola.length - 1;
+  const recortado =
+    lead.length <= maximo
+      ? lead
+      : lead
+          .slice(0, Math.max(lead.lastIndexOf(' ', maximo), 0) || maximo)
+          .replace(/[,;:.]+$/u, '')
+          .trim();
+  const texto = `${recortado}. ${cola}`.replace(/\s+/g, ' ').trim();
+  if (texto.length > 155 || !texto.endsWith('Medellín.')) {
+    throw new Error(`Meta de ${codigo} no cabe con el plazo (${texto.length}): ${texto}`);
+  }
+  return texto;
+}
+
+/** El precio sale de la tabla del repositorio, no del CMS. */
+export function conPrecioPublico(item: RepuestoPublico): RepuestoPublico {
+  const precioCop = precioCopDe(item.codigo);
+  if (!precioCop) return { ...item, precioCop: null };
+  const descripcion = item.descripcion
+    .replace(
+      'Disponibilidad bajo cotización; indique la marca del equipo y el número de parte.',
+      `${TEXTO_PLAZO_REPUESTO}.`
+    )
+    .replaceAll(TEXTO_COTIZACION_REPUESTO, TEXTO_PLAZO_REPUESTO);
+  return {
+    ...item,
+    precioCop,
+    descripcion,
+    metaDescription: metaConPlazo(item.metaDescription, item.codigo),
+  };
+}
+
 export function catalogoRepuestosLocal(): RepuestoPublico[] {
   const filas = catalogoJson as unknown[];
-  const items = filas.map((fila, indice) => assertRepuesto(fila, indice));
+  const items = filas.map((fila, indice) => conPrecioPublico(assertRepuesto(fila, indice)));
   if (items.length !== 76) throw new Error(`Se esperaban 76 repuestos y hay ${items.length}`);
   return items;
 }
@@ -257,7 +307,7 @@ export function hrefProductoRepuesto(slug: string): string {
   return `/es/productos/${slug}/`;
 }
 
-/** Product sin offers ni price: la ficha es bajo cotización. */
+/** Con precio: Offer en COP y BackOrder. Sin precio de fábrica: Product sin offers. */
 export function buildRepuestoProductJsonLd(item: RepuestoPublico): Record<string, unknown> {
   const url = `https://i-me.com.co${hrefProductoRepuesto(item.slug)}`;
   const jsonLd: Record<string, unknown> = {
@@ -278,6 +328,23 @@ export function buildRepuestoProductJsonLd(item: RepuestoPublico): Record<string
     jsonLd['additionalProperty'] = [
       { '@type': 'PropertyValue', name: 'Equipo compatible', value: item.equipoCompatible },
     ];
+  }
+  if (item.precioCop) {
+    const hasta = new Date();
+    hasta.setUTCFullYear(hasta.getUTCFullYear() + 1);
+    jsonLd['offers'] = {
+      '@type': 'Offer',
+      url,
+      price: item.precioCop,
+      priceCurrency: 'COP',
+      priceValidUntil: hasta.toISOString().slice(0, 10),
+      availability: 'https://schema.org/BackOrder',
+      seller: {
+        '@type': 'Organization',
+        name: 'I-ME International Medical Enterprise',
+        '@id': 'https://i-me.com.co/#organization',
+      },
+    };
   }
   return jsonLd;
 }
@@ -364,7 +431,7 @@ export function aplicarFilasCms(
       },
       fila.orden
     );
-    return item;
+    return conPrecioPublico(item);
   });
   if (vistos.size !== local.length) throw new Error('CMS de repuestos: faltan códigos');
   return salida.sort((a, b) => a.orden - b.orden);

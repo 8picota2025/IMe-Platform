@@ -18,6 +18,9 @@ import {
   textoBusqueda,
 } from '../../../data/repuestos-biomedicos';
 import { getRepuestosPublicados } from '../../../lib/repuestos-catalogo';
+import { TEXTO_COTIZACION_REPUESTO, TEXTO_PLAZO_REPUESTO } from '../../../data/repuestos-precio';
+import { formatMoneda } from '../../../lib/format';
+import { t } from '../../../i18n/utils';
 import {
   buildBreadcrumbJsonLd,
   buildCanonical,
@@ -99,8 +102,8 @@ const jsonLd = combineJsonLd(
           <p class="pilar__tag">Catálogo de repuestos</p>
           <h1>{PILAR_H1}</h1>
           <p class="pilar__lead">
-            {repuestos.length} referencias para cotizar por marca y número de parte: accesorios de monitoreo,
-            baterías, kits, transductores, vía de gas y partes internas. I-ME está en
+            {repuestos.length} referencias para monitores, ventiladores, bombas de infusión y
+            anestesia. El precio publicado incluye IVA. {TEXTO_PLAZO_REPUESTO}. I-ME está en
             {IME_STREET}, Medellín. Teléfono {IME_WHATSAPP_DISPLAY}.
           </p>
           <p class="pilar__acciones">
@@ -222,7 +225,17 @@ const jsonLd = combineJsonLd(
                         ? `Compatible con ${item.equipoCompatible}`
                         : `Compatible con equipos ${item.marca}`}
                     </small>
-                    <em>Disponibilidad bajo cotización</em>
+                    {
+                      item.precioCop ? (
+                        <>
+                          <strong>{formatMoneda(item.precioCop, 'COP', 'es')}</strong>
+                          <em>{t('es', 'producto.iva_incluido')}</em>
+                          <em>{TEXTO_PLAZO_REPUESTO}</em>
+                        </>
+                      ) : (
+                        <em>{TEXTO_COTIZACION_REPUESTO}</em>
+                      )
+                    }
                   </a>
                 </li>
               ))}

@@ -1,3 +1,9 @@
+import {
+  REPUESTO_PRECIO_PUBLICO,
+  pvpRepuestoCop,
+  tablaPreciosRepuesto,
+} from './repuestos-precio';
+import tabla from './repuestos-precios.json';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
@@ -57,13 +63,25 @@ describe('catálogo de repuestos biomédicos', () => {
     ]);
   });
 
-  it('emite Product sin offers ni precio y destaca el sensor SpO2 Philips M1191BL', () => {
+  it('publica el PVP con IVA y BackOrder, y deja sin precio a DOM-001', () => {
     const sensor = catalogo.find(item => item.partNumber === 'M1191BL');
+    const sinPrecio = catalogo.find(item => item.codigo === 'DOM-001');
+    const adaptador = catalogo.find(item => item.codigo === 'DOM-002');
     expect(sensor?.ancla).toBe('Sensor SpO2 Philips M1191BL');
+    expect(sensor?.precioCop).toBe(1338000);
+    expect(adaptador?.precioCop).toBe(451000);
+    expect(sinPrecio?.precioCop).toBeNull();
+    expect(catalogo.filter(item => item.precioCop !== null)).toHaveLength(75);
     const jsonLd = buildRepuestoProductJsonLd(sensor!);
-    expect(jsonLd['@type']).toBe('Product');
-    expect(jsonLd).not.toHaveProperty('offers');
-    expect(JSON.stringify(jsonLd)).not.toMatch(/"price"/);
+    const offers = jsonLd['offers'] as Record<string, unknown>;
+    expect(offers['price']).toBe(1338000);
+    expect(offers['priceCurrency']).toBe('COP');
+    expect(offers['availability']).toBe('https://schema.org/BackOrder');
+    expect((offers['seller'] as { name: string }).name).toContain('I-ME');
+    expect(buildRepuestoProductJsonLd(sinPrecio!)).not.toHaveProperty('offers');
+    expect(sensor?.descripcion).toContain('Plazo de entrega sujeto a disponibilidad tras el pedido');
+    expect(sensor?.descripcion).not.toContain('Disponibilidad bajo cotización');
+    expect(sinPrecio?.descripcion).toContain('Disponibilidad bajo cotización');
     expect(referenciasDestacadas(catalogo).some(item => item.slug === sensor?.slug)).toBe(true);
   });
 
@@ -94,6 +112,26 @@ describe('catálogo de repuestos biomédicos', () => {
       orden: base.orden,
     };
     expect(() => aplicarFilasCms([fila], local)).toThrow(/número de parte/);
+  });
+});
+
+describe('precio público de repuestos', () => {
+  it('usa una sola constante de TRM y factor, y el PVP coincide con la tabla', () => {
+    expect(tabla.trmCopPorUsd).toBe(REPUESTO_PRECIO_PUBLICO.trmCopPorUsd);
+    expect(tabla.factorMargen).toBe(REPUESTO_PRECIO_PUBLICO.factorMargen);
+    expect(tabla.iva).toBe(REPUESTO_PRECIO_PUBLICO.iva);
+    expect(pvpRepuestoCop(70)).toBe(451000);
+    expect(pvpRepuestoCop(208)).toBe(1338000);
+    for (const fila of tablaPreciosRepuesto()) {
+      const esperado = fila.precioUsd === null ? null : pvpRepuestoCop(fila.precioUsd);
+      expect(fila.pvpCop, fila.codigo).toBe(esperado);
+      const publicado = catalogo.find(item => item.codigo === fila.codigo);
+      expect(publicado?.precioCop, fila.codigo).toBe(fila.pvpCop);
+      if (fila.pvpCop !== null) {
+        expect(publicado?.descripcion, fila.codigo).not.toContain('Disponibilidad bajo cotización');
+        expect(publicado?.metaDescription, fila.codigo).not.toContain('10 días');
+      }
+    }
   });
 });
 

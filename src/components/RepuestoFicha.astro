@@ -6,6 +6,9 @@
 import Layout from '../layouts/Layout.astro';
 import type { RepuestoPublico } from '../data/repuestos-biomedicos';
 import { PILAR_PATH, buildRepuestoProductJsonLd } from '../data/repuestos-biomedicos';
+import { TEXTO_COTIZACION_REPUESTO, TEXTO_PLAZO_REPUESTO } from '../data/repuestos-precio';
+import { formatMoneda } from '../lib/format';
+import { t } from '../i18n/utils';
 import {
   buildBreadcrumbJsonLd,
   buildCanonical,
@@ -19,9 +22,14 @@ interface Props {
 }
 
 const { repuesto } = Astro.props;
+const conPrecio = repuesto.precioCop !== null;
+const precioFormateado = conPrecio ? formatMoneda(repuesto.precioCop, 'COP', 'es') : null;
+const entrega = conPrecio ? TEXTO_PLAZO_REPUESTO : TEXTO_COTIZACION_REPUESTO;
 const canonical = buildCanonical(`/es/productos/${repuesto.slug}`);
 const whatsapp = buildWhatsAppHref(
-  `Hola, quiero cotizar ${repuesto.ancla}. Código ${repuesto.codigo}. Disponibilidad bajo cotización.`
+  conPrecio
+    ? `Hola, quiero pedir ${repuesto.ancla}. Código ${repuesto.codigo}. ${TEXTO_PLAZO_REPUESTO}.`
+    : `Hola, quiero cotizar ${repuesto.ancla}. Código ${repuesto.codigo}. ${TEXTO_COTIZACION_REPUESTO}.`
 );
 const specs = [
   { label: 'Marca del equipo', value: repuesto.marca },
@@ -29,7 +37,10 @@ const specs = [
   ...(repuesto.equipoCompatible
     ? [{ label: 'Equipo compatible', value: repuesto.equipoCompatible }]
     : []),
-  { label: 'Disponibilidad', value: 'Bajo cotización' },
+  ...(precioFormateado
+    ? [{ label: 'Precio', value: `${precioFormateado}. ${t('es', 'producto.iva_incluido')}` }]
+    : []),
+  { label: conPrecio ? 'Entrega' : 'Disponibilidad', value: entrega },
   { label: 'Código de cotización I-ME', value: repuesto.codigo },
 ];
 const jsonLd = combineJsonLd(
@@ -55,7 +66,7 @@ const jsonLd = combineJsonLd(
   <article
     class="repuesto"
     data-catalogo="repuestos-biomedicos"
-    data-price-mode="quote"
+    data-price-mode={conPrecio ? 'commerce' : 'quote'}
     data-codigo={repuesto.codigo}
   >
     <header class="repuesto__hero">
@@ -71,7 +82,15 @@ const jsonLd = combineJsonLd(
           <p class="repuesto__tag">{repuesto.grupoLabel}</p>
           <h1>{repuesto.h1}</h1>
           <p class="repuesto__lead">{repuesto.descripcion}</p>
-          <p class="repuesto__disponibilidad">Disponibilidad bajo cotización</p>
+          {
+            precioFormateado ? (
+              <p class="repuesto__precio">
+                <strong>{precioFormateado}</strong>
+                <span>{t('es', 'producto.iva_incluido')}</span>
+              </p>
+            ) : null
+          }
+          <p class="repuesto__disponibilidad">{entrega}</p>
         </div>
         <figure class="repuesto__figura">
           <img
@@ -173,8 +192,20 @@ const jsonLd = combineJsonLd(
     color: var(--text-mid);
     line-height: 1.6;
   }
-  .repuesto__disponibilidad {
+  .repuesto__precio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
     margin: 1rem 0 0;
+  }
+  .repuesto__precio strong {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+  }
+  .repuesto__precio span,
+  .repuesto__disponibilidad {
+    margin: 0.75rem 0 0;
     font-weight: 700;
   }
   .repuesto__figura {
