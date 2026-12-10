@@ -4,7 +4,7 @@ import {
   tablaPreciosRepuesto,
 } from './repuestos-precio';
 import tabla from './repuestos-precios.json';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   FAQ_EXTRA_REPUESTOS,
@@ -82,7 +82,30 @@ describe('catálogo de repuestos biomédicos', () => {
     expect(sensor?.descripcion).toContain('Plazo de entrega sujeto a disponibilidad tras el pedido');
     expect(sensor?.descripcion).not.toContain('Disponibilidad bajo cotización');
     expect(sinPrecio?.descripcion).toContain('Disponibilidad bajo cotización');
+    const imagen = jsonLd['image'];
+    expect(imagen).toBe('https://i-me.com.co/assets/repuestos/fotos/DOM-027_1.webp');
     expect(referenciasDestacadas(catalogo).some(item => item.slug === sensor?.slug)).toBe(true);
+  });
+
+  it('asigna una fotografía real a cada ficha y no publica DOM-069', () => {
+    expect(existsSync('public/assets/repuestos/fotos/DOM-069_1.webp')).toBe(false);
+    for (const item of catalogo) {
+      expect(item.imagen.endsWith('.svg'), item.codigo).toBe(false);
+      expect(item.imagen.startsWith('/assets/repuestos/fotos/'), item.codigo).toBe(true);
+      expect(existsSync(`public${item.imagen}`), item.codigo).toBe(true);
+      expect(item.alt, item.codigo).toContain('compatible con');
+      expect(item.imagenAncho, item.codigo).toBeGreaterThan(0);
+      expect(item.imagenAlto, item.codigo).toBeGreaterThan(0);
+      for (const foto of item.galeria) {
+        expect(existsSync(`public${foto.src}`), item.codigo).toBe(true);
+      }
+    }
+    const pantalla = catalogo.find(item => item.codigo === 'DOM-033');
+    expect(pantalla?.imagen).toBe('/assets/repuestos/fotos/DOM-033-avalon-fm30.webp');
+    expect(pantalla?.creditoFoto).toMatch(/CC BY-SA 4.0/);
+    expect(pantalla?.alt).toBe(
+      'Pantalla Philips 453564435191 compatible con Philips Avalon FM20/FM30 (monitor fetal)'
+    );
   });
 
   it('rechaza un número de parte distinto al de la lista', () => {

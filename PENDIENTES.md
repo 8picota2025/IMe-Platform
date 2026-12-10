@@ -4,7 +4,7 @@
 
 ## Repuestos de equipos biomédicos (2026-12-10)
 
-- [ ] OPCIONAL_MEJORA: sustituir las ilustraciones genéricas de `public/assets/repuestos/` por fotografías de estudio sin logotipos de terceros. Las fichas las marcan como imagen ilustrativa.
+- [x] OPCIONAL_MEJORA: las fichas de repuestos usan las fotografías del listado (WebP). DOM-033 no traía foto de la pieza: se muestra el monitor Philips Avalon FM30 (CC BY-SA 4.0, Wikimedia Commons). DOM-076 y DOM-077 no traían archivo: usan la foto de otro repuesto del mismo tipo.
 - [ ] BLOQUEANTE_LEGAL: confirmar con el área regulatoria si estas referencias pueden ofrecerse y qué documentación aplica. La página no publica registro sanitario, garantía ni plazo de entrega.
 - [ ] TODO_CLIENTE: definir garantía y plazos propios de I-ME para repuestos antes de escribirlos en la ficha. Hoy la disponibilidad es solo «bajo cotización».
 

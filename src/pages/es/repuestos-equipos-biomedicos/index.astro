@@ -213,7 +213,7 @@ const jsonLd = combineJsonLd(
                   <a href={hrefProductoRepuesto(item.slug)}>
                     <img
                       src={item.imagen}
-                      alt=""
+                      alt={item.alt}
                       width={item.imagenAncho}
                       height={item.imagenAlto}
                       loading="lazy"
@@ -350,11 +350,19 @@ const jsonLd = combineJsonLd(
   .pilar__figura {
     margin: 0;
   }
-  .pilar__figura img,
+  .pilar__figura img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--off2);
+    border-radius: 12px;
+  }
   .pilar__grid img {
     width: 100%;
     height: auto;
     display: block;
+    aspect-ratio: 1;
+    object-fit: contain;
     background: var(--off2);
     border-radius: 12px;
   }

@@ -4,6 +4,7 @@
  * DOM-069 no entra: es un equipo completo, no un repuesto.
  */
 import catalogoJson from './repuestos-publicos.json';
+import fotosJson from './repuestos-fotos.json';
 import {
   TEXTO_COTIZACION_REPUESTO,
   TEXTO_PLAZO_REPUESTO,
@@ -56,6 +57,8 @@ export interface RepuestoPublico {
   orden: number;
   /** PVP en COP con IVA incluido. Null si la lista no trae precio de fábrica. */
   precioCop: number | null;
+  galeria: Array<{ src: string; ancho: number; alto: number; alt: string }>;
+  creditoFoto: string | null;
 }
 
 export interface PreguntaVisible {
@@ -195,6 +198,8 @@ function assertRepuesto(valor: unknown, indice: number): RepuestoPublico {
     ancla: String(fila['ancla'] ?? ''),
     orden: Number(fila['orden']),
     precioCop: null,
+    galeria: [],
+    creditoFoto: null,
   };
   if (!/^DOM-\d{3}$/.test(item.codigo) || item.codigo === 'DOM-069') {
     throw new Error(`Repuesto ${item.codigo || indice}: código no publicable`);
@@ -261,9 +266,48 @@ export function conPrecioPublico(item: RepuestoPublico): RepuestoPublico {
   };
 }
 
+interface FotoArchivo {
+  src: string;
+  ancho: number;
+  alto: number;
+}
+
+interface FichaFoto {
+  principal: FotoArchivo;
+  galeria: FotoArchivo[];
+  credito: string | null;
+}
+
+const FOTOS = fotosJson as Record<string, FichaFoto>;
+
+export function altRepuesto(item: Pick<RepuestoPublico, 'nombre' | 'equipoCompatible' | 'marca'>): string {
+  const equipo = item.equipoCompatible ?? `equipos ${item.marca}`;
+  return `${item.nombre} compatible con ${equipo}`;
+}
+
+export function conFotos(item: RepuestoPublico): RepuestoPublico {
+  const foto = FOTOS[item.codigo];
+  if (!foto?.principal?.src) throw new Error(`Repuesto ${item.codigo}: falta la fotografía`);
+  const alt = altRepuesto(item);
+  return {
+    ...item,
+    imagen: foto.principal.src,
+    imagenAncho: foto.principal.ancho,
+    imagenAlto: foto.principal.alto,
+    alt,
+    galeria: foto.galeria.map(imagen => ({
+      src: imagen.src,
+      ancho: imagen.ancho,
+      alto: imagen.alto,
+      alt: `Segunda vista de ${alt}`,
+    })),
+    creditoFoto: foto.credito,
+  };
+}
+
 export function catalogoRepuestosLocal(): RepuestoPublico[] {
   const filas = catalogoJson as unknown[];
-  const items = filas.map((fila, indice) => conPrecioPublico(assertRepuesto(fila, indice)));
+  const items = filas.map((fila, indice) => conFotos(conPrecioPublico(assertRepuesto(fila, indice))));
   if (items.length !== 76) throw new Error(`Se esperaban 76 repuestos y hay ${items.length}`);
   return items;
 }
@@ -315,7 +359,9 @@ export function buildRepuestoProductJsonLd(item: RepuestoPublico): Record<string
     '@type': 'Product',
     name: item.h1,
     description: item.descripcion,
-    image: `https://i-me.com.co${item.imagen}`,
+    image: item.galeria.length
+      ? [item.imagen, ...item.galeria.map(foto => foto.src)].map(src => `https://i-me.com.co${src}`)
+      : `https://i-me.com.co${item.imagen}`,
     url,
     brand: { '@type': 'Brand', name: item.marca },
     category: item.grupoLabel,
@@ -405,8 +451,8 @@ export function aplicarFilasCms(
     if (vistos.has(fila.codigo))
       throw new Error(`CMS de repuestos: código repetido ${fila.codigo}`);
     vistos.add(fila.codigo);
-    if (fila.slug !== base.slug || fila.grupo !== base.grupo || fila.imagen !== base.imagen) {
-      throw new Error(`CMS de repuestos: ${fila.codigo} cambió slug, grupo o imagen`);
+    if (fila.slug !== base.slug || fila.grupo !== base.grupo) {
+      throw new Error(`CMS de repuestos: ${fila.codigo} cambió slug o grupo`);
     }
     const part = fila.part_number?.trim() || null;
     if (part !== base.partNumber) {
@@ -431,7 +477,7 @@ export function aplicarFilasCms(
       },
       fila.orden
     );
-    return conPrecioPublico(item);
+    return conFotos(conPrecioPublico(item));
   });
   if (vistos.size !== local.length) throw new Error('CMS de repuestos: faltan códigos');
   return salida.sort((a, b) => a.orden - b.orden);
