@@ -189,18 +189,18 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
   },
   {
     slug: 'mobiliario',
-    name_es: 'Cama hospitalaria eléctrica',
+    name_es: 'Camas hospitalarias eléctricas',
     name_en: 'Hospital bed',
-    title_es: 'Cama hospitalaria eléctrica para clínicas de Colombia | I-ME',
-    title_en: 'Hospital bed for clinics in Colombia | I-ME',
+    title_es: 'Camas hospitalarias eléctricas en Colombia | I-ME',
+    title_en: 'Hospital bed: electric or manual? | I-ME',
     description_es:
-      'Cama hospitalaria eléctrica en Colombia. Compare los modelos publicados, incluida la manual, y pida cotización para el servicio.',
+      '¿Busca camas hospitalarias? Compare la cama eléctrica y la manual del catálogo, por referencia, y pida cotización para el servicio en Colombia.',
     description_en:
-      'Hospital bed in Colombia. Compare electric and manual models in the catalog, then request a quote for the ward.',
+      'Looking for a hospital bed? Compare the electric and manual models in this catalog, then request a quote by reference for the ward in Colombia.',
     intro_es:
-      'La cama hospitalaria se define por el servicio, el personal y el recorrido del área. La cama eléctrica hospitalaria cambia de posición con motores; la manual, con manivelas. Las dos se cotizan por referencia, no como un mueble genérico.',
+      'Las camas hospitalarias se definen por el servicio, el personal y el recorrido del área. La cama hospitalaria eléctrica cambia de posición con motores; la manual, con manivelas. Las dos se cotizan por referencia, no como un mueble genérico.',
     intro_en:
-      'A hospital bed in Colombia is chosen for the ward, the staff and the route through the building. An electric hospital bed changes position with motors; a manual bed uses cranks. Both are quoted by reference, not as generic furniture.',
+      'A hospital bed is chosen for the ward, the staff and the route through the building. An electric hospital bed changes position with motors; a manual bed uses cranks. Both are quoted by reference, not as generic furniture.',
     body_es: [
       'En el catálogo activo están la cama eléctrica Advanced B-1000 Pro, la B-2000 Plus y la Saikang V6K, y la cama hospitalaria manual Advanced B-2000. Las funciones y medidas de cada una están en su página; no se trasladan de un modelo a otro.',
       'Esta familia también reúne camillas, carros y mesas del mismo entorno clínico. Las camillas de traslado están en emergencias, y las camas obstétricas en neonatología. Para cotizar, indique el espacio útil, las puertas y el uso previsto.',

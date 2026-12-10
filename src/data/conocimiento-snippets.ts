@@ -60,7 +60,7 @@ const TENSIOMETRO_ES: ConocimientoSnippet = {
   title: 'Cómo elegir un tensiómetro digital | I-ME',
   h1: 'Cómo elegir un tensiómetro digital',
   description:
-    '¿Muñeca o brazo? Compare los tensiómetros Carditek del catálogo I-ME. Pulse, Vital y Smart publican precio con IVA. Power se cotiza.',
+    '¿Muñeca o brazo? Pulse, Vital y Smart publican precio con IVA. Power se cotiza. Envío a Colombia adicional; entrega en menos de 10 días hábiles.',
   faq: [
     {
       q: '¿Muñeca o brazo?',
@@ -82,7 +82,7 @@ const TENSIOMETRO_EN: ConocimientoSnippet = {
   title: 'How to choose a blood pressure monitor | I-ME',
   h1: 'How to choose a blood pressure monitor',
   description:
-    'Wrist or upper arm? Compare Carditek monitors in the I-ME catalog. Pulse, Vital and Smart publish a VAT price. Power is quoted.',
+    'Wrist or upper arm? Pulse, Vital and Smart publish a VAT price. Power is quoted. Shipping to Colombia is extra; delivery is under 10 business days.',
   faq: [
     {
       q: 'How do I choose a wrist or an upper-arm monitor?',
@@ -106,10 +106,10 @@ const TENSIOMETRO_EN: ConocimientoSnippet = {
 };
 
 const CENTRAL_EN: ConocimientoSnippet = {
-  title: 'Bedside monitors vs central station | I-ME',
-  h1: 'Bedside monitors or a central monitoring station',
+  title: 'Compare bedside monitors vs central station | I-ME',
+  h1: 'Bedside monitors or a central monitoring station?',
   description:
-    'Compare independent bedside monitors with a multi-bed central station. Confirm the layout, training and quote with I-ME. No clinical claims.',
+    'Compare bedside monitors with a multi-bed central station. I-ME confirms layout, training and the quote for hospitals in Colombia. No clinical claims.',
   links: [
     { href: '/en/families/monitores/', label: 'Patient monitor family' },
     { href: '/en/biolight-icu-monitors/', label: 'Biolight ICU monitors' },
