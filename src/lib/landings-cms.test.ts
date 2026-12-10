@@ -132,7 +132,7 @@ const CLAVES_CORREGIDAS_POR_MIGRACION = new Map([
 // Mismo criterio para familias: slug → migración que corrige su copy en BD.
 const SLUGS_FAMILIA_CORREGIDOS_POR_MIGRACION = new Map([
   ['robots', '20261122180100_familia_robots_comunicacion.sql'],
-  ['mobiliario', '20261122180200_familia_mobiliario_ctr.sql'],
+  ['mobiliario', '20261210120000_familia_mobiliario_ctr_camas.sql'],
 ]);
 
 describe('seed de la tanda 1', () => {
