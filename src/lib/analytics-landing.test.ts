@@ -79,9 +79,13 @@ describe('snippets INVIMA EN', () => {
       expect(snippet.description.length).toBeLessThanOrEqual(155);
       expect(snippet.h1.length).toBeGreaterThan(10);
     }
-    expect(INVIMA_TOPIC_EN.title.startsWith('INVIMA')).toBe(true);
+    expect(INVIMA_TOPIC_EN.title.toLowerCase()).toContain('what is invima');
+    expect(INVIMA_TOPIC_EN.title.toLowerCase()).not.toContain('medical device registration');
     expect(INVIMA_REGISTRATION_EN.title.toLowerCase()).toContain('medical device registration');
+    expect(INVIMA_CHECKLIST_EN.title.toLowerCase()).toContain('buyer');
     expect(INVIMA_CHECKLIST_EN.description.toLowerCase()).toContain('request a quote');
     expect(INVIMA_TOPIC_EN.description).not.toMatch(/\d{4,}/);
+    const titles = [INVIMA_TOPIC_EN.title, INVIMA_CHECKLIST_EN.title, INVIMA_REGISTRATION_EN.title];
+    expect(new Set(titles).size).toBe(titles.length);
   });
 });

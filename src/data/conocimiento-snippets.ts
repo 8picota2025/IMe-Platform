@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n/utils';
+import { INVIMA_CHECKLIST_EN, INVIMA_CHECKLIST_ES } from './invima-seo';
 
 /**
  * Title, H1 and meta written for the query, not truncated from the markdown.
@@ -15,10 +16,10 @@ export interface ConocimientoSnippet {
 }
 
 const REGISTRO_ES: ConocimientoSnippet = {
-  title: 'Registro sanitario INVIMA de equipos biomédicos | I-ME',
-  h1: 'Registro sanitario INVIMA para equipos biomédicos',
+  title: 'Registro sanitario INVIMA: clase y expediente | I-ME',
+  h1: 'Clase de riesgo y expediente del registro sanitario INVIMA',
   description:
-    'Clase de riesgo, dossier y qué revisar antes de fabricar o comprar equipos biomédicos en Colombia. I-ME evalúa el caso. La aprobación no se garantiza.',
+    'Clase de riesgo y expediente antes de fabricar o comprar equipos biomédicos en Colombia. I-ME evalúa el caso. La aprobación no se garantiza.',
   links: [
     {
       href: '/es/conocimiento/checklist-invima-compra-equipos-medicos/',
@@ -36,10 +37,10 @@ const REGISTRO_ES: ConocimientoSnippet = {
 };
 
 const REGISTRO_EN: ConocimientoSnippet = {
-  title: 'INVIMA registration: risk class and dossier | I-ME',
-  h1: 'INVIMA registration for biomedical equipment',
+  title: 'INVIMA risk class and dossier guide | I-ME',
+  h1: 'INVIMA risk class and the registration dossier',
   description:
-    'Risk class, the dossier and what to check before making or buying biomedical equipment in Colombia. I-ME reviews the case. Approval is not guaranteed.',
+    'Risk class and the dossier before filing in Colombia. Classes I to III and the documents to gather are explained here. Approval is not guaranteed.',
   links: [
     {
       href: '/en/knowledge/checklist-invima-compra-equipos-medicos/',
@@ -116,8 +117,21 @@ const CENTRAL_EN: ConocimientoSnippet = {
   ],
 };
 
+const CHECKLIST_ES: ConocimientoSnippet = {
+  title: INVIMA_CHECKLIST_ES.title,
+  h1: INVIMA_CHECKLIST_ES.h1,
+  description: INVIMA_CHECKLIST_ES.description,
+};
+
+const CHECKLIST_EN: ConocimientoSnippet = {
+  title: INVIMA_CHECKLIST_EN.title,
+  h1: INVIMA_CHECKLIST_EN.h1,
+  description: INVIMA_CHECKLIST_EN.description,
+};
+
 const SNIPPETS: Record<string, Partial<Record<Locale, ConocimientoSnippet>>> = {
   'registro-sanitario-invima-equipos-biomedicos': { es: REGISTRO_ES, en: REGISTRO_EN },
+  'checklist-invima-compra-equipos-medicos': { es: CHECKLIST_ES, en: CHECKLIST_EN },
   'como-elegir-tensiometro-digital': { es: TENSIOMETRO_ES, en: TENSIOMETRO_EN },
   'central-monitoreo-multicama-o-monitores-independientes': { en: CENTRAL_EN },
 };
