@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+  <title>Ilustración de sensor de oximetría</title>
+  <rect width="800" height="800" fill="#f4f7f8"/>
+  <path d="M250 220h180c70 0 120 50 120 120v180c0 40-30 70-70 70H300c-80 0-140-70-140-160V320c0-55 40-100 90-100z" fill="#9aaeb6"/>
+  <rect x="310" y="300" width="150" height="90" rx="16" fill="#f4f7f8"/>
+  <circle cx="385" cy="345" r="16" fill="#0f4c5c"/>
+  <path d="M470 560c40 80 90 110 150 110" fill="none" stroke="#5f7c86" stroke-width="16" stroke-linecap="round"/>
+</svg>

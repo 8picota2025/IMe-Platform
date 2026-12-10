@@ -60,6 +60,18 @@ describe('sitemap-seo', () => {
     );
   });
 
+  it('no anuncia hreflang en inglés para el catálogo de repuestos', () => {
+    const pilar = serializeSitemapItem({
+      url: 'https://i-me.com.co/es/repuestos-equipos-biomedicos/',
+    });
+    expect(pilar.links).toBeUndefined();
+    expect(pilar.priority).toBe(0.9);
+    const ficha = serializeSitemapItem({
+      url: 'https://i-me.com.co/es/productos/sensor-spo2-philips-ref-m1191bl/',
+    });
+    expect(ficha.links).toBeUndefined();
+  });
+
   it('chunks products and knowledge separately', () => {
     const product = chunkProducts({ url: 'https://i-me.com.co/es/productos/foo/' });
     const article = chunkKnowledge({

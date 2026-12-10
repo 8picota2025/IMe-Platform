@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+  <title>Ilustración de mesa de taller biomédico</title>
+  <rect width="1200" height="675" fill="#f4f7f8"/>
+  <rect x="90" y="430" width="1020" height="28" rx="8" fill="#d5dee3"/>
+  <rect x="160" y="210" width="300" height="200" rx="16" fill="#0f4c5c"/>
+  <rect x="184" y="234" width="252" height="152" rx="8" fill="#e7f2f4"/>
+  <path d="M210 300h70l24-36 28 70 22-40h70" fill="none" stroke="#0f4c5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="620" cy="300" rx="70" ry="70" fill="none" stroke="#5f7c86" stroke-width="16"/>
+  <ellipse cx="620" cy="300" rx="42" ry="42" fill="none" stroke="#5f7c86" stroke-width="12"/>
+  <path d="M690 300h150" fill="none" stroke="#5f7c86" stroke-width="12" stroke-linecap="round"/>
+  <rect x="860" y="250" width="70" height="130" rx="28" fill="#9aaeb6"/>
+  <rect x="878" y="268" width="34" height="52" rx="16" fill="#f4f7f8"/>
+  <path d="M895 330v70" stroke="#5f7c86" stroke-width="8" stroke-linecap="round"/>
+</svg>

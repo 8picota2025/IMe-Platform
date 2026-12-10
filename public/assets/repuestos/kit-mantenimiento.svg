@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+  <title>Ilustración de kit de mantenimiento</title>
+  <rect width="800" height="600" fill="#f4f7f8"/>
+  <path d="M160 180h480l40 80v220H120V260z" fill="#d5e6ea" stroke="#0f4c5c" stroke-width="8"/>
+  <circle cx="280" cy="360" r="36" fill="#9aaeb6"/>
+  <circle cx="400" cy="390" r="28" fill="#0f4c5c"/>
+  <rect x="470" y="330" width="90" height="50" rx="10" fill="#5f7c86"/>
+  <circle cx="330" cy="430" r="18" fill="#7a3b45"/>
+</svg>

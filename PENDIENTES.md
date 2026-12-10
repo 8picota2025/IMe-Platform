@@ -2,6 +2,12 @@
 
 > Actualizar en cada fase. Usar exactamente las etiquetas definidas.
 
+## Repuestos de equipos biomédicos (2026-12-10)
+
+- [ ] OPCIONAL_MEJORA: sustituir las ilustraciones genéricas de `public/assets/repuestos/` por fotografías de estudio sin logotipos de terceros. Las fichas las marcan como imagen ilustrativa.
+- [ ] BLOQUEANTE_LEGAL: confirmar con el área regulatoria si estas referencias pueden ofrecerse y qué documentación aplica. La página no publica registro sanitario, garantía ni plazo de entrega.
+- [ ] TODO_CLIENTE: definir garantía y plazos propios de I-ME para repuestos antes de escribirlos en la ficha. Hoy la disponibilidad es solo «bajo cotización».
+
 ## SEO crawlers e IndexNow (2026-11-26)
 
 - [ ] TODO_CLIENTE: en hPanel/LiteSpeed, dejar de responder 429 a GPTBot y a `meta-externalagent` en HTML público. El repo no tiene esa regla. Runbook: `docs/seo/runbook-crawlers-ia-hostinger.md`. No desplegar ni fusionar sin OK de Shoky.

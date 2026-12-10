@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+  <title>Ilustración de sonda de temperatura</title>
+  <rect width="800" height="800" fill="#f4f7f8"/>
+  <rect x="360" y="140" width="80" height="280" rx="40" fill="#0f4c5c"/>
+  <circle cx="400" cy="180" r="22" fill="#d5e6ea"/>
+  <path d="M400 420c0 80-90 90-90 170" fill="none" stroke="#5f7c86" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="310" cy="600" r="24" fill="#5f7c86"/>
+</svg>

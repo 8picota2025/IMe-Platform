@@ -117,8 +117,18 @@ async function main() {
       const productSinPrecio = productBlocks.some(block => !/"price"\s*:/.test(block));
       const precioPublico = /data-price-mode="commerce"/.test(html);
       if (suppressed && hasProduct) fail(`${page}: ficha 410/301 no debe emitir Product`);
-      if (productSinPrecio) fail(`${page}: Product sin precio`);
-      if (!suppressed && !robots.includes('noindex')) {
+      const repuestoCotizacion = /data-catalogo="repuestos-biomedicos"/.test(html);
+      if (repuestoCotizacion) {
+        if (!hasProduct) fail(`${page}: repuesto bajo cotización debe emitir Product`);
+        const bloque = productBlocks.join('');
+        if (/"offers"\s*:/.test(bloque) || /"price"\s*:/.test(bloque)) {
+          fail(`${page}: repuesto no debe emitir offers ni price`);
+        }
+        if (precioPublico) fail(`${page}: repuesto no debe tener precio público`);
+      } else if (productSinPrecio) {
+        fail(`${page}: Product sin precio`);
+      }
+      if (!repuestoCotizacion && !suppressed && !robots.includes('noindex')) {
         if (precioPublico && !hasProduct) {
           fail(`${page}: ficha con precio público sin JSON-LD Product`);
         }

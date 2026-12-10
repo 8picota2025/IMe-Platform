@@ -1182,6 +1182,12 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
   ],
   monitores: [
     {
+      href_es: '/es/repuestos-equipos-biomedicos/',
+      href_en: '/es/repuestos-equipos-biomedicos/',
+      label_es: 'Repuestos de equipos biomédicos',
+      label_en: 'Biomedical equipment spare parts',
+    },
+    {
       href_es: '/es/productos/monitor-de-paciente-ref-s12-biolight/',
       href_en: '/en/products/monitor-de-paciente-ref-s12-biolight/',
       label_es: 'Monitor Biolight S12',
@@ -1380,6 +1386,22 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       href_en: '/en/digital-blood-pressure-monitors/',
       label_es: 'Tensiómetros digitales con precio',
       label_en: 'Digital blood pressure monitors with price',
+    },
+  ],
+  anestesia: [
+    {
+      href_es: '/es/repuestos-equipos-biomedicos/',
+      href_en: '/es/repuestos-equipos-biomedicos/',
+      label_es: 'Repuestos de equipos biomédicos',
+      label_en: 'Biomedical equipment spare parts',
+    },
+  ],
+  'insumos-accesorios': [
+    {
+      href_es: '/es/repuestos-equipos-biomedicos/',
+      href_en: '/es/repuestos-equipos-biomedicos/',
+      label_es: 'Repuestos de equipos biomédicos',
+      label_en: 'Biomedical equipment spare parts',
     },
   ],
 };

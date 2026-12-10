@@ -58,6 +58,9 @@ const gruposFooterBase: Array<{
     titulo: L('Compra y financia', 'Buy & finance'),
     enlaces: [
       { href: path('/catalogo'), label: L('Catálogo completo', 'Full catalog') },
+      ...(es
+        ? [{ href: '/es/repuestos-equipos-biomedicos/', label: 'Repuestos de equipos biomédicos' }]
+        : []),
       { href: path('/financiacion'), label: t(locale, 'nav.financiacion') },
       { href: path('/seguimiento'), label: L('Sigue tu pedido', 'Track your order') },
     ],

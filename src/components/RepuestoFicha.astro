@@ -1,0 +1,242 @@
+---
+/**
+ * Ficha de repuesto. Solo datos de la lista. Sin precio, sin offers y sin
+ * fotografías del proveedor.
+ */
+import Layout from '../layouts/Layout.astro';
+import type { RepuestoPublico } from '../data/repuestos-biomedicos';
+import { PILAR_PATH, buildRepuestoProductJsonLd } from '../data/repuestos-biomedicos';
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonical,
+  buildOrganizationJsonLd,
+  combineJsonLd,
+} from '../lib/seo';
+import { IME_STREET, IME_WHATSAPP_DISPLAY, buildWhatsAppHref } from '../lib/contacto-oficial';
+
+interface Props {
+  repuesto: RepuestoPublico;
+}
+
+const { repuesto } = Astro.props;
+const canonical = buildCanonical(`/es/productos/${repuesto.slug}`);
+const whatsapp = buildWhatsAppHref(
+  `Hola, quiero cotizar ${repuesto.ancla}. Código ${repuesto.codigo}. Disponibilidad bajo cotización.`
+);
+const specs = [
+  { label: 'Marca del equipo', value: repuesto.marca },
+  ...(repuesto.partNumber ? [{ label: 'Número de parte', value: repuesto.partNumber }] : []),
+  ...(repuesto.equipoCompatible
+    ? [{ label: 'Equipo compatible', value: repuesto.equipoCompatible }]
+    : []),
+  { label: 'Disponibilidad', value: 'Bajo cotización' },
+  { label: 'Código de cotización I-ME', value: repuesto.codigo },
+];
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  buildRepuestoProductJsonLd(repuesto),
+  buildBreadcrumbJsonLd([
+    { name: 'Inicio', url: buildCanonical('/es/') },
+    { name: 'Repuestos de equipos biomédicos', url: buildCanonical(PILAR_PATH) },
+    { name: repuesto.nombre, url: canonical },
+  ])
+);
+---
+
+<Layout
+  title={repuesto.title}
+  description={repuesto.metaDescription}
+  canonical={canonical}
+  locale="es"
+  currentPath={`/es/productos/${repuesto.slug}`}
+  jsonLd={jsonLd}
+  monolingual
+>
+  <article
+    class="repuesto"
+    data-catalogo="repuestos-biomedicos"
+    data-price-mode="quote"
+    data-codigo={repuesto.codigo}
+  >
+    <header class="repuesto__hero">
+      <div class="container repuesto__hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Ruta">
+            <a href="/es/">Inicio</a>
+            <span aria-hidden="true"> / </span>
+            <a href={PILAR_PATH}>Repuestos de equipos biomédicos</a>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">{repuesto.nombre}</span>
+          </nav>
+          <p class="repuesto__tag">{repuesto.grupoLabel}</p>
+          <h1>{repuesto.h1}</h1>
+          <p class="repuesto__lead">{repuesto.descripcion}</p>
+          <p class="repuesto__disponibilidad">Disponibilidad bajo cotización</p>
+        </div>
+        <figure class="repuesto__figura">
+          <img
+            src={repuesto.imagen}
+            alt={repuesto.alt}
+            width={repuesto.imagenAncho}
+            height={repuesto.imagenAlto}
+            decoding="async"
+          />
+          <figcaption>Imagen ilustrativa. No es la fotografía del repuesto.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="container repuesto__cuerpo">
+      <section aria-labelledby="repuesto-datos">
+        <h2 id="repuesto-datos">Datos de la referencia</h2>
+        <table>
+          <caption class="visually-hidden">Datos publicados de {repuesto.nombre}</caption>
+          <tbody>
+            {
+              specs.map(fila => (
+                <tr>
+                  <th scope="row">{fila.label}</th>
+                  <td>{fila.value}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        {
+          repuesto.grupo === 'kit' && (
+            <p class="repuesto__nota">
+              El intervalo que aparece en el nombre de la referencia no es una garantía de I-ME.
+            </p>
+          )
+        }
+        <p class="repuesto__nota">
+          Verifique marca, modelo y número de parte de su equipo antes de cotizar.
+          {
+            repuesto.equipoCompatible
+              ? ` Esta ficha es compatible con ${repuesto.equipoCompatible}.`
+              : ` Esta ficha es compatible con equipos ${repuesto.marca}.`
+          }
+        </p>
+      </section>
+
+      <section class="repuesto__cotizar" aria-labelledby="repuesto-cotizar">
+        <h2 id="repuesto-cotizar">Cotizar este repuesto</h2>
+        <p>
+          Indique la marca del equipo y el número de parte. El teléfono de I-ME es {
+            IME_WHATSAPP_DISPLAY
+          }. La sede está en {IME_STREET}, Medellín.
+        </p>
+        <p class="repuesto__acciones">
+          <a class="btn btn-primary" href="/es/contacto/">Solicitar cotización</a>
+          <a class="btn btn-secondary" href={whatsapp}>WhatsApp {IME_WHATSAPP_DISPLAY}</a>
+          <a class="btn btn-ghost" href="tel:+573137247353">Llamar al {IME_WHATSAPP_DISPLAY}</a>
+        </p>
+      </section>
+
+      <nav aria-label="Páginas relacionadas">
+        <p>
+          <a href={PILAR_PATH}>Ver todos los repuestos de equipos biomédicos</a>
+          <span aria-hidden="true"> · </span>
+          <a href={repuesto.familiaHref}>{repuesto.familiaLabel}</a>
+          <span aria-hidden="true"> · </span>
+          <a href="/es/contacto/">Contacto I-ME</a>
+        </p>
+      </nav>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .repuesto__hero {
+    padding: 130px 0 var(--space-xl);
+    background: var(--off);
+  }
+  .repuesto__hero-grid {
+    display: grid;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+  .repuesto__tag {
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--t900);
+  }
+  .repuesto h1 {
+    margin: 0;
+  }
+  .repuesto__lead,
+  .repuesto__nota,
+  .repuesto__cotizar p {
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+  .repuesto__disponibilidad {
+    margin: 1rem 0 0;
+    font-weight: 700;
+  }
+  .repuesto__figura {
+    margin: 0;
+    background: var(--off2);
+    border-radius: 12px;
+    padding: 1rem;
+  }
+  .repuesto__figura img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .repuesto__figura figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--text-mid);
+  }
+  .repuesto__cuerpo {
+    padding: var(--space-xl) 0 var(--space-2xl);
+    max-width: 760px;
+  }
+  .repuesto table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+  .repuesto th,
+  .repuesto td {
+    text-align: left;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--off2);
+    vertical-align: top;
+  }
+  .repuesto th {
+    width: 42%;
+    font-weight: 600;
+  }
+  .repuesto__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .repuesto a:focus-visible,
+  .repuesto button:focus-visible {
+    outline: 2px solid var(--t900);
+    outline-offset: 3px;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (min-width: 800px) {
+    .repuesto__hero-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+</style>
