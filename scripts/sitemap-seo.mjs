@@ -2,7 +2,23 @@
  * Sitemap SEO: prioridades, lastmod, hreflang y chunks (pages / products / knowledge).
  * Consumido desde astro.config.mjs en build estático.
  */
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 const SITE = 'https://i-me.com.co';
+
+const repuestosPublicos = JSON.parse(
+  readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), '../src/data/repuestos-publicos.json'),
+    'utf8'
+  )
+);
+/** Español solamente: no anunciar un hreflang EN que no existe. */
+const RUTAS_SOLO_ES = new Set([
+  '/es/repuestos-equipos-biomedicos/',
+  ...repuestosPublicos.map(item => `/es/productos/${item.slug}/`),
+]);
 
 /** Fecha del build — Google recibe señal fresca en cada deploy. */
 export const SITEMAP_BUILD_DATE = new Date();
@@ -117,6 +133,7 @@ const HIGH_PRIORITY_ES_PATHS = new Set([
   '/es/imagenologia/mamografia-digital/',
   '/es/esterilizacion/autoclaves-hospitalarios/',
   '/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/',
+  '/es/repuestos-equipos-biomedicos/',
   '/es/robotica-rehabilitacion/telepresencia/',
   '/es/compras-publicas/',
   '/es/registro-sanitario-invima-fabricantes/',
@@ -168,6 +185,7 @@ function isHighPriority(pathname) {
 }
 
 function hreflangLinks(pathname) {
+  if (RUTAS_SOLO_ES.has(pathname)) return undefined;
   if (!/^\/(es|en)(\/|$)/.test(pathname)) return undefined;
   const esPath = getLocalizedPath(pathname, 'es');
   const enPath = getLocalizedPath(pathname, 'en');

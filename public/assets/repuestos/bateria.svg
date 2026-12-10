@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+  <title>Ilustración de batería recargable</title>
+  <rect width="800" height="800" fill="#f4f7f8"/>
+  <rect x="250" y="180" width="300" height="440" rx="28" fill="#8b979d"/>
+  <rect x="340" y="140" width="120" height="50" rx="10" fill="#5f7c86"/>
+  <rect x="290" y="250" width="220" height="28" rx="6" fill="#d5e6ea"/>
+  <rect x="290" y="310" width="220" height="28" rx="6" fill="#d5e6ea"/>
+  <rect x="290" y="370" width="150" height="28" rx="6" fill="#0f4c5c"/>
+</svg>

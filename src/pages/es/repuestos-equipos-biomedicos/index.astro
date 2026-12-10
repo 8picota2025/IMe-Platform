@@ -1,0 +1,433 @@
+---
+/**
+ * Pilar «Repuestos de equipos biomédicos». Español solamente: el patrón i18n
+ * admite páginas monolingües y el objetivo de búsqueda es Colombia.
+ */
+import Layout from '../../../layouts/Layout.astro';
+import {
+  FILTROS_REPUESTO,
+  PILAR_H1,
+  PILAR_META,
+  PILAR_PATH,
+  PILAR_TITLE,
+  gruposDe,
+  hrefProductoRepuesto,
+  marcasRepuesto,
+  preguntasVisiblesRepuestos,
+  referenciasDestacadas,
+  textoBusqueda,
+} from '../../../data/repuestos-biomedicos';
+import { getRepuestosPublicados } from '../../../lib/repuestos-catalogo';
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonical,
+  buildFaqJsonLd,
+  buildOrganizationJsonLd,
+  buildUrlItemList,
+  combineJsonLd,
+} from '../../../lib/seo';
+import { IME_STREET, IME_WHATSAPP_DISPLAY, buildWhatsAppHref } from '../../../lib/contacto-oficial';
+
+const repuestos = await getRepuestosPublicados();
+const marcas = marcasRepuesto(repuestos);
+const destacados = referenciasDestacadas(repuestos);
+const preguntas = preguntasVisiblesRepuestos();
+const canonical = buildCanonical(PILAR_PATH);
+const whatsapp = buildWhatsAppHref(
+  'Hola, quiero cotizar un repuesto de equipo biomédico. Indico marca, modelo y número de parte.'
+);
+const familias = [
+  { href: '/es/familias/monitores/', label: 'Monitores de signos vitales' },
+  { href: '/es/familias/ventiladores/', label: 'Ventiladores' },
+  { href: '/es/familias/anestesia/', label: 'Anestesia y ventilación' },
+  { href: '/es/familias/soluciones-iv/', label: 'Bombas de infusión' },
+  { href: '/es/familias/insumos-accesorios/', label: 'Insumos y accesorios' },
+  { href: '/es/dotacion-monitoreo-uci/', label: 'Dotación de monitoreo para UCI' },
+  { href: '/es/ciudades/medellin/', label: 'I-ME en Medellín' },
+  { href: '/es/contacto/', label: 'Contacto y cotización' },
+];
+const gruposVisibles = [...new Set(repuestos.map(item => item.grupoLabel))].map(label => ({
+  label,
+  items: repuestos.filter(item => item.grupoLabel === label),
+}));
+
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  buildBreadcrumbJsonLd([
+    { name: 'Inicio', url: buildCanonical('/es/') },
+    { name: 'Catálogo', url: buildCanonical('/es/catalogo/') },
+    { name: PILAR_H1, url: canonical },
+  ]),
+  buildFaqJsonLd(preguntas, canonical),
+  buildUrlItemList({
+    name: 'Repuestos de equipos biomédicos',
+    items: repuestos.map(item => ({
+      name: item.ancla,
+      url: buildCanonical(hrefProductoRepuesto(item.slug)),
+    })),
+  }),
+  {
+    '@type': 'CollectionPage',
+    name: PILAR_TITLE,
+    description: PILAR_META,
+    url: canonical,
+  }
+);
+---
+
+<Layout
+  title={PILAR_TITLE}
+  description={PILAR_META}
+  canonical={canonical}
+  locale="es"
+  currentPath={PILAR_PATH}
+  jsonLd={jsonLd}
+  monolingual
+  lcpImage="/assets/repuestos/taller.svg"
+>
+  <article class="pilar" data-catalogo="repuestos-biomedicos">
+    <header class="pilar__hero">
+      <div class="container pilar__hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Ruta">
+            <a href="/es/">Inicio</a>
+            <span aria-hidden="true"> / </span>
+            <a href="/es/catalogo/">Catálogo</a>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">Repuestos</span>
+          </nav>
+          <p class="pilar__tag">Catálogo de repuestos</p>
+          <h1>{PILAR_H1}</h1>
+          <p class="pilar__lead">
+            {repuestos.length} referencias para cotizar por marca y número de parte: accesorios de monitoreo,
+            baterías, kits, transductores, vía de gas y partes internas. I-ME está en
+            {IME_STREET}, Medellín. Teléfono {IME_WHATSAPP_DISPLAY}.
+          </p>
+          <p class="pilar__acciones">
+            <a class="btn btn-primary" href="#referencias">Ver referencias</a>
+            <a class="btn btn-secondary" href="/es/contacto/">Solicitar cotización</a>
+            <a class="btn btn-ghost" href={whatsapp}>WhatsApp</a>
+          </p>
+        </div>
+        <figure class="pilar__figura">
+          <img
+            src="/assets/repuestos/taller.svg"
+            alt="Ilustración de una mesa de taller con una placa electrónica, un cable y un sensor de dedo genéricos, sin logotipos. Imagen ilustrativa."
+            width="1200"
+            height="675"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption>Imagen ilustrativa. No es una fotografía de un repuesto.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="container pilar__texto">
+      {
+        preguntas.slice(0, 8).map(pregunta => (
+          <section>
+            <h2>{pregunta.q}</h2>
+            <p>{pregunta.a}</p>
+          </section>
+        ))
+      }
+
+      <section aria-labelledby="referencias-destacadas">
+        <h2 id="referencias-destacadas">Referencias destacadas</h2>
+        <p>
+          Estas fichas cubren los tipos que más se cotizan. El listado completo está debajo,
+          agrupado por tipo y filtrable por marca.
+        </p>
+        <ul>
+          {
+            destacados.map(item => (
+              <li>
+                <a href={hrefProductoRepuesto(item.slug)}>{item.ancla}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <h3>Familias relacionadas</h3>
+        <ul>
+          {
+            familias.map(familia => (
+              <li>
+                <a href={familia.href}>{familia.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+
+    <section
+      class="container pilar__catalogo"
+      id="referencias"
+      aria-labelledby="todas-las-referencias"
+      data-repuestos-filtro
+    >
+      <h2 id="todas-las-referencias">Todas las referencias</h2>
+      <form class="pilar__filtros" action="#referencias">
+        <div class="pilar__chips" role="group" aria-label="Filtrar por tipo">
+          {
+            FILTROS_REPUESTO.map((filtro, index) => (
+              <button
+                type="button"
+                data-filtro={filtro.id}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                {filtro.label}
+              </button>
+            ))
+          }
+        </div>
+        <label>
+          Marca del equipo
+          <select data-filtro-marca>
+            <option value="">Todas las marcas</option>
+            {marcas.map(marca => <option value={marca}>{marca}</option>)}
+          </select>
+        </label>
+        <label>
+          Número de parte o nombre
+          <input type="search" data-filtro-texto placeholder="Ej. M1191BL" autocomplete="off" />
+        </label>
+      </form>
+      <p data-filtro-vacio hidden>Ninguna referencia coincide con ese filtro.</p>
+      {
+        gruposVisibles.map(grupo => (
+          <div data-grupo-bloque>
+            <h3>{grupo.label}</h3>
+            <ul class="pilar__grid">
+              {grupo.items.map(item => (
+                <li
+                  data-repuesto
+                  data-marca={item.marca}
+                  data-grupos={gruposDe(item).join(' ')}
+                  data-buscar={textoBusqueda(item)}
+                >
+                  <a href={hrefProductoRepuesto(item.slug)}>
+                    <img
+                      src={item.imagen}
+                      alt=""
+                      width={item.imagenAncho}
+                      height={item.imagenAlto}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>{item.ancla}</span>
+                    <small>
+                      {item.equipoCompatible
+                        ? `Compatible con ${item.equipoCompatible}`
+                        : `Compatible con equipos ${item.marca}`}
+                    </small>
+                    <em>Disponibilidad bajo cotización</em>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="container pilar__faq" aria-labelledby="faq-repuestos">
+      <h2 id="faq-repuestos">Preguntas frecuentes</h2>
+      {
+        preguntas.slice(8).map(pregunta => (
+          <section>
+            <h3>{pregunta.q}</h3>
+            <p>{pregunta.a}</p>
+          </section>
+        ))
+      }
+      <p>
+        Cotice al {IME_WHATSAPP_DISPLAY} o desde <a href="/es/contacto/"
+          >el formulario de contacto</a
+        >. Sede: {IME_STREET}, Medellín.
+      </p>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  function iniciarFiltroRepuestos(): void {
+    const root = document.querySelector<HTMLElement>('[data-repuestos-filtro]');
+    if (!root || root.dataset['listo'] === 'true') return;
+    root.dataset['listo'] = 'true';
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-repuesto]')];
+    const bloques = [...root.querySelectorAll<HTMLElement>('[data-grupo-bloque]')];
+    const botones = [...root.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
+    const marca = root.querySelector<HTMLSelectElement>('[data-filtro-marca]');
+    const texto = root.querySelector<HTMLInputElement>('[data-filtro-texto]');
+    const vacio = root.querySelector<HTMLElement>('[data-filtro-vacio]');
+    const aplicar = (): void => {
+      const activo = botones.find(boton => boton.getAttribute('aria-pressed') === 'true');
+      const grupo = activo?.dataset['filtro'] ?? 'todos';
+      const marcaValor = marca?.value ?? '';
+      const consulta = (texto?.value ?? '').trim().toLowerCase();
+      for (const card of cards) {
+        const grupos = (card.dataset['grupos'] ?? '').split(' ');
+        const visible =
+          (grupo === 'todos' || grupos.includes(grupo)) &&
+          (!marcaValor || card.dataset['marca'] === marcaValor) &&
+          (!consulta || (card.dataset['buscar'] ?? '').includes(consulta));
+        card.hidden = !visible;
+      }
+      for (const bloque of bloques) {
+        bloque.hidden = ![...bloque.querySelectorAll<HTMLElement>('[data-repuesto]')].some(
+          card => !card.hidden
+        );
+      }
+      if (vacio) vacio.hidden = cards.some(card => !card.hidden);
+    };
+    for (const boton of botones) {
+      boton.addEventListener('click', () => {
+        for (const otro of botones)
+          otro.setAttribute('aria-pressed', otro === boton ? 'true' : 'false');
+        aplicar();
+      });
+    }
+    marca?.addEventListener('change', aplicar);
+    texto?.addEventListener('input', aplicar);
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const root = document.querySelector<HTMLElement>('[data-repuestos-filtro]');
+    if (root) delete root.dataset['listo'];
+    iniciarFiltroRepuestos();
+  });
+  iniciarFiltroRepuestos();
+</script>
+
+<style>
+  .pilar__hero {
+    padding: 130px 0 var(--space-xl);
+    background: var(--off);
+  }
+  .pilar__hero-grid,
+  .pilar__grid {
+    display: grid;
+    gap: var(--space-lg);
+  }
+  .pilar__tag {
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--t900);
+  }
+  .pilar h1 {
+    margin: 0;
+  }
+  .pilar__lead,
+  .pilar__texto p,
+  .pilar__faq p {
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+  .pilar__acciones,
+  .pilar__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pilar__figura {
+    margin: 0;
+  }
+  .pilar__figura img,
+  .pilar__grid img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--off2);
+    border-radius: 12px;
+  }
+  .pilar__figura figcaption {
+    margin-top: 0.5rem;
+    color: var(--text-mid);
+    font-size: 0.875rem;
+  }
+  .pilar__texto,
+  .pilar__faq {
+    max-width: 760px;
+    padding-top: var(--space-xl);
+  }
+  .pilar__catalogo {
+    padding: var(--space-xl) 0 var(--space-2xl);
+  }
+  .pilar__filtros {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem;
+  }
+  .pilar__filtros label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+  }
+  .pilar__chips button,
+  .pilar__filtros select,
+  .pilar__filtros input {
+    border: 1px solid var(--off2);
+    background: var(--off);
+    color: inherit;
+    border-radius: 999px;
+    padding: 0.45rem 0.8rem;
+    font: inherit;
+  }
+  .pilar__chips button[aria-pressed='true'] {
+    background: var(--t900);
+    color: var(--off);
+  }
+  .pilar__grid {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+  }
+  .pilar__grid a {
+    display: grid;
+    gap: 0.35rem;
+    color: inherit;
+    text-decoration: none;
+    height: 100%;
+  }
+  .pilar__grid span {
+    font-weight: 700;
+  }
+  .pilar__grid small,
+  .pilar__grid em {
+    color: var(--text-mid);
+    font-style: normal;
+  }
+  .pilar a:focus-visible,
+  .pilar button:focus-visible,
+  .pilar select:focus-visible,
+  .pilar input:focus-visible {
+    outline: 2px solid var(--t900);
+    outline-offset: 3px;
+  }
+  @media (min-width: 800px) {
+    .pilar__hero-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+    }
+    .pilar__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .pilar__filtros {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pilar__chips {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pilar a,
+    .pilar button {
+      scroll-behavior: auto;
+    }
+  }
+</style>
