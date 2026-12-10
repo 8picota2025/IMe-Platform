@@ -1,0 +1,389 @@
+{
+  "trmCopPorUsd": 3486.37,
+  "factorMargen": 1.55,
+  "iva": 1.19,
+  "redondeoCop": 1000,
+  "nota": "PVP en COP con IVA incluido. Se redondea hacia arriba al millar. precioUsd es el precio de fábrica de la lista; no se publica.",
+  "items": [
+    {
+      "codigo": "DOM-001",
+      "precioUsd": null,
+      "pvpCop": null
+    },
+    {
+      "codigo": "DOM-002",
+      "precioUsd": 70,
+      "pvpCop": 451000
+    },
+    {
+      "codigo": "DOM-003",
+      "precioUsd": 122,
+      "pvpCop": 785000
+    },
+    {
+      "codigo": "DOM-004",
+      "precioUsd": 115,
+      "pvpCop": 740000
+    },
+    {
+      "codigo": "DOM-005",
+      "precioUsd": 75,
+      "pvpCop": 483000
+    },
+    {
+      "codigo": "DOM-006",
+      "precioUsd": 215,
+      "pvpCop": 1383000
+    },
+    {
+      "codigo": "DOM-007",
+      "precioUsd": 160,
+      "pvpCop": 1029000
+    },
+    {
+      "codigo": "DOM-008",
+      "precioUsd": 65,
+      "pvpCop": 418000
+    },
+    {
+      "codigo": "DOM-009",
+      "precioUsd": 46,
+      "pvpCop": 296000
+    },
+    {
+      "codigo": "DOM-010",
+      "precioUsd": 45,
+      "pvpCop": 290000
+    },
+    {
+      "codigo": "DOM-011",
+      "precioUsd": 26,
+      "pvpCop": 168000
+    },
+    {
+      "codigo": "DOM-012",
+      "precioUsd": 26,
+      "pvpCop": 168000
+    },
+    {
+      "codigo": "DOM-013",
+      "precioUsd": 175,
+      "pvpCop": 1126000
+    },
+    {
+      "codigo": "DOM-014",
+      "precioUsd": 68,
+      "pvpCop": 438000
+    },
+    {
+      "codigo": "DOM-015",
+      "precioUsd": 51,
+      "pvpCop": 328000
+    },
+    {
+      "codigo": "DOM-016",
+      "precioUsd": 30,
+      "pvpCop": 193000
+    },
+    {
+      "codigo": "DOM-017",
+      "precioUsd": 16,
+      "pvpCop": 103000
+    },
+    {
+      "codigo": "DOM-018",
+      "precioUsd": 100,
+      "pvpCop": 644000
+    },
+    {
+      "codigo": "DOM-019",
+      "precioUsd": 63,
+      "pvpCop": 406000
+    },
+    {
+      "codigo": "DOM-020",
+      "precioUsd": 173,
+      "pvpCop": 1113000
+    },
+    {
+      "codigo": "DOM-021",
+      "precioUsd": 336,
+      "pvpCop": 2161000
+    },
+    {
+      "codigo": "DOM-022",
+      "precioUsd": 195,
+      "pvpCop": 1254000
+    },
+    {
+      "codigo": "DOM-023",
+      "precioUsd": 290,
+      "pvpCop": 1865000
+    },
+    {
+      "codigo": "DOM-024",
+      "precioUsd": 350,
+      "pvpCop": 2251000
+    },
+    {
+      "codigo": "DOM-025",
+      "precioUsd": 790,
+      "pvpCop": 5081000
+    },
+    {
+      "codigo": "DOM-026",
+      "precioUsd": 830,
+      "pvpCop": 5338000
+    },
+    {
+      "codigo": "DOM-027",
+      "precioUsd": 208,
+      "pvpCop": 1338000
+    },
+    {
+      "codigo": "DOM-028",
+      "precioUsd": 59,
+      "pvpCop": 380000
+    },
+    {
+      "codigo": "DOM-029",
+      "precioUsd": 106,
+      "pvpCop": 682000
+    },
+    {
+      "codigo": "DOM-030",
+      "precioUsd": 38,
+      "pvpCop": 245000
+    },
+    {
+      "codigo": "DOM-031",
+      "precioUsd": 33,
+      "pvpCop": 213000
+    },
+    {
+      "codigo": "DOM-032",
+      "precioUsd": 32,
+      "pvpCop": 206000
+    },
+    {
+      "codigo": "DOM-033",
+      "precioUsd": 690,
+      "pvpCop": 4438000
+    },
+    {
+      "codigo": "DOM-034",
+      "precioUsd": 295,
+      "pvpCop": 1898000
+    },
+    {
+      "codigo": "DOM-035",
+      "precioUsd": 50,
+      "pvpCop": 322000
+    },
+    {
+      "codigo": "DOM-036",
+      "precioUsd": 350,
+      "pvpCop": 2251000
+    },
+    {
+      "codigo": "DOM-037",
+      "precioUsd": 168,
+      "pvpCop": 1081000
+    },
+    {
+      "codigo": "DOM-038",
+      "precioUsd": 168,
+      "pvpCop": 1081000
+    },
+    {
+      "codigo": "DOM-039",
+      "precioUsd": 945,
+      "pvpCop": 6077000
+    },
+    {
+      "codigo": "DOM-040",
+      "precioUsd": 634,
+      "pvpCop": 4078000
+    },
+    {
+      "codigo": "DOM-041",
+      "precioUsd": 153,
+      "pvpCop": 984000
+    },
+    {
+      "codigo": "DOM-042",
+      "precioUsd": 198,
+      "pvpCop": 1274000
+    },
+    {
+      "codigo": "DOM-043",
+      "precioUsd": 84,
+      "pvpCop": 541000
+    },
+    {
+      "codigo": "DOM-044",
+      "precioUsd": 81,
+      "pvpCop": 521000
+    },
+    {
+      "codigo": "DOM-045",
+      "precioUsd": 45,
+      "pvpCop": 290000
+    },
+    {
+      "codigo": "DOM-046",
+      "precioUsd": 45,
+      "pvpCop": 290000
+    },
+    {
+      "codigo": "DOM-047",
+      "precioUsd": 42,
+      "pvpCop": 271000
+    },
+    {
+      "codigo": "DOM-048",
+      "precioUsd": 142,
+      "pvpCop": 914000
+    },
+    {
+      "codigo": "DOM-049",
+      "precioUsd": 72,
+      "pvpCop": 464000
+    },
+    {
+      "codigo": "DOM-050",
+      "precioUsd": 235,
+      "pvpCop": 1512000
+    },
+    {
+      "codigo": "DOM-051",
+      "precioUsd": 253,
+      "pvpCop": 1627000
+    },
+    {
+      "codigo": "DOM-052",
+      "precioUsd": 1100,
+      "pvpCop": 7074000
+    },
+    {
+      "codigo": "DOM-053",
+      "precioUsd": 375,
+      "pvpCop": 2412000
+    },
+    {
+      "codigo": "DOM-054",
+      "precioUsd": 150,
+      "pvpCop": 965000
+    },
+    {
+      "codigo": "DOM-055",
+      "precioUsd": 725,
+      "pvpCop": 4663000
+    },
+    {
+      "codigo": "DOM-056",
+      "precioUsd": 28,
+      "pvpCop": 181000
+    },
+    {
+      "codigo": "DOM-057",
+      "precioUsd": 22,
+      "pvpCop": 142000
+    },
+    {
+      "codigo": "DOM-058",
+      "precioUsd": 173,
+      "pvpCop": 1113000
+    },
+    {
+      "codigo": "DOM-059",
+      "precioUsd": 106,
+      "pvpCop": 682000
+    },
+    {
+      "codigo": "DOM-060",
+      "precioUsd": 45,
+      "pvpCop": 290000
+    },
+    {
+      "codigo": "DOM-061",
+      "precioUsd": 45,
+      "pvpCop": 290000
+    },
+    {
+      "codigo": "DOM-062",
+      "precioUsd": 13,
+      "pvpCop": 84000
+    },
+    {
+      "codigo": "DOM-063",
+      "precioUsd": 68,
+      "pvpCop": 438000
+    },
+    {
+      "codigo": "DOM-064",
+      "precioUsd": 26,
+      "pvpCop": 168000
+    },
+    {
+      "codigo": "DOM-065",
+      "precioUsd": 89,
+      "pvpCop": 573000
+    },
+    {
+      "codigo": "DOM-066",
+      "precioUsd": 10,
+      "pvpCop": 65000
+    },
+    {
+      "codigo": "DOM-067",
+      "precioUsd": 42,
+      "pvpCop": 271000
+    },
+    {
+      "codigo": "DOM-068",
+      "precioUsd": 94,
+      "pvpCop": 605000
+    },
+    {
+      "codigo": "DOM-070",
+      "precioUsd": 1193,
+      "pvpCop": 7672000
+    },
+    {
+      "codigo": "DOM-071",
+      "precioUsd": 415,
+      "pvpCop": 2669000
+    },
+    {
+      "codigo": "DOM-072",
+      "precioUsd": 122,
+      "pvpCop": 785000
+    },
+    {
+      "codigo": "DOM-073",
+      "precioUsd": 438,
+      "pvpCop": 2817000
+    },
+    {
+      "codigo": "DOM-074",
+      "precioUsd": 84,
+      "pvpCop": 541000
+    },
+    {
+      "codigo": "DOM-075",
+      "precioUsd": 288,
+      "pvpCop": 1853000
+    },
+    {
+      "codigo": "DOM-076",
+      "precioUsd": 78,
+      "pvpCop": 502000
+    },
+    {
+      "codigo": "DOM-077",
+      "precioUsd": 243,
+      "pvpCop": 1563000
+    }
+  ]
+}

@@ -1,0 +1,878 @@
+{
+  "DOM-001": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-001_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-002": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-002_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-003": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-003_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-004": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-004_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-004_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-005": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-005_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-006": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-006_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-007": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-007_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-007_2.webp",
+        "ancho": 900,
+        "alto": 1200
+      }
+    ],
+    "credito": null
+  },
+  "DOM-008": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-008_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-009": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-009_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-010": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-010_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-011": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-011_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-012": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-012_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-013": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-013_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-013_2.webp",
+        "ancho": 900,
+        "alto": 1200
+      }
+    ],
+    "credito": null
+  },
+  "DOM-014": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-014_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-014_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-015": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-015_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-016": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-016_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-017": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-017_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-017_2.webp",
+        "ancho": 900,
+        "alto": 1200
+      }
+    ],
+    "credito": null
+  },
+  "DOM-018": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-018_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-018_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-019": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-019_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-019_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-020": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-020_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-020_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-021": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-021_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-021_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-022": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-022_1.webp",
+      "ancho": 1053,
+      "alto": 747
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-022_2.webp",
+        "ancho": 1064,
+        "alto": 771
+      }
+    ],
+    "credito": null
+  },
+  "DOM-023": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-023_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-023_2.webp",
+        "ancho": 900,
+        "alto": 1200
+      }
+    ],
+    "credito": null
+  },
+  "DOM-024": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-024_1.webp",
+      "ancho": 1200,
+      "alto": 563
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-025": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-025_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-026": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-026_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-027": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-027_1.webp",
+      "ancho": 672,
+      "alto": 867
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-028": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-028_1.webp",
+      "ancho": 687,
+      "alto": 659
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-029": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-029_1.webp",
+      "ancho": 665,
+      "alto": 600
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-030": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-030_1.webp",
+      "ancho": 975,
+      "alto": 636
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-031": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-031_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-031_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-032": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-032_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-032_2.webp",
+        "ancho": 900,
+        "alto": 1200
+      }
+    ],
+    "credito": null
+  },
+  "DOM-033": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-033-avalon-fm30.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [],
+    "credito": "Fotografía del monitor Philips Avalon FM30, el equipo compatible con esta pantalla. Autor: HombreDHojalata. Licencia CC BY-SA 4.0. Fuente: Wikimedia Commons."
+  },
+  "DOM-034": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-034_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-035": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-035_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-036": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-036_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-037": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-037_1.webp",
+      "ancho": 1024,
+      "alto": 768
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-038": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-038_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-039": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-039_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-040": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-040_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-040_2.webp",
+        "ancho": 900,
+        "alto": 1200
+      }
+    ],
+    "credito": null
+  },
+  "DOM-041": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-041_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-041_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-042": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-042_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-042_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-043": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-043_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-043_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-044": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-044_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-044_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-045": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-045_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-045_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-046": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-046_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-047": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-047_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-047_2.webp",
+        "ancho": 900,
+        "alto": 1200
+      }
+    ],
+    "credito": null
+  },
+  "DOM-048": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-048_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-048_2.webp",
+        "ancho": 900,
+        "alto": 1200
+      }
+    ],
+    "credito": null
+  },
+  "DOM-049": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-049_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-049_2.webp",
+        "ancho": 900,
+        "alto": 1200
+      }
+    ],
+    "credito": null
+  },
+  "DOM-050": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-050_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-051": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-051_1.webp",
+      "ancho": 639,
+      "alto": 750
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-052": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-052_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-052_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-053": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-053_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-054": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-054_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-054_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-055": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-055_1.webp",
+      "ancho": 675,
+      "alto": 1200
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-056": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-056_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-056_2.webp",
+        "ancho": 900,
+        "alto": 1200
+      }
+    ],
+    "credito": null
+  },
+  "DOM-057": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-057_1.webp",
+      "ancho": 1200,
+      "alto": 968
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-058": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-058_1.webp",
+      "ancho": 483,
+      "alto": 527
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-059": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-059_1.webp",
+      "ancho": 501,
+      "alto": 702
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-060": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-060_1.webp",
+      "ancho": 349,
+      "alto": 262
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-061": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-061_1.webp",
+      "ancho": 335,
+      "alto": 251
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-062": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-062_1.webp",
+      "ancho": 275,
+      "alto": 246
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-063": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-063_1.webp",
+      "ancho": 388,
+      "alto": 291
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-064": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-064_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-065": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-065_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-066": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-066_1.webp",
+      "ancho": 260,
+      "alto": 155
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-067": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-067_1.webp",
+      "ancho": 1024,
+      "alto": 768
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-068": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-068_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-068_2.webp",
+        "ancho": 900,
+        "alto": 1200
+      }
+    ],
+    "credito": null
+  },
+  "DOM-070": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-070_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-070_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-071": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-071_1.webp",
+      "ancho": 642,
+      "alto": 690
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-071_2.webp",
+        "ancho": 783,
+        "alto": 518
+      }
+    ],
+    "credito": null
+  },
+  "DOM-072": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-072_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-072_2.webp",
+        "ancho": 900,
+        "alto": 1200
+      }
+    ],
+    "credito": null
+  },
+  "DOM-073": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-073_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-073_2.webp",
+        "ancho": 1166,
+        "alto": 726
+      }
+    ],
+    "credito": null
+  },
+  "DOM-074": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-074_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-074_2.webp",
+        "ancho": 678,
+        "alto": 704
+      }
+    ],
+    "credito": null
+  },
+  "DOM-075": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-075_1.webp",
+      "ancho": 900,
+      "alto": 1200
+    },
+    "galeria": [
+      {
+        "src": "/assets/repuestos/fotos/DOM-075_2.webp",
+        "ancho": 1200,
+        "alto": 900
+      }
+    ],
+    "credito": null
+  },
+  "DOM-076": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-012_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  },
+  "DOM-077": {
+    "principal": {
+      "src": "/assets/repuestos/fotos/DOM-041_1.webp",
+      "ancho": 1200,
+      "alto": 900
+    },
+    "galeria": [],
+    "credito": null
+  }
+}

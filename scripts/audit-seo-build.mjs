@@ -118,13 +118,32 @@ async function main() {
       const precioPublico = /data-price-mode="commerce"/.test(html);
       if (suppressed && hasProduct) fail(`${page}: ficha 410/301 no debe emitir Product`);
       const repuestoCotizacion = /data-catalogo="repuestos-biomedicos"/.test(html);
-      if (repuestoCotizacion) {
+      if (repuestoCotizacion && precioPublico) {
+        if (!hasProduct) fail(`${page}: repuesto con precio debe emitir Product`);
+        const bloque = productBlocks.join('');
+        if (!/"price"\s*:/.test(bloque) || !/"priceCurrency":"COP"/.test(bloque)) {
+          fail(`${page}: repuesto con precio debe emitir Offer en COP`);
+        }
+        if (!/"availability":"https:\/\/schema.org\/BackOrder"/.test(bloque)) {
+          fail(`${page}: repuesto con precio debe usar BackOrder`);
+        }
+        if (!html.includes('IVA 19% incluido')) fail(`${page}: falta la leyenda de IVA`);
+        if (!html.includes('Plazo de entrega sujeto a disponibilidad tras el pedido')) {
+          fail(`${page}: falta el plazo de entrega de repuestos`);
+        }
+        if (html.includes('Entrega en menos de 10 días hábiles')) {
+          fail(`${page}: el repuesto no debe prometer 10 días hábiles`);
+        }
+        if (html.includes('Disponibilidad bajo cotización')) {
+          fail(`${page}: el repuesto con precio no debe decir bajo cotización`);
+        }
+      } else if (repuestoCotizacion) {
         if (!hasProduct) fail(`${page}: repuesto bajo cotización debe emitir Product`);
         const bloque = productBlocks.join('');
         if (/"offers"\s*:/.test(bloque) || /"price"\s*:/.test(bloque)) {
-          fail(`${page}: repuesto no debe emitir offers ni price`);
+          fail(`${page}: repuesto sin precio de fábrica no debe emitir offers ni price`);
         }
-        if (precioPublico) fail(`${page}: repuesto no debe tener precio público`);
+        if (precioPublico) fail(`${page}: repuesto sin precio no debe marcar commerce`);
       } else if (productSinPrecio) {
         fail(`${page}: Product sin precio`);
       }
