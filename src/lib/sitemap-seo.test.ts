@@ -84,8 +84,10 @@ describe('sitemap-seo', () => {
     const article = serializeSitemapItem({
       url: 'https://i-me.com.co/es/conocimiento/como-elegir-un-monitor-biomedico/',
     });
-    expect(article.lastmod).toBe('2026-06-01T10:00:00.000Z');
-    expect(Date.parse(article.lastmod)).toBeLessThanOrEqual(Date.now());
+    const lastmod = article.lastmod;
+    expect(lastmod).toBe('2026-06-01T10:00:00.000Z');
+    if (typeof lastmod !== 'string') throw new Error('lastmod ausente');
+    expect(Date.parse(lastmod)).toBeLessThanOrEqual(Date.now());
     const product = serializeSitemapItem({
       url: 'https://i-me.com.co/es/productos/sin-fecha/',
     });
