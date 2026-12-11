@@ -21,6 +21,19 @@ const FACTS = `## Facts
 - Coverage: Colombia
 - Languages: Spanish (es), English (en)
 - Profiles: https://www.instagram.com/imebiomed/ · https://x.com/IMEbiomed · https://www.linkedin.com/company/ime-international-medical-enterprise/ · https://www.youtube.com/@IMEbiomed · https://www.facebook.com/profile.php?id=61592213295039
+
+## Datos legales y de contacto
+
+La dirección de Medellín y el teléfono +57 313 724 7353 son los datos de contacto actuales. El domicilio de Envigado es el registrado ante la Cámara de Comercio.
+
+- Razón social: International Medical Enterprise IME S.A.S.
+- NIT: 901871720-1
+- Matrícula mercantil: 277293, Cámara de Comercio Aburrá Sur (desde 18-sep-2024)
+- Domicilio registrado: Calle 28 Sur 29 83, Envigado, Antioquia, Colombia
+- Sede operativa y dirección de contacto actual: CR 43 A 1 50, Medellín, Antioquia, Colombia
+- Teléfono único: +57 313 724 7353 (WhatsApp)
+- Correo: info@i-me.com.co
+- Web: https://i-me.com.co
 `;
 
 function excluded(pathname) {
@@ -110,7 +123,7 @@ async function main() {
       }
       articles.push(`### ${url}\n\n${body.trim()}\n`);
     } else if (pathname === '/es/repuestos-equipos-biomedicos/') {
-      spare = `## Spare parts\n\n${url}\n\n${mainText(html, 1200)}\n`;
+      spare = `## Spare parts\n\n${url}\n\nPublished prices include 19% VAT (IVA). En el catálogo en español, el precio publicado incluye IVA del 19 %.\n\n${mainText(html, 1200)}\n`;
     }
   }
 

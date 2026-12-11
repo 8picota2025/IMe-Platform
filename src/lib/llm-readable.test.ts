@@ -55,9 +55,13 @@ describe('built agent corpus', () => {
     const full = readFileSync(join(dist, 'llms-full.txt'), 'utf8');
     expect(Buffer.byteLength(full, 'utf8')).toBeLessThan(1.5 * 1024 * 1024);
     const facts = full.split('## Families')[0] ?? '';
-    expect(facts.match(/901871720-1/g)?.length).toBe(1);
-    expect(facts.match(/CR 43 A 1 50/g)?.length).toBe(1);
-    expect(facts.match(/\+57 313 724 7353/g)?.length).toBe(1);
+    expect(facts).toContain('901871720-1');
+    expect(facts).toContain('CR 43 A 1 50');
+    expect(facts).toContain('+57 313 724 7353');
+    expect(facts).toContain('Calle 28 Sur 29 83');
+    expect(facts).toContain('info@i-me.com.co');
+    const phones = facts.match(/\+\d[\d ]{8,}\d/g) ?? [];
+    expect(new Set(phones)).toEqual(new Set(['+57 313 724 7353']));
     expect(full).not.toMatch(/\+57(?! 313 724 7353)\s*\d/);
     expect(full).not.toContain('/evento/');
 

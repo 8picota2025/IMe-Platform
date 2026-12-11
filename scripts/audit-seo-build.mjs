@@ -218,10 +218,36 @@ async function main() {
   }
   let sawLastmod = false;
   let sawHreflang = false;
+  const lastmodCoverage = {
+    products: { total: 0, dated: 0, days: new Set() },
+    pages: { total: 0, dated: 0, days: new Set() },
+  };
   for (const sitemapFile of sitemapFiles) {
     const xml = await readFile(sitemapFile, 'utf8');
+    const baseName = sitemapFile.replace(/\\/g, '/').split('/').pop() ?? '';
+    const coverage = baseName.startsWith('sitemap-products')
+      ? lastmodCoverage.products
+      : baseName.startsWith('sitemap-pages')
+        ? lastmodCoverage.pages
+        : null;
     if (xml.includes('<lastmod>')) sawLastmod = true;
     if (xml.includes('hreflang') || xml.includes('xhtml:link')) sawHreflang = true;
+    if (coverage) {
+      for (const block of xml.split('<url>').slice(1)) {
+        const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1] ?? '';
+        if (!loc || loc.endsWith('.xml')) continue;
+        coverage.total += 1;
+        const lastmod = block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+        if (!lastmod) continue;
+        const time = Date.parse(lastmod);
+        if (Number.isNaN(time) || time > Date.now()) {
+          fail(`sitemap: lastmod futuro o inválido ${loc}`);
+          continue;
+        }
+        coverage.dated += 1;
+        coverage.days.add(lastmod.slice(0, 10));
+      }
+    }
     for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
       const url = match[1];
       const pathname = new URL(url).pathname;
@@ -243,6 +269,20 @@ async function main() {
     if (!sitemapPaths.has(pathname)) fail(`sitemap: falta URL SEO prioritaria: ${pathname}`);
   }
   if (!sawLastmod) fail('sitemap: falta lastmod en entradas');
+  for (const [label, coverage] of Object.entries(lastmodCoverage)) {
+    if (coverage.total === 0) {
+      fail(`sitemap ${label}: no hay URLs`);
+      continue;
+    }
+    if (coverage.dated / coverage.total < 0.8) {
+      fail(
+        `sitemap ${label}: lastmod en ${coverage.dated}/${coverage.total} (se espera la mayoría)`
+      );
+    }
+    if (coverage.days.size < 5) {
+      fail(`sitemap ${label}: solo ${coverage.days.size} fechas distintas`);
+    }
+  }
   if (!sawHreflang) fail('sitemap: falta hreflang (xhtml:link)');
   for (const pathname of sitemapPaths) {
     if (/\/pagina\/\d+\/$/.test(pathname)) fail(`sitemap: paginación noindex ${pathname}`);

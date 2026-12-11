@@ -5,6 +5,9 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lastmodForPathname } from './sitemap-lastmod.mjs';
+
+export { lastmodForPathname, loadCmsLastmod, honestIso, setContentLastmod } from './sitemap-lastmod.mjs';
 
 const SITE = 'https://i-me.com.co';
 
@@ -19,28 +22,6 @@ const RUTAS_SOLO_ES = new Set([
   '/es/repuestos-equipos-biomedicos/',
   ...repuestosPublicos.map(item => `/es/productos/${item.slug}/`),
 ]);
-
-/**
- * lastmod solo cuando el CMS tiene `updated_at`. El resto de URLs no recibe
- * la fecha del build: una fecha inventada no es una actualización.
- */
-const articulosPublicados = JSON.parse(
-  readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../src/data/mock-articulos.json'), 'utf8')
-);
-const ARTICLE_LASTMOD = new Map();
-const ahora = Date.now();
-for (const articulo of articulosPublicados) {
-  if (!articulo?.publicado || typeof articulo.updated_at !== 'string' || !articulo.slug) continue;
-  const time = Date.parse(articulo.updated_at);
-  if (Number.isNaN(time) || time > ahora) continue;
-  const iso = new Date(time).toISOString();
-  ARTICLE_LASTMOD.set(`/es/conocimiento/${articulo.slug}/`, iso);
-  ARTICLE_LASTMOD.set(`/en/knowledge/${articulo.slug}/`, iso);
-}
-
-export function lastmodForPathname(pathname) {
-  return ARTICLE_LASTMOD.get(pathname);
-}
 
 const PATH_SEGMENT_PAIRS = [
   { es: 'nosotros', en: 'about' },

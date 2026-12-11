@@ -38,14 +38,58 @@ describe('buildOrganizationJsonLd', () => {
     expect(JSON.stringify(org)).not.toContain('TollFree');
   });
 
-  it('publica razón social y NIT sin alterar sameAs ni alternateName', () => {
+  it('publica razón social, NIT y matrícula sin alterar sameAs ni alternateName', () => {
     const org = buildOrganizationJsonLd();
     expect(org.legalName).toBe('International Medical Enterprise IME S.A.S.');
-    expect(org.identifier).toEqual({
-      '@type': 'PropertyValue',
-      propertyID: 'NIT',
-      value: '901871720-1',
+    expect(org.email).toBe('info@i-me.com.co');
+    expect(org.telephone).toBe('+57-313-724-7353');
+    expect(org.foundingDate).toBe('2024-09-18');
+    expect(org.identifier).toEqual([
+      {
+        '@type': 'PropertyValue',
+        propertyID: 'NIT',
+        value: '901871720-1',
+      },
+      {
+        '@type': 'PropertyValue',
+        propertyID: 'Matrícula mercantil',
+        value: '277293 – Cámara de Comercio Aburrá Sur',
+      },
+    ]);
+    const address = org.address as { streetAddress: string; addressLocality: string };
+    expect(address.streetAddress).toBe('CR 43 A 1 50');
+    expect(address.addressLocality).toBe('Medellín');
+    const locations = org.location as Array<{
+      name: string;
+      address: { streetAddress: string; addressLocality: string };
+    }>;
+    expect(locations.map(place => place.name)).toEqual([
+      'Sede operativa',
+      'Domicilio registrado (Cámara de Comercio Aburrá Sur)',
+    ]);
+    expect(locations[0]?.address.streetAddress).toBe('CR 43 A 1 50');
+    expect(locations[1]?.address).toMatchObject({
+      streetAddress: 'Calle 28 Sur 29 83',
+      addressLocality: 'Envigado',
     });
+    const contacts = org.contactPoint as Array<{
+      telephone?: string;
+      email?: string;
+      contactType?: string;
+      areaServed?: string;
+      availableLanguage?: string[];
+    }>;
+    expect(contacts.map(point => point.contactType)).toEqual(['sales', 'customer service']);
+    for (const point of contacts) {
+      expect(point.telephone).toBe('+57-313-724-7353');
+      expect(point.email).toBe('info@i-me.com.co');
+      expect(point.areaServed).toBe('CO');
+      expect(point.availableLanguage).toEqual(['es', 'en']);
+    }
+    const phones = JSON.stringify(org).match(/\+57[-\s]?\d[\d\s-]{8,}/g) ?? [];
+    expect(new Set(phones.map(phone => phone.replace(/[-\s]/g, '')))).toEqual(
+      new Set(['+573137247353'])
+    );
     expect(org.alternateName).toEqual([
       'I-ME',
       'I-ME Biomedical',
@@ -55,7 +99,6 @@ describe('buildOrganizationJsonLd', () => {
       'i-me.com.co',
       'i.me.com',
     ]);
-    expect(org.foundingDate).toBeUndefined();
     expect(org.openingHours).toBeUndefined();
   });
 
