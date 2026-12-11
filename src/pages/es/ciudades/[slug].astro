@@ -103,6 +103,20 @@ const jsonLd = combineJsonLd(
     )
   }
 
+  {
+    slug === 'medellin' && (
+      <section class="container" style="padding-bottom:var(--space-xl);max-width:760px">
+        <h2>Repuestos de equipos biomédicos</h2>
+        <p style="color:var(--text-mid);line-height:1.6">
+          Desde la sede de Medellín, CR 43 A 1 50, puede cotizar repuestos por marca y número de
+          parte. La disponibilidad es bajo cotización.
+        </p>
+        <p>
+          <a href="/es/repuestos-equipos-biomedicos/">Ver repuestos de equipos biomédicos</a>
+        </p>
+      </section>
+    )
+  }
   {slug === 'medellin' && <BloqueUltrasonidoCiudad locale={locale} />}
 </Layout>
 

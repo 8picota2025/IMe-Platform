@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+  <title>Ilustración de placa electrónica</title>
+  <rect width="800" height="800" fill="#f4f7f8"/>
+  <rect x="140" y="180" width="520" height="420" rx="18" fill="#1f6f4a"/>
+  <rect x="190" y="230" width="120" height="70" rx="6" fill="#0f4c5c"/>
+  <rect x="350" y="240" width="80" height="80" rx="8" fill="#d5e6ea"/>
+  <circle cx="520" cy="280" r="28" fill="#c4a15a"/>
+  <path d="M190 400h420M190 460h300M190 520h380" stroke="#d5e6ea" stroke-width="6" stroke-linecap="round"/>
+</svg>

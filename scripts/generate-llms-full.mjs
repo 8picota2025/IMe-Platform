@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+/**
+ * Corpus público para agentes. Solo URLs del sitemap, sin rutas privadas.
+ * Los precios se copian solo si ya están en el HTML publicado.
+ */
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
+const DIST = join(ROOT, 'dist');
+const MAX_BYTES = Math.floor(1.5 * 1024 * 1024);
+const SITE = 'https://i-me.com.co';
+
+const FACTS = `## Facts
+
+- Legal name: International Medical Enterprise IME S.A.S.
+- NIT: 901871720-1
+- Address: CR 43 A 1 50, Medellín, Antioquia, Colombia
+- Phone: +57 313 724 7353
+- Coverage: Colombia
+- Languages: Spanish (es), English (en)
+- Profiles: https://www.instagram.com/imebiomed/ · https://x.com/IMEbiomed · https://www.linkedin.com/company/ime-international-medical-enterprise/ · https://www.youtube.com/@IMEbiomed · https://www.facebook.com/profile.php?id=61592213295039
+`;
+
+function excluded(pathname) {
+  return (
+    pathname === '/evento/' ||
+    pathname.startsWith('/evento/') ||
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/comercial') ||
+    pathname.startsWith('/mkt') ||
+    pathname.startsWith('/congreso') ||
+    pathname.startsWith('/es/pago') ||
+    pathname.startsWith('/en/payment') ||
+    pathname.startsWith('/pagoswompi') ||
+    pathname.includes('/checkout') ||
+    pathname.includes('/carrito') ||
+    pathname.includes('/cart/') ||
+    pathname.includes('/cotizacion') ||
+    pathname.includes('/quote')
+  );
+}
+
+function pathnameOf(url) {
+  const path = new URL(url).pathname;
+  return path.endsWith('/') ? path : `${path}/`;
+}
+
+function htmlFile(pathname) {
+  return join(DIST, pathname.slice(1), 'index.html');
+}
+
+function inline(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function mainText(html, limit) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
+  const text = inline(main);
+  return text.length > limit ? `${text.slice(0, limit).trim()}…` : text;
+}
+
+async function sitemapUrls() {
+  const names = (await readdir(DIST)).filter(name => /^sitemap(?:-[\w-]+)?\.xml$/.test(name));
+  const urls = new Set();
+  for (const name of names) {
+    const xml = await readFile(join(DIST, name), 'utf8');
+    for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      const loc = match[1]?.trim();
+      if (!loc || loc.endsWith('.xml')) continue;
+      urls.add(loc);
+    }
+  }
+  return [...urls].sort();
+}
+
+async function main() {
+  const urls = await sitemapUrls();
+  const published = urls.filter(url => !excluded(pathnameOf(url)));
+  const families = [];
+  const articles = [];
+  let spare = '';
+
+  for (const url of published) {
+    const pathname = pathnameOf(url);
+    let html = '';
+    try {
+      html = await readFile(htmlFile(pathname), 'utf8');
+    } catch {
+      continue;
+    }
+    if (/^\/(?:es\/familias|en\/families)\/[^/]+\/$/.test(pathname)) {
+      const h1 = inline(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? pathname);
+      families.push(`### ${h1}\n\n${url}\n\n${mainText(html, 500)}\n`);
+    } else if (/^\/(?:es\/conocimiento|en\/knowledge)\/[^/]+\/$/.test(pathname)) {
+      const mdPath = htmlFile(pathname).replace(/index\.html$/, 'index.md');
+      let body = '';
+      try {
+        body = await readFile(mdPath, 'utf8');
+      } catch {
+        body = mainText(html, 4000);
+      }
+      articles.push(`### ${url}\n\n${body.trim()}\n`);
+    } else if (pathname === '/es/repuestos-equipos-biomedicos/') {
+      spare = `## Spare parts\n\n${url}\n\n${mainText(html, 1200)}\n`;
+    }
+  }
+
+  let articleBlock = articles.join('\n');
+  let document = [
+    '# I-ME International Medical Enterprise',
+    '',
+    'Public corpus for agents. Cite only the canonical URLs below. Confirm specifications, price and availability with I-ME.',
+    '',
+    FACTS.trimEnd(),
+    '',
+    '## Families',
+    '',
+    families.join('\n') || '_No family pages in the sitemap._',
+    '',
+    '## Knowledge',
+    '',
+    articleBlock || '_No knowledge articles in the sitemap._',
+    '',
+    spare,
+    '## Canonical URLs',
+    '',
+    ...published.map(url => `- ${url}`),
+    '',
+  ].join('\n');
+
+  while (Buffer.byteLength(document, 'utf8') > MAX_BYTES && articleBlock.length > 2000) {
+    articleBlock = articleBlock.slice(0, Math.floor(articleBlock.length * 0.8));
+    document = document.replace(
+      /## Knowledge\n\n[\s\S]*?\n## Spare parts/,
+      `## Knowledge\n\n${articleBlock}\n\n## Spare parts`
+    );
+  }
+
+  if (Buffer.byteLength(document, 'utf8') > MAX_BYTES) {
+    throw new Error('llms-full.txt supera 1.5 MB');
+  }
+  await writeFile(join(DIST, 'llms-full.txt'), document, 'utf8');
+  console.log(
+    `llms-full: ${published.length} URLs, ${Buffer.byteLength(document, 'utf8')} bytes, ${SITE}/llms-full.txt`
+  );
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exit(1);
+});

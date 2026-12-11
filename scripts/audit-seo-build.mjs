@@ -114,16 +114,48 @@ async function main() {
         .map(([, block]) => block)
         .filter(block => /"@type":"Product"|"@type":\["Product"/.test(block));
       const hasProduct = productBlocks.length > 0;
-      const productSinPrecio = productBlocks.some(block => !/"price"\s*:/.test(block));
       const precioPublico = /data-price-mode="commerce"/.test(html);
       if (suppressed && hasProduct) fail(`${page}: ficha 410/301 no debe emitir Product`);
-      if (productSinPrecio) fail(`${page}: Product sin precio`);
-      if (!suppressed && !robots.includes('noindex')) {
-        if (precioPublico && !hasProduct) {
-          fail(`${page}: ficha con precio público sin JSON-LD Product`);
+      const repuestoCotizacion = /data-catalogo="repuestos-biomedicos"/.test(html);
+      if (repuestoCotizacion && precioPublico) {
+        if (!hasProduct) fail(`${page}: repuesto con precio debe emitir Product`);
+        const bloque = productBlocks.join('');
+        if (!/"price"\s*:/.test(bloque) || !/"priceCurrency":"COP"/.test(bloque)) {
+          fail(`${page}: repuesto con precio debe emitir Offer en COP`);
         }
-        if (!precioPublico && hasProduct) {
-          fail(`${page}: ficha sin precio público no debe emitir Product`);
+        if (!/"availability":"https:\/\/schema.org\/BackOrder"/.test(bloque)) {
+          fail(`${page}: repuesto con precio debe usar BackOrder`);
+        }
+        if (!html.includes('IVA 19% incluido')) fail(`${page}: falta la leyenda de IVA`);
+        if (!html.includes('Plazo de entrega sujeto a disponibilidad tras el pedido')) {
+          fail(`${page}: falta el plazo de entrega de repuestos`);
+        }
+        if (html.includes('Entrega en menos de 10 días hábiles')) {
+          fail(`${page}: el repuesto no debe prometer 10 días hábiles`);
+        }
+        if (html.includes('Disponibilidad bajo cotización')) {
+          fail(`${page}: el repuesto con precio no debe decir bajo cotización`);
+        }
+      } else if (repuestoCotizacion) {
+        if (!hasProduct) fail(`${page}: repuesto bajo cotización debe emitir Product`);
+        const bloque = productBlocks.join('');
+        if (/"offers"\s*:/.test(bloque) || /"price"\s*:/.test(bloque)) {
+          fail(`${page}: repuesto sin precio de fábrica no debe emitir offers ni price`);
+        }
+        if (precioPublico) fail(`${page}: repuesto sin precio no debe marcar commerce`);
+      }
+      if (!repuestoCotizacion && !suppressed && !robots.includes('noindex')) {
+        const bloque = productBlocks.join('');
+        if (precioPublico) {
+          if (!hasProduct) fail(`${page}: ficha con precio público sin JSON-LD Product`);
+          if (!/"price"\s*:/.test(bloque)) {
+            fail(`${page}: ficha con precio público sin price en Product`);
+          }
+        } else {
+          if (!hasProduct) fail(`${page}: ficha publicada sin JSON-LD Product`);
+          if (/"offers"\s*:/.test(bloque) || /"price"\s*:/.test(bloque)) {
+            fail(`${page}: ficha sin precio público no debe emitir Offer ni price`);
+          }
         }
       }
     }

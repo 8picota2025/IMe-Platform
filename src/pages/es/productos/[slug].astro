@@ -27,10 +27,14 @@ import { getProductoSeoCopy } from '../../../data/producto-seo-copy';
 import { enlacesZuowei } from '../../../data/zuowei-catalogo';
 import { esFichaZuowei, fichaZuoweiSinVenta } from '../../../lib/zuowei-sin-venta';
 import { fichaSinSchemaProducto } from '../../../lib/ficha-publica';
+import RepuestoFicha from '../../../components/RepuestoFicha.astro';
+import { getRepuestosPublicados, type RepuestoPublico } from '../../../lib/repuestos-catalogo';
 
 const locale = 'es';
 
 export async function getStaticPaths() {
+  const repuestos = await getRepuestosPublicados();
+  const slugsRepuesto = new Set(repuestos.map(item => item.slug));
   const [productos, familias] = await Promise.all([
     getProductos({ pageSize: CATALOG_INDEX_FETCH }, 'es'),
     getFamilias('es'),
@@ -44,25 +48,33 @@ export async function getStaticPaths() {
     productosPorFamilia.set(producto.familia_slug, familiaProductos);
   }
 
-  return productos.map(producto => ({
-    params: { slug: producto.slug },
-    props: {
-      producto,
-      familia: familiasPorSlug.get(producto.familia_slug) ?? {
-        id: producto.familia_slug,
-        slug: producto.familia_slug,
-        nombre: producto.familia_slug,
-        descripcion: '',
-        orden: 0,
-        activo: true,
-      },
-      relacionados: seleccionarRelacionados(
-        producto,
-        productosPorFamilia.get(producto.familia_slug) ?? [],
-        productos
-      ),
-    },
-  }));
+  return [
+    ...productos
+      .filter(producto => !slugsRepuesto.has(producto.slug))
+      .map(producto => ({
+        params: { slug: producto.slug },
+        props: {
+          producto,
+          familia: familiasPorSlug.get(producto.familia_slug) ?? {
+            id: producto.familia_slug,
+            slug: producto.familia_slug,
+            nombre: producto.familia_slug,
+            descripcion: '',
+            orden: 0,
+            activo: true,
+          },
+          relacionados: seleccionarRelacionados(
+            producto,
+            productosPorFamilia.get(producto.familia_slug) ?? [],
+            productos
+          ),
+        },
+      })),
+    ...repuestos.map(repuesto => ({
+      params: { slug: repuesto.slug },
+      props: { repuesto },
+    })),
+  ];
 }
 
 interface Props {
@@ -71,69 +83,84 @@ interface Props {
   relacionados: Producto[];
 }
 
-const { producto } = Astro.props as Props;
-const { familia, relacionados } = Astro.props as Props;
+const repuesto = (Astro.props as { repuesto?: RepuestoPublico }).repuesto ?? null;
+const producto = repuesto ? null : (Astro.props as Props).producto;
+const familia = repuesto ? null : (Astro.props as Props).familia;
+const relacionados = repuesto ? [] : (Astro.props as Props).relacionados;
 
-const seoBase = buildProductoSeo(producto, locale, familia.nombre, producto.marca);
-const seoCopy = getProductoSeoCopy(producto.slug, locale);
-const enlaces = enlacesZuowei(producto.slug, locale);
-const seo = seoCopy
-  ? {
-      ...seoBase,
-      title: seoCopy.title,
-      description: truncateMetaDescription(seoCopy.description),
-    }
-  : seoBase;
-const sinSchema = fichaSinSchemaProducto(locale, producto.slug);
-const noindex = producto.slug === 'test' || sinSchema;
-const especificaciones = normalizarEspecificaciones(producto.especificaciones);
-const certificaciones = especificaciones
-  .filter(item => /normativ/i.test(item.grupo ?? ''))
-  .map(item => [item.clave, item.valor].filter(Boolean).join(': '))
-  .filter(Boolean)
-  .filter(item => !(esFichaZuowei(producto) && /invima/i.test(item)));
-const modelo = especificaciones.find(item => /^modelo$/i.test(item.clave))?.valor;
-
-const jsonLd = combineJsonLd(
-  sinSchema
-    ? null
-    : buildProductJsonLd(producto, locale, familia.nombre, producto.marca, {
-        certificaciones,
-        familiaSlug: familia.slug,
-        ...(modelo ? { model: modelo } : {}),
-      }),
-  ...(producto.preguntas_frecuentes.length > 0
-    ? [buildFaqJsonLd(producto.preguntas_frecuentes, seo.canonical)]
-    : []),
-  buildBreadcrumbJsonLd([
-    { name: t(locale, 'catalogo.migas_inicio'), url: buildCanonical('/es/') },
-    { name: t(locale, 'catalogo.migas_catalogo'), url: buildCanonical('/es/catalogo') },
-    { name: familia.nombre, url: buildCanonical(`/es/familias/${familia.slug}`) },
-    { name: producto.nombre, url: seo.canonical },
-  ])
-);
+const ficha =
+  producto && familia
+    ? (() => {
+        const seoBase = buildProductoSeo(producto, locale, familia.nombre, producto.marca);
+        const seoCopy = getProductoSeoCopy(producto.slug, locale);
+        const enlaces = enlacesZuowei(producto.slug, locale);
+        const seo = seoCopy
+          ? {
+              ...seoBase,
+              title: seoCopy.title,
+              description: truncateMetaDescription(seoCopy.description),
+            }
+          : seoBase;
+        const sinSchema = fichaSinSchemaProducto(locale, producto.slug);
+        const noindex = producto.slug === 'test' || sinSchema;
+        const especificaciones = normalizarEspecificaciones(producto.especificaciones);
+        const certificaciones = especificaciones
+          .filter(item => /normativ/i.test(item.grupo ?? ''))
+          .map(item => [item.clave, item.valor].filter(Boolean).join(': '))
+          .filter(Boolean)
+          .filter(item => !(esFichaZuowei(producto) && /invima/i.test(item)));
+        const modelo = especificaciones.find(item => /^modelo$/i.test(item.clave))?.valor;
+        const jsonLd = combineJsonLd(
+          sinSchema
+            ? null
+            : buildProductJsonLd(producto, locale, familia.nombre, producto.marca, {
+                certificaciones,
+                familiaSlug: familia.slug,
+                ...(modelo ? { model: modelo } : {}),
+              }),
+          ...(producto.preguntas_frecuentes.length > 0
+            ? [buildFaqJsonLd(producto.preguntas_frecuentes, seo.canonical)]
+            : []),
+          buildBreadcrumbJsonLd([
+            { name: t(locale, 'catalogo.migas_inicio'), url: buildCanonical('/es/') },
+            { name: t(locale, 'catalogo.migas_catalogo'), url: buildCanonical('/es/catalogo') },
+            { name: familia.nombre, url: buildCanonical(`/es/familias/${familia.slug}`) },
+            { name: producto.nombre, url: seo.canonical },
+          ])
+        );
+        return { seo, seoCopy, enlaces, noindex, jsonLd, producto, familia, relacionados };
+      })()
+    : null;
 ---
 
-<Layout
-  title={seo.title}
-  description={seo.description}
-  canonical={seo.canonical}
-  locale={locale}
-  currentPath={`/es/productos/${producto.slug}`}
-  ogImage={seo.ogImage}
-  {...producto.imagen_ancho ? { ogImageWidth: producto.imagen_ancho } : {}}
-  {...producto.imagen_alto ? { ogImageHeight: producto.imagen_alto } : {}}
-  jsonLd={jsonLd}
-  noindex={noindex}
-  ocultarMencionesInvima={fichaZuoweiSinVenta(producto)}
->
-  <ProductoLanding
-    producto={producto}
-    familia={familia}
-    relacionados={relacionados}
-    locale={locale}
-    {...seoCopy?.h1 ? { seoH1: seoCopy.h1 } : {}}
-    {...seoCopy?.intro ? { seoIntro: seoCopy.intro } : {}}
-    {...enlaces.length > 0 ? { enlaces } : {}}
-  />
-</Layout>
+{
+  repuesto ? (
+    <RepuestoFicha repuesto={repuesto} />
+  ) : (
+    ficha && (
+      <Layout
+        title={ficha.seo.title}
+        description={ficha.seo.description}
+        canonical={ficha.seo.canonical}
+        locale={locale}
+        currentPath={`/es/productos/${ficha.producto.slug}`}
+        ogImage={ficha.seo.ogImage}
+        {...(ficha.producto.imagen_ancho ? { ogImageWidth: ficha.producto.imagen_ancho } : {})}
+        {...(ficha.producto.imagen_alto ? { ogImageHeight: ficha.producto.imagen_alto } : {})}
+        jsonLd={ficha.jsonLd}
+        noindex={ficha.noindex}
+        ocultarMencionesInvima={fichaZuoweiSinVenta(ficha.producto)}
+      >
+        <ProductoLanding
+          producto={ficha.producto}
+          familia={ficha.familia}
+          relacionados={ficha.relacionados}
+          locale={locale}
+          {...(ficha.seoCopy?.h1 ? { seoH1: ficha.seoCopy.h1 } : {})}
+          {...(ficha.seoCopy?.intro ? { seoIntro: ficha.seoCopy.intro } : {})}
+          {...(ficha.enlaces.length > 0 ? { enlaces: ficha.enlaces } : {})}
+        />
+      </Layout>
+    )
+  )
+}

@@ -2,10 +2,45 @@
  * Sitemap SEO: prioridades, lastmod, hreflang y chunks (pages / products / knowledge).
  * Consumido desde astro.config.mjs en build estático.
  */
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 const SITE = 'https://i-me.com.co';
 
-/** Fecha del build — Google recibe señal fresca en cada deploy. */
-export const SITEMAP_BUILD_DATE = new Date();
+const repuestosPublicos = JSON.parse(
+  readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), '../src/data/repuestos-publicos.json'),
+    'utf8'
+  )
+);
+/** Español solamente: no anunciar un hreflang EN que no existe. */
+const RUTAS_SOLO_ES = new Set([
+  '/es/repuestos-equipos-biomedicos/',
+  ...repuestosPublicos.map(item => `/es/productos/${item.slug}/`),
+]);
+
+/**
+ * lastmod solo cuando el CMS tiene `updated_at`. El resto de URLs no recibe
+ * la fecha del build: una fecha inventada no es una actualización.
+ */
+const articulosPublicados = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../src/data/mock-articulos.json'), 'utf8')
+);
+const ARTICLE_LASTMOD = new Map();
+const ahora = Date.now();
+for (const articulo of articulosPublicados) {
+  if (!articulo?.publicado || typeof articulo.updated_at !== 'string' || !articulo.slug) continue;
+  const time = Date.parse(articulo.updated_at);
+  if (Number.isNaN(time) || time > ahora) continue;
+  const iso = new Date(time).toISOString();
+  ARTICLE_LASTMOD.set(`/es/conocimiento/${articulo.slug}/`, iso);
+  ARTICLE_LASTMOD.set(`/en/knowledge/${articulo.slug}/`, iso);
+}
+
+export function lastmodForPathname(pathname) {
+  return ARTICLE_LASTMOD.get(pathname);
+}
 
 const PATH_SEGMENT_PAIRS = [
   { es: 'nosotros', en: 'about' },
@@ -117,6 +152,7 @@ const HIGH_PRIORITY_ES_PATHS = new Set([
   '/es/imagenologia/mamografia-digital/',
   '/es/esterilizacion/autoclaves-hospitalarios/',
   '/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/',
+  '/es/repuestos-equipos-biomedicos/',
   '/es/robotica-rehabilitacion/telepresencia/',
   '/es/compras-publicas/',
   '/es/registro-sanitario-invima-fabricantes/',
@@ -168,6 +204,7 @@ function isHighPriority(pathname) {
 }
 
 function hreflangLinks(pathname) {
+  if (RUTAS_SOLO_ES.has(pathname)) return undefined;
   if (!/^\/(es|en)(\/|$)/.test(pathname)) return undefined;
   const esPath = getLocalizedPath(pathname, 'es');
   const enPath = getLocalizedPath(pathname, 'en');
@@ -205,13 +242,16 @@ function changefreqFor(pathname) {
 export function serializeSitemapItem(item) {
   const pathname = pathnameFromUrl(item.url);
   const links = hreflangLinks(pathname);
-  return {
+  const known = lastmodForPathname(pathname);
+  const next = {
     ...item,
-    lastmod: SITEMAP_BUILD_DATE.toISOString(),
     priority: priorityFor(pathname),
     changefreq: changefreqFor(pathname),
     ...(links ? { links } : {}),
   };
+  if (known) next.lastmod = known;
+  else delete next.lastmod;
+  return next;
 }
 
 /** @param {import('@astrojs/sitemap').SitemapItem} item */
@@ -230,7 +270,6 @@ export function chunkKnowledge(item) {
 
 export const sitemapIntegrationOptions = {
   filter: undefined, // set in astro.config.mjs (needs isIndexableSitemapUrl)
-  lastmod: SITEMAP_BUILD_DATE,
   entryLimit: 500,
   serialize: serializeSitemapItem,
   chunks: {

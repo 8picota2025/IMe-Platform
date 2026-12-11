@@ -17,7 +17,6 @@ import PWABanner from '../components/PWABanner.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import type { Locale } from '../i18n/utils';
 import { t } from '../i18n/utils';
-import { buildOrganizationJsonLd, combineJsonLd } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -38,6 +37,8 @@ interface Props {
   showQuoteRequest?: boolean;
   ocultarMencionesInvima?: boolean;
   lcpImage?: string;
+  /** Oculta en el pie el enlace cuyo slug es telepresencia. */
+  ocultarEnlaceTelepresencia?: boolean;
 }
 
 const {
@@ -59,16 +60,8 @@ const {
   showQuoteRequest = true,
   ocultarMencionesInvima = false,
   lcpImage,
+  ocultarEnlaceTelepresencia = false,
 } = Astro.props;
-
-const ORG_ID = 'https://i-me.com.co/#organization';
-const resolvedJsonLd =
-  jsonLd && jsonLd.includes(ORG_ID)
-    ? jsonLd
-    : combineJsonLd(
-        jsonLd ? (JSON.parse(jsonLd) as Record<string, unknown>) : null,
-        buildOrganizationJsonLd()
-      );
 
 const commercialBarAllowed =
   currentPath === '/es' ||
@@ -95,7 +88,7 @@ const commercialBarAllowed =
       {...ogImageWidth !== undefined ? { ogImageWidth } : {}}
       {...ogImageHeight !== undefined ? { ogImageHeight } : {}}
       {...ogType !== undefined ? { ogType } : {}}
-      jsonLd={resolvedJsonLd}
+      {...jsonLd !== undefined ? { jsonLd } : {}}
       {...noindex !== undefined ? { noindex } : {}}
       noindexFollow={noindexFollow}
       {...fontAwesome !== undefined ? { fontAwesome } : {}}
@@ -119,7 +112,11 @@ const commercialBarAllowed =
       <slot />
     </main>
 
-    <Footer locale={locale} ocultarMencionesInvima={ocultarMencionesInvima} />
+    <Footer
+      locale={locale}
+      ocultarMencionesInvima={ocultarMencionesInvima}
+      ocultarEnlaceTelepresencia={ocultarEnlaceTelepresencia}
+    />
     {showAsesor && <Asesor locale={locale} />}
     <Carrito locale={locale} />
     <CotizacionDrawer locale={locale} />

@@ -23,6 +23,7 @@ describe('IndexNow', () => {
       'https://i-me.com.co/en/knowledge/como-elegir-tensiometro-digital/'
     );
     expect(payload.urlList).toContain('https://i-me.com.co/llms.txt');
+    expect(payload.urlList).toContain('https://i-me.com.co/es/repuestos-equipos-biomedicos/');
     expect(payload.urlList.some((url: string) => url.includes('como-elegir-cama'))).toBe(false);
   });
 

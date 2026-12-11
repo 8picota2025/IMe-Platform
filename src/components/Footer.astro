@@ -4,6 +4,7 @@
  */
 import type { Locale } from '../i18n/utils';
 import { t, getLocalizedPath } from '../i18n/utils';
+import DatosEmpresa from './DatosEmpresa.astro';
 import { IME_SOCIAL_PROFILES } from '../lib/contacto-oficial';
 import { getLegalSlug, type LegalKind } from '../lib/legal';
 import { familyCatalogHref } from '../lib/seo-urls';
@@ -12,9 +13,11 @@ interface Props {
   locale: Locale;
   /** Fichas sin registro: no repetir el sello ni enlaces de registro INVIMA. */
   ocultarMencionesInvima?: boolean;
+  /** La pilar de repuestos no debe enlazar el slug de telepresencia. */
+  ocultarEnlaceTelepresencia?: boolean;
 }
 
-const { locale, ocultarMencionesInvima = false } = Astro.props;
+const { locale, ocultarMencionesInvima = false, ocultarEnlaceTelepresencia = false } = Astro.props;
 
 const familias = [
   { slug: 'monitores', label_es: 'Monitores de Signos Vitales', label_en: 'Patient Monitors' },
@@ -58,6 +61,9 @@ const gruposFooterBase: Array<{
     titulo: L('Compra y financia', 'Buy & finance'),
     enlaces: [
       { href: path('/catalogo'), label: L('Catálogo completo', 'Full catalog') },
+      ...(es
+        ? [{ href: '/es/repuestos-equipos-biomedicos/', label: 'Repuestos de equipos biomédicos' }]
+        : []),
       { href: path('/financiacion'), label: t(locale, 'nav.financiacion') },
       { href: path('/seguimiento'), label: L('Sigue tu pedido', 'Track your order') },
     ],
@@ -156,14 +162,23 @@ const legalLinks: Array<{ kind: LegalKind; label: string }> = [
   { kind: 'garantias', label: locale === 'en' ? 'Warranty' : 'Garantías' },
   { kind: 'copyright', label: t(locale, 'footer.copyright') },
 ];
-const gruposFooter = ocultarMencionesInvima
-  ? gruposFooterBase
-      .map(grupo => ({
-        ...grupo,
-        enlaces: grupo.enlaces.filter(enlace => !/invima/i.test(`${enlace.href} ${enlace.label}`)),
-      }))
-      .filter(grupo => grupo.enlaces.length > 0)
-  : gruposFooterBase;
+const gruposFooter = (
+  ocultarMencionesInvima
+    ? gruposFooterBase
+        .map(grupo => ({
+          ...grupo,
+          enlaces: grupo.enlaces.filter(
+            enlace => !/invima/i.test(`${enlace.href} ${enlace.label}`)
+          ),
+        }))
+        .filter(grupo => grupo.enlaces.length > 0)
+    : gruposFooterBase
+).map(grupo => ({
+  ...grupo,
+  enlaces: ocultarEnlaceTelepresencia
+    ? grupo.enlaces.filter(enlace => !enlace.href.includes('telepresencia'))
+    : grupo.enlaces,
+}));
 ---
 
 <footer class="footer" role="contentinfo">
@@ -277,6 +292,7 @@ const gruposFooter = ocultarMencionesInvima
           <span>info@i-me.com.co</span>
         </a>
       </div>
+      <DatosEmpresa locale={locale} compact />
       <nav class="footer__social" aria-label={es ? 'Redes de I-ME' : 'I-ME social profiles'}>
         {
           IME_SOCIAL_PROFILES.map(profile => (

@@ -3,6 +3,7 @@
  * Language-neutral trust anchor for agents auditing /about.
  * Canonical localized pages: /es/nosotros/ and /en/about/
  */
+import DatosEmpresa from '../components/DatosEmpresa.astro';
 import Layout from '../layouts/Layout.astro';
 import {
   buildCanonical,
@@ -52,6 +53,10 @@ const jsonLd = combineJsonLd(buildOrganizationJsonLd(), {
         </p>
       </div>
     </header>
+
+    <div class="container">
+      <DatosEmpresa locale={locale} />
+    </div>
 
     <section class="section" aria-labelledby="about-body-h2">
       <div class="container" style="max-width: 760px">

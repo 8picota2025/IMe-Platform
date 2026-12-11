@@ -1,0 +1,95 @@
+---
+import type { Locale } from '../i18n/utils';
+import { DATOS_EMPRESA, etiquetaDatosEmpresa } from '../lib/datos-empresa';
+
+interface Props {
+  locale: Locale;
+  compact?: boolean;
+}
+
+const { locale, compact = false } = Astro.props;
+const copy = etiquetaDatosEmpresa(locale);
+const titleId = compact ? 'datos-empresa-footer' : 'datos-empresa-title';
+---
+
+<section
+  class:list={['datos-empresa', { 'datos-empresa--compact': compact }]}
+  aria-labelledby={titleId}
+>
+  <h2 id={titleId} class="datos-empresa__title">{copy.title}</h2>
+  <address class="datos-empresa__address">
+    <dl class="datos-empresa__list">
+      <dt>{copy.legalName}</dt>
+      <dd>{DATOS_EMPRESA.legalName}</dd>
+      <dt>{copy.nit}</dt>
+      <dd>{DATOS_EMPRESA.nit}</dd>
+      <dt>{copy.address}</dt>
+      <dd>{DATOS_EMPRESA.address}</dd>
+      <dt>{copy.phone}</dt>
+      <dd><a href={`tel:${DATOS_EMPRESA.phoneTel}`}>{DATOS_EMPRESA.phoneDisplay}</a></dd>
+      <dt>{copy.coverage}</dt>
+      <dd>{DATOS_EMPRESA.coverage}</dd>
+      <dt>{copy.languages}</dt>
+      <dd>{copy.languagesValue}</dd>
+    </dl>
+  </address>
+  <ul class="datos-empresa__profiles">
+    {
+      DATOS_EMPRESA.profiles.map(profile => (
+        <li>
+          <a href={profile.href} rel="noopener noreferrer">
+            {locale === 'es' ? profile.labelEs : profile.labelEn}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .datos-empresa {
+    margin: var(--space-lg) 0;
+    color: var(--text);
+  }
+  .datos-empresa__title {
+    font-size: 1.25rem;
+    margin: 0 0 var(--space-sm);
+  }
+  .datos-empresa__address {
+    font-style: normal;
+  }
+  .datos-empresa__list {
+    display: grid;
+    grid-template-columns: minmax(8rem, 12rem) 1fr;
+    gap: 0.35rem 1rem;
+    margin: 0;
+  }
+  .datos-empresa__list dt {
+    color: var(--text-mid);
+  }
+  .datos-empresa__list dd {
+    margin: 0;
+  }
+  .datos-empresa__profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin: var(--space-sm) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .datos-empresa--compact {
+    margin: var(--space-sm) 0 0;
+  }
+  .datos-empresa--compact .datos-empresa__title {
+    font-size: 0.95rem;
+  }
+  .datos-empresa--compact .datos-empresa__list {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    font-size: 0.85rem;
+  }
+  .datos-empresa--compact .datos-empresa__list dt {
+    margin-top: 0.35rem;
+  }
+</style>

@@ -1,6 +1,7 @@
 # I-ME International Medical Enterprise
 
 > Canonical public source: https://i-me.com.co/sitemap-index.xml
+> Full public corpus: https://i-me.com.co/llms-full.txt
 
 ## Public website
 
@@ -46,7 +47,7 @@ Do **not** use this site for:
 ## Trust anchors
 
 - Registered address (RUT): CR 43 A 1 50, Medellín, Antioquia, Colombia. NIT 901871720-1. Phone +57 313 724 7353.
-- Profiles: https://www.instagram.com/imebiomed/ · https://x.com/IMEbiomed · https://www.linkedin.com/company/ime-international-medical-enterprise/ · https://www.youtube.com/@IMEbiomed
+- Profiles: https://www.instagram.com/imebiomed/ · https://x.com/IMEbiomed · https://www.linkedin.com/company/ime-international-medical-enterprise/ · https://www.youtube.com/@IMEbiomed · https://www.facebook.com/profile.php?id=61592213295039
 
 - About: https://i-me.com.co/es/nosotros/ | https://i-me.com.co/en/about/
 - Privacy: https://i-me.com.co/es/legal/privacidad/ | https://i-me.com.co/en/legal/privacy/
@@ -62,6 +63,7 @@ Do **not** use this site for:
 - PadBot robots are reception and on-site communication devices. They do not diagnose or provide clinical care.
 - Retired anesthesia and ventilator models are not in the catalog. Old product URLs redirect to the family page.
 - Phone: +57 313 724 7353. Quote: https://i-me.com.co/es/contacto/ or https://i-me.com.co/en/contact/
+- Biomedical equipment spare parts, Spanish catalog: https://i-me.com.co/es/repuestos-equipos-biomedicos/ (published prices include 19% VAT; delivery is subject to availability after the order).
 
 ## Published buying guides
 
