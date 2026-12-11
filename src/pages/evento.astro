@@ -14,6 +14,9 @@ const title = buildPageTitle('Registro de asistentes al evento de I-ME');
 const description =
   'Formulario de registro para asistentes al evento de I-ME. Confirmación por correo. Sede CR 43 A 1 50, Medellín. +57 313 724 7353.';
 const canonical = buildCanonical('/evento');
+// Oculto de buscadores. Para volver a indexarlo: quitar `noindex` de este
+// Layout, sacar `/evento/` de NON_INDEXABLE_PATHS en scripts/sitemap-indexability.mjs
+// y restaurar la línea «Events» en public/llms.txt. La página y el formulario se quedan.
 const jsonLd = combineJsonLd(buildOrganizationJsonLd(), {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -38,6 +41,7 @@ const turnstileSiteKey = (
   monolingual
   showAsesor={false}
   showQuoteRequest={false}
+  noindex={true}
 >
   <div class="event-page">
     <section class="event-hero" aria-labelledby="event-title">
