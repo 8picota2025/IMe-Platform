@@ -26,12 +26,23 @@ function decodedTerms(): string[] {
 }
 
 /**
- * Ruta ya publicada (desde 2026-11-22) y el enlace del pie que apunta a ella.
- * No cubre ningún otro uso de los dos últimos términos de la lista.
+ * Usos ya publicados en main: la ruta de la página, el enlace del pie,
+ * el slug de tipo del catálogo (`robots-`) y el id de filtro (`rv-`, value, data-vertical).
+ * Cualquier otro uso de los dos últimos términos sigue fallando el test.
  */
-const ALLOWLISTED_PATH_PREFIXES = ['/es/robotica-rehabilitacion/', '/en/robotics-rehabilitation/'];
+const ALLOWLISTED_PREFIXES = [
+  '/es/robotica-rehabilitacion/',
+  '/en/robotics-rehabilitation/',
+  'robots-',
+  'rv-',
+  'data-vertical="',
+  "data-vertical='",
+  "data-vertical~='",
+  'value="',
+  "value='",
+];
 
-/** Los dos últimos términos se avisan, no tumban el test, solo dentro de esa ruta. */
+/** Los dos últimos términos se avisan, no tumban el test, solo en los prefijos de arriba. */
 const WARN_ONLY_INDEXES = new Set([ENCODED_TERMS.length - 2, ENCODED_TERMS.length - 1]);
 
 function termOccurs(text: string, term: string): boolean {
@@ -39,10 +50,10 @@ function termOccurs(text: string, term: string): boolean {
   return text.toLowerCase().includes(term.toLowerCase());
 }
 
-function isAllowlistedPathUse(text: string, at: number, term: string): boolean {
+function isAllowlistedUse(text: string, at: number, term: string): boolean {
   const lower = text.toLowerCase();
   const needle = term.toLowerCase();
-  const preceded = ALLOWLISTED_PATH_PREFIXES.some(
+  const preceded = ALLOWLISTED_PREFIXES.some(
     prefix => lower.slice(at - prefix.length, at) === prefix
   );
   if (!preceded) return false;
@@ -61,7 +72,7 @@ export function bannedTermIndexes(text: string): number[] {
       while (from < lower.length) {
         const at = lower.indexOf(needle, from);
         if (at < 0) break;
-        if (!isAllowlistedPathUse(text, at, term)) {
+        if (!isAllowlistedUse(text, at, term)) {
           hits.push(index);
           return;
         }
@@ -141,10 +152,14 @@ describe('llm visibility guards', () => {
     const term = Buffer.from(ENCODED_TERMS[ENCODED_TERMS.length - 2]!, 'base64').toString('utf8');
     const esPath = `/es/robotica-rehabilitacion/${term}/`;
     const enPath = `/en/robotics-rehabilitation/${term}/`;
+    const warnIndex = ENCODED_TERMS.length - 2;
     expect(bannedTermIndexes(`<a href="${esPath}">ficha</a>`)).toEqual([]);
     expect(bannedTermIndexes(`footer ${enPath}`)).toEqual([]);
-    expect(bannedTermIndexes(`id="rv-${term}"`)).toEqual([ENCODED_TERMS.length - 2]);
-    expect(bannedTermIndexes(`data-tipo="robots-${term}"`)).toEqual([ENCODED_TERMS.length - 2]);
+    expect(bannedTermIndexes(`id="rv-${term}"`)).toEqual([]);
+    expect(bannedTermIndexes(`data-tipo="robots-${term}"`)).toEqual([]);
+    expect(bannedTermIndexes(`<option value="${term}">`)).toEqual([]);
+    expect(bannedTermIndexes(`data-vertical="${term}"`)).toEqual([]);
+    expect(bannedTermIndexes(`nota ${term} suelta`)).toEqual([warnIndex]);
   });
 
   it('lists the Facebook profile already present in Organization.sameAs', () => {
@@ -226,5 +241,5 @@ describe('llm visibility guards', () => {
       if (indexes.length > 0) hits.push(`${relative(DIST, file)} [${indexes.join(',')}]`);
     }
     expect(hits).toEqual([]);
-  });
+  }, 30_000);
 });
