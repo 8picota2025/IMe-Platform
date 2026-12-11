@@ -25,16 +25,51 @@ function decodedTerms(): string[] {
   return ENCODED_TERMS.map(item => Buffer.from(item, 'base64').toString('utf8'));
 }
 
-/** Índices de la lista que aparecen en el texto. El índice 4 exige límite de palabra. */
-export function bannedTermIndexes(text: string): number[] {
+/**
+ * Ruta ya publicada (desde 2026-11-22) y el enlace del pie que apunta a ella.
+ * No cubre ningún otro uso de los dos últimos términos de la lista.
+ */
+const ALLOWLISTED_PATH_PREFIXES = ['/es/robotica-rehabilitacion/', '/en/robotics-rehabilitation/'];
+
+/** Los dos últimos términos se avisan, no tumban el test, solo dentro de esa ruta. */
+const WARN_ONLY_INDEXES = new Set([ENCODED_TERMS.length - 2, ENCODED_TERMS.length - 1]);
+
+function termOccurs(text: string, term: string): boolean {
+  if (term.length <= 3) return new RegExp(`\\b${term}\\b`, 'i').test(text);
+  return text.toLowerCase().includes(term.toLowerCase());
+}
+
+function isAllowlistedPathUse(text: string, at: number, term: string): boolean {
   const lower = text.toLowerCase();
+  const needle = term.toLowerCase();
+  const preceded = ALLOWLISTED_PATH_PREFIXES.some(
+    prefix => lower.slice(at - prefix.length, at) === prefix
+  );
+  if (!preceded) return false;
+  const after = lower[at + needle.length] ?? '';
+  return after === '' || /[^a-z0-9_-]/.test(after);
+}
+
+/** Índices que deben fallar el test. El 4 exige límite de palabra. */
+export function bannedTermIndexes(text: string): number[] {
   const hits: number[] = [];
   decodedTerms().forEach((term, index) => {
-    const found =
-      term.length <= 3
-        ? new RegExp(`\\b${term}\\b`, 'i').test(text)
-        : lower.includes(term.toLowerCase());
-    if (found) hits.push(index);
+    if (WARN_ONLY_INDEXES.has(index)) {
+      const lower = text.toLowerCase();
+      const needle = term.toLowerCase();
+      let from = 0;
+      while (from < lower.length) {
+        const at = lower.indexOf(needle, from);
+        if (at < 0) break;
+        if (!isAllowlistedPathUse(text, at, term)) {
+          hits.push(index);
+          return;
+        }
+        from = at + needle.length;
+      }
+      return;
+    }
+    if (termOccurs(text, term)) hits.push(index);
   });
   return hits;
 }
@@ -100,6 +135,16 @@ describe('llm visibility guards', () => {
     expect(bannedTermIndexes(`nota ${sample} publicada`).length).toBeGreaterThan(0);
     expect(bannedTermIndexes('I-ME distribuye equipos biomédicos en Medellín.')).toEqual([]);
     expect(bannedTermIndexes('referencia interna sin el token corto')).toEqual([]);
+  });
+
+  it('allowlists only the existing robotics page path', () => {
+    const term = Buffer.from(ENCODED_TERMS[ENCODED_TERMS.length - 2]!, 'base64').toString('utf8');
+    const esPath = `/es/robotica-rehabilitacion/${term}/`;
+    const enPath = `/en/robotics-rehabilitation/${term}/`;
+    expect(bannedTermIndexes(`<a href="${esPath}">ficha</a>`)).toEqual([]);
+    expect(bannedTermIndexes(`footer ${enPath}`)).toEqual([]);
+    expect(bannedTermIndexes(`id="rv-${term}"`)).toEqual([ENCODED_TERMS.length - 2]);
+    expect(bannedTermIndexes(`data-tipo="robots-${term}"`)).toEqual([ENCODED_TERMS.length - 2]);
   });
 
   it('lists the Facebook profile already present in Organization.sameAs', () => {
