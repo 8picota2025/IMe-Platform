@@ -114,7 +114,6 @@ async function main() {
         .map(([, block]) => block)
         .filter(block => /"@type":"Product"|"@type":\["Product"/.test(block));
       const hasProduct = productBlocks.length > 0;
-      const productSinPrecio = productBlocks.some(block => !/"price"\s*:/.test(block));
       const precioPublico = /data-price-mode="commerce"/.test(html);
       if (suppressed && hasProduct) fail(`${page}: ficha 410/301 no debe emitir Product`);
       const repuestoCotizacion = /data-catalogo="repuestos-biomedicos"/.test(html);
@@ -144,15 +143,19 @@ async function main() {
           fail(`${page}: repuesto sin precio de fábrica no debe emitir offers ni price`);
         }
         if (precioPublico) fail(`${page}: repuesto sin precio no debe marcar commerce`);
-      } else if (productSinPrecio) {
-        fail(`${page}: Product sin precio`);
       }
       if (!repuestoCotizacion && !suppressed && !robots.includes('noindex')) {
-        if (precioPublico && !hasProduct) {
-          fail(`${page}: ficha con precio público sin JSON-LD Product`);
-        }
-        if (!precioPublico && hasProduct) {
-          fail(`${page}: ficha sin precio público no debe emitir Product`);
+        const bloque = productBlocks.join('');
+        if (precioPublico) {
+          if (!hasProduct) fail(`${page}: ficha con precio público sin JSON-LD Product`);
+          if (!/"price"\s*:/.test(bloque)) {
+            fail(`${page}: ficha con precio público sin price en Product`);
+          }
+        } else {
+          if (!hasProduct) fail(`${page}: ficha publicada sin JSON-LD Product`);
+          if (/"offers"\s*:/.test(bloque) || /"price"\s*:/.test(bloque)) {
+            fail(`${page}: ficha sin precio público no debe emitir Offer ni price`);
+          }
         }
       }
     }
