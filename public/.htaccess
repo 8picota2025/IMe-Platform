@@ -1023,6 +1023,9 @@ RewriteRule ^en/products/sistema-radiografico-3d-wr-3d/?$ /en/products/sistema-r
   <FilesMatch "\.md$">
     Header set Content-Type "text/markdown; charset=utf-8"
   </FilesMatch>
+  <FilesMatch "^(llms\.txt|llms-full\.txt)$">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </FilesMatch>
   Header merge Vary Accept
 </IfModule>
 

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { serializeSitemapItem, chunkProducts, chunkKnowledge } from '../../scripts/sitemap-seo.mjs';
+import {
+  serializeSitemapItem,
+  chunkProducts,
+  chunkKnowledge,
+  lastmodForPathname,
+} from '../../scripts/sitemap-seo.mjs';
 import { goneProductSlugs, isIndexableSitemapUrl } from '../../scripts/sitemap-indexability.mjs';
 import { getLocalizedPath } from '../i18n/utils';
 
@@ -36,7 +41,7 @@ describe('sitemap-seo', () => {
     });
     expect(item.priority).toBe(0.9);
     expect(item.changefreq).toBe('weekly');
-    expect(item.lastmod).toBeTruthy();
+    expect(item.lastmod).toBeUndefined();
     expect(item.links?.some(l => l.lang === 'en' && l.url.includes('biolight-icu-monitors'))).toBe(
       true
     );
@@ -70,6 +75,23 @@ describe('sitemap-seo', () => {
       url: 'https://i-me.com.co/es/productos/sensor-spo2-philips-ref-m1191bl/',
     });
     expect(ficha.links).toBeUndefined();
+  });
+
+  it('usa updated_at del artículo y omite lastmod cuando no hay fecha', () => {
+    expect(lastmodForPathname('/es/conocimiento/como-elegir-un-monitor-biomedico/')).toBe(
+      '2026-06-01T10:00:00.000Z'
+    );
+    const article = serializeSitemapItem({
+      url: 'https://i-me.com.co/es/conocimiento/como-elegir-un-monitor-biomedico/',
+    });
+    const lastmod = article.lastmod;
+    expect(lastmod).toBe('2026-06-01T10:00:00.000Z');
+    if (typeof lastmod !== 'string') throw new Error('lastmod ausente');
+    expect(Date.parse(lastmod)).toBeLessThanOrEqual(Date.now());
+    const product = serializeSitemapItem({
+      url: 'https://i-me.com.co/es/productos/sin-fecha/',
+    });
+    expect(product.lastmod).toBeUndefined();
   });
 
   it('chunks products and knowledge separately', () => {

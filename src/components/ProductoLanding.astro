@@ -345,7 +345,10 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
                   >
                     <img
                       src={getOptimizedImageUrl(src, 160, 'webp')}
-                      alt={altPorIndice[index] ?? ''}
+                      alt={
+                        altPorIndice[index]?.trim() ||
+                        `${h1Visible}, ${locale === 'en' ? 'view' : 'vista'} ${index + 1}`
+                      }
                       width="72"
                       height="72"
                       loading={index === 0 ? 'eager' : 'lazy'}

@@ -20,8 +20,27 @@ const RUTAS_SOLO_ES = new Set([
   ...repuestosPublicos.map(item => `/es/productos/${item.slug}/`),
 ]);
 
-/** Fecha del build — Google recibe señal fresca en cada deploy. */
-export const SITEMAP_BUILD_DATE = new Date();
+/**
+ * lastmod solo cuando el CMS tiene `updated_at`. El resto de URLs no recibe
+ * la fecha del build: una fecha inventada no es una actualización.
+ */
+const articulosPublicados = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../src/data/mock-articulos.json'), 'utf8')
+);
+const ARTICLE_LASTMOD = new Map();
+const ahora = Date.now();
+for (const articulo of articulosPublicados) {
+  if (!articulo?.publicado || typeof articulo.updated_at !== 'string' || !articulo.slug) continue;
+  const time = Date.parse(articulo.updated_at);
+  if (Number.isNaN(time) || time > ahora) continue;
+  const iso = new Date(time).toISOString();
+  ARTICLE_LASTMOD.set(`/es/conocimiento/${articulo.slug}/`, iso);
+  ARTICLE_LASTMOD.set(`/en/knowledge/${articulo.slug}/`, iso);
+}
+
+export function lastmodForPathname(pathname) {
+  return ARTICLE_LASTMOD.get(pathname);
+}
 
 const PATH_SEGMENT_PAIRS = [
   { es: 'nosotros', en: 'about' },
@@ -223,13 +242,16 @@ function changefreqFor(pathname) {
 export function serializeSitemapItem(item) {
   const pathname = pathnameFromUrl(item.url);
   const links = hreflangLinks(pathname);
-  return {
+  const known = lastmodForPathname(pathname);
+  const next = {
     ...item,
-    lastmod: SITEMAP_BUILD_DATE.toISOString(),
     priority: priorityFor(pathname),
     changefreq: changefreqFor(pathname),
     ...(links ? { links } : {}),
   };
+  if (known) next.lastmod = known;
+  else delete next.lastmod;
+  return next;
 }
 
 /** @param {import('@astrojs/sitemap').SitemapItem} item */
@@ -248,7 +270,6 @@ export function chunkKnowledge(item) {
 
 export const sitemapIntegrationOptions = {
   filter: undefined, // set in astro.config.mjs (needs isIndexableSitemapUrl)
-  lastmod: SITEMAP_BUILD_DATE,
   entryLimit: 500,
   serialize: serializeSitemapItem,
   chunks: {
