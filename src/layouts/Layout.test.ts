@@ -5,6 +5,10 @@ const layoutSource = readFileSync(new URL('./Layout.astro', import.meta.url), 'u
 const eventPageSource = readFileSync(new URL('../pages/evento.astro', import.meta.url), 'utf8');
 
 describe('event layout', () => {
+  it('keeps the registration page out of search indexes', () => {
+    expect(eventPageSource).toContain('noindex={true}');
+  });
+
   it('opts out of the global quote request modal without changing its default', () => {
     expect(layoutSource).toContain('showQuoteRequest?: boolean;');
     expect(layoutSource).toContain('showQuoteRequest = true');

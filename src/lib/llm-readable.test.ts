@@ -86,7 +86,7 @@ describe('built agent corpus', () => {
       }
     }
     expect(lastmods.size).toBeGreaterThanOrEqual(5);
-    expect([...sitemapUrls].some(url => url.includes('/evento/'))).toBe(true);
+    expect([...sitemapUrls].some(url => url.includes('/evento/'))).toBe(false);
     for (const line of full.match(/https:\/\/i-me\.com\.co\S+/g) ?? []) {
       const url = line.replace(/[)>.,]+$/, '');
       if (url.endsWith('.xml') || url.endsWith('llms-full.txt') || url.endsWith('llms.txt'))
