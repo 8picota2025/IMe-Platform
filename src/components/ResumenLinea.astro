@@ -1,0 +1,92 @@
+---
+import type { Locale } from '../i18n/utils';
+import { resumenLinea } from '../lib/resumen-linea';
+import LineaDemo from './LineaDemo.astro';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const resumen = resumenLinea(slug, locale);
+const titulo =
+  locale === 'en' ? 'What it does, who it is for, benefits' : 'Qué hace, para quién, beneficios';
+const etiquetas =
+  locale === 'en'
+    ? { hace: 'What it does', quien: 'Who it is for', beneficios: 'Benefits' }
+    : { hace: 'Qué hace', quien: 'Para quién', beneficios: 'Beneficios' };
+---
+
+{
+  resumen && (
+    <section class="resumen-linea" aria-labelledby="resumen-linea-title">
+      <h2 id="resumen-linea-title">{titulo}</h2>
+      <div>
+        <h3>{etiquetas.hace}</h3>
+        <ul>
+          {resumen.hace.map(item => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3>{etiquetas.quien}</h3>
+        <ul>
+          {resumen.paraQuien.map(item => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+      {resumen.beneficios.length > 0 && (
+        <div>
+          <h3>{etiquetas.beneficios}</h3>
+          <ul>
+            {resumen.beneficios.map(item => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <p>{resumen.precio}</p>
+      {resumen.invima && <p>{resumen.invima}</p>}
+      <LineaDemo locale={locale} />
+    </section>
+  )
+}
+
+<style>
+  .resumen-linea {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    background: var(--off);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+  }
+  .resumen-linea h2,
+  .resumen-linea h3 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    margin: 0 0 0.35rem;
+  }
+  .resumen-linea h2 {
+    font-size: 1.05rem;
+  }
+  .resumen-linea h3 {
+    font-size: 0.95rem;
+    margin-top: 0.75rem;
+  }
+  .resumen-linea ul {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+  .resumen-linea li {
+    margin: 0.2rem 0;
+    line-height: 1.45;
+  }
+  .resumen-linea p {
+    margin: 0.75rem 0 0;
+    line-height: 1.5;
+  }
+</style>

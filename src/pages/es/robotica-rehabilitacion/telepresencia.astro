@@ -3,6 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import { getProductosBySlugs } from '../../../lib/datos';
 import { TELEPRESENCIA_SLUG } from '../../../data/modalidades';
 import NotaPromoPadbot from '../../../components/NotaPromoPadbot.astro';
+import ResumenLinea from '../../../components/ResumenLinea.astro';
 import {
   buildBreadcrumbJsonLd,
   buildCanonical,
@@ -55,6 +56,7 @@ const jsonLd = combineJsonLd(
         <span aria-current="page">Comunicación</span>
       </nav>
       <h1>Comunicación y recepción en instalaciones con PadBot P2</h1>
+      <ResumenLinea locale={locale} slug={TELEPRESENCIA_SLUG} />
       <p style="color:var(--text-mid);line-height:1.6">
         El catálogo publica el PadBot P2 como robot de comunicación y recepción, plegable, con
         pantalla HD de 10 pulgadas, WiFi/4G, video llamada, control remoto y autocarga. El precio se

@@ -26,6 +26,7 @@ import {
 } from '../lib/zuowei-sin-venta';
 import { muestraPromoPadbot } from '../data/promo-padbot';
 import NotaPromoPadbot from './NotaPromoPadbot.astro';
+import ResumenLinea from './ResumenLinea.astro';
 
 interface Props {
   producto: Producto;
@@ -394,6 +395,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
               <p class="pdp-identity__desc">{producto.descripcion_corta}</p>
             )
           }
+          <ResumenLinea locale={locale} slug={producto.slug} />
           {
             enlaceTensiometros && (
               <p class="pdp-identity__desc">

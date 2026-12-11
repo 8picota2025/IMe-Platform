@@ -1,0 +1,35 @@
+---
+import type { Locale } from '../i18n/utils';
+import { GARANTIA_ALCANCE, GARANTIA_PROPIETARIO, faqGarantia } from '../data/identidad-publica';
+
+interface Props {
+  locale: Locale;
+  headingId?: string;
+}
+
+const { locale, headingId = 'garantia-fabrica-title' } = Astro.props;
+const faq = faqGarantia(locale);
+---
+
+<section class="garantia-fabrica" aria-labelledby={headingId}>
+  <h2 id={headingId}>{faq.q}</h2>
+  <p>{GARANTIA_PROPIETARIO[locale]}</p>
+  <p>{GARANTIA_ALCANCE[locale]}</p>
+</section>
+
+<style>
+  .garantia-fabrica {
+    color: var(--text);
+  }
+  .garantia-fabrica h2 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    font-size: var(--step-2);
+    margin: 0 0 0.75rem;
+  }
+  .garantia-fabrica p {
+    margin: 0 0 0.75rem;
+    line-height: 1.6;
+    max-width: 68ch;
+  }
+</style>

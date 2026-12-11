@@ -1,0 +1,44 @@
+---
+import type { Locale } from '../i18n/utils';
+import { faqPoliticas } from '../data/identidad-publica';
+import LineaDemo from './LineaDemo.astro';
+import GarantiaFabrica from './GarantiaFabrica.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const demo = faqPoliticas(locale)[0];
+const titulo = locale === 'en' ? 'Demonstration and warranty' : 'Demostración y garantía';
+---
+
+<section class="faq-politicas section container" aria-labelledby="faq-politicas-title">
+  <h2 id="faq-politicas-title">{titulo}</h2>
+  <article aria-labelledby="faq-demo-title">
+    <h3 id="faq-demo-title">{demo?.q}</h3>
+    <LineaDemo locale={locale} />
+  </article>
+  <GarantiaFabrica locale={locale} headingId="faq-garantia-title" />
+</section>
+
+<style>
+  .faq-politicas {
+    color: var(--text);
+  }
+  .faq-politicas > h2 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    font-size: var(--step-2);
+    margin: 0 0 1.25rem;
+  }
+  .faq-politicas h3 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    font-size: var(--step-1);
+    margin: 0;
+  }
+  .faq-politicas article {
+    margin-bottom: 1.5rem;
+  }
+</style>

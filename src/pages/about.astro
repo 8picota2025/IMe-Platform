@@ -4,9 +4,13 @@
  * Canonical localized pages: /es/nosotros/ and /en/about/
  */
 import DatosEmpresa from '../components/DatosEmpresa.astro';
+import GarantiaFabrica from '../components/GarantiaFabrica.astro';
+import QueEsIme from '../components/QueEsIme.astro';
 import Layout from '../layouts/Layout.astro';
+import { faqGarantia } from '../data/identidad-publica';
 import {
   buildCanonical,
+  buildFaqJsonLd,
   buildOrganizationJsonLd,
   buildPageTitle,
   combineJsonLd,
@@ -24,14 +28,18 @@ const description =
 const selfUrl = buildCanonical('/about');
 const canonical = buildCanonical('/en/about');
 
-const jsonLd = combineJsonLd(buildOrganizationJsonLd(), {
-  '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  url: selfUrl,
-  name: 'About I-ME',
-  about: { '@id': 'https://i-me.com.co/#organization' },
-  inLanguage: 'en',
-});
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    url: selfUrl,
+    name: 'About I-ME',
+    about: { '@id': 'https://i-me.com.co/#organization' },
+    inLanguage: 'en',
+  },
+  buildFaqJsonLd([faqGarantia(locale)], selfUrl)
+);
 ---
 
 <Layout
@@ -57,6 +65,13 @@ const jsonLd = combineJsonLd(buildOrganizationJsonLd(), {
     <div class="container">
       <DatosEmpresa locale={locale} />
     </div>
+
+    <section class="section" aria-label="What I-ME is">
+      <div class="container" style="max-width: 760px">
+        <QueEsIme locale={locale} headingId="about-anchor-que-es" />
+        <GarantiaFabrica locale={locale} headingId="about-anchor-warranty" />
+      </div>
+    </section>
 
     <section class="section" aria-labelledby="about-body-h2">
       <div class="container" style="max-width: 760px">

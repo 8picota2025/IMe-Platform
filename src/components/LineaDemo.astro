@@ -1,0 +1,31 @@
+---
+import type { Locale } from '../i18n/utils';
+import { DEMO_PROPIETARIO, contactoPolitica } from '../data/identidad-publica';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const contacto = contactoPolitica(locale);
+const contactoLabel = locale === 'en' ? 'Contact' : 'Contacto';
+---
+
+<p class="linea-demo">
+  {DEMO_PROPIETARIO[locale]}{' '}
+  <a href={contacto}>{contactoLabel}</a>
+  {' · '}
+  <a href="https://wa.me/573137247353">WhatsApp +57 313 724 7353</a>
+</p>
+
+<style>
+  .linea-demo {
+    margin: 0.75rem 0 0;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .linea-demo a:focus-visible {
+    outline: 2px solid var(--t900);
+    outline-offset: 2px;
+  }
+</style>

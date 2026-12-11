@@ -1,8 +1,12 @@
 ---
 import DatosEmpresa from '../../components/DatosEmpresa.astro';
+import GarantiaFabrica from '../../components/GarantiaFabrica.astro';
+import QueEsIme from '../../components/QueEsIme.astro';
 import Layout from '../../layouts/Layout.astro';
+import { faqGarantia } from '../../data/identidad-publica';
 import {
   buildAboutSeo,
+  buildFaqJsonLd,
   buildOrganizationJsonLd,
   combineJsonLd,
   getInstitutionalOgImage,
@@ -13,14 +17,18 @@ const locale = 'en';
 const seo = buildAboutSeo(locale);
 const { title, description, canonical } = seo;
 
-const jsonLd = combineJsonLd(buildOrganizationJsonLd(), {
-  '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  url: canonical,
-  name: 'About us | I-ME',
-  about: { '@id': 'https://i-me.com.co/#organization' },
-  inLanguage: 'en',
-});
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    url: canonical,
+    name: 'About us | I-ME',
+    about: { '@id': 'https://i-me.com.co/#organization' },
+    inLanguage: 'en',
+  },
+  buildFaqJsonLd([faqGarantia(locale)], canonical)
+);
 
 const perspectives = [
   'clinical and hospital needs',
@@ -76,6 +84,13 @@ const valueProp = [
     <div class="container">
       <DatosEmpresa locale={locale} />
     </div>
+
+    <section class="section" aria-label="What I-ME is">
+      <div class="container">
+        <QueEsIme locale={locale} headingId="about-que-es" />
+        <GarantiaFabrica locale={locale} headingId="about-warranty" />
+      </div>
+    </section>
 
     <section class="section section-origin" aria-labelledby="intro-h2">
       <div class="container">

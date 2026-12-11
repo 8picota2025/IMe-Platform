@@ -3,6 +3,7 @@
  * Sin inventar specs de producto — orientación de compra institucional.
  */
 import type { Locale } from '../i18n/utils';
+import { faqDemo } from './identidad-publica';
 
 export interface FamiliaSeoContent {
   slug: string;
@@ -391,6 +392,12 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
         a_es: 'Los manuales de esta línea describen mapas SLAM con LiDAR, sin reflectores ni balizas magnéticas. Sensores de ultrasonido, anticaída y parachoques cubren vidrio, escaleras y contacto.',
         q_en: 'Does navigation require civil works or magnetic tape?',
         a_en: 'Manuals for this line describe SLAM maps with LiDAR, without reflectors or magnetic beacons. Ultrasound, cliff sensors and bumpers cover glass, stairs and contact.',
+      },
+      {
+        q_es: faqDemo('es').q,
+        a_es: faqDemo('es').a,
+        q_en: faqDemo('en').q,
+        a_en: faqDemo('en').a,
       },
     ],
     relatedSlugs: [
