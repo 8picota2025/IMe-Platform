@@ -3,6 +3,7 @@
  * Language-neutral trust anchor for agents auditing /contact.
  * Canonical localized pages: /es/contacto/ and /en/contact/
  */
+import DatosEmpresa from '../components/DatosEmpresa.astro';
 import Layout from '../layouts/Layout.astro';
 import { buildCanonical, buildPageTitle, getInstitutionalOgImage } from '../lib/seo';
 import '../styles/contact-spacing.css';
@@ -39,6 +40,7 @@ const canonical = buildCanonical('/en/contact');
   <section class="section container contacto-section">
     <div class="contacto-grid" style="max-width: 720px">
       <div>
+        <DatosEmpresa locale={locale} />
         <h2 class="s-title">How to reach us</h2>
         <ul style="list-style:none;padding:0;display:grid;gap:0.75rem">
           <li>

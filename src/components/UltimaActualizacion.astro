@@ -1,0 +1,35 @@
+---
+import type { Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  iso?: string | null;
+  inline?: boolean;
+}
+
+const { locale, iso, inline = false } = Astro.props;
+const time = iso ? Date.parse(iso) : Number.NaN;
+const visible = Number.isFinite(time);
+const formatted = visible
+  ? new Date(time).toLocaleDateString(locale === 'en' ? 'en-US' : 'es-CO', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
+  : '';
+const label = locale === 'en' ? 'Last updated' : 'Última actualización';
+const datetime = visible ? new Date(time).toISOString() : '';
+---
+
+{
+  visible &&
+    (inline ? (
+      <span class="last-updated">
+        {label} <time datetime={datetime}>{formatted}</time>
+      </span>
+    ) : (
+      <p class="last-updated">
+        {label} <time datetime={datetime}>{formatted}</time>
+      </p>
+    ))
+}
