@@ -11,10 +11,18 @@ import {
   IME_STREET,
   IME_WHATSAPP_TEL,
 } from './contacto-oficial';
+import { nivelDisponibilidad } from './disponibilidad-producto';
+import { normalizarEspecificaciones } from './especificaciones';
 import { normalizarMoneda, tienePrecioPublico } from './format';
-import { esFichaZuowei, fichaZuoweiSinVenta } from './zuowei-sin-venta';
+import { esFichaZuowei, fichaZuoweiSinVenta, specMencionaInvima } from './zuowei-sin-venta';
 
 const SITE = 'https://i-me.com.co';
+/** Nodo único de la empresa. Las páginas lo referencian; no se duplica. */
+export const ORGANIZATION_ID = `${SITE}/#organization`;
+
+export function organizationReference(): { '@id': string } {
+  return { '@id': ORGANIZATION_ID };
+}
 const BRAND = 'I-ME';
 const LOGO = `${SITE}/assets/img/logo-ime-site.webp`;
 const OG_IMAGE_VERSION = '20260629e';
@@ -486,8 +494,9 @@ export function buildOrganizationJsonLd(catalogItemCount?: number): Record<strin
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'LocalBusiness', 'MedicalBusiness'],
-    '@id': `${SITE}/#organization`,
+    '@id': ORGANIZATION_ID,
     name: 'I-ME International Medical Enterprise S.A.S.',
+    legalName: 'International Medical Enterprise IME S.A.S.',
     alternateName: [
       'I-ME',
       'I-ME Biomedical',
@@ -507,6 +516,11 @@ export function buildOrganizationJsonLd(catalogItemCount?: number): Record<strin
     image: `${SITE}/assets/img/ime-equipos-biomedicos-colombia-institucional.webp`,
     email: 'info@i-me.com.co',
     taxID: '901871720-1',
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'NIT',
+      value: '901871720-1',
+    },
     address: {
       '@type': 'PostalAddress',
       streetAddress: IME_STREET,
@@ -583,125 +597,220 @@ export function buildWebSiteJsonLd(): Record<string, unknown> {
   };
 }
 
-/** ISO date ~12 months ahead — priceValidUntil for Offer rich results. */
-function buildPriceValidUntil(): string {
-  const until = new Date();
-  until.setUTCFullYear(until.getUTCFullYear() + 1);
-  return until.toISOString().slice(0, 10);
+export interface FichaSchemaInput {
+  nombre: string;
+  descripcion_corta: string;
+  descripcion_larga?: string | null;
+  imagen_principal: string | null;
+  slug: string;
+  precio?: number | null | undefined;
+  moneda?: string | null;
+  disponible?: boolean;
+  stock?: number | null;
+  fulfillment_mode?: string | null;
+  mpn?: string | null;
+  sku?: string | null;
+  especificaciones?: unknown[];
+  especificaciones_en?: unknown[];
+}
+
+export interface ProductSchemaOffer {
+  price: number;
+  priceCurrency: string;
+  valueAddedTaxIncluded?: boolean;
+  availability?: string;
+}
+
+export interface PublishedProductSchemaInput {
+  name: string;
+  description?: string | null;
+  url: string;
+  inLanguage: 'es-CO' | 'en';
+  image?: string | string[] | null;
+  sku?: string | null;
+  mpn?: string | null;
+  brand?: string | null;
+  category?: string | null;
+  additionalProperty?: Array<{ name: string; value: string }>;
+  model?: string | null;
+  additionalType?: string | null;
+  offer?: ProductSchemaOffer | null;
+}
+
+function textoVisible(value: string | null | undefined): string | undefined {
+  const clean = value
+    ?.replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return clean ? clean : undefined;
+}
+
+function absolutePublicUrl(value: string): string | undefined {
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.startsWith('data:') || trimmed.includes('img-placeholder'))
+    return undefined;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `${SITE}${trimmed.startsWith('/') ? trimmed : `/${trimmed}`}`;
 }
 
 /**
- * JSON-LD Product solo si hay precio público. Sin ese precio no hay Product
- * ni Offer: la ficha conserva migas, FAQ y Organization.
- * InStock u OutOfStock solo cuando `disponible` es un booleano del CMS.
- * Ficha Zuowei sin venta y con precio: Offer Discontinued, con ese precio.
- * Sin precio, tampoco emite Product.
- * No se inventan precios. shippingDetails y hasMerchantReturnPolicy se omiten.
- * MedicalDevice solo con sellos de normativa en specs.
+ * Product publicado. Offer solo con un precio numérico ya visible.
+ * Sin aggregateRating, review ni gtin. La disponibilidad sigue el texto de la ficha:
+ * stock documentado, agotado, o se omite cuando la página pide consultar.
  */
-function disponibilidadOferta(disponible: boolean | undefined): string | undefined {
-  if (disponible === true) return 'https://schema.org/InStock';
-  if (disponible === false) return 'https://schema.org/OutOfStock';
+export function buildPublishedProductJsonLd(
+  input: PublishedProductSchemaInput
+): Record<string, unknown> | null {
+  const name = textoVisible(input.name);
+  const url = textoVisible(input.url);
+  if (!name || !url) return null;
+
+  const node: Record<string, unknown> = {
+    '@type': 'Product',
+    '@id': `${url}#product`,
+    name,
+    url,
+    inLanguage: input.inLanguage,
+  };
+  const description = textoVisible(input.description);
+  if (description) node.description = description;
+
+  const images = (Array.isArray(input.image) ? input.image : input.image ? [input.image] : [])
+    .map(item => absolutePublicUrl(item))
+    .filter((item): item is string => Boolean(item));
+  if (images.length === 1) node.image = images[0];
+  else if (images.length > 1) node.image = images;
+
+  const brand = textoVisible(input.brand);
+  if (brand) {
+    node.brand = { '@type': 'Brand', name: brand };
+    node.manufacturer = { '@type': 'Organization', name: brand };
+  }
+  const sku = textoVisible(input.sku);
+  const mpn = textoVisible(input.mpn);
+  if (sku) node.sku = sku;
+  if (mpn) node.mpn = mpn;
+  const category = textoVisible(input.category);
+  if (category) node.category = category;
+  const model = textoVisible(input.model);
+  if (model) node.model = model;
+  const additionalType = textoVisible(input.additionalType);
+  if (additionalType) node.additionalType = additionalType;
+
+  const props = (input.additionalProperty ?? []).flatMap(item => {
+    const propName = textoVisible(item.name);
+    const propValue = textoVisible(item.value);
+    if (!propName || !propValue) return [];
+    return [{ '@type': 'PropertyValue', name: propName, value: propValue }];
+  });
+  if (props.length > 0) node.additionalProperty = props;
+
+  const price = input.offer?.price;
+  if (typeof price === 'number' && Number.isFinite(price) && price > 0) {
+    const offer: Record<string, unknown> = {
+      '@type': 'Offer',
+      url,
+      price,
+      priceCurrency: normalizarMoneda(input.offer?.priceCurrency),
+      seller: organizationReference(),
+    };
+    if (input.offer?.valueAddedTaxIncluded === true) offer.valueAddedTaxIncluded = true;
+    const availability = textoVisible(input.offer?.availability);
+    if (availability) offer.availability = availability;
+    node.offers = offer;
+  }
+  return node;
+}
+
+function disponibilidadVisible(producto: FichaSchemaInput): string | undefined {
+  const nivel = nivelDisponibilidad({
+    disponible: producto.disponible,
+    stock: producto.stock,
+    precio: producto.precio,
+    fulfillment_mode: producto.fulfillment_mode,
+  });
+  if (nivel === 'no_disponible') return 'https://schema.org/OutOfStock';
+  if (nivel === 'stock_documentado') return 'https://schema.org/InStock';
   return undefined;
 }
+
+function filasTecnicas(
+  producto: FichaSchemaInput,
+  locale: Locale,
+  opts?: { certificaciones?: string[]; especificaciones?: unknown[] }
+): Array<{ name: string; value: string }> {
+  const raw =
+    opts?.especificaciones ??
+    (locale === 'en' &&
+    Array.isArray(producto.especificaciones_en) &&
+    producto.especificaciones_en.length > 0
+      ? producto.especificaciones_en
+      : producto.especificaciones) ??
+    [];
+  const filas = normalizarEspecificaciones(raw)
+    .filter(item => !(esFichaZuowei(producto) && specMencionaInvima(item)))
+    .map(item => ({ name: item.clave, value: item.valor }));
+  if (filas.length > 0) return filas;
+  const etiqueta = locale === 'en' ? 'Regulatory / standard' : 'Normativa / certificación';
+  return (opts?.certificaciones ?? [])
+    .map(item => item.trim())
+    .filter(Boolean)
+    .filter(item => !(esFichaZuowei(producto) && /invima/i.test(item)))
+    .map(value => ({ name: etiqueta, value }));
+}
+
+/**
+ * JSON-LD Product de una ficha publicada (ES/EN).
+ * Offer solo si la ficha muestra un precio público. Cotización y fichas sin venta: sin Offer.
+ * No se inventan precios, reseñas ni identificadores que no estén en la ficha.
+ */
 export function buildProductJsonLd(
-  producto: {
-    nombre: string;
-    descripcion_corta: string;
-    imagen_principal: string | null;
-    slug: string;
-    seo_keywords?: string[];
-    precio?: number | null | undefined;
-    moneda?: string | null;
-    disponible?: boolean;
-    mpn?: string | null;
-    sku?: string | null;
-  },
+  producto: FichaSchemaInput,
   locale: Locale,
   categoria?: string,
   marca?: string | null,
-  opts?: { certificaciones?: string[]; familiaSlug?: string; model?: string | null }
+  opts?: {
+    certificaciones?: string[];
+    familiaSlug?: string;
+    model?: string | null;
+    especificaciones?: unknown[];
+  }
 ): Record<string, unknown> | null {
   const sinVenta = fichaZuoweiSinVenta(producto);
-  const precioPublico = tienePrecioPublico(producto.precio) ? producto.precio : null;
-  if (precioPublico === null) return null;
-
   const segment = locale === 'en' ? 'products' : 'productos';
   const canonicalUrl = buildCanonical(`/${locale}/${segment}/${producto.slug}`);
-  const imageUrl = producto.imagen_principal
-    ? producto.imagen_principal.startsWith('http')
-      ? producto.imagen_principal
-      : `${SITE}${producto.imagen_principal}`
-    : DEFAULT_OG_IMAGE;
-
-  const certs = (opts?.certificaciones ?? [])
-    .map(c => c.trim())
-    .filter(Boolean)
-    .filter(c => !(esFichaZuowei(producto) && /invima/i.test(c)));
-  const hasRegulatory = !sinVenta && certs.some(c => /invima|ce\b|fda|iso/i.test(c));
-
-  const jsonLd: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': hasRegulatory ? ['Product', 'MedicalDevice'] : 'Product',
+  const famSeg = locale === 'en' ? 'families' : 'familias';
+  const precioVisible = !sinVenta && tienePrecioPublico(producto.precio) ? producto.precio : null;
+  const availability = precioVisible === null ? undefined : disponibilidadVisible(producto);
+  const description =
+    textoVisible(producto.descripcion_corta) ?? textoVisible(producto.descripcion_larga);
+  const mpn = textoVisible(producto.mpn) ?? textoVisible(opts?.model);
+  const input: PublishedProductSchemaInput = {
     name: producto.nombre,
-    description: producto.descripcion_corta,
-    image: imageUrl,
     url: canonicalUrl,
-    brand: {
-      '@type': 'Brand',
-      name: marca && marca.trim().length > 0 ? marca : 'I-ME International Medical Enterprise',
-    },
+    inLanguage: locale === 'en' ? 'en' : 'es-CO',
+    additionalProperty: filasTecnicas(producto, locale, opts),
   };
-  const modelo = opts?.model?.trim();
-  if (modelo) jsonLd.model = modelo;
-  if (sinVenta) {
-    jsonLd.offers = {
-      '@type': 'Offer',
-      url: canonicalUrl,
-      price: precioPublico,
-      priceCurrency: normalizarMoneda(producto.moneda),
-      availability: 'https://schema.org/Discontinued',
-    };
-  } else {
-    const priceCurrency = normalizarMoneda(producto.moneda);
-    const availability = disponibilidadOferta(producto.disponible);
-    jsonLd.offers = {
-      '@type': 'Offer',
-      url: canonicalUrl,
-      price: precioPublico,
-      priceCurrency,
-      priceValidUntil: buildPriceValidUntil(),
-      itemCondition: 'https://schema.org/NewCondition',
-      ...(availability ? { availability } : {}),
-      seller: { '@id': `${SITE}/#organization` },
-    };
-  }
-  if (categoria) jsonLd.category = categoria;
+  if (description) input.description = description;
+  if (producto.imagen_principal) input.image = producto.imagen_principal;
+  if (producto.sku) input.sku = producto.sku;
+  if (mpn) input.mpn = mpn;
+  if (marca) input.brand = marca;
+  if (categoria) input.category = categoria;
+  const model = textoVisible(opts?.model);
+  if (model) input.model = model;
   if (opts?.familiaSlug) {
-    const famSeg = locale === 'en' ? 'families' : 'familias';
-    jsonLd.additionalType = `${SITE}/${locale}/${famSeg}/${opts.familiaSlug}/`;
+    input.additionalType = `${SITE}/${locale}/${famSeg}/${opts.familiaSlug}/`;
   }
-  const mpn = producto.mpn?.trim() || producto.sku?.trim();
-  if (mpn) jsonLd.mpn = mpn;
-  if (producto.sku?.trim()) jsonLd.sku = producto.sku.trim();
-
-  const extraProps: Array<Record<string, unknown>> = [];
-  if (producto.seo_keywords && producto.seo_keywords.length > 0) {
-    extraProps.push({
-      '@type': 'PropertyValue',
-      name: locale === 'en' ? 'Search use cases' : 'Casos de uso de búsqueda',
-      value: producto.seo_keywords.slice(0, 18).join(', '),
-    });
+  if (precioVisible !== null) {
+    input.offer = {
+      price: precioVisible,
+      priceCurrency: normalizarMoneda(producto.moneda),
+      valueAddedTaxIncluded: true,
+      ...(availability ? { availability } : {}),
+    };
   }
-  for (const cert of certs.slice(0, 8)) {
-    extraProps.push({
-      '@type': 'PropertyValue',
-      name: locale === 'en' ? 'Regulatory / standard' : 'Normativa / certificación',
-      value: cert,
-    });
-  }
-  if (extraProps.length > 0) jsonLd.additionalProperty = extraProps;
-  return jsonLd;
+  return buildPublishedProductJsonLd(input);
 }
 
 /**
@@ -860,6 +969,91 @@ export function combineJsonLd(
     }
   }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes });
+}
+
+function stripJsonLdContext(block: Record<string, unknown>): Record<string, unknown> {
+  const { '@context': _ctx, ...rest } = block;
+  return rest;
+}
+
+/** Quita null, undefined y cadenas vacías para no publicar huecos en JSON-LD. */
+export function pruneJsonLd<T>(value: T): T | undefined {
+  if (value == null) return undefined;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    return (trimmed.length > 0 ? trimmed : undefined) as T | undefined;
+  }
+  if (typeof value === 'number') {
+    return (Number.isFinite(value) ? value : undefined) as T | undefined;
+  }
+  if (typeof value === 'boolean') return value;
+  if (Array.isArray(value)) {
+    const items = value
+      .map(item => pruneJsonLd(item))
+      .filter((item): item is NonNullable<typeof item> => item !== undefined);
+    return (items.length > 0 ? items : undefined) as T | undefined;
+  }
+  if (typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
+      const next = pruneJsonLd(item);
+      if (next !== undefined) out[key] = next;
+    }
+    return (Object.keys(out).length > 0 ? out : undefined) as T | undefined;
+  }
+  return undefined;
+}
+
+function isDefiningOrganization(node: unknown): node is Record<string, unknown> {
+  if (!node || typeof node !== 'object' || Array.isArray(node)) return false;
+  const record = node as Record<string, unknown>;
+  if (record['@id'] !== ORGANIZATION_ID) return false;
+  const type = record['@type'];
+  if (typeof type === 'string') return type.length > 0;
+  return Array.isArray(type) && type.some(item => typeof item === 'string' && item.length > 0);
+}
+
+function catalogItemCountFrom(node: Record<string, unknown> | undefined): number | undefined {
+  const catalog = node?.['hasOfferCatalog'];
+  if (!catalog || typeof catalog !== 'object') return undefined;
+  const count = (catalog as { numberOfItems?: unknown }).numberOfItems;
+  return typeof count === 'number' && Number.isFinite(count) && count >= 0 ? count : undefined;
+}
+
+function graphNodesFromJsonLd(jsonLd: string | null | undefined): Record<string, unknown>[] {
+  if (!jsonLd?.trim()) return [];
+  try {
+    const parsed = JSON.parse(jsonLd) as Record<string, unknown>;
+    if (Array.isArray(parsed['@graph'])) {
+      return parsed['@graph'].filter(
+        (node): node is Record<string, unknown> =>
+          Boolean(node) && typeof node === 'object' && !Array.isArray(node)
+      );
+    }
+    const rest = stripJsonLdContext(parsed);
+    return Object.keys(rest).length > 0 ? [rest] : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Cada página conserva un solo nodo con @id de la organización.
+ * Una referencia `{ "@id": "…#organization" }` no cuenta como segundo nodo.
+ */
+export function ensureSingleOrganizationJsonLd(jsonLd: string | null | undefined): string {
+  const nodes = graphNodesFromJsonLd(jsonLd);
+  const previous = nodes.find(isDefiningOrganization);
+  const org = pruneJsonLd(
+    stripJsonLdContext(buildOrganizationJsonLd(catalogItemCountFrom(previous)))
+  ) as Record<string, unknown>;
+  const rest: Record<string, unknown>[] = [];
+  for (const node of nodes) {
+    if (isDefiningOrganization(node)) continue;
+    const pruned = pruneJsonLd(node);
+    if (pruned !== undefined) rest.push(pruned);
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, ...rest] });
 }
 
 export function buildFamiliaSeo(

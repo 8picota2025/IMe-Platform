@@ -6,7 +6,7 @@
 import { getAlternateLinks } from '../i18n/utils';
 import type { Locale } from '../i18n/utils';
 import { resolveSearchConsoleVerification } from '../lib/analytics-config';
-import { resolveRobotsContent } from '../lib/seo';
+import { ensureSingleOrganizationJsonLd, resolveRobotsContent } from '../lib/seo';
 import '../styles/globals.css';
 
 interface Props {
@@ -58,6 +58,7 @@ const ogImageType = ogImagePath.endsWith('.svg')
 const ogWidth = String(ogImageWidth ?? 1200);
 const ogHeight = String(ogImageHeight ?? 630);
 const robotsContent = resolveRobotsContent(noindex, undefined, noindexFollow);
+const jsonLdOut = ensureSingleOrganizationJsonLd(jsonLd);
 const searchConsoleVerification = resolveSearchConsoleVerification();
 const googleFontsHref =
   'https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap';
@@ -158,8 +159,8 @@ const googleFontsHref =
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <link rel="manifest" href="/manifest.json" />
 
-<!-- JSON-LD -->
-{jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
+<!-- JSON-LD: un solo nodo de organización en cada página pública. -->
+<script is:inline type="application/ld+json" set:html={jsonLdOut} />
 
 <!-- Anti-FOUC: detecta tema guardado antes de pintar -->
 <script is:inline>

@@ -39,7 +39,9 @@ describe('catálogo Zuowei', () => {
         expect(existsSync(`public${vista.imagen_principal}`)).toBe(true);
         for (const src of vista.galeria) expect(existsSync(`public${src}`)).toBe(true);
         const jsonLd = buildProductJsonLd(vista, locale, 'Zuowei', vista.marca);
-        expect(jsonLd).toBeNull();
+        expect(jsonLd?.['@type']).toBe('Product');
+        expect(jsonLd?.offers).toBeUndefined();
+        expect(JSON.stringify(jsonLd)).not.toMatch(/"price"/);
       }
     }
   });

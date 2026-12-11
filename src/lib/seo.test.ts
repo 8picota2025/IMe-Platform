@@ -8,6 +8,8 @@ import {
   buildServiciosFaqItems,
   buildServiciosJsonLd,
   buildOrganizationJsonLd,
+  ensureSingleOrganizationJsonLd,
+  ORGANIZATION_ID,
   PRODUCT_TITLE_MAX,
   resolveRobotsContent,
 } from './seo';
@@ -35,6 +37,54 @@ describe('buildOrganizationJsonLd', () => {
     expect(JSON.stringify(org)).not.toContain('310-333-2607');
     expect(JSON.stringify(org)).not.toContain('TollFree');
   });
+
+  it('publica razón social y NIT sin alterar sameAs ni alternateName', () => {
+    const org = buildOrganizationJsonLd();
+    expect(org.legalName).toBe('International Medical Enterprise IME S.A.S.');
+    expect(org.identifier).toEqual({
+      '@type': 'PropertyValue',
+      propertyID: 'NIT',
+      value: '901871720-1',
+    });
+    expect(org.alternateName).toEqual([
+      'I-ME',
+      'I-ME Biomedical',
+      'IME',
+      'I ME',
+      'i-me.com',
+      'i-me.com.co',
+      'i.me.com',
+    ]);
+    expect(org.foundingDate).toBeUndefined();
+    expect(org.openingHours).toBeUndefined();
+  });
+
+  it('deja un solo nodo de organización aunque la página ya lo traiga', () => {
+    const page = ensureSingleOrganizationJsonLd(
+      JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildOrganizationJsonLd(12),
+          {
+            '@type': 'Article',
+            headline: 'Guía',
+            author: { '@id': ORGANIZATION_ID },
+            publisher: { '@id': ORGANIZATION_ID },
+          },
+        ],
+      })
+    );
+    const graph = JSON.parse(page) as { '@graph': Array<Record<string, unknown>> };
+    const defining = graph['@graph'].filter(
+      node => node['@id'] === ORGANIZATION_ID && node['@type'] != null
+    );
+    expect(defining).toHaveLength(1);
+    expect(defining[0]?.legalName).toBe('International Medical Enterprise IME S.A.S.');
+    const catalog = defining[0]?.hasOfferCatalog as { numberOfItems?: number };
+    expect(catalog.numberOfItems).toBe(12);
+    expect(page).not.toContain('""');
+    expect(page).not.toContain(':null');
+  });
 });
 
 describe('buildProductJsonLd', () => {
@@ -60,20 +110,33 @@ describe('buildProductJsonLd', () => {
     expect((jsonLd.brand as { name: string }).name).toBe('Biolight');
   });
 
-  it('cae a I-ME cuando no hay marca', () => {
+  it('omite marca y fabricante cuando el catálogo no los trae', () => {
     const jsonLd = expectProductJsonLd(producto, 'es', 'Monitores', null);
-    expect((jsonLd.brand as { name: string }).name).toBe('I-ME International Medical Enterprise');
+    expect(jsonLd.brand).toBeUndefined();
+    expect(jsonLd.manufacturer).toBeUndefined();
   });
 
-  it('marca MedicalDevice solo con certificaciones normativas reales', () => {
+  it('publica Product con ficha técnica y sin tipo de dispositivo ni reseñas', () => {
     const plain = expectProductJsonLd(producto, 'es', 'Monitores', 'Biolight');
     expect(plain['@type']).toBe('Product');
+    expect(plain['@id']).toBe(
+      'https://i-me.com.co/es/productos/eq-monitor-de-paciente-m12-biolight/#product'
+    );
+    expect(plain.inLanguage).toBe('es-CO');
+    expect(plain.aggregateRating).toBeUndefined();
+    expect(plain.review).toBeUndefined();
+    expect(plain.gtin).toBeUndefined();
     const withCert = expectProductJsonLd(producto, 'es', 'Monitores', 'Biolight', {
-      certificaciones: ['INVIMA'],
+      certificaciones: ['CE'],
       familiaSlug: 'monitores',
+      especificaciones: [{ clave: 'Pantalla', valor: '12 pulgadas' }],
     });
-    expect(withCert['@type']).toEqual(['Product', 'MedicalDevice']);
+    expect(withCert['@type']).toBe('Product');
     expect(withCert.additionalType).toContain('/es/familias/monitores/');
+    expect(withCert.additionalProperty).toEqual([
+      { '@type': 'PropertyValue', name: 'Pantalla', value: '12 pulgadas' },
+    ]);
+    expect(JSON.stringify(withCert)).not.toContain('INVIMA');
   });
 
   it('incluye precio y moneda cuando el producto los tiene visibles', () => {
@@ -93,34 +156,38 @@ describe('buildProductJsonLd', () => {
   });
 
   it.each([0, null, undefined, NaN, 'invalido' as unknown as number])(
-    'sin precio público no emite Product ni Offer: %s',
+    'sin precio público emite Product y omite Offer: %s',
     precio => {
-      expect(
-        buildProductJsonLd(
-          {
-            ...producto,
-            precio,
-            nombre: 'Lámpara Cielítica LED-X36',
-            slug: 'lampara-cielitica-ref-led-x36-ilumitec',
-          },
-          'es'
-        )
-      ).toBeNull();
+      const jsonLd = buildProductJsonLd(
+        {
+          ...producto,
+          precio,
+          nombre: 'Lámpara Cielítica LED-X36',
+          slug: 'lampara-cielitica-ref-led-x36-ilumitec',
+        },
+        'es'
+      );
+      expect(jsonLd).not.toBeNull();
+      expect(jsonLd?.['@type']).toBe('Product');
+      expect(jsonLd?.offers).toBeUndefined();
+      expect(JSON.stringify(jsonLd)).not.toMatch(/"price"/);
     }
   );
 
-  it('Offer con precio incluye moneda y disponibilidad solo si el CMS la afirma', () => {
+  it('Offer con precio incluye IVA y disponibilidad solo si la ficha documenta stock', () => {
     const jsonLd = expectProductJsonLd(
-      { ...producto, disponible: true },
+      { ...producto, disponible: true, stock: 4 },
       'es',
       'Monitores',
       'Biolight'
     );
     const offers = jsonLd.offers as Record<string, unknown>;
-    expect(offers.itemCondition).toBe('https://schema.org/NewCondition');
-    expect(offers.priceValidUntil).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(offers.priceValidUntil).toBeUndefined();
+    expect(offers.itemCondition).toBeUndefined();
     expect(offers.availability).toBe('https://schema.org/InStock');
     expect(offers.priceCurrency).toBe('COP');
+    expect(offers.valueAddedTaxIncluded).toBe(true);
+    expect(offers.seller).toEqual({ '@id': 'https://i-me.com.co/#organization' });
     expect(offers.hasMerchantReturnPolicy).toBeUndefined();
     expect(offers.shippingDetails).toBeUndefined();
   });
@@ -148,7 +215,7 @@ describe('buildProductJsonLd', () => {
     expect(jsonLd.sku).toBe('M12-BIOLIGHT');
   });
 
-  it('ficha Zuowei sin precio no emite Product ni Offer', () => {
+  it('ficha Zuowei sin venta emite Product y omite Offer y el sello no verificado', () => {
     const jsonLd = buildProductJsonLd(
       {
         ...producto,
@@ -163,10 +230,13 @@ describe('buildProductJsonLd', () => {
       'Zuowei',
       { certificaciones: ['INVIMA en trámite'] }
     );
-    expect(jsonLd).toBeNull();
+    expect(jsonLd).not.toBeNull();
+    expect(jsonLd?.['@type']).toBe('Product');
+    expect(jsonLd?.offers).toBeUndefined();
+    expect(JSON.stringify(jsonLd)).not.toMatch(/invima/i);
   });
 
-  it('sin precio no emite Product en imagen, esterilización, robots ni en las fichas sin precio', () => {
+  it('sin precio emite Product y omite Offer en las fichas de catálogo', () => {
     const muestras = [
       {
         slug: 'lampara-cielitica-ref-led-x36-ilumitec',
@@ -197,7 +267,8 @@ describe('buildProductJsonLd', () => {
         'I-ME',
         { familiaSlug: muestra.familia }
       );
-      expect(jsonLd).toBeNull();
+      expect(jsonLd?.['@type']).toBe('Product');
+      expect(jsonLd?.offers).toBeUndefined();
     }
     for (const familiaSlug of ['radiologia', 'esterilizacion-control-infecciones', 'robots']) {
       const jsonLd = buildProductJsonLd(
@@ -207,7 +278,9 @@ describe('buildProductJsonLd', () => {
         'Angell',
         { familiaSlug, model: 'ALC-280' }
       );
-      expect(jsonLd).toBeNull();
+      expect(jsonLd?.['@type']).toBe('Product');
+      expect(jsonLd?.offers).toBeUndefined();
+      expect(jsonLd?.mpn).toBe('ALC-280');
     }
   });
 });
