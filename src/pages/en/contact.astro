@@ -2,6 +2,7 @@
 /**
  * Contact EN — formulario con UI en inglés, datos de contacto reales.
  */
+import DatosEmpresa from '../../components/DatosEmpresa.astro';
 import Layout from '../../layouts/Layout.astro';
 import PhoneField from '../../components/PhoneField.astro';
 import { buildPageTitle, buildCanonical, getInstitutionalOgImage } from '../../lib/seo';
@@ -152,6 +153,7 @@ const canonical = buildCanonical('/en/contact/');
         </form>
       </div>
       <aside class="contacto-info" aria-label="Contact information">
+        <DatosEmpresa locale={locale} />
         <h2 class="contacto-info__heading">Direct channels</h2>
         <div class="contacto-info__item">
           <div class="contacto-info__icon" aria-hidden="true">📞</div>

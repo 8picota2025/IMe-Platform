@@ -4,6 +4,7 @@
  */
 import type { Locale } from '../i18n/utils';
 import { t, getLocalizedPath } from '../i18n/utils';
+import DatosEmpresa from './DatosEmpresa.astro';
 import { IME_SOCIAL_PROFILES } from '../lib/contacto-oficial';
 import { getLegalSlug, type LegalKind } from '../lib/legal';
 import { familyCatalogHref } from '../lib/seo-urls';
@@ -16,11 +17,7 @@ interface Props {
   ocultarEnlaceTelepresencia?: boolean;
 }
 
-const {
-  locale,
-  ocultarMencionesInvima = false,
-  ocultarEnlaceTelepresencia = false,
-} = Astro.props;
+const { locale, ocultarMencionesInvima = false, ocultarEnlaceTelepresencia = false } = Astro.props;
 
 const familias = [
   { slug: 'monitores', label_es: 'Monitores de Signos Vitales', label_en: 'Patient Monitors' },
@@ -165,14 +162,17 @@ const legalLinks: Array<{ kind: LegalKind; label: string }> = [
   { kind: 'garantias', label: locale === 'en' ? 'Warranty' : 'Garantías' },
   { kind: 'copyright', label: t(locale, 'footer.copyright') },
 ];
-const gruposFooter = (ocultarMencionesInvima
-  ? gruposFooterBase
-      .map(grupo => ({
-        ...grupo,
-        enlaces: grupo.enlaces.filter(enlace => !/invima/i.test(`${enlace.href} ${enlace.label}`)),
-      }))
-      .filter(grupo => grupo.enlaces.length > 0)
-  : gruposFooterBase
+const gruposFooter = (
+  ocultarMencionesInvima
+    ? gruposFooterBase
+        .map(grupo => ({
+          ...grupo,
+          enlaces: grupo.enlaces.filter(
+            enlace => !/invima/i.test(`${enlace.href} ${enlace.label}`)
+          ),
+        }))
+        .filter(grupo => grupo.enlaces.length > 0)
+    : gruposFooterBase
 ).map(grupo => ({
   ...grupo,
   enlaces: ocultarEnlaceTelepresencia
@@ -292,6 +292,7 @@ const gruposFooter = (ocultarMencionesInvima
           <span>info@i-me.com.co</span>
         </a>
       </div>
+      <DatosEmpresa locale={locale} compact />
       <nav class="footer__social" aria-label={es ? 'Redes de I-ME' : 'I-ME social profiles'}>
         {
           IME_SOCIAL_PROFILES.map(profile => (

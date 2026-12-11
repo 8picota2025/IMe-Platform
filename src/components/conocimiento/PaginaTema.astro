@@ -1,6 +1,7 @@
 ---
 // Página de un tema del Centro de Conocimiento (ADR-0014): intro, navegación
 // por temas y artículos del tema (pilar primero). Compartida ES/EN.
+import UltimaActualizacion from '../UltimaActualizacion.astro';
 import Layout from '../../layouts/Layout.astro';
 import TarjetaArticulo from './TarjetaArticulo.astro';
 import NavTemas from './NavTemas.astro';
@@ -144,6 +145,12 @@ const guiaInvima =
         feeSchedule: 'Tarifario de INVIMA',
       };
 
+const fechasTema = articulos
+  .map(articulo => Date.parse(articulo.updated_at))
+  .filter(time => Number.isFinite(time));
+const actualizadoTema =
+  fechasTema.length > 0 ? new Date(Math.max(...fechasTema)).toISOString() : '';
+
 const jsonLd = combineJsonLd(
   buildOrganizationJsonLd(),
   buildBreadcrumbJsonLd([
@@ -164,6 +171,7 @@ const jsonLd = combineJsonLd(
     name: h1,
     description,
     url: canonical,
+    ...(actualizadoTema ? { dateModified: actualizadoTema } : {}),
     hasPart: articulos.map(articulo => ({
       '@type': 'Article',
       headline: articulo.titulo,
@@ -192,6 +200,7 @@ const jsonLd = combineJsonLd(
         </nav>
         <p class="tema-label">{t(locale, 'conocimiento.tema_label')}</p>
         <h1 id="tema-h1">{h1}</h1>
+        <UltimaActualizacion locale={locale} iso={actualizadoTema} />
         {intro && <p class="ph-sub">{intro}</p>}
         {
           esTemaInvimaEn && (

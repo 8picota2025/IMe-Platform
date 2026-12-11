@@ -1,4 +1,5 @@
 ---
+import DatosEmpresa from '../../components/DatosEmpresa.astro';
 import Layout from '../../layouts/Layout.astro';
 import {
   buildAboutSeo,
@@ -73,6 +74,10 @@ const propuesta = [
         </div>
       </div>
     </header>
+
+    <div class="container">
+      <DatosEmpresa locale={locale} />
+    </div>
 
     <section class="section section-origin" aria-labelledby="intro-h2">
       <div class="container">
