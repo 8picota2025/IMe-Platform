@@ -5,11 +5,8 @@
  */
 import catalogoJson from './repuestos-publicos.json';
 import fotosJson from './repuestos-fotos.json';
-import {
-  TEXTO_COTIZACION_REPUESTO,
-  TEXTO_PLAZO_REPUESTO,
-  precioCopDe,
-} from './repuestos-precio';
+import { buildPublishedProductJsonLd } from '../lib/seo';
+import { TEXTO_COTIZACION_REPUESTO, TEXTO_PLAZO_REPUESTO, precioCopDe } from './repuestos-precio';
 
 export const PILAR_PATH = '/es/repuestos-equipos-biomedicos/';
 export const PILAR_TITLE = 'Repuestos de equipos biomédicos en Colombia | I-ME';
@@ -280,7 +277,9 @@ interface FichaFoto {
 
 const FOTOS = fotosJson as Record<string, FichaFoto>;
 
-export function altRepuesto(item: Pick<RepuestoPublico, 'nombre' | 'equipoCompatible' | 'marca'>): string {
+export function altRepuesto(
+  item: Pick<RepuestoPublico, 'nombre' | 'equipoCompatible' | 'marca'>
+): string {
   const equipo = item.equipoCompatible ?? `equipos ${item.marca}`;
   return `${item.nombre} compatible con ${equipo}`;
 }
@@ -307,7 +306,9 @@ export function conFotos(item: RepuestoPublico): RepuestoPublico {
 
 export function catalogoRepuestosLocal(): RepuestoPublico[] {
   const filas = catalogoJson as unknown[];
-  const items = filas.map((fila, indice) => conFotos(conPrecioPublico(assertRepuesto(fila, indice))));
+  const items = filas.map((fila, indice) =>
+    conFotos(conPrecioPublico(assertRepuesto(fila, indice)))
+  );
   if (items.length !== 76) throw new Error(`Se esperaban 76 repuestos y hay ${items.length}`);
   return items;
 }
@@ -351,48 +352,34 @@ export function hrefProductoRepuesto(slug: string): string {
   return `/es/productos/${slug}/`;
 }
 
-/** Con precio: Offer en COP y BackOrder. Sin precio de fábrica: Product sin offers. */
+/** Con precio: Offer en COP, IVA incluido y BackOrder. Sin precio: Product sin offers. */
 export function buildRepuestoProductJsonLd(item: RepuestoPublico): Record<string, unknown> {
   const url = `https://i-me.com.co${hrefProductoRepuesto(item.slug)}`;
-  const jsonLd: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
+  const images = [item.imagen, ...item.galeria.map(foto => foto.src)];
+  const node = buildPublishedProductJsonLd({
     name: item.h1,
     description: item.descripcion,
-    image: item.galeria.length
-      ? [item.imagen, ...item.galeria.map(foto => foto.src)].map(src => `https://i-me.com.co${src}`)
-      : `https://i-me.com.co${item.imagen}`,
     url,
-    brand: { '@type': 'Brand', name: item.marca },
+    inLanguage: 'es-CO',
+    image: images.length === 1 ? images[0] : images,
+    sku: item.partNumber,
+    mpn: item.partNumber,
+    brand: item.marca,
     category: item.grupoLabel,
-  };
-  if (item.partNumber) {
-    jsonLd['sku'] = item.partNumber;
-    jsonLd['mpn'] = item.partNumber;
-  }
-  if (item.equipoCompatible) {
-    jsonLd['additionalProperty'] = [
-      { '@type': 'PropertyValue', name: 'Equipo compatible', value: item.equipoCompatible },
-    ];
-  }
-  if (item.precioCop) {
-    const hasta = new Date();
-    hasta.setUTCFullYear(hasta.getUTCFullYear() + 1);
-    jsonLd['offers'] = {
-      '@type': 'Offer',
-      url,
-      price: item.precioCop,
-      priceCurrency: 'COP',
-      priceValidUntil: hasta.toISOString().slice(0, 10),
-      availability: 'https://schema.org/BackOrder',
-      seller: {
-        '@type': 'Organization',
-        name: 'I-ME International Medical Enterprise',
-        '@id': 'https://i-me.com.co/#organization',
-      },
-    };
-  }
-  return jsonLd;
+    additionalProperty: item.equipoCompatible
+      ? [{ name: 'Equipo compatible', value: item.equipoCompatible }]
+      : [],
+    offer: item.precioCop
+      ? {
+          price: item.precioCop,
+          priceCurrency: 'COP',
+          valueAddedTaxIncluded: true,
+          availability: 'https://schema.org/BackOrder',
+        }
+      : null,
+  });
+  if (!node) throw new Error(`Repuesto sin ficha publicable: ${item.codigo}`);
+  return node;
 }
 
 export function textoBusqueda(item: RepuestoPublico): string {

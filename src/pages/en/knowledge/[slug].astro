@@ -99,10 +99,8 @@ const jsonLd = combineJsonLd(
     image: absoluteImagenUrl(imagen.src),
     datePublished: articulo.created_at,
     dateModified: articulo.updated_at,
-    author: {
-      '@type': 'Organization',
-      name: 'I-ME International Medical Enterprise',
-    },
+    author: { '@id': 'https://i-me.com.co/#organization' },
+    publisher: { '@id': 'https://i-me.com.co/#organization' },
     mainEntityOfPage: canonical,
   },
   faqs.length > 0 ? buildFaqJsonLd(faqs, canonical) : null

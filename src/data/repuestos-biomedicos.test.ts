@@ -1,8 +1,4 @@
-import {
-  REPUESTO_PRECIO_PUBLICO,
-  pvpRepuestoCop,
-  tablaPreciosRepuesto,
-} from './repuestos-precio';
+import { REPUESTO_PRECIO_PUBLICO, pvpRepuestoCop, tablaPreciosRepuesto } from './repuestos-precio';
 import tabla from './repuestos-precios.json';
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -76,10 +72,14 @@ describe('catálogo de repuestos biomédicos', () => {
     const offers = jsonLd['offers'] as Record<string, unknown>;
     expect(offers['price']).toBe(1338000);
     expect(offers['priceCurrency']).toBe('COP');
+    expect(offers['valueAddedTaxIncluded']).toBe(true);
     expect(offers['availability']).toBe('https://schema.org/BackOrder');
-    expect((offers['seller'] as { name: string }).name).toContain('I-ME');
+    expect(offers['seller']).toEqual({ '@id': 'https://i-me.com.co/#organization' });
+    expect(jsonLd['@id']).toBe(`https://i-me.com.co/es/productos/${sensor?.slug}/#product`);
     expect(buildRepuestoProductJsonLd(sinPrecio!)).not.toHaveProperty('offers');
-    expect(sensor?.descripcion).toContain('Plazo de entrega sujeto a disponibilidad tras el pedido');
+    expect(sensor?.descripcion).toContain(
+      'Plazo de entrega sujeto a disponibilidad tras el pedido'
+    );
     expect(sensor?.descripcion).not.toContain('Disponibilidad bajo cotización');
     expect(sinPrecio?.descripcion).toContain('Disponibilidad bajo cotización');
     const imagen = jsonLd['image'];
