@@ -6,6 +6,7 @@
  */
 import Layout from '../layouts/Layout.astro';
 import LeadQualificationForm from './LeadQualificationForm.astro';
+import LineaDemo from './LineaDemo.astro';
 import type { Locale } from '../i18n/utils';
 import { buildCanonical } from '../lib/seo';
 import { buildWhatsAppHref, IME_WHATSAPP_DISPLAY } from '../lib/contacto-oficial';
@@ -96,6 +97,7 @@ const rehabCards = rehabZuowei().map(producto => ({
             <a class="btn btn-secondary" href={copy.familyHref}>{copy.catalogCta}</a>
           </div>
           <p class="rbo-fine">{copy.regulatory}</p>
+          <LineaDemo locale={locale} />
         </div>
         <figure class="rbo-hero__figure">
           <img

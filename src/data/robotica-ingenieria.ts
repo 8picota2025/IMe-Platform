@@ -4,6 +4,7 @@
  * 2026-10-28. Sin precios, sin registros INVIMA inventados y sin SKUs nuevos.
  */
 import type { Locale } from '../i18n/utils';
+import { faqDemo } from './identidad-publica';
 import { rehabZuowei } from './zuowei-catalogo';
 import {
   buildBreadcrumbJsonLd,
@@ -533,6 +534,10 @@ export const STEPS: ReadonlyArray<{ title: L10n; body: L10n }> = [
 ];
 
 export const FAQS: ReadonlyArray<{ q: L10n; a: L10n }> = [
+  {
+    q: { es: faqDemo('es').q, en: faqDemo('en').q },
+    a: { es: faqDemo('es').a, en: faqDemo('en').a },
+  },
   {
     q: {
       es: '¿Quiénes distribuyen robots de servicio, limpieza y comunicación en Colombia?',

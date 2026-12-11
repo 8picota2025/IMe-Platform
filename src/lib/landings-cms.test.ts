@@ -126,12 +126,12 @@ describe('getCampaignLandingCms', () => {
 const CLAVES_CORREGIDAS_POR_MIGRACION = new Map([
   ['ventiladores_mecanicos', '20261102140000_ventiladores_landing_sin_marcas.sql'],
   // Tanda UniX/SEO: meta de distribuidores de robots con la línea UniX.
-  ['robotica_rehabilitacion', '20261122180300_robotica_comunicacion_cms.sql'],
+  ['robotica_rehabilitacion', '20261211120100_robotica_demo_faq.sql'],
 ]);
 
 // Mismo criterio para familias: slug → migración que corrige su copy en BD.
 const SLUGS_FAMILIA_CORREGIDOS_POR_MIGRACION = new Map([
-  ['robots', '20261122180100_familia_robots_comunicacion.sql'],
+  ['robots', '20261211120000_familia_robots_demo.sql'],
   ['mobiliario', '20261122180200_familia_mobiliario_ctr.sql'],
 ]);
 

@@ -113,7 +113,10 @@ describe('landing de distribuidores de robots', () => {
     expect(familia?.title_es).toContain('ingeniería robótica en Colombia');
     expect(familia?.description_es.length).toBeLessThanOrEqual(155);
     expect(familia?.description_en.length).toBeLessThanOrEqual(155);
-    expect(familia?.faq).toHaveLength(3);
+    expect(familia?.faq).toHaveLength(4);
+    expect(familia?.faq?.[3]?.a_es).toContain(
+      'La demostración se ofrece en eventos puntuales o cuando un cliente la solicita con una justificación.'
+    );
     expect(`${familia?.intro_es} ${familia?.body_es.join(' ')}`).toContain('LiDAR');
     expect(familia?.body_es.join(' ')).not.toMatch(/PadBot 3/);
   });

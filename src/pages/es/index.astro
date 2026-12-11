@@ -20,12 +20,15 @@ import {
   combineJsonLd,
 } from '../../lib/seo';
 import contenidoIme from '../../data/contenido_ime.json';
+import { faqPoliticas } from '../../data/identidad-publica';
+import QueEsIme from '../../components/QueEsIme.astro';
 import { familyCatalogHref } from '../../lib/seo-urls';
 import '../../styles/site-faithful.css';
 
 const locale = 'es';
 const seo = buildHomeSeo(locale);
-const faqData = contenidoIme.home.faq.es;
+const faqBase = contenidoIme.home.faq.es;
+const faqData = [...faqBase, ...faqPoliticas(locale)];
 const jsonLd = combineJsonLd(
   buildOrganizationJsonLd(),
   buildWebSiteJsonLd(),
@@ -275,6 +278,12 @@ const servicios = [
             stroke-linejoin="round"
             transform="translate(1200,0)"></polyline>
         </svg>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Qué es I-ME">
+      <div class="container">
+        <QueEsIme locale={locale} />
       </div>
     </section>
 
@@ -754,8 +763,12 @@ const servicios = [
         <div class="faq-list" role="list">
           {
             faqData.map((f, i) => (
-              <div class="faq-item fade-in" role="listitem">
-                <button class="faq-q" aria-expanded="false" aria-controls={`faq-body-${i}`}>
+              <div class:list={['faq-item fade-in', { open: i >= faqBase.length }]} role="listitem">
+                <button
+                  class="faq-q"
+                  aria-expanded={i >= faqBase.length ? 'true' : 'false'}
+                  aria-controls={`faq-body-${i}`}
+                >
                   {f.q}
                   <span class="faq-ico">
                     <i class="fas fa-plus" aria-hidden="true" />

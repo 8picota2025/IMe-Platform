@@ -1,0 +1,87 @@
+---
+import type { Locale } from '../i18n/utils';
+import {
+  OFERTA_PUBLICA,
+  PARA_QUIEN_IME,
+  QUE_ES_IME,
+  QUE_OFRECE_IME,
+} from '../data/identidad-publica';
+
+interface Props {
+  locale: Locale;
+  headingId?: string;
+}
+
+const { locale, headingId = 'que-es-ime-title' } = Astro.props;
+const titulo = locale === 'en' ? 'What I-ME is' : 'Qué es I-ME';
+const etiquetas =
+  locale === 'en'
+    ? { que: 'What I-ME is', quien: 'Who it is for', ofrece: 'What we offer' }
+    : { que: 'Qué es I-ME', quien: 'Para quién', ofrece: 'Qué ofrecemos' };
+---
+
+<section class="que-es-ime" aria-labelledby={headingId}>
+  <h2 id={headingId}>{titulo}</h2>
+  <dl>
+    <div>
+      <dt>{etiquetas.que}</dt>
+      <dd>{QUE_ES_IME[locale]}</dd>
+    </div>
+    <div>
+      <dt>{etiquetas.quien}</dt>
+      <dd>{PARA_QUIEN_IME[locale]}</dd>
+    </div>
+    <div>
+      <dt>{etiquetas.ofrece}</dt>
+      <dd>
+        <p>{QUE_OFRECE_IME[locale]}</p>
+        <ul>
+          {
+            OFERTA_PUBLICA[locale].map(item => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<style>
+  .que-es-ime {
+    color: var(--text);
+  }
+  .que-es-ime h2 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    font-size: var(--step-2);
+    margin: 0 0 1rem;
+  }
+  .que-es-ime dl {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+  .que-es-ime dt {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--t900);
+  }
+  .que-es-ime dd {
+    margin: 0.35rem 0 0;
+    line-height: 1.6;
+  }
+  .que-es-ime p {
+    margin: 0 0 0.5rem;
+  }
+  .que-es-ime ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .que-es-ime a:focus-visible {
+    outline: 2px solid var(--t900);
+    outline-offset: 2px;
+  }
+</style>

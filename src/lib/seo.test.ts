@@ -19,6 +19,21 @@ describe('buildOrganizationJsonLd', () => {
     const description = String(buildOrganizationJsonLd().description);
     expect(description).not.toMatch(/15 años|32 departamentos|certificados \(INVIMA, CE, FDA\)/i);
     expect(description).toMatch(/se confirma por referencia/i);
+    expect(description).toMatch(/distribuidor e importador/i);
+    expect(description).toMatch(/Medellín/);
+    expect(description).toMatch(/hospitales, clínicas, IPS, laboratorios y consultorios/);
+    const knows = buildOrganizationJsonLd().knowsAbout as string[];
+    expect(knows).toEqual(
+      expect.arrayContaining([
+        'Imagenología',
+        'Esterilización hospitalaria',
+        'Equipos de quirófano',
+        'Repuestos de equipos biomédicos',
+        'Robots de recepción y servicio',
+        'Registro sanitario INVIMA para fabricantes',
+      ])
+    );
+    expect(JSON.stringify(buildOrganizationJsonLd())).not.toContain('MerchantReturnPolicy');
   });
 
   it('usa el WhatsApp Business oficial +57 313 724 7353', () => {

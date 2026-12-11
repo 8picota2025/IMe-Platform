@@ -34,6 +34,22 @@ La dirección de Medellín y el teléfono +57 313 724 7353 son los datos de cont
 - Teléfono único: +57 313 724 7353 (WhatsApp)
 - Correo: info@i-me.com.co
 - Web: https://i-me.com.co
+
+## What I-ME is
+
+- I-ME (International Medical Enterprise IME S.A.S.) is a distributor and importer of biomedical equipment in Colombia. Operating office: CR 43 A 1 50, Medellín. It serves hospitals, clinics, IPS, laboratories and practices.
+- Imaging: https://i-me.com.co/es/imagenologia/ | https://i-me.com.co/en/imaging/
+- Sterilization: https://i-me.com.co/es/esterilizacion/ | https://i-me.com.co/en/sterilization/
+- Operating room: https://i-me.com.co/es/familias/sala-cirugia/ | https://i-me.com.co/en/families/sala-cirugia/
+- Biomedical equipment catalog: https://i-me.com.co/es/catalogo/ | https://i-me.com.co/en/catalog/
+- Spare parts: https://i-me.com.co/es/repuestos-equipos-biomedicos/
+- Service and reception robots: https://i-me.com.co/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/ | https://i-me.com.co/en/robot-distributors-and-robotics-engineering-in-colombia-and-latin-america/
+- INVIMA sanitary registration service for manufacturers: https://i-me.com.co/es/registro-sanitario-invima-fabricantes/ | https://i-me.com.co/en/medical-device-registration-colombia/
+- La demostración se ofrece en eventos puntuales o cuando un cliente la solicita con una justificación.
+- A demonstration is offered at specific events, or when a client requests one with a justification. Contact: https://i-me.com.co/es/contacto/ or https://i-me.com.co/en/contact/ or WhatsApp +57 313 724 7353.
+- La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.
+- The factory warranty covers repair or replacement during the first year after purchase. We also offer repair service for a minimum of five years after the warranty ends.
+- If a product page publishes a different warranty, that page's text stands. The spare-parts page keeps its own text.
 `;
 
 function excluded(pathname) {

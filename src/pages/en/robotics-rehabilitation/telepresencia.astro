@@ -3,6 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import { getProductosBySlugs } from '../../../lib/datos';
 import { TELEPRESENCIA_SLUG } from '../../../data/modalidades';
 import NotaPromoPadbot from '../../../components/NotaPromoPadbot.astro';
+import ResumenLinea from '../../../components/ResumenLinea.astro';
 import {
   buildBreadcrumbJsonLd,
   buildCanonical,
@@ -55,6 +56,7 @@ const jsonLd = combineJsonLd(
         <span aria-current="page">Communication</span>
       </nav>
       <h1>On-site communication and reception with PadBot P2</h1>
+      <ResumenLinea locale={locale} slug={TELEPRESENCIA_SLUG} />
       <p style="color:var(--text-mid);line-height:1.6">
         The catalog lists the PadBot P2 as a foldable communication and reception robot with a
         10-inch HD screen, WiFi/4G, video calling, remote control and auto charging. The price is

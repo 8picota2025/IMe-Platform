@@ -15,6 +15,7 @@ import {
 import { nivelDisponibilidad } from './disponibilidad-producto';
 import { normalizarEspecificaciones } from './especificaciones';
 import { normalizarMoneda, tienePrecioPublico } from './format';
+import { DESCRIPCION_ORGANIZACION, KNOWS_ABOUT_OFERTA } from '../data/identidad-publica';
 import { esFichaZuowei, fichaZuoweiSinVenta, specMencionaInvima } from './zuowei-sin-venta';
 
 const SITE = 'https://i-me.com.co';
@@ -569,8 +570,7 @@ export function buildOrganizationJsonLd(catalogItemCount?: number): Record<strin
       '@type': 'Country',
       name: 'Colombia',
     },
-    description:
-      'I-ME International Medical Enterprise S.A.S. es una empresa colombiana de distribución, soporte técnico y asesoría para instituciones de salud. La documentación regulatoria aplicable se confirma por referencia.',
+    description: DESCRIPCION_ORGANIZACION,
     knowsAbout: [
       'Equipos biomédicos',
       'Monitores multiparamétricos',
@@ -586,6 +586,7 @@ export function buildOrganizationJsonLd(catalogItemCount?: number): Record<strin
       'Mantenimiento preventivo de equipos médicos',
       'Financiamiento de tecnología médica',
       'Distribución de equipos hospitalarios en Colombia',
+      ...KNOWS_ABOUT_OFERTA,
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
