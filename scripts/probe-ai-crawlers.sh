@@ -1,11 +1,20 @@
 #!/usr/bin/env bash
 # Sondeo de códigos HTTP por User-Agent en rutas públicas.
 # No cambia el servidor. No abre /admin con un UA de confianza: solo informa el código.
-# Uso: scripts/probe-ai-crawlers.sh [https://i-me.com.co]
+# Uso: scripts/probe-ai-crawlers.sh [--warn-only] [https://i-me.com.co]
+# Sin --warn-only sale distinto de cero si un UA de la lista recibe 429 o 403
+# en HTML público. --warn-only solo informa (el 429 de Hostinger sigue abierto).
 set -u
 
-HOST="${1:-https://i-me.com.co}"
-HOST="${HOST%/}"
+WARN_ONLY=0
+HOST="https://i-me.com.co"
+for arg in "$@"; do
+  if [[ "$arg" == "--warn-only" ]]; then
+    WARN_ONLY=1
+  else
+    HOST="${arg%/}"
+  fi
+done
 
 declare -a AGENTS=(
   'GPTBot|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)'
@@ -24,14 +33,41 @@ declare -a AGENTS=(
 declare -a PATHS=(
   '/robots.txt'
   '/llms.txt'
+  '/llms-full.txt'
   '/es/'
   '/en/'
   '/es/catalogo/'
+  '/es/familias/monitores/'
   '/es/conocimiento/'
+  '/es/nosotros/'
+  '/es/productos/lampara-cielitica-ref-led-x36-ilumitec/'
   '/admin'
 )
 
-printf '%-22s %-28s %6s %8s\n' 'UA' 'Ruta' 'HTTP' 'Bytes'
+declare -a HTML_PATHS=(
+  '/es/'
+  '/en/'
+  '/es/catalogo/'
+  '/es/familias/monitores/'
+  '/es/conocimiento/'
+  '/es/nosotros/'
+  '/es/productos/lampara-cielitica-ref-led-x36-ilumitec/'
+)
+
+fail=0
+
+is_html_path() {
+  local path="$1"
+  local item
+  for item in "${HTML_PATHS[@]}"; do
+    if [[ "$item" == "$path" ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+printf '%-22s %-55s %6s %8s\n' 'UA' 'Ruta' 'HTTP' 'Bytes'
 for entry in "${AGENTS[@]}"; do
   name="${entry%%|*}"
   ua="${entry#*|}"
@@ -40,7 +76,24 @@ for entry in "${AGENTS[@]}"; do
     code="$(curl -sS -o "$tmp" -w '%{http_code}' -A "$ua" --max-time 25 "${HOST}${path}" || echo 'ERR')"
     bytes="$(wc -c < "$tmp" | tr -d ' ')"
     rm -f "$tmp"
-    printf '%-22s %-28s %6s %8s\n' "$name" "$path" "$code" "$bytes"
+    printf '%-22s %-55s %6s %8s\n' "$name" "$path" "$code" "$bytes"
+    if is_html_path "$path" && [[ "$code" == "429" || "$code" == "403" ]]; then
+      fail=1
+    fi
     sleep 2
   done
+  code="$(curl -sS -o /dev/null -w '%{http_code}' -A "$ua" -H 'Accept: text/markdown' --max-time 25 "${HOST}/es/nosotros/" || echo 'ERR')"
+  printf '%-22s %-55s %6s %8s\n' "$name" '/es/nosotros/ Accept:text/markdown' "$code" '-'
+  if [[ "$code" == "429" || "$code" == "403" ]]; then
+    fail=1
+  fi
+  sleep 2
 done
+
+if [[ "$fail" -ne 0 && "$WARN_ONLY" -eq 0 ]]; then
+  echo 'probe: 429/403 en HTML público. Hostinger sigue limitando algunos UA. Use --warn-only para no fallar.'
+  exit 1
+fi
+if [[ "$fail" -ne 0 ]]; then
+  echo 'probe: 429/403 informado (--warn-only).'
+fi

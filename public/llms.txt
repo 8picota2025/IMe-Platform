@@ -1,6 +1,7 @@
 # I-ME International Medical Enterprise
 
 > Canonical public source: https://i-me.com.co/sitemap-index.xml
+> Full public corpus: https://i-me.com.co/llms-full.txt
 
 ## Public website
 

@@ -49,7 +49,6 @@ export default defineConfig({
     searchConsoleHtmlFileIntegration(),
     sitemap({
       filter: isIndexableSitemapUrl,
-      lastmod: sitemapIntegrationOptions.lastmod,
       entryLimit: sitemapIntegrationOptions.entryLimit,
       serialize: sitemapIntegrationOptions.serialize,
       chunks: sitemapIntegrationOptions.chunks,

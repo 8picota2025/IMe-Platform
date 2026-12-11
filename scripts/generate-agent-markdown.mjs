@@ -5,21 +5,11 @@
 import { readFile, writeFile, readdir, copyFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import mockProductos from '../src/data/mock-productos.json' with { type: 'json' };
-
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 
 const SITE = 'https://i-me.com.co';
-
-function stripHtml(html) {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+const CONTACT_LINE = 'Contact: +57 313 724 7353 · https://i-me.com.co/es/contacto/';
 
 function extractMeta(html, name) {
   const patterns = [
@@ -33,54 +23,114 @@ function extractMeta(html, name) {
   return '';
 }
 
-function extractTitle(html) {
-  return html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() ?? '';
-}
-
 function extractCanonical(html) {
   return (
     html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)?.[1]?.trim() ?? ''
   );
 }
 
-function pageMarkdownFromHtml(html, fallbackPath) {
-  const title = extractTitle(html) || 'I-ME';
-  const description = extractMeta(html, 'description') || '';
-  const canonical = extractCanonical(html) || `${SITE}${fallbackPath}`;
-  const body = stripHtml(html).slice(0, 4000);
-  return `# ${title}\n\n${description}\n\nCanonical: ${canonical}\n\n${body}\n`;
+function decodeEntities(value) {
+  return value
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'");
 }
 
-function productMarkdown(product, locale) {
-  const prefix = locale === 'en' ? '/en/products/' : '/es/productos/';
-  const nombre = locale === 'en' ? product.nombre_en || product.nombre_es : product.nombre_es;
-  const desc =
-    locale === 'en'
-      ? product.descripcion_corta_en || product.descripcion_corta_es
-      : product.descripcion_corta_es;
-  const longDesc =
-    locale === 'en'
-      ? product.descripcion_larga_en || product.descripcion_larga_es
-      : product.descripcion_larga_es;
-  const canonical = `${SITE}${prefix}${product.slug}/`;
-  const lines = [
-    `# ${nombre}`,
+function inlineText(value) {
+  return decodeEntities(value.replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function extractMainHtml(html) {
+  const match = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+  return match?.[1] ?? '';
+}
+
+function extractUpdated(html) {
+  const raw = html.match(/"dateModified"\s*:\s*"([^"]+)"/)?.[1];
+  if (!raw) return '';
+  const time = Date.parse(raw);
+  if (Number.isNaN(time) || time > Date.now()) return '';
+  return new Date(time).toISOString().slice(0, 10);
+}
+
+function extractLanguage(html, fallbackPath) {
+  const lang = html.match(/<html[^>]*\blang=["']([a-z]{2})/i)?.[1]?.toLowerCase();
+  if (lang === 'en' || lang === 'es') return lang;
+  return fallbackPath.startsWith('/en') ? 'en' : 'es';
+}
+
+function tableToMarkdown(tableHtml) {
+  const rows = [...tableHtml.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)]
+    .map(row =>
+      [...row[1].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(cell =>
+        inlineText(cell[1] ?? '')
+      )
+    )
+    .filter(row => row.some(cell => cell.length > 0));
+  if (rows.length === 0) return '';
+  const width = Math.max(...rows.map(row => row.length));
+  const line = row =>
+    `| ${Array.from({ length: width }, (_, index) => row[index] ?? '').join(' | ')} |`;
+  return [
     '',
-    desc,
+    line(rows[0] ?? []),
+    `| ${Array(width).fill('---').join(' | ')} |`,
+    ...rows.slice(1).map(line),
     '',
-    `Canonical: ${canonical}`,
-    product.sku ? `SKU: ${product.sku}` : '',
-    product.marca ? `Manufacturer: ${product.marca}` : '',
-    '',
-  ].filter(Boolean);
-  if (longDesc) lines.push('## Description', '', longDesc.trim(), '');
-  lines.push(
-    '## Note for agents',
-    '',
-    'Confirm specifications, regulatory status, price, and availability with I-ME before presenting as commitments.',
-    ''
-  );
-  return lines.join('\n');
+  ].join('\n');
+}
+
+export function htmlFragmentToMarkdown(fragment) {
+  let src = fragment
+    .replace(/<script\b[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, '')
+    .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, '')
+    .replace(/<nav\b[\s\S]*?<\/nav>/gi, '');
+  src = src.replace(/<table\b[\s\S]*?<\/table>/gi, table => tableToMarkdown(table));
+  src = src.replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_, level, text) => {
+    const clean = inlineText(text);
+    return clean ? `\n${'#'.repeat(Number(level))} ${clean}\n` : '';
+  });
+  src = src.replace(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi, (_, text) => {
+    const clean = inlineText(text);
+    return clean ? `\n### ${clean}\n` : '';
+  });
+  src = src.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (_, text) => {
+    const clean = inlineText(text);
+    return clean ? `\n- ${clean}` : '';
+  });
+  src = src.replace(/<p\b[^>]*>([\s\S]*?)<\/p>/gi, (_, text) => {
+    const clean = inlineText(text);
+    return clean ? `\n${clean}\n` : '';
+  });
+  src = src.replace(/<br\s*\/?>/gi, '\n');
+  src = decodeEntities(src.replace(/<[^>]+>/g, '\n'));
+  return src
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+export function pageMarkdownFromHtml(html, fallbackPath) {
+  const main = extractMainHtml(html);
+  const h1 = inlineText(main.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '') || 'I-ME';
+  const description = extractMeta(html, 'description');
+  const canonical = extractCanonical(html) || `${SITE}${fallbackPath}`;
+  const language = extractLanguage(html, fallbackPath);
+  const updated = extractUpdated(html);
+  const body = htmlFragmentToMarkdown(main.replace(/<h1\b[\s\S]*?<\/h1>/i, ''));
+  const lines = [`# ${h1}`, ''];
+  if (description) lines.push(description, '');
+  lines.push(`Canonical: ${canonical}`, `Language: ${language}`);
+  if (updated) lines.push(`Updated: ${updated}`);
+  lines.push(CONTACT_LINE, '');
+  if (body) lines.push(body, '');
+  return `${lines.join('\n').trim()}\n`;
 }
 
 async function filesUnder(directory) {
@@ -96,19 +146,10 @@ async function filesUnder(directory) {
 
 async function writeMarkdownSibling(htmlPath) {
   const rel = relative(DIST, htmlPath).split(sep).join('/');
-  const pagePath =
-    rel === 'index.html' ? '/' : `/${rel.replace(/index\.html$/, '')}`;
+  const pagePath = rel === 'index.html' ? '/' : `/${rel.replace(/index\.html$/, '')}`;
   const html = await readFile(htmlPath, 'utf8');
 
-  let markdown = pageMarkdownFromHtml(html, pagePath);
-
-  const productMatch = pagePath.match(/^\/(es\/productos|en\/products)\/([^/]+)\/$/);
-  if (productMatch) {
-    const locale = productMatch[1].startsWith('/en') ? 'en' : 'es';
-    const slug = productMatch[2];
-    const product = mockProductos.find(item => item.slug === slug);
-    if (product) markdown = productMarkdown(product, locale);
-  }
+  const markdown = pageMarkdownFromHtml(html, pagePath);
 
   const mdPath = htmlPath.replace(/index\.html$/, 'index.md');
   await writeFile(mdPath, markdown, 'utf8');
@@ -116,7 +157,8 @@ async function writeMarkdownSibling(htmlPath) {
 
 async function main() {
   const htmlFiles = (await filesUnder(DIST)).filter(
-    file => file.endsWith('index.html') && !file.includes('/admin/') && !file.includes('/comercial/')
+    file =>
+      file.endsWith('index.html') && !file.includes('/admin/') && !file.includes('/comercial/')
   );
 
   await Promise.all(htmlFiles.map(writeMarkdownSibling));
@@ -151,7 +193,10 @@ I-ME distributes certified biomedical equipment, technical support, and financin
   console.log(`agent-markdown: wrote ${htmlFiles.length} index.md files + 404.md`);
 }
 
-main().catch(error => {
-  console.error(error);
-  process.exit(1);
-});
+const invokedDirectly = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (invokedDirectly) {
+  main().catch(error => {
+    console.error(error);
+    process.exit(1);
+  });
+}

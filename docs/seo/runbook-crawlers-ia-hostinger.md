@@ -2,6 +2,8 @@
 
 Fecha: 26-11-2026. El 429 a `GPTBot/1.2` y a `meta-externalagent` **no está en el repo**.
 
+Actualización 10-12-2026: GPTBot y `meta-externalagent` siguen recibiendo HTTP 429 en el HTML público. Sigue siendo un límite de la plataforma Hostinger/LiteSpeed, no una regla del repositorio. Hace falta el ticket a Hostinger. `scripts/probe-ai-crawlers.sh --warn-only` informa el código sin fallar el script; sin esa bandera el script sale distinto de cero si un UA de la lista recibe 429 o 403 en HTML público.
+
 ## Qué se comprobó en el código
 
 - `public/robots.txt` tiene un solo grupo `User-agent: *`. No hay `Disallow` de GPTBot, ChatGPT, OpenAI, ClaudeBot, PerplexityBot, Google-Extended, Googlebot, Bingbot, Applebot ni `meta-externalagent`. `/_astro/` no está bloqueado. Admin, comercial, mkt y pagos siguen en `Disallow`.
