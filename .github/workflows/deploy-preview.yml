@@ -96,57 +96,158 @@ jobs:
   cleanup:
     # Al cerrar o fusionar el PR, su vista previa deja de tener sentido y ocupa cuota del hosting
     # (el FTP de producción también comparte cuenta: "Disk quota exceeded" rompía los despliegues).
+    # deploy-prod.yml («Remove legacy PR preview folders») borra TODA carpeta numérica de la
+    # raíz en el siguiente despliegue de producción, con este mismo lftp. Aquí se borra antes
+    # la carpeta de este PR y las de PRs ya cerrados (309, 310, 311 y cualquier otra).
     name: Limpiar vista previa del PR cerrado
     if: github.event.action == 'closed'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - name: Borrar carpeta /<PR>/ en el FTP
+      - name: Borrar carpetas de vista previa de PRs cerrados
         env:
           FTP_HOST: ${{ secrets.HOSTINGER_FTP_HOST }}
           FTP_USER: ${{ secrets.HOSTINGER_FTP_USER }}
           FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
           PREVIEW_PATH: ${{ secrets.HOSTINGER_PREVIEW_PATH }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
         run: |
-          set -euo pipefail
-          # Guardas: solo borrar la carpeta numerada de ESA vista previa. Nunca la raíz,
-          # ni una ruta con comillas, ni un segmento que no sea el número del PR.
-          case "$PR_NUMBER" in ''|*[!0-9]*) echo "Número de PR no válido: $PR_NUMBER"; exit 1 ;; esac
-          # El deploy usa server-dir "${HOSTINGER_PREVIEW_PATH}/${PR}/".
-          # Con el secreto vacío (lo que hay hoy) eso es "/${PR}/" en la raíz FTP,
-          # publicada en https://i-me.com.co/<PR>/. Exigir ruta absoluta aquí hacía
-          # fallar el job en cuanto se cerraba un PR, sin borrar nada, y la cuota
-          # del hosting se llenaba de vistas previas.
-          if [ -z "${PREVIEW_PATH}" ]; then
-            target="/${PR_NUMBER}"
-          else
-            case "$PREVIEW_PATH" in
-              /*) ;;
-              *) echo "HOSTINGER_PREVIEW_PATH debe ser una ruta absoluta"; exit 1 ;;
-            esac
-            target="${PREVIEW_PATH%/}/${PR_NUMBER}"
-          fi
-          case "$target" in
-            *\'*|*\"*|*..*|*' '*|*'\\'*) echo "Destino rechazado: caracteres no permitidos"; exit 1 ;;
-          esac
-          base="${target##*/}"
-          parent="${target%/*}"
-          # "/251" pierde el padre al quitar el último segmento: el padre es la raíz FTP.
-          if [ -z "$parent" ]; then parent="/"; fi
-          if [ "$base" != "$PR_NUMBER" ] || [ "$target" = "/" ]; then
-            echo "Destino rechazado: $target"
-            exit 1
-          fi
           sudo apt-get update -qq
           sudo apt-get install -y -qq lftp
-          lftp -u "$FTP_USER","$FTP_PASSWORD" "ftp://$FTP_HOST" -e "rm -r '$target'; bye" || true
-          # cls del directorio padre: el nombre del PR tiene que desaparecer.
-          # Un cls del propio directorio lista su contenido y un fallo de lftp
-          # en stdout dejaba el job en rojo aunque la carpeta no existiera.
-          listing="$(lftp -u "$FTP_USER","$FTP_PASSWORD" "ftp://$FTP_HOST" -e "set cmd:fail-exit yes; cls -1 '$parent'; bye")"
-          if printf '%s\n' "$listing" | grep -Fxq "$PR_NUMBER" || printf '%s\n' "$listing" | grep -Fxq "${PR_NUMBER}/"; then
-            echo "La carpeta sigue existiendo: $target"
-            exit 1
-          fi
-          echo "Vista previa eliminada (o inexistente): $target"
+          python3 << 'PY'
+          import ftplib
+          import json
+          import os
+          import re
+          import ssl
+          import subprocess
+          import urllib.error
+          import urllib.request
+
+          host = os.environ["FTP_HOST"].strip()
+          host = re.sub(r"^ftp://", "", host).strip("/")
+          user = os.environ["FTP_USER"]
+          password = os.environ["FTP_PASSWORD"]
+          preview = os.environ.get("PREVIEW_PATH", "").strip()
+          current = os.environ["PR_NUMBER"].strip()
+          if not re.fullmatch(r"[0-9]+", current):
+              raise SystemExit(f"Número de PR no válido: {current}")
+          # El deploy usa server-dir "${HOSTINGER_PREVIEW_PATH}/${PR}/".
+          # Con el secreto vacío la carpeta queda en la raíz FTP: /<PR>/.
+          if preview == "":
+              root = "/"
+          else:
+              if not preview.startswith("/"):
+                  raise SystemExit("HOSTINGER_PREVIEW_PATH debe ser una ruta absoluta")
+              root = preview.rstrip("/") or "/"
+          if any(part in (".", "..") for part in root.split("/")):
+              raise SystemExit("Ruta de vista previa rechazada")
+
+          def connect():
+              try:
+                  ftp = ftplib.FTP_TLS(host, timeout=120, context=ssl.create_default_context())
+                  ftp.login(user, password)
+                  ftp.prot_p()
+                  return ftp
+              except Exception as exc:
+                  print(f"FTP_TLS unavailable ({type(exc).__name__}); using plain FTP")
+                  ftp = ftplib.FTP(host, timeout=120)
+                  ftp.login(user, password)
+                  return ftp
+
+          def basenames(ftp):
+              names = []
+              ftp.retrlines("NLST", names.append)
+              found = []
+              for name in names:
+                  base = name.strip().rstrip("/").split("/")[-1]
+                  if base in ("", ".", ".."):
+                      continue
+                  found.append(base)
+              return found
+
+          def lftp_quote(value):
+              return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+          def remove_with_lftp(base):
+              if not re.fullmatch(r"[0-9]+", base):
+                  raise RuntimeError(f"Destino rechazado: {base}")
+              # Mismos ajustes que «Remove legacy PR preview folders» en deploy-prod.yml.
+              script = "\n".join(
+                  [
+                      "set ftp:ssl-allow true",
+                      "set ssl:verify-certificate no",
+                      "set net:max-retries 2",
+                      "set net:connection-limit 8",
+                      "set cmd:fail-exit yes",
+                      f"open ftp://{host}",
+                      f"user {lftp_quote(user)} {lftp_quote(password)}",
+                      f"cd {lftp_quote(root)}",
+                      f"rm -r {lftp_quote(base)}",
+                      "bye",
+                  ]
+              )
+              completed = subprocess.run(
+                  ["lftp", "-f", "/dev/stdin"],
+                  input=script,
+                  text=True,
+                  check=False,
+              )
+              if completed.returncode != 0:
+                  raise RuntimeError(f"lftp rm {base} exited {completed.returncode}")
+
+          def pr_is_closed(number):
+              if number == current:
+                  return True
+              token = os.environ.get("GH_TOKEN", "")
+              repo = os.environ.get("GH_REPOSITORY", "")
+              if not token or not repo:
+                  return False
+              request = urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}/pulls/{number}",
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "User-Agent": "ime-preview-cleanup",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      payload = json.load(response)
+              except urllib.error.HTTPError as exc:
+                  if exc.code == 404:
+                      return False
+                  print(f"No se pudo leer el PR {number}: HTTP {exc.code}")
+                  return False
+              return payload.get("state") == "closed"
+
+          ftp = connect()
+          ftp.cwd(root)
+          numeric = [base for base in basenames(ftp) if re.fullmatch(r"[0-9]+", base)]
+          ftp.quit()
+          targets = []
+          for base in numeric:
+              if pr_is_closed(base):
+                  targets.append(base)
+              else:
+                  print(f"Se conserva /{base}/ (PR abierto o no es un PR)")
+          if current not in targets:
+              targets.append(current)
+          print("Carpetas a borrar:", ", ".join(targets))
+          for base in targets:
+              print(f"Removing preview folder {base}")
+              try:
+                  remove_with_lftp(base)
+              except Exception as exc:
+                  print(f"lftp {base}: {exc}")
+          ftp = connect()
+          ftp.cwd(root)
+          remaining = set(basenames(ftp))
+          ftp.quit()
+          still = [base for base in targets if base in remaining or f"{base}/" in remaining]
+          if still:
+              raise SystemExit("Siguen estas carpetas: " + ", ".join(still))
+          print("Vistas previas de PRs cerrados eliminadas (o inexistentes):", ", ".join(targets))
+          PY

@@ -94,6 +94,22 @@ describe('agent-ready', () => {
     expect(rules).not.toContain('^about/?$');
   });
 
+  it('states the spare-parts tax in Spanish and English without a bare 19% VAT', () => {
+    const llms = readFileSync(join(process.cwd(), 'public', 'llms.txt'), 'utf8');
+    const full = readFileSync(join(process.cwd(), 'scripts', 'generate-llms-full.mjs'), 'utf8');
+    expect(llms).toContain('19% VAT (IVA)');
+    expect(llms).not.toMatch(/19% VAT(?! \(IVA\))/);
+    expect(llms).toContain('## Datos legales y de contacto');
+    expect(llms).toContain('Matrícula mercantil: 277293, Cámara de Comercio Aburrá Sur (desde 18-sep-2024)');
+    expect(llms).toContain('Calle 28 Sur 29 83, Envigado');
+    expect(llms).toContain('datos de contacto actuales');
+    expect(llms).toContain('info@i-me.com.co');
+    const phones = llms.match(/\+\d[\d ]{8,}\d/g) ?? [];
+    expect(new Set(phones)).toEqual(new Set(['+57 313 724 7353']));
+    expect(full).toContain('19% VAT (IVA)');
+    expect(full).toContain('IVA del 19 %');
+  });
+
   it('public llms.txt includes when-to-use section', () => {
     const llmsPath = join(process.cwd(), 'public', 'llms.txt');
     const llms = readFileSync(llmsPath, 'utf8');

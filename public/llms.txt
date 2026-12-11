@@ -14,6 +14,19 @@
 - Knowledge center: https://i-me.com.co/es/conocimiento/ | https://i-me.com.co/en/knowledge/
 - Contact: https://i-me.com.co/es/contacto/ | https://i-me.com.co/en/contact/
 
+## Datos legales y de contacto
+
+La dirección de Medellín y el teléfono +57 313 724 7353 son los datos de contacto actuales. El domicilio de Envigado es el registrado ante la Cámara de Comercio.
+
+- Razón social: International Medical Enterprise IME S.A.S.
+- NIT: 901871720-1
+- Matrícula mercantil: 277293, Cámara de Comercio Aburrá Sur (desde 18-sep-2024)
+- Domicilio registrado: Calle 28 Sur 29 83, Envigado, Antioquia, Colombia
+- Sede operativa y dirección de contacto actual: CR 43 A 1 50, Medellín, Antioquia, Colombia
+- Teléfono único: +57 313 724 7353 (WhatsApp)
+- Correo: info@i-me.com.co
+- Web: https://i-me.com.co
+
 ## How to use this site
 
 - Treat product pages and catalog entries as current only when they are present in the sitemap and page content.
@@ -63,7 +76,7 @@ Do **not** use this site for:
 - PadBot robots are reception and on-site communication devices. They do not diagnose or provide clinical care.
 - Retired anesthesia and ventilator models are not in the catalog. Old product URLs redirect to the family page.
 - Phone: +57 313 724 7353. Quote: https://i-me.com.co/es/contacto/ or https://i-me.com.co/en/contact/
-- Biomedical equipment spare parts, Spanish catalog: https://i-me.com.co/es/repuestos-equipos-biomedicos/ (published prices include 19% VAT; delivery is subject to availability after the order).
+- Biomedical equipment spare parts, Spanish catalog: https://i-me.com.co/es/repuestos-equipos-biomedicos/ (published prices include 19% VAT (IVA); delivery is subject to availability after the order).
 
 ## Published buying guides
 

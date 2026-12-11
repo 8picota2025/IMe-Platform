@@ -1,9 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   serializeSitemapItem,
   chunkProducts,
   chunkKnowledge,
   lastmodForPathname,
+  honestIso,
+  setContentLastmod,
 } from '../../scripts/sitemap-seo.mjs';
 import { goneProductSlugs, isIndexableSitemapUrl } from '../../scripts/sitemap-indexability.mjs';
 import { getLocalizedPath } from '../i18n/utils';
@@ -41,7 +44,8 @@ describe('sitemap-seo', () => {
     });
     expect(item.priority).toBe(0.9);
     expect(item.changefreq).toBe('weekly');
-    expect(item.lastmod).toBeUndefined();
+    expect(typeof item.lastmod).toBe('string');
+    expect(Date.parse(String(item.lastmod))).toBeLessThanOrEqual(Date.now());
     expect(item.links?.some(l => l.lang === 'en' && l.url.includes('biolight-icu-monitors'))).toBe(
       true
     );
@@ -92,6 +96,30 @@ describe('sitemap-seo', () => {
       url: 'https://i-me.com.co/es/productos/sin-fecha/',
     });
     expect(product.lastmod).toBeUndefined();
+  });
+
+  it('fecha de página desde el commit del archivo, y de producto desde el CMS o la ficha', () => {
+    const dates = JSON.parse(
+      readFileSync(new URL('../../scripts/sitemap-page-dates.json', import.meta.url), 'utf8')
+    ) as Record<string, string>;
+    const days = new Set(Object.values(dates).map(value => value.slice(0, 10)));
+    expect(days.size).toBeGreaterThanOrEqual(10);
+    for (const value of Object.values(dates)) {
+      expect(Date.parse(value)).toBeLessThanOrEqual(Date.now());
+    }
+    expect(lastmodForPathname('/es/monitores-biolight-uci/')).toBe(
+      dates['/es/monitores-biolight-uci/']
+    );
+    expect(honestIso('2099-01-01T00:00:00.000Z')).toBeUndefined();
+    setContentLastmod('/es/productos/con-fecha-cms/', '2026-10-18T12:00:00.000Z');
+    setContentLastmod('/en/products/con-fecha-cms/', '2026-10-18T12:00:00.000Z');
+    expect(lastmodForPathname('/es/productos/con-fecha-cms/')).toBe('2026-10-18T12:00:00.000Z');
+    expect(
+      serializeSitemapItem({ url: 'https://i-me.com.co/en/products/con-fecha-cms/' }).lastmod
+    ).toBe('2026-10-18T12:00:00.000Z');
+    const spare = lastmodForPathname('/es/productos/adaptador-mindray-ref-115-068235-00/');
+    expect(spare).toBe(dates['file:repuestos-publicos.json']);
+    expect(Date.parse(spare ?? '')).toBeLessThanOrEqual(Date.now());
   });
 
   it('chunks products and knowledge separately', () => {

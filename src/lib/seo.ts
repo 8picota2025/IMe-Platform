@@ -5,6 +5,7 @@
 
 import type { Locale } from '../i18n/utils';
 import {
+  IME_EMAIL,
   IME_LOCALITY,
   IME_REGION,
   IME_SAME_AS,
@@ -486,11 +487,30 @@ export function buildFaqJsonLd(
   };
 }
 
+function postalAddress(streetAddress: string, addressLocality: string): Record<string, unknown> {
+  return {
+    '@type': 'PostalAddress',
+    streetAddress,
+    addressLocality,
+    addressRegion: IME_REGION,
+    addressCountry: 'CO',
+  };
+}
+
 /**
- * JSON-LD Organization + MedicalBusiness — datos reales del cliente.
- * NIT: 901871720-1 · CR 43 A 1 50, Medellín, Antioquia, CO (RUT vigente)
+ * JSON-LD Organization + MedicalBusiness.
+ * `address` y el teléfono son la sede operativa actual (Medellín).
+ * El domicilio registrado ante la Cámara de Comercio Aburrá Sur va en `location`.
  */
 export function buildOrganizationJsonLd(catalogItemCount?: number): Record<string, unknown> {
+  const contactPoint = (contactType: string): Record<string, unknown> => ({
+    '@type': 'ContactPoint',
+    telephone: IME_WHATSAPP_TEL,
+    email: IME_EMAIL,
+    contactType,
+    availableLanguage: ['es', 'en'],
+    areaServed: 'CO',
+  });
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'LocalBusiness', 'MedicalBusiness'],
@@ -514,29 +534,36 @@ export function buildOrganizationJsonLd(catalogItemCount?: number): Record<strin
       height: 60,
     },
     image: `${SITE}/assets/img/ime-equipos-biomedicos-colombia-institucional.webp`,
-    email: 'info@i-me.com.co',
+    email: IME_EMAIL,
+    telephone: IME_WHATSAPP_TEL,
     taxID: '901871720-1',
-    identifier: {
-      '@type': 'PropertyValue',
-      propertyID: 'NIT',
-      value: '901871720-1',
-    },
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: IME_STREET,
-      addressLocality: IME_LOCALITY,
-      addressRegion: IME_REGION,
-      addressCountry: 'CO',
-    },
-    contactPoint: [
+    foundingDate: '2024-09-18',
+    identifier: [
       {
-        '@type': 'ContactPoint',
-        telephone: IME_WHATSAPP_TEL,
-        contactType: 'sales',
-        availableLanguage: ['Spanish', 'English'],
-        areaServed: 'CO',
+        '@type': 'PropertyValue',
+        propertyID: 'NIT',
+        value: '901871720-1',
+      },
+      {
+        '@type': 'PropertyValue',
+        propertyID: 'Matrícula mercantil',
+        value: '277293 – Cámara de Comercio Aburrá Sur',
       },
     ],
+    address: postalAddress(IME_STREET, IME_LOCALITY),
+    location: [
+      {
+        '@type': 'Place',
+        name: 'Sede operativa',
+        address: postalAddress(IME_STREET, IME_LOCALITY),
+      },
+      {
+        '@type': 'Place',
+        name: 'Domicilio registrado (Cámara de Comercio Aburrá Sur)',
+        address: postalAddress('Calle 28 Sur 29 83', 'Envigado'),
+      },
+    ],
+    contactPoint: [contactPoint('sales'), contactPoint('customer service')],
     sameAs: [...IME_SAME_AS],
     areaServed: {
       '@type': 'Country',

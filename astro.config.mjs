@@ -4,9 +4,7 @@ import { defineConfig } from 'astro/config';
 import sentry from '@sentry/astro';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import {
-  sitemapIntegrationOptions,
-} from './scripts/sitemap-seo.mjs';
+import { sitemapIntegrationOptions } from './scripts/sitemap-seo.mjs';
 import { isIndexableSitemapUrl } from './scripts/sitemap-indexability.mjs';
 
 const sentryDsn = process.env.PUBLIC_SENTRY_DSN;
