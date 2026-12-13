@@ -73,6 +73,19 @@ describe('sitemap-seo', () => {
     );
   });
 
+  it('no indexa la guía de repuestos en inglés ni le pone hreflang EN', () => {
+    const en = 'https://i-me.com.co/en/knowledge/repuestos-accesorios-monitor-signos-vitales/';
+    expect(isIndexableSitemapUrl(en)).toBe(false);
+    const es = serializeSitemapItem({
+      url: 'https://i-me.com.co/es/conocimiento/repuestos-accesorios-monitor-signos-vitales/',
+    });
+    const langs = (es.links ?? []).map(link => link.lang);
+    expect(langs).toContain('es');
+    expect(langs).not.toContain('en');
+    expect(isIndexableSitemapUrl('https://i-me.com.co/en/knowledge/como-elegir-cama-hospitalaria-electrica/')).toBe(true);
+    expect(isIndexableSitemapUrl('https://i-me.com.co/en/knowledge/robots-in-colombia/')).toBe(true);
+  });
+
   it('no anuncia hreflang en inglés para el catálogo de repuestos', () => {
     const pilar = serializeSitemapItem({
       url: 'https://i-me.com.co/es/repuestos-equipos-biomedicos/',

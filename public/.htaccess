@@ -141,6 +141,8 @@ RewriteRule ^knowledge/?$ /en/knowledge/ [R=301,L,NE]
 # Artículos despublicados → su reemplazo (Growth Engine Fase 2, 2026-09-24).
 # Guía de distribuidores 2025: despublicada (clases de riesgo, cifras sin fuente);
 # la sustituye la guía del registro sanitario INVIMA, con fuentes.
+# Guía de repuestos: solo español. La URL EN ya indexada no debe quedar como duplicado.
+RewriteRule ^en/knowledge/repuestos-accesorios-monitor-signos-vitales/?$ /es/conocimiento/repuestos-accesorios-monitor-signos-vitales/ [R=301,L]
 RewriteRule ^es/conocimiento/guia-actualizada-distribuidores-importacion-y-regulacion-2025-biomedicos/?$ /es/conocimiento/registro-sanitario-invima-equipos-biomedicos/ [R=301,L,NE]
 RewriteRule ^en/knowledge/guia-actualizada-distribuidores-importacion-y-regulacion-2025-biomedicos/?$ /en/knowledge/registro-sanitario-invima-equipos-biomedicos/ [R=301,L,NE]
 
