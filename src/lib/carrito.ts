@@ -453,7 +453,10 @@ export async function solicitarCotizacionCompra(params: {
     },
   });
 
-  if (error) return { ok: false, error: error.message };
+  if (error) {
+    const { interpretarErrorEdgeFunction } = await import('./cotizacion-submit');
+    return { ok: false, error: await interpretarErrorEdgeFunction(error, data) };
+  }
   const result = data as { ok?: boolean; error?: string } | null;
   if (!result?.ok) return { ok: false, error: result?.error ?? 'Error registrando solicitud' };
 

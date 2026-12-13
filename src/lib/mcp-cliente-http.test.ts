@@ -399,6 +399,12 @@ describe('mcp-cliente: superficie pública rol client', () => {
     const base = { client_token: token, idempotency_key: 'contact-0001-abcdef' };
     const corto = await s.call('v1_client_request_contact', { ...base, message: 'hola' });
     expect(corto.out.code).toBe('INVALID_ARGUMENT');
+    const oferta = await s.call('v1_client_request_contact', {
+      ...base,
+      message: 'We do it for you: 100 live listings guaranteed for $99, each with a backlink.',
+    });
+    expect(oferta.out).toMatchObject({ code: 'INVALID_ARGUMENT', field: 'message' });
+    expect(s.solicitudes).toHaveLength(0);
     const ok = await s.call('v1_client_request_contact', {
       ...base,
       message: 'Queremos una demostración del equipo',

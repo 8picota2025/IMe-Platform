@@ -1,0 +1,156 @@
+---
+/**
+ * Productos de interés del formulario de contacto: búsqueda en el catálogo publicado.
+ * Lógica en `src/lib/selector-productos.ts`. Incluye el campo trampa antispam.
+ */
+import type { Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const en = locale === 'en';
+---
+
+<div class="selector" data-selector-productos data-locale={locale}>
+  <label for="productos-busqueda">
+    {en ? 'Products of interest (optional)' : 'Productos de interés (opcional)'}
+  </label>
+  <ul class="selector__elegidos" data-selector-elegidos hidden></ul>
+  <input
+    type="search"
+    id="productos-busqueda"
+    class="selector__campo"
+    autocomplete="off"
+    aria-describedby="productos-aviso"
+    placeholder={en ? 'Search our catalog…' : 'Busca en nuestro catálogo…'}
+    data-selector-busqueda
+  />
+  <ul
+    class="selector__resultados"
+    aria-label={en ? 'Catalog products' : 'Productos del catálogo'}
+    data-selector-resultados
+    hidden
+  >
+  </ul>
+  <p id="productos-aviso" class="selector__aviso" role="status" data-selector-aviso></p>
+  <label class="selector__trampa" aria-hidden="true">
+    Website
+    <input name="website" type="text" tabindex="-1" autocomplete="off" />
+  </label>
+</div>
+
+<style>
+  .selector {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .selector > label:first-child {
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-family: var(--font-display);
+    color: var(--ink);
+  }
+  .selector__campo {
+    width: 100%;
+    border: 1px solid var(--border-mid);
+    border-radius: var(--radius);
+    padding: 0.7rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--white);
+  }
+  .selector__campo:focus-visible {
+    outline: 2px solid var(--t800);
+    outline-offset: 1px;
+  }
+  .selector__resultados,
+  .selector__elegidos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .selector__resultados {
+    border: 1px solid var(--border-mid);
+    border-radius: var(--radius);
+    background: var(--white);
+    overflow: hidden;
+  }
+  .selector__elegidos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .selector__resultados[hidden],
+  .selector__elegidos[hidden] {
+    display: none;
+  }
+  /* Los elementos de las listas los crea el script: no llevan el atributo de ámbito. */
+  .selector__resultados :global(li + li) {
+    border-top: 1px solid var(--border);
+  }
+  .selector__resultados :global(button) {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: start;
+    cursor: pointer;
+  }
+  .selector__resultados :global(button:hover),
+  .selector__resultados :global(button:focus-visible) {
+    background: var(--t100);
+  }
+  .selector__resultados :global(button:focus-visible),
+  .selector__elegidos :global(button:focus-visible) {
+    outline: 2px solid var(--t800);
+    outline-offset: -2px;
+  }
+  .selector__elegidos :global(li) {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding-inline-start: 0.875rem;
+    border-radius: var(--radius);
+    background: var(--t100);
+    color: var(--t900);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .selector__elegidos :global(button) {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+  .selector__aviso {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-mid);
+  }
+  .selector__aviso:empty {
+    display: none;
+  }
+  .selector__aviso:global(.es-error) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .selector__trampa {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>

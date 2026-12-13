@@ -47,6 +47,7 @@ jobs:
         # la lógica bajo prueba; arreglarlos es un follow-up aparte.
         run: |
           deno test --allow-env --no-check \
+            supabase/functions/registrar-cotizacion/filtro.test.ts \
             supabase/functions/_shared/twenty-crm.test.ts \
             supabase/functions/_shared/divipola.test.ts \
             supabase/functions/_shared/siigo-client.test.ts \

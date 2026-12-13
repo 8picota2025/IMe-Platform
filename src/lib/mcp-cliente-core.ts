@@ -8,6 +8,7 @@
  * Toda E/S pasa por `ClienteDeps` (inyectado), para probar la lógica de
  * seguridad sin red ni base de datos.
  */
+import { detectarSpam } from './filtro-solicitudes.ts';
 import type { McpArgs, McpToolDefinition, McpToolRegistry } from './mcp-comercio-rpc.ts';
 
 export const CLIENT_TOOLS = [
@@ -352,6 +353,8 @@ function validarSolicitud(args: McpArgs, tipo: 'cotizacion' | 'contacto'): Valid
         });
   if (mensaje === null)
     return invalido('message', tipo === 'contacto' ? '10-2000 characters required' : 'max 2000');
+  if (detectarSpam(mensaje))
+    return invalido('message', 'unsolicited commercial offers are not accepted');
   const loc = leerLocale(args.locale);
   if (!loc) return invalido('locale', "'es' or 'en'");
   let ciudad: string | null = null;

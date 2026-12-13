@@ -453,6 +453,8 @@ export interface CotizacionPayload extends CommercialAttribution {
   empresa?: string;
   mensaje: string;
   consentimiento_datos: boolean;
+  /** Campo trampa antispam: siempre vacío si escribe una persona. */
+  website?: string;
   productos?: CotizacionProducto[];
 }
 
