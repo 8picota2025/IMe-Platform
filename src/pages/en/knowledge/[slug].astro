@@ -8,8 +8,10 @@ import {
   buildOrganizationJsonLd,
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
+  buildUrlItemList,
   combineJsonLd,
 } from '../../../lib/seo';
+import { esGuiaRobots, itemsRobotsGuia } from '../../../data/robots-colombia-guia';
 import type { Articulo } from '../../../lib/datos';
 import { getArticulosConocimiento, esBorrador } from '../../../lib/conocimiento-borradores';
 import { relacionadosEnTema, rutasConocimiento } from '../../../lib/conocimiento-clusters';
@@ -103,8 +105,12 @@ const jsonLd = combineJsonLd(
     author: { '@id': 'https://i-me.com.co/#organization' },
     publisher: { '@id': 'https://i-me.com.co/#organization' },
     mainEntityOfPage: canonical,
+    inLanguage: 'en',
   },
-  faqs.length > 0 ? buildFaqJsonLd(faqs, canonical) : null
+  faqs.length > 0 ? buildFaqJsonLd(faqs, canonical) : null,
+  esGuiaRobots(articulo.slug)
+    ? buildUrlItemList({ name: 'Service robots in the catalog', items: itemsRobotsGuia('en') })
+    : null
 );
 ---
 
@@ -239,6 +245,13 @@ const jsonLd = combineJsonLd(
                 ))}
               </ul>
             </nav>
+          )
+        }
+        {
+          articulo.slug === 'robots-asistenciales-atencion-reduccion-carga-personal' && (
+            <p>
+              <a href="/en/knowledge/robots-in-colombia/">Guide to robots in Colombia</a>
+            </p>
           )
         }
         <RelacionadosTema articulo={articulo} relacionados={relacionados} locale={locale} />

@@ -104,6 +104,12 @@ const NESTED_SLUG_PAIRS: Array<{
   { sectionEs: 'pago', sectionEn: 'payment', es: 'resultado', en: 'result' },
   { sectionEs: 'cotizacion', sectionEn: 'quote', es: 'formalizar', en: 'formalize' },
   {
+    sectionEs: 'conocimiento',
+    sectionEn: 'knowledge',
+    es: 'robots-en-colombia',
+    en: 'robots-in-colombia',
+  },
+  {
     sectionEs: 'robotica-rehabilitacion',
     sectionEn: 'robotics-rehabilitation',
     es: 'comunicacion-videollamada',

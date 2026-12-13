@@ -132,6 +132,11 @@ const jsonLd = combineJsonLd(
             </nav>
             <span class="section-tag">Family</span>
             <h1>{name}</h1>
+            {slug === 'robots' && (
+              <p style="margin:0.75rem 0 0">
+                <a href="/en/knowledge/robots-in-colombia/">Guide: robots in Colombia</a>
+              </p>
+            )}
             {noindex && (
               <p style="margin:0.75rem 0 0">
                 <a href="/en/families/soluciones-iv/">View infusion pumps</a>

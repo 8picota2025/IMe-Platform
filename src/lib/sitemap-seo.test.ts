@@ -28,6 +28,8 @@ describe('sitemap-seo', () => {
       '/en/digital-blood-pressure-monitors/',
       '/es/lampara-cialitica/',
       '/en/surgical-light/',
+      '/es/conocimiento/robots-en-colombia/',
+      '/en/knowledge/robots-in-colombia/',
       '/es/robotica-rehabilitacion/comunicacion-videollamada/',
       '/en/robotics-rehabilitation/communication-video-calling/',
     ];

@@ -101,6 +101,12 @@ const NESTED_SLUG_PAIRS = [
     en: 'monitor-receiving-checklist',
   },
   {
+    sectionEs: 'conocimiento',
+    sectionEn: 'knowledge',
+    es: 'robots-en-colombia',
+    en: 'robots-in-colombia',
+  },
+  {
     sectionEs: 'robotica-rehabilitacion',
     sectionEn: 'robotics-rehabilitation',
     es: 'comunicacion-videollamada',
@@ -140,6 +146,7 @@ const HIGH_PRIORITY_ES_PATHS = new Set([
   '/es/imagenologia/mamografia-digital/',
   '/es/esterilizacion/autoclaves-hospitalarios/',
   '/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/',
+  '/es/conocimiento/robots-en-colombia/',
   '/es/repuestos-equipos-biomedicos/',
   '/es/conocimiento/repuestos-accesorios-monitor-signos-vitales/',
   '/es/robotica-rehabilitacion/comunicacion-videollamada/',

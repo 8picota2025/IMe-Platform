@@ -21,6 +21,8 @@ import { parseBorrador, type TopicClusterRef } from './conocimiento-clusters';
 
 /** Fecha fija del artículo publicado en el repo (no cambia en cada build). */
 const FECHA_ARTICULO_REPO = '2026-12-13T03:00:00.000Z';
+const SLUG_ROBOTS_ES = 'robots-en-colombia';
+const SLUG_ROBOTS_EN = 'robots-in-colombia';
 
 export const PREVIEW_DRAFTS = import.meta.env['PREVIEW_DRAFTS'] === 'true';
 
@@ -62,6 +64,11 @@ async function cargarBorradores(
   });
 }
 
+function slugPublico(slug: string, locale: Locale): string {
+  if (slug === SLUG_ROBOTS_ES && locale === 'en') return SLUG_ROBOTS_EN;
+  return slug;
+}
+
 async function articulosPublicadosEnRepo(locale: Locale): Promise<Articulo[]> {
   const temas = new Map((await getTopicClusters(locale)).map(tema => [tema.slug, tema]));
   const archivos = await Promise.all(Object.values(borradoresRaw).map(cargar => cargar()));
@@ -74,7 +81,7 @@ async function articulosPublicadosEnRepo(locale: Locale): Promise<Articulo[]> {
     return [
       {
         id: `repo:${borrador.slug}`,
-        slug: borrador.slug,
+        slug: slugPublico(borrador.slug, locale),
         titulo: en ? borrador.titulo_en || borrador.titulo_es : borrador.titulo_es,
         cuerpo: en ? borrador.cuerpo_en || borrador.cuerpo_es : borrador.cuerpo_es,
         publicado: true,
@@ -91,7 +98,11 @@ async function articulosPublicadosEnRepo(locale: Locale): Promise<Articulo[]> {
 }
 
 export async function getArticulosConocimiento(locale: Locale): Promise<Articulo[]> {
-  const publicados = await getArticulos(locale);
+  const publicados = (await getArticulos(locale)).map(articulo =>
+    locale === 'en' && articulo.slug === SLUG_ROBOTS_ES
+      ? { ...articulo, slug: SLUG_ROBOTS_EN }
+      : articulo
+  );
   const deRepo = await articulosPublicadosEnRepo(locale);
   const slugs = new Set(publicados.map(articulo => articulo.slug));
   const base = [...deRepo.filter(articulo => !slugs.has(articulo.slug)), ...publicados];

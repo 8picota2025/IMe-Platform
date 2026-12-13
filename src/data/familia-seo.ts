@@ -357,9 +357,9 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
     title_es: 'Robots de servicio e ingeniería robótica en Colombia | I-ME',
     title_en: 'Service robots and robotics engineering in Colombia | I-ME',
     description_es:
-      'Distribuidores de robots en Colombia: humanoides y cuadrúpedos UniX, recepción, comunicación, limpieza autónoma y logística AMR con LiDAR SLAM.',
+      'Robots de servicio en Colombia: recepción, entrega, limpieza y humanoides. Catálogo I-ME con cotización por WhatsApp.',
     description_en:
-      'Robot distributors in Colombia: UniX humanoids and quadrupeds, reception, on-site communication, autonomous cleaning and AMR logistics with LiDAR SLAM.',
+      'Service robots in Colombia: reception, delivery, cleaning and humanoids. I-ME catalog, quote by WhatsApp.',
     intro_es:
       'I-ME distribuye robots de servicio en Colombia y hace la ingeniería de integración: recepción, comunicación, logística interna, limpieza autónoma y educación, con navegación LiDAR SLAM sobre el plano real de la sede.',
     intro_en:

@@ -25,6 +25,7 @@ import { seleccionarRelacionados } from '../../../lib/relacion-accesorios';
 import { normalizarEspecificaciones } from '../../../lib/especificaciones';
 import { getProductoSeoCopy } from '../../../data/producto-seo-copy';
 import { enlacesZuowei } from '../../../data/zuowei-catalogo';
+import { esFichaRobotGuia } from '../../../data/robots-colombia-guia';
 import { esFichaZuowei, fichaZuoweiSinVenta } from '../../../lib/zuowei-sin-venta';
 import { fichaSinSchemaProducto } from '../../../lib/ficha-publica';
 
@@ -76,7 +77,17 @@ const { familia, relacionados } = Astro.props as Props;
 
 const seoBase = buildProductoSeo(producto, locale, familia.nombre, producto.marca);
 const seoCopy = getProductoSeoCopy(producto.slug, locale);
-const enlaces = enlacesZuowei(producto.slug, locale);
+const enlaces = [
+  ...enlacesZuowei(producto.slug, locale),
+  ...(esFichaRobotGuia(producto.slug)
+    ? [
+        {
+          href: '/en/knowledge/robots-in-colombia/',
+          label: 'Guide to robots in Colombia',
+        },
+      ]
+    : []),
+];
 const seo = seoCopy
   ? {
       ...seoBase,

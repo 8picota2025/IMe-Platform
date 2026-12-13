@@ -116,6 +116,18 @@ const CENTRAL_EN: ConocimientoSnippet = {
   ],
 };
 
+const ROBOTS_ES: ConocimientoSnippet = {
+  title: 'Robots en Colombia: tipos, usos y cómo elegir | I-ME',
+  h1: 'Robots en Colombia: tipos de robots de servicio, usos, precios y cómo elegir',
+  description:
+    'Guía de robots de servicio en Colombia: recepcionista, videollamada, mesero, entrega, limpieza y humanoides. Usos, cómo elegir y cómo cotizar con I-ME.',
+};
+const ROBOTS_EN: ConocimientoSnippet = {
+  title: 'Robots in Colombia: types, uses and how to choose | I-ME',
+  h1: 'Robots in Colombia: types of service robots, uses, pricing and how to choose',
+  description:
+    'Guide to service robots in Colombia: reception, video calling, delivery, cleaning and humanoids. Uses, how to choose and how to request a quote from I-ME.',
+};
 const REPUESTOS_MONITOR_ES: ConocimientoSnippet = {
   title: 'Repuestos y accesorios para monitor de signos vitales | I-ME',
   h1: 'Repuestos y accesorios para monitor de signos vitales: cómo identificar el que necesita',
@@ -138,6 +150,8 @@ const CAMA_EN: ConocimientoSnippet = {
 };
 
 const SNIPPETS: Record<string, Partial<Record<Locale, ConocimientoSnippet>>> = {
+  'robots-en-colombia': { es: ROBOTS_ES },
+  'robots-in-colombia': { en: ROBOTS_EN },
   'repuestos-accesorios-monitor-signos-vitales': { es: REPUESTOS_MONITOR_ES },
   'como-elegir-cama-hospitalaria-electrica': { es: CAMA_ES, en: CAMA_EN },
   'registro-sanitario-invima-equipos-biomedicos': { es: REGISTRO_ES, en: REGISTRO_EN },

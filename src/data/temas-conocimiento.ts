@@ -57,6 +57,16 @@ export const TEMAS_CONOCIMIENTO: Record<string, TextoTema> = {
         'What to review when buying defibrillators and resuscitation equipment, and what documentation to require.',
     },
   },
+  robots: {
+    es: {
+      nombre: 'Robots de servicio',
+      intro: 'Guías sobre robots de servicio en Colombia. No hacen tareas clínicas.',
+    },
+    en: {
+      nombre: 'Service robots',
+      intro: 'Guides to service robots in Colombia. They do not do clinical tasks.',
+    },
+  },
   'movilidad-rehabilitacion': {
     es: {
       nombre: 'Movilidad / rehabilitación',
