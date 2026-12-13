@@ -99,6 +99,12 @@ const NESTED_SLUG_PAIRS = [
     es: 'checklist-recepcion-monitor',
     en: 'monitor-receiving-checklist',
   },
+  {
+    sectionEs: 'robotica-rehabilitacion',
+    sectionEn: 'robotics-rehabilitation',
+    es: 'comunicacion-videollamada',
+    en: 'communication-video-calling',
+  },
 ];
 
 function localizeNestedSlugs(segments, targetLocale) {
@@ -134,7 +140,7 @@ const HIGH_PRIORITY_ES_PATHS = new Set([
   '/es/esterilizacion/autoclaves-hospitalarios/',
   '/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/',
   '/es/repuestos-equipos-biomedicos/',
-  '/es/robotica-rehabilitacion/telepresencia/',
+  '/es/robotica-rehabilitacion/comunicacion-videollamada/',
   '/es/compras-publicas/',
   '/es/registro-sanitario-invima-fabricantes/',
   '/es/conocimiento/caminadores-para-adultos-guia-compra-colombia/',
