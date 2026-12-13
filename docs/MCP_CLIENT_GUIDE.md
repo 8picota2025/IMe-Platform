@@ -340,3 +340,10 @@ IP limit → HTTP `429` + `Retry-After: 60`. Tool limits → tool result
    delete from storage.buckets where id = 'fichas-clientes';
    delete from public.asesor_rate_limit where identificador like 'mcpc:%';
    ```
+
+## Request filtering
+
+Only active catalog products can be requested. Messages that are unsolicited commercial offers
+(SEO, directory listings, affiliate links…) return `INVALID_ARGUMENT` with `field: message` and are
+not stored. The same rules (`src/lib/filtro-solicitudes.ts`) apply to the public web forms handled by
+`registrar-cotizacion`; the internal quoting tool is not affected.

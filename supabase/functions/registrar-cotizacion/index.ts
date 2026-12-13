@@ -5,12 +5,15 @@
  * fallan, la solicitud queda registrada igualmente. Si falla la sync con
  * Twenty CRM se envía además una alerta interna.
  *
+ * Solo admite productos activos del catálogo y descarta ofertas no solicitadas
+ * (`src/lib/filtro-solicitudes.ts`): lo rechazado no genera fila, CRM ni correos.
+ *
  * El canary autenticado (origen `canary_ci` + secreto) solo comprueba
  * validación, CORS y rate-limit: no persiste, ni genera CRM, correo o métricas.
  */
 
 import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
-import { badRequest, internalError } from '../_shared/errors.ts';
+import { badRequest, errorResponse, internalError } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { checkRateLimit, clientIp } from '../_shared/rate-limit.ts';
 import { isCanaryRequest, rateLimitIdentificador } from '../_shared/canary.ts';
@@ -24,6 +27,12 @@ import {
 import { withTelemetry, trackEvent } from '../_shared/telemetry.ts';
 import { syncCotizacionWithTwenty } from '../_shared/twenty-crm.ts';
 import { formatPhoneForEmail, resolveSubmittedPhone } from '../../../src/lib/visitor-phone.ts';
+import {
+  SLUG_CATALOGO_RE,
+  detectarSpam,
+  mensajeRechazo,
+  productosNoListados,
+} from '../../../src/lib/filtro-solicitudes.ts';
 
 const FN_NAME = 'registrar-cotizacion';
 
@@ -39,6 +48,8 @@ interface CotizacionBody {
   telefono_pais?: string;
   mensaje?: string;
   consentimiento_datos?: boolean;
+  /** Campo trampa: invisible para personas. */
+  website?: string;
   productos?: Array<{
     slug?: string;
     nombre?: string;
@@ -180,7 +191,7 @@ Deno.serve(
       utm_term: cleanText(body.utm_term, 160),
     };
 
-    const productos = (Array.isArray(body.productos) ? body.productos : []).slice(0, 50).map(p => {
+    const pedidos = (Array.isArray(body.productos) ? body.productos : []).slice(0, 50).map(p => {
       const modelo = cleanText(p.modelo, 120);
       const slug = String(p.slug ?? '').slice(0, 200);
       // Sin URL (carrito, formulario de contacto) se deriva la ficha del slug.
@@ -201,10 +212,8 @@ Deno.serve(
       };
     });
 
-    if (!mensaje && productos.length > 0) {
-      const lineas = productos.map(
-        p => `- ${p.nombre}${p.cantidad > 1 ? ` (x${p.cantidad})` : ''}`
-      );
+    if (!mensaje && pedidos.length > 0) {
+      const lineas = pedidos.map(p => `- ${p.nombre}${p.cantidad > 1 ? ` (x${p.cantidad})` : ''}`);
       mensaje =
         locale === 'en'
           ? `Quote request for:\n${lineas.join('\n')}`
@@ -215,6 +224,18 @@ Deno.serve(
     if (!EMAIL_RE.test(email)) return badRequest('email invalido', origin);
     if (body.consentimiento_datos !== true) {
       return badRequest('consentimiento_datos es obligatorio', origin);
+    }
+
+    if (cleanText(body.website, 200)) return badRequest('Solicitud invalida', origin);
+    const spam = detectarSpam(nombre, empresa, mensaje, ...pedidos.map(p => p.nombre));
+    if (spam) {
+      // Solo el motivo: sin datos de quien escribe.
+      void trackEvent(FN_NAME, 'solicitud_rechazada', { motivo: spam, origen }, { nivel: 'warn' });
+      return errorResponse(
+        { code: 'SOLICITUD_RECHAZADA', message: mensajeRechazo('spam', locale) },
+        422,
+        origin
+      );
     }
 
     // Rate limit solo tras validar: intentos inválidos no queman cuota de hospitales/NAT.
@@ -265,6 +286,47 @@ Deno.serve(
         }
       );
     }
+
+    // Solo productos activos del catálogo. El nombre sale de la base, no del cliente.
+    const activos = new Map<string, { nombre_es: string; nombre_en: string | null }>();
+    const slugs = [...new Set(pedidos.map(p => p.slug).filter(s => SLUG_CATALOGO_RE.test(s)))];
+    if (slugs.length > 0) {
+      const { data, error } = await supabase
+        .from('productos')
+        .select('slug, nombre_es, nombre_en')
+        .in('slug', slugs)
+        .eq('activo', true);
+      if (error) {
+        console.error('registrar-cotizacion: error consultando catalogo', error.message);
+        return internalError('No se pudo validar el catalogo', origin);
+      }
+      for (const fila of data ?? []) activos.set(fila.slug, fila);
+    }
+    const noListados = productosNoListados(pedidos, activos);
+    if (noListados.length > 0) {
+      void trackEvent(
+        FN_NAME,
+        'solicitud_rechazada',
+        { motivo: 'producto_no_listado', origen, productos_count: noListados.length },
+        { nivel: 'warn' }
+      );
+      return errorResponse(
+        {
+          code: 'PRODUCTO_NO_LISTADO',
+          message: mensajeRechazo(
+            'no_listado',
+            locale,
+            noListados.map(p => p.nombre)
+          ),
+        },
+        422,
+        origin
+      );
+    }
+    const productos = pedidos.map(p => {
+      const fila = activos.get(p.slug);
+      return { ...p, nombre: (locale === 'en' && fila?.nombre_en) || fila?.nombre_es || p.nombre };
+    });
 
     const solicitudBase = {
       nombre,
