@@ -56,6 +56,20 @@ describe('anuncio público del MCP de clientes', () => {
     expect(tarjeta.remotes[0].url).toBe(MCP_PUBLICO_URL);
   });
 
+  it('la ficha del registro oficial coincide con la tarjeta publicada', () => {
+    const registro = JSON.parse(leer('ops', 'mcp-registry', 'server.json'));
+    for (const campo of ['name', 'title', 'description', 'version', 'websiteUrl', 'icons']) {
+      expect(registro[campo], campo).toEqual(tarjeta[campo]);
+    }
+    expect(registro.remotes).toEqual([{ type: 'streamable-http', url: MCP_PUBLICO_URL }]);
+  });
+
+  it('el archivo de verificación del registro solo contiene la clave pública', () => {
+    expect(leer('public', '.well-known', 'mcp-registry-auth')).toMatch(
+      /^v=MCPv1; k=ed25519; p=[A-Za-z0-9+/]{43}=\n$/
+    );
+  });
+
   it('el servidor acepta las versiones de protocolo anunciadas y ninguna otra conocida', async () => {
     const handler = createClienteHttpHandler({
       deps: {} as ClienteHttpOptions['deps'],

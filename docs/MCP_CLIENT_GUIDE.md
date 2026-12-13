@@ -24,6 +24,11 @@ Public discovery (keep in sync; `src/data/conectar-asistente.test.ts` checks it)
 - `/.well-known/ai-catalog.json` → `/ia/server-card.json` (MCP Server Cards extension, SEP-2127).
 - `llms.txt`, section "MCP server for AI assistants".
 
+Official registry entry: `co.com.i-me/ime-cliente`, published from
+`ops/mcp-registry/server.json` with `mcp-publisher`. `/.well-known/mcp-registry-auth` holds
+the public key that proves domain ownership; the private key is never in the repository.
+Published versions cannot be edited: to change the entry, publish a new version.
+
 Generic MCP client config:
 
 ```json

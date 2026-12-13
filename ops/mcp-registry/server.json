@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "co.com.i-me/ime-cliente",
+  "title": "I-ME · Equipos biomédicos",
+  "description": "Search the I-ME medical equipment catalog (Colombia), get datasheets and request quotes.",
+  "version": "1.0.0",
+  "websiteUrl": "https://i-me.com.co/en/connect-ai-assistant/",
+  "icons": [
+    {
+      "src": "https://i-me.com.co/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://nnfbucwiasuggyfoyydo.supabase.co/functions/v1/mcp-cliente"
+    }
+  ]
+}
