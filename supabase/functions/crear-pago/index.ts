@@ -17,6 +17,7 @@
 import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
 import { badRequest, errorResponse, internalError } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
+import { bearerToken } from '../_shared/service-auth.ts';
 import { checkRateLimit, clientIp } from '../_shared/rate-limit.ts';
 import { getPaymentGateway, type CheckoutItem, type Mercado } from '../_shared/payment-gateway.ts';
 import {
@@ -153,10 +154,30 @@ interface ListaPrecioResuelta {
   precios: Map<string, number>;
 }
 
+/**
+ * ¿La petición trae la sesión del dueño de `email`? El email del formulario lo
+ * escribe cualquiera: solo cuenta el que Auth confirma para ese token. Si Auth
+ * falla se deniega y la compra sigue a precio público.
+ */
+async function sesionEsDe(
+  supabase: ReturnType<typeof getServerSupabase>,
+  authHeader: string | null,
+  email: string
+): Promise<boolean> {
+  const token = bearerToken(authHeader);
+  if (!token) return false;
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data.user?.email_confirmed_at) return false;
+  return data.user.email?.trim().toLowerCase() === email;
+}
+
+/** Lista B2B del cliente, solo si la sesión acredita que el email es suyo. */
 async function obtenerListaPrecio(
   supabase: ReturnType<typeof getServerSupabase>,
-  email: string
+  authHeader: string | null,
+  emailPedido: string
 ): Promise<ListaPrecioResuelta | null> {
+  const email = emailPedido.trim().toLowerCase();
   const { data: clienteRow } = await supabase
     .from('clientes')
     .select('lista_precio_id')
@@ -164,6 +185,8 @@ async function obtenerListaPrecio(
     .maybeSingle();
   const listaId = (clienteRow as { lista_precio_id?: string | null } | null)?.lista_precio_id;
   if (!listaId) return null;
+  // Después de saber que hay lista: el resto de compras no consulta a Auth.
+  if (!(await sesionEsDe(supabase, authHeader, email))) return null;
 
   const [{ data: lista }, { data: items }] = await Promise.all([
     supabase.from('listas_precio').select('descuento_pct, activo').eq('id', listaId).maybeSingle(),
@@ -730,11 +753,12 @@ Deno.serve(
       );
     }
 
-    // Lista de precios B2B del cliente (server-side; el cliente nunca fija precios)
+    // Lista de precios B2B del cliente (server-side; el cliente nunca fija precios).
+    // Exige sesión iniciada con ese email; si no, precio público.
     // En cotización locked se ignora: manda el precio ofertado.
     const listaPrecio = lineasCotizacion
       ? null
-      : await obtenerListaPrecio(supabase, cliente.email.toLowerCase());
+      : await obtenerListaPrecio(supabase, req.headers.get('authorization'), clienteIn.email);
     const preciosLockedPorSlug = lineasCotizacion
       ? new Map(lineasCotizacion.map(l => [l.slug, l]))
       : null;
