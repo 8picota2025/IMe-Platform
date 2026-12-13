@@ -69,6 +69,8 @@ export const NON_INDEXABLE_PATHS = new Set([
   '/en/cart/',
   '/en/checkout/',
   '/en/knowledge/publish/',
+  // 301 a la guía ES. No tiene cuerpo en inglés.
+  '/en/knowledge/repuestos-accesorios-monitor-signos-vitales/',
   '/en/order-status/',
   '/en/quote/',
   '/en/quote/formalize/',

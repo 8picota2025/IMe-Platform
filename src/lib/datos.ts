@@ -486,7 +486,29 @@ function mapClusterEmbebido(raw: unknown, locale: Locale): TopicClusterRef | nul
   return { slug, nombre: nombre || slug };
 }
 
-function mapArticuloRow(raw: RawRow, locale: Locale): Articulo {
+/**
+ * Cuerpo que se puede publicar en ese idioma.
+ * En inglés no se reutiliza el español: si `cuerpo_en` está vacío, no hay página EN.
+ */
+export function cuerpoArticuloPublico(
+  locale: Locale,
+  cuerpoEs: string,
+  cuerpoEn: string
+): string | null {
+  if (locale === 'en') {
+    const en = cuerpoEn.trim();
+    return en ? cuerpoEn : null;
+  }
+  return cuerpoEs;
+}
+
+function mapArticuloRow(raw: RawRow, locale: Locale): Articulo | null {
+  const cuerpo = cuerpoArticuloPublico(
+    locale,
+    stringValue(raw.cuerpo_es),
+    stringValue(raw.cuerpo_en)
+  );
+  if (cuerpo === null) return null;
   const imagen = stringValue(raw.imagen);
   return {
     id: stringValue(raw.id),
@@ -495,10 +517,7 @@ function mapArticuloRow(raw: RawRow, locale: Locale): Articulo {
       locale === 'en'
         ? stringValue(raw.titulo_en) || stringValue(raw.titulo_es)
         : stringValue(raw.titulo_es),
-    cuerpo:
-      locale === 'en'
-        ? stringValue(raw.cuerpo_en) || stringValue(raw.cuerpo_es)
-        : stringValue(raw.cuerpo_es),
+    cuerpo,
     ...(imagen ? { imagen } : {}),
     publicado: Boolean(raw.publicado),
     created_at: stringValue(raw.created_at),
@@ -508,12 +527,14 @@ function mapArticuloRow(raw: RawRow, locale: Locale): Articulo {
   };
 }
 
-function mapArticuloMock(raw: (typeof mockArticulos)[0], locale: Locale): Articulo {
+function mapArticuloMock(raw: (typeof mockArticulos)[0], locale: Locale): Articulo | null {
+  const cuerpo = cuerpoArticuloPublico(locale, raw.cuerpo_es, raw.cuerpo_en);
+  if (cuerpo === null) return null;
   return {
     id: raw.id,
     slug: raw.slug,
     titulo: locale === 'en' ? raw.titulo_en || raw.titulo_es : raw.titulo_es,
-    cuerpo: locale === 'en' ? raw.cuerpo_en || raw.cuerpo_es : raw.cuerpo_es,
+    cuerpo,
     publicado: raw.publicado,
     created_at: raw.created_at,
     updated_at: raw.updated_at,
@@ -991,12 +1012,14 @@ export async function getArticulos(locale: Locale): Promise<Articulo[]> {
     } else if (data) {
       return (data as RawRow[])
         .map(raw => mapArticuloRow(raw, locale))
+        .filter((articulo): articulo is Articulo => articulo !== null)
         .filter(articulo => isValidArticuloSlug(articulo.slug));
     }
   }
   return mockArticulos
     .filter(articulo => articulo.publicado)
-    .map(articulo => mapArticuloMock(articulo, locale));
+    .map(articulo => mapArticuloMock(articulo, locale))
+    .filter((articulo): articulo is Articulo => articulo !== null);
 }
 
 /** Temas activos del Centro de Conocimiento (tabla topic_clusters, ADR-0014). */
@@ -1044,7 +1067,10 @@ export async function getArticuloBySlug(slug: string, locale: Locale): Promise<A
       if (errRaw) registrarErrorSupabase('getArticuloBySlug', errRaw);
       else if (byRaw) row = byRaw as RawRow;
     }
-    if (row) return { ...mapArticuloRow(row, locale), slug: safeSlug };
+    if (row) {
+      const articulo = mapArticuloRow(row, locale);
+      return articulo ? { ...articulo, slug: safeSlug } : null;
+    }
   }
   const found = mockArticulos.find(
     articulo => sanitizeArticuloSlug(articulo.slug) === safeSlug && articulo.publicado
