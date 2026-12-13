@@ -190,14 +190,14 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
   },
   {
     slug: 'mobiliario',
-    name_es: 'Cama hospitalaria eléctrica',
-    name_en: 'Hospital bed',
-    title_es: 'Cama hospitalaria eléctrica para clínicas de Colombia | I-ME',
-    title_en: 'Hospital bed for clinics in Colombia | I-ME',
+    name_es: 'Camas hospitalarias eléctricas',
+    name_en: 'Electric hospital beds',
+    title_es: 'Camas hospitalarias eléctricas en Colombia | I-ME',
+    title_en: 'Electric hospital beds in Colombia | I-ME',
     description_es:
-      'Cama hospitalaria eléctrica en Colombia. Compare los modelos publicados, incluida la manual, y pida cotización para el servicio.',
+      'Camas hospitalarias eléctricas en Colombia. Compare los modelos publicados, incluida la manual, y pida cotización para el servicio.',
     description_en:
-      'Hospital bed in Colombia. Compare electric and manual models in the catalog, then request a quote for the ward.',
+      'Electric hospital beds in Colombia. Compare electric and manual models in the catalog, then request a quote for the ward.',
     intro_es:
       'La cama hospitalaria se define por el servicio, el personal y el recorrido del área. La cama eléctrica hospitalaria cambia de posición con motores; la manual, con manivelas. Las dos se cotizan por referencia, no como un mueble genérico.',
     intro_en:
@@ -1117,8 +1117,8 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       label_en: 'Robot distributors and robotics engineering in Colombia and Latin America',
     },
     {
-      href_es: '/es/robotica-rehabilitacion/telepresencia/',
-      href_en: '/en/robotics-rehabilitation/telepresencia/',
+      href_es: '/es/robotica-rehabilitacion/comunicacion-videollamada/',
+      href_en: '/en/robotics-rehabilitation/communication-video-calling/',
       label_es: 'Comunicación y recepción en instalaciones',
       label_en: 'On-site communication and reception',
     },

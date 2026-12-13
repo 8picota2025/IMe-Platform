@@ -23,6 +23,7 @@ import {
 import { getFamiliaSeoCms } from '../../../lib/landings-cms';
 import { buildCatalogoIndex, paginateCatalogItems } from '../../../lib/catalogo';
 import { t } from '../../../i18n/utils';
+import { formatMoneda, tienePrecioPublico } from '../../../lib/format';
 import NotaPromoPadbot from '../../../components/NotaPromoPadbot.astro';
 import FamiliaRobotsShowcase from '../../../components/FamiliaRobotsShowcase.astro';
 
@@ -145,6 +146,34 @@ const jsonLd = combineJsonLd(
                 </a>
               </p>
             )}
+            {slug === 'mobiliario' && (
+              <nav aria-label="Camas del catálogo" style="margin-top:1rem">
+                {relatedProducts.length > 0 && (
+                  <>
+                    <h2 style="font-size:1.05rem;margin:0 0 0.5rem">
+                      Camas hospitalarias en el catálogo
+                    </h2>
+                    <ul style="margin:0;padding-left:1.25rem;line-height:1.7">
+                      {relatedProducts.map(producto => (
+                        <li>
+                          <a href={`/es/productos/${producto.slug}/`}>{producto.nombre}</a>
+                          {tienePrecioPublico(producto.precio)
+                            ? ` — ${formatMoneda(producto.precio, producto.moneda ?? 'COP')}`
+                            : ''}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <p style="margin:0.75rem 0 0">
+                  <a href="/es/conocimiento/como-elegir-cama-hospitalaria-electrica/">
+                    cómo elegir una cama hospitalaria eléctrica
+                  </a>
+                  {' · '}
+                  <a href="/es/camas-hospitalarias/">Camas hospitalarias eléctricas</a>
+                </p>
+              </nav>
+            )}
             <p style="margin-top:1.25rem">
               <a class="btn btn-primary" href={catalogoFamilia}>
                 Ver {productos.length} equipos de esta familia
@@ -161,7 +190,7 @@ const jsonLd = combineJsonLd(
             <p style="margin:0 0 1rem;line-height:1.6;color:var(--text-mid)">{p}</p>
           ))}
           {(slug === 'sala-cirugia' || slug === 'robots') && <NotaPromoPadbot locale={locale} />}
-          {relatedProducts.length > 0 && (
+          {relatedProducts.length > 0 && slug !== 'mobiliario' && (
             <nav aria-label="Productos relacionados" style="margin:1.25rem 0 0">
               <h2 style="font-size:1.05rem;margin:0 0 0.5rem">
                 {slug === 'mobiliario'

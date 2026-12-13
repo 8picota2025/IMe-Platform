@@ -11,13 +11,15 @@
  * - la asignación de temas pendiente de migrar
  *   (src/data/conocimiento-borradores/asignacion-temas.json), para ver en el
  *   preview el resultado de la migración antes de aplicarla.
- * Sin PREVIEW_DRAFTS devuelve exactamente getArticulos().
+ * Sin PREVIEW_DRAFTS devuelve getArticulos() más los .md con `publicado: si`
+ * que aún no están en el CMS.
  */
 import type { Locale } from '../i18n/utils';
 import { TEMAS_CONOCIMIENTO } from '../data/temas-conocimiento';
 import { getArticulos, getTopicClusters, type Articulo } from './datos';
 import { parseBorrador, type TopicClusterRef } from './conocimiento-clusters';
 
+/** Fecha fija del artículo publicado en el repo (no cambia en cada build). */
 const FECHA_ARTICULO_REPO = '2026-12-13T03:00:00.000Z';
 
 export const PREVIEW_DRAFTS = import.meta.env['PREVIEW_DRAFTS'] === 'true';
@@ -100,6 +102,7 @@ export async function getArticulosConocimiento(locale: Locale): Promise<Articulo
   const asignacion = cargarAsignacion ? await cargarAsignacion() : {};
   const borradores = await cargarBorradores(locale, temas);
   const slugsBorrador = new Set(borradores.map(b => b.slug));
+  // Un borrador con el slug de un artículo publicado es su reescritura: lo reemplaza.
   const conAsignacion = base
     .filter(articulo => !slugsBorrador.has(articulo.slug))
     .map(articulo => {
