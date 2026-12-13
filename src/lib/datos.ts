@@ -266,7 +266,11 @@ function robotImportedGallery(slug: unknown): string[] | null {
   return studio ? [...studio.gallery] : null;
 }
 
+/** Fuera de importados: el FTP de producción no sube esa carpeta. */
+const FICHA_PADBOT_P2_PUBLICA = '/assets/productos/fichas/ficha-padbot-p2-robot-comunicacion.pdf';
+
 function robotImportedPdf(slug: unknown, value: unknown): string | null {
+  if (slug === 'padbot-p2-robot-comunicacion-ref-padbot-p2-padbot') return FICHA_PADBOT_P2_PUBLICA;
   if (typeof slug !== 'string' || !(slug in ROBOT_IMPORT_GALLERY_COUNT)) return publicImage(value);
   if (typeof value === 'string' && value.trim()) {
     const filename = value.split('/').pop();

@@ -1871,7 +1871,8 @@ RewriteRule ^en/products/bascula-corporal-zt-120-perlong/?$ /en/products/bascula
 # PadBot P2: URLs y PDF antiguos → ficha y PDF publicados.
 RewriteRule ^es/productos/(?:padbot-p2-robot-telepresencia|padbot-p2-robot-telepresencia-ref-padbot-p2-padbot)/?$ /es/productos/padbot-p2-robot-comunicacion-ref-padbot-p2-padbot/ [R=301,L]
 RewriteRule ^en/products/(?:padbot-p2-robot-telepresencia|padbot-p2-robot-telepresencia-ref-padbot-p2-padbot)/?$ /en/products/padbot-p2-robot-comunicacion-ref-padbot-p2-padbot/ [R=301,L]
-RewriteRule ^assets/productos/importados/padbot-p2-robot-telepresencia/ficha-padbot-p2-robot-telepresencia\.pdf$ /assets/productos/importados/padbot-p2-robot-comunicacion/ficha-padbot-p2-robot-comunicacion.pdf [R=301,L]
+RewriteRule ^assets/productos/importados/padbot-p2-robot-telepresencia/ficha-padbot-p2-robot-telepresencia\.pdf$ /assets/productos/fichas/ficha-padbot-p2-robot-comunicacion.pdf [R=301,L]
+RewriteRule ^assets/productos/importados/padbot-p2-robot-comunicacion/ficha-padbot-p2-robot-comunicacion\.pdf$ /assets/productos/fichas/ficha-padbot-p2-robot-comunicacion.pdf [R=301,L]
 RewriteRule ^es/robotica-rehabilitacion/telepresencia/?$ /es/robotica-rehabilitacion/comunicacion-videollamada/ [R=301,L]
 RewriteRule ^en/robotics-rehabilitation/telepresencia/?$ /en/robotics-rehabilitation/communication-video-calling/ [R=301,L]
 RewriteRule ^es/productos/padbot-p2-robot-comunicacion/?$ /es/productos/padbot-p2-robot-comunicacion-ref-padbot-p2-padbot/ [R=301,L]
