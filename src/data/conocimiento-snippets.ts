@@ -116,7 +116,15 @@ const CENTRAL_EN: ConocimientoSnippet = {
   ],
 };
 
+const REPUESTOS_MONITOR_ES: ConocimientoSnippet = {
+  title: 'Repuestos y accesorios para monitor de signos vitales | I-ME',
+  h1: 'Repuestos y accesorios para monitor de signos vitales: cómo identificar el que necesita',
+  description:
+    'Cables ECG, sensores SpO2, brazaletes NIBP, sondas y baterías para monitores Mindray, Philips, Edan, Biolight y GE. Precio con IVA. Cotice con I-ME.',
+};
+
 const SNIPPETS: Record<string, Partial<Record<Locale, ConocimientoSnippet>>> = {
+  'repuestos-accesorios-monitor-signos-vitales': { es: REPUESTOS_MONITOR_ES },
   'registro-sanitario-invima-equipos-biomedicos': { es: REGISTRO_ES, en: REGISTRO_EN },
   'como-elegir-tensiometro-digital': { es: TENSIOMETRO_ES, en: TENSIOMETRO_EN },
   'central-monitoreo-multicama-o-monitores-independientes': { en: CENTRAL_EN },

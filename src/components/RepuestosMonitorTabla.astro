@@ -1,0 +1,69 @@
+---
+import { hrefProductoRepuesto } from '../data/repuestos-biomedicos';
+import { filasTablaMonitor } from '../data/repuestos-monitor-guia';
+import { getRepuestosPublicados } from '../lib/repuestos-catalogo';
+import { TEXTO_COTIZACION_REPUESTO } from '../data/repuestos-precio';
+import { formatMoneda } from '../lib/format';
+
+const filas = filasTablaMonitor(await getRepuestosPublicados());
+---
+
+<div class="tabla-repuestos">
+  <table>
+    <caption>Referencias del catálogo. El precio publicado incluye IVA.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Tipo</th>
+        <th scope="col">Marca</th>
+        <th scope="col">N.º de parte</th>
+        <th scope="col">Precio con IVA</th>
+        <th scope="col">Ficha</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        filas.map(fila => (
+          <tr>
+            <td>{fila.tipo}</td>
+            <td>{fila.marca}</td>
+            <td>{fila.partNumber ?? '—'}</td>
+            <td>
+              {fila.precioCop != null
+                ? formatMoneda(fila.precioCop, 'COP')
+                : TEXTO_COTIZACION_REPUESTO}
+            </td>
+            <td>
+              <a href={hrefProductoRepuesto(fila.slug)}>{fila.ancla}</a>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .tabla-repuestos {
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--line, #d5dde3);
+    vertical-align: top;
+  }
+  caption {
+    text-align: left;
+    margin-bottom: 0.5rem;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--t900);
+    outline-offset: 2px;
+  }
+</style>

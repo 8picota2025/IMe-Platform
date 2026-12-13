@@ -104,6 +104,7 @@ describe('parseBorrador', () => {
       tags: ['pilar', 'registro-sanitario'],
       cuerpo_es: '# Cuerpo ES\n\nTexto: con dos puntos.',
       cuerpo_en: '# EN body',
+      publicado: false,
     });
   });
 
