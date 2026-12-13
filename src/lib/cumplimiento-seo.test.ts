@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import es from '../i18n/es.json';
 import en from '../i18n/en.json';
@@ -11,8 +11,19 @@ const htaccess = readFileSync(new URL('../../public/.htaccess', import.meta.url)
 describe('cumplimiento SEO diciembre 2026', () => {
   it('redirige el PDF y las páginas antiguas del PadBot P2', () => {
     expect(htaccess).toContain(
-      'RewriteRule ^assets/productos/importados/padbot-p2-robot-telepresencia/ficha-padbot-p2-robot-telepresencia\\.pdf$ /assets/productos/importados/padbot-p2-robot-comunicacion/ficha-padbot-p2-robot-comunicacion.pdf [R=301,L]'
+      'RewriteRule ^assets/productos/importados/padbot-p2-robot-telepresencia/ficha-padbot-p2-robot-telepresencia\\.pdf$ /assets/productos/fichas/ficha-padbot-p2-robot-comunicacion.pdf [R=301,L]'
     );
+    expect(htaccess).toContain(
+      'RewriteRule ^assets/productos/importados/padbot-p2-robot-comunicacion/ficha-padbot-p2-robot-comunicacion\\.pdf$ /assets/productos/fichas/ficha-padbot-p2-robot-comunicacion.pdf [R=301,L]'
+    );
+    expect(
+      existsSync(
+        new URL(
+          '../../public/assets/productos/fichas/ficha-padbot-p2-robot-comunicacion.pdf',
+          import.meta.url
+        )
+      )
+    ).toBe(true);
     expect(htaccess).toContain(
       'RewriteRule ^es/robotica-rehabilitacion/telepresencia/?$ /es/robotica-rehabilitacion/comunicacion-videollamada/ [R=301,L]'
     );
