@@ -102,6 +102,12 @@ const NESTED_SLUG_PAIRS: Array<{
   { sectionEs: 'pago', sectionEn: 'payment', es: 'pendiente', en: 'pending' },
   { sectionEs: 'pago', sectionEn: 'payment', es: 'resultado', en: 'result' },
   { sectionEs: 'cotizacion', sectionEn: 'quote', es: 'formalizar', en: 'formalize' },
+  {
+    sectionEs: 'conocimiento',
+    sectionEn: 'knowledge',
+    es: 'robots-en-colombia',
+    en: 'robots-in-colombia',
+  },
 ];
 
 const LEGAL_SLUG_PAIRS: Array<{ es: string; en: string }> = [

@@ -99,6 +99,12 @@ const NESTED_SLUG_PAIRS = [
     es: 'checklist-recepcion-monitor',
     en: 'monitor-receiving-checklist',
   },
+  {
+    sectionEs: 'conocimiento',
+    sectionEn: 'knowledge',
+    es: 'robots-en-colombia',
+    en: 'robots-in-colombia',
+  },
 ];
 
 function localizeNestedSlugs(segments, targetLocale) {
@@ -133,6 +139,7 @@ const HIGH_PRIORITY_ES_PATHS = new Set([
   '/es/imagenologia/mamografia-digital/',
   '/es/esterilizacion/autoclaves-hospitalarios/',
   '/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/',
+  '/es/conocimiento/robots-en-colombia/',
   '/es/repuestos-equipos-biomedicos/',
   '/es/robotica-rehabilitacion/telepresencia/',
   '/es/compras-publicas/',

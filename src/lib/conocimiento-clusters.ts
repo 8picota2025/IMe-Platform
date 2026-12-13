@@ -98,6 +98,7 @@ export interface Borrador {
   tags: string[];
   cuerpo_es: string;
   cuerpo_en: string;
+  publicado: boolean;
 }
 
 const SEPARADOR_EN = /^<!--\s*en\s*-->$/m;
@@ -145,5 +146,6 @@ export function parseBorrador(raw: string): Borrador | null {
       .filter(Boolean),
     cuerpo_es,
     cuerpo_en,
+    publicado: campos.get('publicado') === 'si',
   };
 }

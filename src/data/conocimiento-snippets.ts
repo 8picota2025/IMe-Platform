@@ -116,7 +116,22 @@ const CENTRAL_EN: ConocimientoSnippet = {
   ],
 };
 
+const ROBOTS_ES: ConocimientoSnippet = {
+  title: 'Robots en Colombia: tipos, usos y cómo elegir | I-ME',
+  h1: 'Robots en Colombia: tipos de robots de servicio, usos, precios y cómo elegir',
+  description:
+    'Guía de robots de servicio en Colombia: recepcionista, videollamada, mesero, entrega, limpieza y humanoides. Usos, cómo elegir y cómo cotizar con I-ME.',
+};
+const ROBOTS_EN: ConocimientoSnippet = {
+  title: 'Robots in Colombia: types, uses and how to choose | I-ME',
+  h1: 'Robots in Colombia: types of service robots, uses, pricing and how to choose',
+  description:
+    'Guide to service robots in Colombia: reception, video calling, delivery, cleaning and humanoids. Uses, how to choose and how to request a quote from I-ME.',
+};
+
 const SNIPPETS: Record<string, Partial<Record<Locale, ConocimientoSnippet>>> = {
+  'robots-en-colombia': { es: ROBOTS_ES },
+  'robots-in-colombia': { en: ROBOTS_EN },
   'registro-sanitario-invima-equipos-biomedicos': { es: REGISTRO_ES, en: REGISTRO_EN },
   'como-elegir-tensiometro-digital': { es: TENSIOMETRO_ES, en: TENSIOMETRO_EN },
   'central-monitoreo-multicama-o-monitores-independientes': { en: CENTRAL_EN },

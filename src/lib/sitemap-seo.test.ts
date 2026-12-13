@@ -28,6 +28,8 @@ describe('sitemap-seo', () => {
       '/en/digital-blood-pressure-monitors/',
       '/es/lampara-cialitica/',
       '/en/surgical-light/',
+      '/es/conocimiento/robots-en-colombia/',
+      '/en/knowledge/robots-in-colombia/',
     ];
     for (const ruta of rutas) {
       const links = serializeSitemapItem({ url: `https://i-me.com.co${ruta}` }).links ?? [];

@@ -76,6 +76,7 @@ Do **not** use this site for:
 - Biomedical equipment catalog: https://i-me.com.co/es/catalogo/ | https://i-me.com.co/en/catalog/
 - Spare parts: https://i-me.com.co/es/repuestos-equipos-biomedicos/
 - Service and reception robots: https://i-me.com.co/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/ | https://i-me.com.co/en/robot-distributors-and-robotics-engineering-in-colombia-and-latin-america/
+- Robots in Colombia, buying guide: https://i-me.com.co/es/conocimiento/robots-en-colombia/ | https://i-me.com.co/en/knowledge/robots-in-colombia/
 - INVIMA sanitary registration service for manufacturers: https://i-me.com.co/es/registro-sanitario-invima-fabricantes/ | https://i-me.com.co/en/medical-device-registration-colombia/
 - Regulatory documentation is confirmed per reference.
 

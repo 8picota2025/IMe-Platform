@@ -25,6 +25,7 @@ import { seleccionarRelacionados } from '../../../lib/relacion-accesorios';
 import { normalizarEspecificaciones } from '../../../lib/especificaciones';
 import { getProductoSeoCopy } from '../../../data/producto-seo-copy';
 import { enlacesZuowei } from '../../../data/zuowei-catalogo';
+import { esFichaRobotGuia } from '../../../data/robots-colombia-guia';
 import { esFichaZuowei, fichaZuoweiSinVenta } from '../../../lib/zuowei-sin-venta';
 import { fichaSinSchemaProducto } from '../../../lib/ficha-publica';
 import RepuestoFicha from '../../../components/RepuestoFicha.astro';
@@ -93,7 +94,17 @@ const ficha =
     ? (() => {
         const seoBase = buildProductoSeo(producto, locale, familia.nombre, producto.marca);
         const seoCopy = getProductoSeoCopy(producto.slug, locale);
-        const enlaces = enlacesZuowei(producto.slug, locale);
+        const enlaces = [
+          ...enlacesZuowei(producto.slug, locale),
+          ...(esFichaRobotGuia(producto.slug)
+            ? [
+                {
+                  href: '/es/conocimiento/robots-en-colombia/',
+                  label: 'Guía de robots en Colombia',
+                },
+              ]
+            : []),
+        ];
         const seo = seoCopy
           ? {
               ...seoBase,

@@ -430,6 +430,13 @@ const rehabCards = rehabZuowei().map(producto => ({
           <a href={copy.familyHref}>{copy.familyLabel}</a>
           <a href={copy.teleHref}>{copy.teleLabel}</a>
           <a href={copy.guideHref}>{copy.guideLabel}</a>
+          <a
+            href={locale === 'en'
+              ? '/en/knowledge/robots-in-colombia/'
+              : '/es/conocimiento/robots-en-colombia/'}
+          >
+            {locale === 'en' ? 'Guide: robots in Colombia' : 'Guía: robots en Colombia'}
+          </a>
         </p>
       </div>
     </section>
