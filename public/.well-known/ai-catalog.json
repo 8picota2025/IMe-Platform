@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:i-me.com.co:mcp:ime-cliente",
+      "type": "application/mcp-server-card+json",
+      "url": "https://i-me.com.co/ia/server-card.json"
+    }
+  ]
+}

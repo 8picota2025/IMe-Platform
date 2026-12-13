@@ -18,6 +18,12 @@ metrics tool exists on this server: they are not part of its code bundle.
 Server-side agents only. Requests carrying an `Origin` header (browsers) get `403`;
 there is no CORS. Batches (JSON arrays) are rejected. Max body 64 KB.
 
+Public discovery (keep in sync; `src/data/conectar-asistente.test.ts` checks it):
+
+- Instructions: `/es/conectar-asistente-ia/` and `/en/connect-ai-assistant/` (`/ia/` redirects there).
+- `/.well-known/ai-catalog.json` → `/ia/server-card.json` (MCP Server Cards extension, SEP-2127).
+- `llms.txt`, section "MCP server for AI assistants".
+
 Generic MCP client config:
 
 ```json
