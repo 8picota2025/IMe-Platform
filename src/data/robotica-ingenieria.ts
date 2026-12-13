@@ -145,7 +145,7 @@ export const ROBOTS: readonly CatalogRobot[] = [
     sku: 'PADBOT-P2',
     model: 'PadBot P2',
     slug: 'padbot-p2-robot-comunicacion-ref-padbot-p2-padbot',
-    verticals: ['telepresencia'],
+    verticals: ['comunicacion'],
     image: img('padbot-p2-frente-estudio.webp'),
     width: 1200,
     height: 1200,
@@ -375,7 +375,7 @@ export const VERTICALS: ReadonlyArray<{ id: string; label: L10n }> = [
   { id: 'todos', label: { es: 'Todos los robots', en: 'All robots' } },
   { id: 'recepcion', label: { es: 'Recepción e IA', en: 'Reception and AI' } },
   {
-    id: 'telepresencia',
+    id: 'comunicacion',
     label: {
       es: 'Comunicación y recepción en instalaciones',
       en: 'On-site communication and reception',
@@ -802,7 +802,7 @@ export const PAGE = {
       'Institución, ciudad y el cuello de botella: recepción, comunicación, logística AMR, limpieza o integración con ascensores. Respondemos con los modelos publicados y, si aplica, un alcance de ingeniería.',
     familyHref: '/es/familias/robots/',
     familyLabel: 'Catálogo de la familia robots',
-    teleHref: '/es/robotica-rehabilitacion/telepresencia/',
+    teleHref: '/es/robotica-rehabilitacion/comunicacion-videollamada/',
     teleLabel: 'Ficha de comunicación PadBot P2',
     guideHref: '/es/conocimiento/robots-asistenciales-atencion-reduccion-carga-personal/',
     guideLabel: 'Guía: robots de servicio y carga operativa',
@@ -816,7 +816,7 @@ export const PAGE = {
       'La documentación regulatoria se confirma por referencia. Esta página no publica registros INVIMA, códigos UNSPSC ni precios.',
     rehabTitle: 'Nuevo · Rehabilitación de la marcha',
     rehabLead:
-      'Exoesqueletos Zuowei ZW568 y ZW598, y silla de bipedestación Zuowei ZW518. Producto sin registro sanitario INVIMA en Colombia; no disponible para venta. Garantía del fabricante Shenzhen Zuowei Technology.',
+      'Exoesqueletos Zuowei ZW568 y ZW598, y silla de bipedestación Zuowei ZW518. Registro sanitario INVIMA en trámite. Garantía del fabricante Shenzhen Zuowei Technology.',
     rehabQuote: 'No disponible — consúltenos',
   },
   en: {
@@ -862,7 +862,7 @@ export const PAGE = {
       'Institution, city and the bottleneck: reception, on-site communication, AMR logistics, cleaning or elevator integration. We answer with published models and, when it applies, an engineering scope.',
     familyHref: '/en/families/robots/',
     familyLabel: 'Robot family catalog',
-    teleHref: '/en/robotics-rehabilitation/telepresencia/',
+    teleHref: '/en/robotics-rehabilitation/communication-video-calling/',
     teleLabel: 'PadBot P2 communication page',
     guideHref: '/en/knowledge/robots-asistenciales-atencion-reduccion-carga-personal/',
     guideLabel: 'Guide: service robots and task load',
@@ -876,7 +876,7 @@ export const PAGE = {
       'Applicable documentation is confirmed per reference. This page does not publish INVIMA registrations, UNSPSC codes or prices.',
     rehabTitle: 'New · Gait rehabilitation',
     rehabLead:
-      'Zuowei ZW568 and ZW598 exoskeletons, and the Zuowei ZW518 standing chair. This product has no INVIMA health registration in Colombia; not available for sale. Manufacturer warranty from Shenzhen Zuowei Technology.',
+      'Zuowei ZW568 and ZW598 exoskeletons, and the Zuowei ZW518 standing chair. INVIMA sanitary registration in process. Manufacturer warranty from Shenzhen Zuowei Technology.',
     rehabQuote: 'Not available — contact us',
   },
 };
@@ -986,7 +986,7 @@ export const ROBOTICA_COPY = {
     faqs: FAQS.map(item => ({ q: item.q.es, a: item.a.es })),
     projectOptions: [
       { value: 'recepcion_ia', label: 'Recepción, orientación e IA' },
-      { value: 'telepresencia', label: 'Comunicación y recepción en instalaciones' },
+      { value: 'comunicacion', label: 'Comunicación y recepción en instalaciones' },
       { value: 'logistica_amr', label: 'Logística AMR y delivery' },
       { value: 'limpieza', label: 'Limpieza autónoma' },
       { value: 'ingenieria_integracion', label: 'Integración con ascensores y accesos' },
@@ -1089,7 +1089,7 @@ export const ROBOTICA_COPY = {
     faqs: FAQS.map(item => ({ q: item.q.en, a: item.a.en })),
     projectOptions: [
       { value: 'recepcion_ia', label: 'Reception, wayfinding and AI' },
-      { value: 'telepresencia', label: 'On-site communication and reception' },
+      { value: 'comunicacion', label: 'On-site communication and reception' },
       { value: 'logistica_amr', label: 'AMR logistics and delivery' },
       { value: 'limpieza', label: 'Autonomous cleaning' },
       { value: 'ingenieria_integracion', label: 'Elevator and access integration' },

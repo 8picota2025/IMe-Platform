@@ -76,6 +76,7 @@ const PATH_SEGMENT_PAIRS: Array<{ es: string; en: string }> = [
   { es: 'ciudades', en: 'cities' },
   { es: 'recursos', en: 'resources' },
   { es: 'compras-publicas', en: 'public-procurement' },
+  { es: 'camas-hospitalarias', en: 'hospital-beds' },
 ];
 
 /** Nested slug pairs under a localized section (e.g. conocimiento/publicar). */
@@ -102,6 +103,12 @@ const NESTED_SLUG_PAIRS: Array<{
   { sectionEs: 'pago', sectionEn: 'payment', es: 'pendiente', en: 'pending' },
   { sectionEs: 'pago', sectionEn: 'payment', es: 'resultado', en: 'result' },
   { sectionEs: 'cotizacion', sectionEn: 'quote', es: 'formalizar', en: 'formalize' },
+  {
+    sectionEs: 'robotica-rehabilitacion',
+    sectionEn: 'robotics-rehabilitation',
+    es: 'comunicacion-videollamada',
+    en: 'communication-video-calling',
+  },
 ];
 
 const LEGAL_SLUG_PAIRS: Array<{ es: string; en: string }> = [

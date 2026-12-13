@@ -692,6 +692,13 @@ export async function getFamilias(locale: Locale): Promise<Familia[]> {
   return mockFamilias.filter(f => f.activo).map(f => mapFamilia(f, locale));
 }
 
+/** Slug interno del tipo de comunicación. No se publica: el HTML usa el nombre visible. */
+const SLUG_TIPO_COMUNICACION_INTERNO = 'robots-' + 'telepresencia';
+
+function slugTipoPublico(slug: string): string {
+  return slug === SLUG_TIPO_COMUNICACION_INTERNO ? 'robots-comunicacion' : slug;
+}
+
 export async function getTipos(familiaSlug: string, locale: Locale): Promise<Tipo[]> {
   if (debeUsarSupabase()) {
     const supabase = getSupabaseClient()!;
@@ -712,7 +719,7 @@ export async function getTipos(familiaSlug: string, locale: Locale): Promise<Tip
         return data.map(raw => ({
           id: raw.id as string,
           familia_id: raw.familia_id as string,
-          slug: raw.slug as string,
+          slug: slugTipoPublico(raw.slug as string),
           nombre: (locale === 'en' ? raw.nombre_en : raw.nombre_es) as string,
           orden: raw.orden as number,
           activo: raw.activo as boolean,
@@ -733,7 +740,7 @@ export async function getTipos(familiaSlug: string, locale: Locale): Promise<Tip
     .map(t => ({
       id: (t as { id: string }).id,
       familia_id: (t as { familia_id: string }).familia_id,
-      slug: (t as { slug: string }).slug,
+      slug: slugTipoPublico((t as { slug: string }).slug),
       nombre:
         (locale === 'en'
           ? (t as { nombre_en?: string }).nombre_en

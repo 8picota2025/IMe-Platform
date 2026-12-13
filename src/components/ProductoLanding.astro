@@ -21,6 +21,7 @@ import { datosConfianzaProducto, GARANTIA_FABRICANTE } from '../lib/producto-con
 import {
   esFichaZuowei,
   fichaZuoweiSinVenta,
+  notaRegulatoriaZuowei,
   specMencionaInvima,
   textoSinPromesaDeVenta,
 } from '../lib/zuowei-sin-venta';
@@ -56,7 +57,7 @@ const especificaciones = normalizarEspecificaciones(
     ? producto.especificaciones_en
     : producto.especificaciones
 ).filter(item => !(fichaZuowei && specMencionaInvima(item)));
-const notaSinVenta = t(locale, 'producto.sin_venta_nota');
+const notaSinVenta = notaRegulatoriaZuowei(producto, locale);
 const ctaSinVenta = t(locale, 'producto.sin_venta_cta');
 const descripcionLarga = sinVenta
   ? textoSinPromesaDeVenta(producto.descripcion_larga, notaSinVenta)

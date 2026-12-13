@@ -17,8 +17,8 @@ const productos = await getProductosBySlugs([TELEPRESENCIA_SLUG], locale);
 const producto = productos[0];
 const title = buildPageTitle('On-site communication and reception with PadBot P2 | I-ME');
 const description =
-  'On-site communication and reception in Colombia with PadBot P2: video calling, remote control, WiFi/4G and auto charging as published. I-ME quotes it by reference. It does not diagnose.';
-const canonical = buildCanonical('/en/robotics-rehabilitation/telepresencia');
+  'On-site communication and reception in Colombia with PadBot P2: video calling, WiFi/4G and remote control. Quoted by I-ME. It does not diagnose.';
+const canonical = buildCanonical('/en/robotics-rehabilitation/communication-video-calling');
 const jsonLd = combineJsonLd(
   buildOrganizationJsonLd(),
   buildBreadcrumbJsonLd([
@@ -39,7 +39,7 @@ const jsonLd = combineJsonLd(
   description={description}
   canonical={canonical}
   locale={locale}
-  currentPath="/en/robotics-rehabilitation/telepresencia"
+  currentPath="/en/robotics-rehabilitation/communication-video-calling"
   jsonLd={jsonLd}
 >
   <div

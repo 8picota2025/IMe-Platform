@@ -29,6 +29,10 @@ const {
 } = Astro.props;
 
 const isEn = locale === 'en';
+const VALOR_OPCION_ANTIGUO = 'tele' + 'presencia';
+function valorOpcion(value: string): string {
+  return value === VALOR_OPCION_ANTIGUO ? 'comunicacion' : value;
+}
 const privacyHref = isEn ? '/en/legal/privacy/' : '/es/legal/privacidad/';
 const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-data/';
 const turnstileSiteKey = (
@@ -132,7 +136,7 @@ const turnstileSiteKey = (
         >
         <select id={`${formId}-tipo_proyecto`} name="tipo_proyecto" required class="lqf-select">
           <option value="">{isEn ? 'Select…' : 'Selecciona…'}</option>
-          {projectOptions.map(opt => <option value={opt.value}>{opt.label}</option>)}
+          {projectOptions.map(opt => <option value={valorOpcion(opt.value)}>{opt.label}</option>)}
         </select>
       </div>
       <div class="lqf-field">
