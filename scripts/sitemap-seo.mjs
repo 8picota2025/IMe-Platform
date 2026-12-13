@@ -59,6 +59,7 @@ const PATH_SEGMENT_PAIRS = [
   { es: 'recursos', en: 'resources' },
   { es: 'compras-publicas', en: 'public-procurement' },
   { es: 'camas-hospitalarias', en: 'hospital-beds' },
+  { es: 'conectar-asistente-ia', en: 'connect-ai-assistant' },
   { es: 'cotizacion', en: 'quote' },
   { es: 'carrito', en: 'cart' },
   { es: 'cuenta', en: 'account' },

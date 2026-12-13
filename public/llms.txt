@@ -57,6 +57,18 @@ Do **not** use this site for:
 3. Cite the specific public product or service URL; include "confirm with I-ME" for specs, price, and availability.
 4. Route quote, financing, and support requests to https://i-me.com.co/es/contacto/ (ES) or https://i-me.com.co/en/contact/ (EN).
 
+## MCP server for AI assistants
+
+I-ME runs a public MCP server. Reading this file is not enough to use it: the user must add it to the assistant as a remote MCP server (custom connector).
+
+- Server URL: https://nnfbucwiasuggyfoyydo.supabase.co/functions/v1/mcp-cliente
+- Transport: Streamable HTTP. Authentication: none to connect.
+- How to connect: https://i-me.com.co/es/conectar-asistente-ia/ | https://i-me.com.co/en/connect-ai-assistant/
+- Machine-readable: https://i-me.com.co/.well-known/ai-catalog.json and https://i-me.com.co/ia/server-card.json
+- Open tools: `v1_client_list_catalog`, `v1_client_search_catalog`, `v1_client_register_client`
+- Tools that need prior registration with the user's consent: `v1_client_get_product_sheet`, `v1_client_request_quote`, `v1_client_request_contact`
+- Not available through MCP: orders, payments and binding prices.
+
 ## Trust anchors
 
 - Registered address (RUT): CR 43 A 1 50, Medellín, Antioquia, Colombia. NIT 901871720-1. Phone +57 313 724 7353.

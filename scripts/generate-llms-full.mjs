@@ -50,6 +50,12 @@ La dirección de Medellín y el teléfono +57 313 724 7353 son los datos de cont
 - La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.
 - The factory warranty covers repair or replacement during the first year after purchase. We also offer repair service for a minimum of five years after the warranty ends.
 - If a product page publishes a different warranty, that page's text stands. The spare-parts page keeps its own text.
+
+## MCP server for AI assistants
+
+- Server URL (Streamable HTTP, no authentication to connect): https://nnfbucwiasuggyfoyydo.supabase.co/functions/v1/mcp-cliente
+- How to connect: https://i-me.com.co/es/conectar-asistente-ia/ | https://i-me.com.co/en/connect-ai-assistant/
+- It searches the catalog and sends quote requests. It does not take orders or payments.
 `;
 
 function excluded(pathname) {

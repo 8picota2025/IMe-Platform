@@ -1,0 +1,177 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {
+  CONECTAR_ASISTENTE,
+  CONECTAR_ASISTENTE_PATH,
+  HERRAMIENTAS_PUBLICAS,
+  MCP_PUBLICO_URL,
+} from '../data/conectar-asistente';
+import type { Locale } from '../i18n/utils';
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonical,
+  buildOrganizationJsonLd,
+  buildPageTitle,
+  combineJsonLd,
+} from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = CONECTAR_ASISTENTE[locale];
+const path = CONECTAR_ASISTENTE_PATH[locale];
+const canonical = buildCanonical(path);
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  buildBreadcrumbJsonLd([
+    { name: c.inicio, url: buildCanonical(`/${locale}/`) },
+    { name: c.title, url: canonical },
+  ])
+);
+const comando = `claude mcp add --transport http ime-cliente ${MCP_PUBLICO_URL}`;
+---
+
+<Layout
+  title={buildPageTitle(c.title)}
+  description={c.description}
+  canonical={canonical}
+  locale={locale}
+  currentPath={path}
+  jsonLd={jsonLd}
+>
+  <div class="page-hero conectar-hero">
+    <div class="container conectar-ancho">
+      <h1>{c.h1}</h1>
+      <p>{c.intro}</p>
+    </div>
+  </div>
+  <section class="container conectar-ancho conectar-cuerpo">
+    <h2>{c.urlTitulo}</h2>
+    <pre class="conectar-codigo" tabindex="0"><code>{MCP_PUBLICO_URL}</code></pre>
+    <p>{c.urlNota}</p>
+
+    <h2>{c.pasosTitulo}</h2>
+    <ul>
+      {
+        c.pasos.map(paso => (
+          <li>
+            <strong>{paso.nombre}:</strong> {paso.texto}
+          </li>
+        ))
+      }
+    </ul>
+    <h3>{c.codigoTitulo}</h3>
+    <pre class="conectar-codigo" tabindex="0"><code>{comando}</code></pre>
+    <p>{c.notaMenus}</p>
+    <p>{c.lecturaNota}</p>
+
+    <h2>{c.herramientasTitulo}</h2>
+    <div class="conectar-tabla" tabindex="0" role="region" aria-label={c.herramientasTitulo}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{c.colUso}</th>
+            <th scope="col">{c.colRegistro}</th>
+            <th scope="col">{c.colHerramienta}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            HERRAMIENTAS_PUBLICAS.map(h => (
+              <tr>
+                <td>{h[locale]}</td>
+                <td>{h.registro ? c.si : c.no}</td>
+                <td>
+                  <code>{h.nombre}</code>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>{c.limitesTitulo}</h2>
+    <ul>
+      {c.limites.map(limite => <li>{limite}</li>)}
+    </ul>
+
+    <h2>{c.datosTitulo}</h2>
+    <p>{c.datos} <a href={c.privacidadHref}>{c.privacidad}</a>.</p>
+    <p><a class="btn btn-secondary" href={c.contactoHref}>{c.contacto}</a></p>
+  </section>
+</Layout>
+
+<style>
+  .conectar-hero {
+    padding-top: 130px;
+    padding-bottom: var(--space-lg);
+    background: var(--off);
+  }
+  .conectar-hero p {
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+  .conectar-ancho {
+    max-width: 760px;
+  }
+  .conectar-cuerpo {
+    padding-block: var(--space-xl);
+  }
+  .conectar-hero h1,
+  .conectar-cuerpo h2,
+  .conectar-cuerpo h3 {
+    margin-bottom: 0.75rem;
+  }
+  .conectar-cuerpo h2 {
+    margin-top: var(--space-xl);
+  }
+  .conectar-cuerpo h3 {
+    margin-top: var(--space-lg);
+  }
+  .conectar-cuerpo ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .conectar-cuerpo h2:first-child {
+    margin-top: 0;
+  }
+  .conectar-cuerpo li {
+    margin: 0.6rem 0;
+    line-height: 1.5;
+  }
+  .conectar-codigo {
+    padding: 0.9rem 1rem;
+    background: var(--off);
+    border-radius: var(--radius);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 0.75rem;
+    user-select: all;
+  }
+  .conectar-tabla {
+    overflow-x: auto;
+  }
+  .conectar-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .conectar-tabla th,
+  .conectar-tabla td {
+    padding: 0.6rem 0.75rem 0.6rem 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--t50);
+  }
+  .conectar-tabla code {
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+  .conectar-codigo:focus-visible,
+  .conectar-tabla:focus-visible {
+    outline: 2px solid var(--t900);
+    outline-offset: 2px;
+  }
+</style>

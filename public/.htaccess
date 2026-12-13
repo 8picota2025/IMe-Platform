@@ -79,6 +79,11 @@ RewriteRule ^en/knowledge/publicar/?$ /en/knowledge/publish/ [R=301,L]
 RewriteRule ^en/knowledge/tema/([a-z0-9-]+)/?$ /en/knowledge/topic/$1/ [R=301,L,NE]
 RewriteRule ^pagoswompi$ /pagoswompi/ [R=301,L]
 RewriteRule ^clear-sw/?$ /clear-sw.html [L]
+# /ia/ mostraba la página por defecto de Hostinger (default.php). Las instrucciones del MCP
+# público viven en la página bilingüe; /ia/server-card.json no entra en esta regla.
+RewriteRule ^ia(?:/(?:default\.php)?)?$ /es/conectar-asistente-ia/ [R=301,L]
+# Rutas de descubrimiento MCP anteriores a ai-catalog.json: algunos clientes aún las prueban.
+RewriteRule ^\.well-known/mcp(?:\.json|/server-card\.json)?$ /ia/server-card.json [L]
 RewriteRule ^77/?$ /es/ [R=301,L]
 RewriteRule ^77/index\.html$ /es/ [R=301,L]
 # /ruta/index.html es el mismo documento que /ruta/. Las reglas 410 de arriba ganan si aplican.
@@ -247,6 +252,23 @@ RewriteRule ^1old(/.*)?$ /es/ [R=301,L]
 <IfModule mod_mime.c>
   AddType text/javascript .mjs
   AddType application/wasm .wasm
+</IfModule>
+
+# Descubrimiento del MCP público (extensión Server Cards de MCP). CORS abierto: solo metadatos públicos.
+<IfModule mod_headers.c>
+  <FilesMatch "^(?:ai-catalog|server-card)\.json$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET"
+    Header set Access-Control-Allow-Headers "Content-Type, If-None-Match"
+    Header set Access-Control-Expose-Headers "ETag"
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "^ai-catalog\.json$">
+    Header set Content-Type "application/ai-catalog+json"
+  </FilesMatch>
+  <FilesMatch "^server-card\.json$">
+    Header set Content-Type "application/mcp-server-card+json"
+  </FilesMatch>
 </IfModule>
 
 # Security headers for static hosting.
