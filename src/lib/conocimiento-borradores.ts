@@ -63,12 +63,13 @@ async function cargarBorradores(
 }
 
 async function articulosPublicadosEnRepo(locale: Locale): Promise<Articulo[]> {
-  const temas = new Map((await getTopicClusters(locale)).map(t => [t.slug, t]));
+  const temas = new Map((await getTopicClusters(locale)).map(tema => [tema.slug, tema]));
   const archivos = await Promise.all(Object.values(borradoresRaw).map(cargar => cargar()));
   return archivos.flatMap(raw => {
     const borrador = parseBorrador(raw);
     if (!borrador?.publicado) return [];
     const en = locale === 'en';
+    if (en && !borrador.cuerpo_en) return [];
     const nombreTema = TEMAS_CONOCIMIENTO[borrador.cluster]?.[locale]?.nombre;
     return [
       {
@@ -96,7 +97,7 @@ export async function getArticulosConocimiento(locale: Locale): Promise<Articulo
   const base = [...deRepo.filter(articulo => !slugs.has(articulo.slug)), ...publicados];
   if (!PREVIEW_DRAFTS) return base;
 
-  const temas = new Map((await getTopicClusters(locale)).map(t => [t.slug, t]));
+  const temas = new Map((await getTopicClusters(locale)).map(tema => [tema.slug, tema]));
   const [cargarAsignacion] = Object.values(asignacionRaw);
   const asignacion = cargarAsignacion ? await cargarAsignacion() : {};
   const borradores = await cargarBorradores(locale, temas);
