@@ -82,7 +82,7 @@ const TENSIOMETRO_EN: ConocimientoSnippet = {
   title: 'How to choose a blood pressure monitor | I-ME',
   h1: 'How to choose a blood pressure monitor',
   description:
-    'Wrist or upper arm? Compare Carditek monitors in the I-ME catalog. Pulse, Vital and Smart publish a VAT price. Power is quoted.',
+    'How to choose a blood pressure monitor: wrist or upper arm. Pulse, Vital and Smart publish a VAT price. Power is quoted.',
   faq: [
     {
       q: 'How do I choose a wrist or an upper-arm monitor?',

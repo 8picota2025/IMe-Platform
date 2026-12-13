@@ -406,7 +406,7 @@ export function buildServiciosSeo(locale: Locale): SeoPageMeta {
     title:
       locale === 'es'
         ? 'Servicios biomédicos en Colombia | venta, soporte técnico y financiamiento | I-ME'
-        : 'I-ME | Leading biomedical company in Colombia health sector | device renewal',
+        : 'Leading health sector sales and renewal | I-ME',
     description: truncateMetaDescription(
       locale === 'es'
         ? 'Instalación con calibración incluida, mantenimiento y soporte técnico de equipos biomédicos en Colombia. Venta y financiamiento para hospitales y clínicas.'
