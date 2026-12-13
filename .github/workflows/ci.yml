@@ -53,7 +53,8 @@ jobs:
             supabase/functions/_shared/siigo-mapper.test.ts \
             supabase/functions/_shared/pii-redact.test.ts \
             supabase/functions/_shared/asesor-retention.test.ts \
-            supabase/functions/_shared/service-auth.test.ts
+            supabase/functions/_shared/service-auth.test.ts \
+            supabase/functions/crear-pago/precio-b2b.test.ts
 
       - name: Security grep — no secrets in src/
         run: |
