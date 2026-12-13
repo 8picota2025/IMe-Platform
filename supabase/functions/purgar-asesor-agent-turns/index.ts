@@ -16,32 +16,18 @@
 import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
 import { internalError, unauthorized } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
+import { isServiceRoleToken } from '../_shared/service-auth.ts';
 import { cutoffIso, retentionDias } from '../_shared/asesor-retention.ts';
 
 const FN_NAME = 'purgar-asesor-agent-turns';
 
-function jwtRole(bearer: string): string | null {
-  try {
-    const part = bearer.split('.')[1];
-    if (!part) return null;
-    const json = atob(part.replace(/-/g, '+').replace(/_/g, '/'));
-    const payload = JSON.parse(json) as { role?: string };
-    return typeof payload.role === 'string' ? payload.role : null;
-  } catch {
-    return null;
-  }
-}
-
-function authorized(req: Request): boolean {
-  const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')?.trim() ?? '';
+async function authorized(req: Request): Promise<boolean> {
   const secret = Deno.env.get('PURGA_ASESOR_SECRET')?.trim() ?? '';
   const auth = req.headers.get('Authorization') ?? '';
   const bearer = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
   const headerSecret = req.headers.get('x-purga-asesor-secret') ?? '';
   if (secret && (headerSecret === secret || bearer === secret)) return true;
-  if (bearer && jwtRole(bearer) === 'service_role') return true;
-  if (service && bearer && bearer === service) return true;
-  return false;
+  return await isServiceRoleToken(bearer);
 }
 
 Deno.serve(async req => {
@@ -49,7 +35,7 @@ Deno.serve(async req => {
   const corsRes = handleCors(req);
   if (corsRes) return corsRes;
 
-  if (!authorized(req)) return unauthorized(origin);
+  if (!(await authorized(req))) return unauthorized(origin);
 
   try {
     const supabase = getServerSupabase();

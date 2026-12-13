@@ -448,3 +448,8 @@ verify_jwt = false
 # Cron nocturno de embeddings: token de cron (no JWT). La función sigue exigiendo admin o token de cron.
 [functions.generar-embeddings]
 verify_jwt = false
+
+# Marca pedidos como pagados. Solo la llama el CMS con la sesión del usuario.
+# Explícito: en prod estaba en false sin constar aquí.
+[functions.validar-transferencia]
+verify_jwt = true

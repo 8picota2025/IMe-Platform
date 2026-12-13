@@ -8,6 +8,7 @@
 import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
 import { badRequest, unauthorized, internalError } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
+import { isServiceRoleToken } from '../_shared/service-auth.ts';
 import { escapeHtml } from '../_shared/email.ts';
 
 const FN_NAME = 'reporte-semanal';
@@ -23,30 +24,13 @@ interface DayBucket {
   importe_validados: number;
 }
 
-/** Decode JWT payload without verifying — gateway already verified when verify_jwt=true. */
-function jwtRole(bearer: string): string | null {
-  try {
-    const part = bearer.split('.')[1];
-    if (!part) return null;
-    const json = atob(part.replace(/-/g, '+').replace(/_/g, '/'));
-    const payload = JSON.parse(json) as { role?: string };
-    return typeof payload.role === 'string' ? payload.role : null;
-  } catch {
-    return null;
-  }
-}
-
-function authorized(req: Request): boolean {
-  const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')?.trim() ?? '';
+async function authorized(req: Request): Promise<boolean> {
   const secret = Deno.env.get('REPORTE_SEMANAL_SECRET')?.trim() ?? '';
   const auth = req.headers.get('Authorization') ?? '';
   const bearer = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
   const headerSecret = req.headers.get('x-reporte-semanal-secret') ?? '';
   if (secret && (headerSecret === secret || bearer === secret)) return true;
-  // Prefer role claim: survives service_role key rotation / Edge secret drift.
-  if (bearer && jwtRole(bearer) === 'service_role') return true;
-  if (service && bearer && bearer === service) return true;
-  return false;
+  return await isServiceRoleToken(bearer);
 }
 
 function recipients(): string[] {
@@ -182,7 +166,7 @@ Deno.serve(async req => {
   const cors = handleCors(req);
   if (cors) return cors;
   if (req.method !== 'POST') return badRequest('POST only', origin);
-  if (!authorized(req)) return unauthorized(origin);
+  if (!(await authorized(req))) return unauthorized(origin);
 
   const body = (await req.json().catch(() => ({}))) as { dry_run?: boolean; as_of?: string };
   const asOf = body.as_of ? new Date(body.as_of) : new Date();
