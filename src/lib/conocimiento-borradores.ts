@@ -108,7 +108,7 @@ export async function getArticulosConocimiento(locale: Locale): Promise<Articulo
   const base = [...deRepo.filter(articulo => !slugs.has(articulo.slug)), ...publicados];
   if (!PREVIEW_DRAFTS) return base;
 
-  const temas = new Map((await getTopicClusters(locale)).map(t => [t.slug, t]));
+  const temas = new Map((await getTopicClusters(locale)).map(tema => [tema.slug, tema]));
   const [cargarAsignacion] = Object.values(asignacionRaw);
   const asignacion = cargarAsignacion ? await cargarAsignacion() : {};
   const borradores = await cargarBorradores(locale, temas);

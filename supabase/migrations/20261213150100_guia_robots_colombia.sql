@@ -25,7 +25,7 @@ Un robot recepcionista recibe a los visitantes, muestra información en pantalla
 
 ### Robot de comunicación y videollamada
 
-Es un robot que una persona controla a distancia para hacer una videollamada desde un lugar físico. Por ejemplo, alguien atiende la recepción de una sede desde otra ciudad. [PadBot P2](/es/productos/padbot-p2-robot-comunicacion-ref-padbot-p2-padbot/) es un robot de comunicación y videollamada para recepción, con pantalla HD de 10 pulgadas y conexión WiFi/4G. No es un dispositivo médico, no diagnostica ni presta servicios de salud.
+[PadBot P2](/es/productos/padbot-p2-robot-comunicacion-ref-padbot-p2-padbot/) es un robot de comunicación y videollamada para recepción y atención de visitantes, con pantalla HD de 10 pulgadas y conexión WiFi/4G. No es un dispositivo médico, no diagnostica ni presta servicios de salud.
 
 ### Robot mesero y de entrega
 
@@ -164,7 +164,7 @@ A reception robot greets visitors, shows information on a screen, points toward 
 
 ### Communication and video-calling robot
 
-This is a robot a person drives from a distance to place a video call from a physical place. For example, someone covers a site reception from another city. [PadBot P2](/en/products/padbot-p2-robot-comunicacion-ref-padbot-p2-padbot/) is a communication and video-calling robot for reception, with a 10-inch HD screen and WiFi/4G. It is not a medical device. It does not diagnose and it does not provide health services.
+[PadBot P2](/en/products/padbot-p2-robot-comunicacion-ref-padbot-p2-padbot/) is a communication and video-calling robot for reception and attending to visitors, with a 10-inch HD screen and WiFi/4G. It is not a medical device. It does not diagnose and it does not provide health services.
 
 ### Waiter and delivery robot
 

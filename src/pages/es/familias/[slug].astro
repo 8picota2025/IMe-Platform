@@ -144,6 +144,13 @@ const jsonLd = combineJsonLd(
             <p style="color:var(--text-mid);margin:0.75rem 0 0;line-height:1.55">
               {content.intro_es}
             </p>
+            {slug === 'monitores' && (
+              <p style="margin:0.75rem 0 0">
+                <a href="/es/conocimiento/repuestos-accesorios-monitor-signos-vitales/">
+                  repuestos y accesorios para monitor de signos vitales
+                </a>
+              </p>
+            )}
             {slug === 'mobiliario' && (
               <nav aria-label="Camas del catálogo" style="margin-top:1rem">
                 {relatedProducts.length > 0 && (

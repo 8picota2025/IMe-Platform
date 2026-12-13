@@ -94,8 +94,20 @@ const ficha =
     ? (() => {
         const seoBase = buildProductoSeo(producto, locale, familia.nombre, producto.marca);
         const seoCopy = getProductoSeoCopy(producto.slug, locale);
+        const guiaMonitor = [
+          'monitor-de-paciente-ref-s12-biolight',
+          'monitor-de-paciente-ref-m12-biolight',
+        ].includes(producto.slug)
+          ? [
+              {
+                href: '/es/conocimiento/repuestos-accesorios-monitor-signos-vitales/',
+                label: 'repuestos y accesorios para monitor de signos vitales',
+              },
+            ]
+          : [];
         const enlaces = [
           ...enlacesZuowei(producto.slug, locale),
+          ...guiaMonitor,
           ...(esFichaRobotGuia(producto.slug)
             ? [
                 {

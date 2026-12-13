@@ -128,6 +128,12 @@ const ROBOTS_EN: ConocimientoSnippet = {
   description:
     'Guide to service robots in Colombia: reception, video calling, delivery, cleaning and humanoids. Uses, how to choose and how to request a quote from I-ME.',
 };
+const REPUESTOS_MONITOR_ES: ConocimientoSnippet = {
+  title: 'Repuestos y accesorios para monitor de signos vitales | I-ME',
+  h1: 'Repuestos y accesorios para monitor de signos vitales: cómo identificar el que necesita',
+  description:
+    'Cables ECG, sensores SpO2, brazaletes NIBP, sondas y baterías para monitores Mindray, Philips, Edan, Biolight y GE. Precio con IVA. Cotice con I-ME.',
+};
 
 const CAMA_ES: ConocimientoSnippet = {
   title: 'Cómo elegir una cama hospitalaria eléctrica | I-ME',
@@ -146,6 +152,7 @@ const CAMA_EN: ConocimientoSnippet = {
 const SNIPPETS: Record<string, Partial<Record<Locale, ConocimientoSnippet>>> = {
   'robots-en-colombia': { es: ROBOTS_ES },
   'robots-in-colombia': { en: ROBOTS_EN },
+  'repuestos-accesorios-monitor-signos-vitales': { es: REPUESTOS_MONITOR_ES },
   'como-elegir-cama-hospitalaria-electrica': { es: CAMA_ES, en: CAMA_EN },
   'registro-sanitario-invima-equipos-biomedicos': { es: REGISTRO_ES, en: REGISTRO_EN },
   'como-elegir-tensiometro-digital': { es: TENSIOMETRO_ES, en: TENSIOMETRO_EN },

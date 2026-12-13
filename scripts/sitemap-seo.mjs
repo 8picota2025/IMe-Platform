@@ -148,6 +148,7 @@ const HIGH_PRIORITY_ES_PATHS = new Set([
   '/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/',
   '/es/conocimiento/robots-en-colombia/',
   '/es/repuestos-equipos-biomedicos/',
+  '/es/conocimiento/repuestos-accesorios-monitor-signos-vitales/',
   '/es/robotica-rehabilitacion/comunicacion-videollamada/',
   '/es/compras-publicas/',
   '/es/camas-hospitalarias/',
@@ -202,6 +203,14 @@ function isHighPriority(pathname) {
 
 function hreflangLinks(pathname) {
   if (RUTAS_SOLO_ES.has(pathname)) return undefined;
+  if (pathname.includes('/repuestos-accesorios-monitor-signos-vitales')) {
+    const esPath = '/es/conocimiento/repuestos-accesorios-monitor-signos-vitales/';
+    return [
+      { url: `${SITE}${esPath}`, lang: 'es' },
+      { url: `${SITE}${esPath}`, lang: 'es-CO' },
+      { url: `${SITE}${esPath}`, lang: 'x-default' },
+    ];
+  }
   if (!/^\/(es|en)(\/|$)/.test(pathname)) return undefined;
   const esPath = getLocalizedPath(pathname, 'es');
   const enPath = getLocalizedPath(pathname, 'en');

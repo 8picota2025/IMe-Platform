@@ -25,6 +25,14 @@ import {
   quitarEncabezadoInicial,
   renderArticleBody,
 } from '../../../lib/conocimiento-articulo';
+import {
+  MARCA_TABLA_REPUESTOS_MONITOR,
+  SLUG_GUIA_REPUESTOS_MONITOR,
+  filasTablaMonitor,
+} from '../../../data/repuestos-monitor-guia';
+import { hrefProductoRepuesto } from '../../../data/repuestos-biomedicos';
+import { getRepuestosPublicados } from '../../../lib/repuestos-catalogo';
+import RepuestosMonitorTabla from '../../../components/RepuestosMonitorTabla.astro';
 import { snippetConocimiento } from '../../../data/conocimiento-snippets';
 import {
   resolverImagenArticulo,
@@ -80,6 +88,11 @@ const description =
 const cuerpo = snippet ? quitarEncabezadoInicial(articulo.cuerpo) : articulo.cuerpo;
 const faqsCuerpo = extraerPreguntasFrecuentes(articulo.cuerpo);
 const faqs = faqsCuerpo.length > 0 ? faqsCuerpo : (snippet?.faq ?? []);
+const esGuiaMonitor = articulo.slug === SLUG_GUIA_REPUESTOS_MONITOR;
+const filasGuia = esGuiaMonitor ? filasTablaMonitor(await getRepuestosPublicados()) : [];
+const [cuerpoAntes, cuerpoDespues] = cuerpo.includes(MARCA_TABLA_REPUESTOS_MONITOR)
+  ? cuerpo.split(MARCA_TABLA_REPUESTOS_MONITOR)
+  : [cuerpo, ''];
 const imagen = resolverImagenArticulo(articulo, locale);
 const ogImagen = resolverOgImagenArticulo(articulo, locale);
 const ogImage = absoluteImagenUrl(ogImagen.src);
@@ -102,14 +115,23 @@ const jsonLd = combineJsonLd(
     image: absoluteImagenUrl(imagen.src),
     datePublished: articulo.created_at,
     dateModified: articulo.updated_at,
+    inLanguage: 'es-CO',
     author: { '@id': 'https://i-me.com.co/#organization' },
     publisher: { '@id': 'https://i-me.com.co/#organization' },
     mainEntityOfPage: canonical,
-    inLanguage: 'es-CO',
   },
   faqs.length > 0 ? buildFaqJsonLd(faqs, canonical) : null,
   esGuiaRobots(articulo.slug)
     ? buildUrlItemList({ name: 'Robots de servicio en el catálogo', items: itemsRobotsGuia('es') })
+    : null,
+  filasGuia.length > 0
+    ? buildUrlItemList({
+        name: 'Referencias destacadas del catálogo',
+        items: filasGuia.map(fila => ({
+          name: fila.ancla,
+          url: buildCanonical(hrefProductoRepuesto(fila.slug)),
+        })),
+      })
     : null
 );
 ---
@@ -125,6 +147,7 @@ const jsonLd = combineJsonLd(
   ogImageHeight={ogImagen.height}
   ogType="article"
   jsonLd={jsonLd}
+  monolingual={esGuiaMonitor}
 >
   <div class="site-faithful">
     <header class="page-hero" aria-labelledby="article-h1">
@@ -182,10 +205,11 @@ const jsonLd = combineJsonLd(
               />
             </div>
           </div>
-          <div
-            class="article-body"
-            set:html={renderArticleBody(cuerpo, t(locale, 'conocimiento.vacio'))}
-          />
+          <div class="article-body">
+            <div set:html={renderArticleBody(cuerpoAntes, t(locale, 'conocimiento.vacio'))} />
+            {esGuiaMonitor && <RepuestosMonitorTabla />}
+            {cuerpoDespues.trim() && <div set:html={renderArticleBody(cuerpoDespues, '')} />}
+          </div>
         </div>
         {esClusterInvima && <InvimaConversion locale={locale} />}
         {
