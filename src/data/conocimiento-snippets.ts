@@ -129,9 +129,24 @@ const ROBOTS_EN: ConocimientoSnippet = {
     'Guide to service robots in Colombia: reception, video calling, delivery, cleaning and humanoids. Uses, how to choose and how to request a quote from I-ME.',
 };
 
+const CAMA_ES: ConocimientoSnippet = {
+  title: 'Cómo elegir una cama hospitalaria eléctrica | I-ME',
+  h1: 'Cómo elegir una cama hospitalaria eléctrica en Colombia',
+  description:
+    'Guía para cotizar una cama hospitalaria eléctrica en Colombia. Qué pedir en la ficha. Sin indicación clínica.',
+};
+
+const CAMA_EN: ConocimientoSnippet = {
+  title: 'How to choose an electric hospital bed | I-ME',
+  h1: 'How to choose an electric hospital bed in Colombia',
+  description:
+    'Guide to quoting an electric hospital bed in Colombia. What to ask for on the sheet. No clinical instruction.',
+};
+
 const SNIPPETS: Record<string, Partial<Record<Locale, ConocimientoSnippet>>> = {
   'robots-en-colombia': { es: ROBOTS_ES },
   'robots-in-colombia': { en: ROBOTS_EN },
+  'como-elegir-cama-hospitalaria-electrica': { es: CAMA_ES, en: CAMA_EN },
   'registro-sanitario-invima-equipos-biomedicos': { es: REGISTRO_ES, en: REGISTRO_EN },
   'como-elegir-tensiometro-digital': { es: TENSIOMETRO_ES, en: TENSIOMETRO_EN },
   'central-monitoreo-multicama-o-monitores-independientes': { en: CENTRAL_EN },

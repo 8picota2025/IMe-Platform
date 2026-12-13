@@ -98,6 +98,7 @@ export interface Borrador {
   tags: string[];
   cuerpo_es: string;
   cuerpo_en: string;
+  /** `publicado: si` en la cabecera: entra en la build, no solo en el preview. */
   publicado: boolean;
 }
 

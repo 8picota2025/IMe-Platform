@@ -56,7 +56,15 @@ describe('catálogo Zuowei', () => {
     expect(texto).toContain(
       'This product has no INVIMA health registration in Colombia; not available for sale.'
     );
-    expect(texto).not.toMatch(/Equitronic|Northern|Monnal|INVIMA en tr[aá]mite|INVIMA\s+\d/i);
+    expect(texto).not.toMatch(/Equitronic|Northern|Monnal|INVIMA\s+\d/i);
+    for (const sku of ['ZW568', 'ZW598', 'ZW518']) {
+      const ficha = JSON.stringify(ZUOWEI_PRODUCTOS.find(producto => producto.sku === sku));
+      expect(ficha).toContain('Registro sanitario INVIMA en trámite');
+      expect(ficha).toContain('INVIMA sanitary registration in process');
+      expect(ficha).not.toMatch(
+        /no disponible para venta|No está a la venta|Not available for sale/i
+      );
+    }
     expect(texto).not.toMatch(/220\s*V/);
     const conCargador = ZUOWEI_PRODUCTOS.filter(producto =>
       JSON.stringify(producto.especificaciones).includes('110–240 V')

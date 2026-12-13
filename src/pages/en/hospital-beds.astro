@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { buildCatalogoIndex } from '../../lib/catalogo';
+import {
+  esCamaHospitalariaElectrica,
+  FAQ_CAMAS,
+  MIN_CAMAS_LANDING,
+} from '../../lib/camas-hospitalarias';
+import { formatMoneda, tienePrecioPublico } from '../../lib/format';
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonical,
+  buildFaqJsonLd,
+  buildOrganizationJsonLd,
+  buildPageTitle,
+  buildUrlItemList,
+  combineJsonLd,
+} from '../../lib/seo';
+
+const locale = 'en' as const;
+const camas = (await buildCatalogoIndex(locale))
+  .filter(item => esCamaHospitalariaElectrica(item.slug))
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'en'));
+if (camas.length < MIN_CAMAS_LANDING) {
+  throw new Error(
+    `The hospital-bed landing needs at least ${MIN_CAMAS_LANDING} electric beds in the catalog; found ${camas.length}.`
+  );
+}
+
+const title = buildPageTitle('Electric hospital beds in Colombia');
+const description =
+  'Electric hospital beds in the I-ME catalog. A price is shown only when the sheet publishes one. No clinical instruction.';
+const canonical = buildCanonical('/en/hospital-beds');
+const faqs = [...FAQ_CAMAS.en];
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  buildBreadcrumbJsonLd([
+    { name: 'Home', url: buildCanonical('/en/') },
+    { name: 'Furniture', url: buildCanonical('/en/families/mobiliario') },
+    { name: 'Electric hospital beds', url: canonical },
+  ]),
+  buildFaqJsonLd(faqs, canonical),
+  buildUrlItemList({
+    name: 'Electric hospital beds',
+    items: camas.map(cama => ({
+      name: cama.nombre,
+      url: buildCanonical(`/en/products/${cama.slug}`),
+    })),
+  })
+);
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical={canonical}
+  locale={locale}
+  currentPath="/en/hospital-beds"
+  jsonLd={jsonLd}
+>
+  <div
+    class="page-hero"
+    style="padding-top:130px;padding-bottom:var(--space-lg);background:var(--off)"
+  >
+    <div class="container" style="max-width:760px">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a> / <a href="/en/families/mobiliario/">Furniture</a> /
+        <span aria-current="page">Electric hospital beds</span>
+      </nav>
+      <h1>Electric hospital beds</h1>
+      <p style="color:var(--text-mid);line-height:1.6">
+        These are the electric hospital beds published in the catalog. The rest of the furniture
+        stays on the family page. A price appears only when the sheet has one. This page does not
+        recommend a treatment.
+      </p>
+      <p>
+        <a href="/en/knowledge/como-elegir-cama-hospitalaria-electrica/">
+          electric hospital bed buying guide
+        </a>
+      </p>
+    </div>
+  </div>
+  <section class="container" style="max-width:760px;padding:var(--space-xl) 0">
+    <h2>Catalog references</h2>
+    <ul>
+      {
+        camas.map(cama => (
+          <li>
+            <a href={`/en/products/${cama.slug}/`}>{cama.nombre}</a>
+            {tienePrecioPublico(cama.precio)
+              ? ` — ${formatMoneda(cama.precio, cama.moneda ?? 'COP', 'en')}`
+              : ''}
+          </li>
+        ))
+      }
+    </ul>
+    <h2>Frequently asked questions</h2>
+    {
+      faqs.map(item => (
+        <div>
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        </div>
+      ))
+    }
+    <p>
+      <a href="/en/contact/">Request a quote</a>
+      {' · '}
+      <a href="tel:+573137247353">+57 313 724 7353</a>
+    </p>
+  </section>
+</Layout>

@@ -5,6 +5,7 @@
  * (carga del ZW518, ficha ZW186-2, carga y autonomía del ZW502).
  */
 import type { Locale } from '../i18n/utils';
+import { esZuoweiInvimaEnTramite, NOTA_TRAMITE_EN, NOTA_TRAMITE_ES } from '../lib/zuowei-sin-venta';
 
 const PHONE = '+57 313 724 7353';
 const FABRICANTE = 'Shenzhen Zuowei Technology';
@@ -187,6 +188,11 @@ function img(slug: string, file: string, alt: L10n, ancho: number, alto: number)
 const cierre = {
   es: `Producto sin registro sanitario INVIMA en Colombia; no disponible para venta. ${ZUOWEI_GARANTIA.es} WhatsApp ${PHONE}.`,
   en: `This product has no INVIMA health registration in Colombia; not available for sale. ${ZUOWEI_GARANTIA.en} WhatsApp ${PHONE}.`,
+};
+
+const cierreTramite = {
+  es: `${NOTA_TRAMITE_ES}. ${ZUOWEI_GARANTIA.es} WhatsApp ${PHONE}.`,
+  en: `${NOTA_TRAMITE_EN}. ${ZUOWEI_GARANTIA.en} WhatsApp ${PHONE}.`,
 };
 
 const S568 = 'exoesqueleto-rehabilitacion-marcha-zuowei-zw568';
@@ -434,10 +440,10 @@ const specs502 = pares([
   garantia(),
 ]);
 
-function larga(cuerpo: L10n, extra?: L10n): L10n {
+function larga(cuerpo: L10n, extra: L10n | undefined, pie: L10n): L10n {
   return {
-    es: [cuerpo.es, extra?.es, cierre.es].filter(Boolean).join('\n\n'),
-    en: [cuerpo.en, extra?.en, cierre.en].filter(Boolean).join('\n\n'),
+    es: [cuerpo.es, extra?.es, pie.es].filter(Boolean).join('\n\n'),
+    en: [cuerpo.en, extra?.en, pie.en].filter(Boolean).join('\n\n'),
   };
 }
 
@@ -461,14 +467,14 @@ export const ZUOWEI_PRODUCTOS: readonly ZuoweiProducto[] = [
     seo_es: {
       title: 'Exoesqueleto de marcha Zuowei ZW568 | I-ME Colombia',
       description:
-        'Exoesqueleto de cadera Zuowei ZW568 con doble unidad de potencia y 5 niveles de asistencia para entrenamiento de marcha. No está a la venta.',
+        'Exoesqueleto de cadera Zuowei ZW568 con doble unidad de potencia y 5 niveles de asistencia. Registro sanitario INVIMA en trámite.',
       h1: 'Exoesqueleto de asistencia de marcha Zuowei ZW568',
       intro: '',
     },
     seo_en: {
       title: 'Zuowei ZW568 gait exoskeleton | I-ME Colombia',
       description:
-        'Zuowei ZW568 hip exoskeleton with dual power units and 5 assistance levels for gait training. Not available for sale in Colombia.',
+        'Zuowei ZW568 hip exoskeleton with dual power units and 5 assistance levels for gait training. INVIMA sanitary registration in process.',
       h1: 'Zuowei ZW568 gait assistance exoskeleton',
       intro: '',
     },
@@ -583,14 +589,14 @@ export const ZUOWEI_PRODUCTOS: readonly ZuoweiProducto[] = [
     seo_es: {
       title: 'Exoesqueleto ultraligero Zuowei ZW598 2,4 kg | I-ME',
       description:
-        'Exoesqueleto portátil Zuowei ZW598 de 2,4 kg con doble motor de hasta 16 Nm y 6 niveles de asistencia. Plegable, para uso diario. No está a la venta.',
+        'Exoesqueleto portátil Zuowei ZW598 de 2,4 kg, doble motor de hasta 16 Nm y 6 niveles de asistencia. Registro sanitario INVIMA en trámite.',
       h1: 'Exoesqueleto portátil ultraligero Zuowei ZW598',
       intro: '',
     },
     seo_en: {
       title: 'Zuowei ZW598 ultralight exoskeleton, 2.4 kg | I-ME',
       description:
-        'Portable Zuowei ZW598 exoskeleton, 2.4 kg, with a dual motor up to 16 Nm and 6 assistance levels. Foldable, for daily use. Not available for sale.',
+        'Portable Zuowei ZW598 exoskeleton, 2.4 kg, dual motor up to 16 Nm and 6 assistance levels. INVIMA sanitary registration in process.',
       h1: 'Zuowei ZW598 ultralight portable exoskeleton',
       intro: '',
     },
@@ -668,14 +674,14 @@ export const ZUOWEI_PRODUCTOS: readonly ZuoweiProducto[] = [
     seo_es: {
       title: 'Silla eléctrica con bipedestación Zuowei ZW518 | I-ME',
       description:
-        'Zuowei ZW518: silla de ruedas eléctrica y equipo de bipedestación y marcha asistida en uno, con freno electromagnético y joystick. No está a la venta.',
+        'Zuowei ZW518: silla eléctrica con bipedestación y marcha, freno electromagnético y joystick. Registro sanitario INVIMA en trámite.',
       h1: 'Silla de ruedas eléctrica con bipedestación y marcha Zuowei ZW518',
       intro: '',
     },
     seo_en: {
       title: 'Zuowei ZW518 standing power wheelchair | I-ME',
       description:
-        'Zuowei ZW518 combines a power wheelchair with standing and assisted gait, electromagnetic brake and joystick. Not available for sale.',
+        'Zuowei ZW518 combines a power wheelchair with standing and assisted gait, electromagnetic brake and joystick. INVIMA sanitary registration in process.',
       h1: 'Zuowei ZW518 power wheelchair with standing and gait',
       intro: '',
     },
@@ -1291,7 +1297,8 @@ const aviso568: L10n = {
 
 for (const producto of ZUOWEI_PRODUCTOS) {
   const cuerpo = { es: producto.descripcion_corta_es, en: producto.descripcion_corta_en };
-  const texto = larga(cuerpo, producto.sku === 'ZW568' ? aviso568 : undefined);
+  const pie = esZuoweiInvimaEnTramite(producto) ? cierreTramite : cierre;
+  const texto = larga(cuerpo, producto.sku === 'ZW568' ? aviso568 : undefined, pie);
   producto.descripcion_larga_es = texto.es;
   producto.descripcion_larga_en = texto.en;
   producto.seo_es.intro = producto.descripcion_corta_es;

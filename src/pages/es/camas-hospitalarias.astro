@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { buildCatalogoIndex } from '../../lib/catalogo';
+import {
+  esCamaHospitalariaElectrica,
+  FAQ_CAMAS,
+  MIN_CAMAS_LANDING,
+} from '../../lib/camas-hospitalarias';
+import { formatMoneda, tienePrecioPublico } from '../../lib/format';
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonical,
+  buildFaqJsonLd,
+  buildOrganizationJsonLd,
+  buildPageTitle,
+  buildUrlItemList,
+  combineJsonLd,
+} from '../../lib/seo';
+
+const locale = 'es' as const;
+const camas = (await buildCatalogoIndex(locale))
+  .filter(item => esCamaHospitalariaElectrica(item.slug))
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+if (camas.length < MIN_CAMAS_LANDING) {
+  throw new Error(
+    `La landing de camas exige al menos ${MIN_CAMAS_LANDING} camas eléctricas en el catálogo; hay ${camas.length}.`
+  );
+}
+
+const title = buildPageTitle('Camas hospitalarias eléctricas');
+const description =
+  'Listado de camas hospitalarias eléctricas del catálogo I-ME. El precio se muestra solo si la ficha lo publica. Sin indicación clínica.';
+const canonical = buildCanonical('/es/camas-hospitalarias');
+const faqs = [...FAQ_CAMAS.es];
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  buildBreadcrumbJsonLd([
+    { name: 'Inicio', url: buildCanonical('/es/') },
+    { name: 'Mobiliario', url: buildCanonical('/es/familias/mobiliario') },
+    { name: 'Camas hospitalarias eléctricas', url: canonical },
+  ]),
+  buildFaqJsonLd(faqs, canonical),
+  buildUrlItemList({
+    name: 'Camas hospitalarias eléctricas',
+    items: camas.map(cama => ({
+      name: cama.nombre,
+      url: buildCanonical(`/es/productos/${cama.slug}`),
+    })),
+  })
+);
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical={canonical}
+  locale={locale}
+  currentPath="/es/camas-hospitalarias"
+  jsonLd={jsonLd}
+>
+  <div
+    class="page-hero"
+    style="padding-top:130px;padding-bottom:var(--space-lg);background:var(--off)"
+  >
+    <div class="container" style="max-width:760px">
+      <nav class="breadcrumb" aria-label="Ruta">
+        <a href="/es/">Inicio</a> / <a href="/es/familias/mobiliario/">Mobiliario</a> /
+        <span aria-current="page">Camas hospitalarias eléctricas</span>
+      </nav>
+      <h1>Camas hospitalarias eléctricas</h1>
+      <p style="color:var(--text-mid);line-height:1.6">
+        Estas son las camas hospitalarias eléctricas publicadas en el catálogo. El resto del
+        mobiliario sigue en la familia. El precio aparece solo cuando la ficha lo trae. Esta página
+        no indica un tratamiento.
+      </p>
+      <p>
+        <a href="/es/conocimiento/como-elegir-cama-hospitalaria-electrica/">
+          cómo elegir una cama hospitalaria eléctrica
+        </a>
+      </p>
+    </div>
+  </div>
+  <section class="container" style="max-width:760px;padding:var(--space-xl) 0">
+    <h2>Referencias del catálogo</h2>
+    <ul>
+      {
+        camas.map(cama => (
+          <li>
+            <a href={`/es/productos/${cama.slug}/`}>{cama.nombre}</a>
+            {tienePrecioPublico(cama.precio)
+              ? ` — ${formatMoneda(cama.precio, cama.moneda ?? 'COP')}`
+              : ''}
+          </li>
+        ))
+      }
+    </ul>
+    <h2>Preguntas frecuentes</h2>
+    {
+      faqs.map(item => (
+        <div>
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        </div>
+      ))
+    }
+    <p>
+      <a href="/es/contacto/">Solicitar cotización</a>
+      {' · '}
+      <a href="tel:+573137247353">+57 313 724 7353</a>
+    </p>
+  </section>
+</Layout>

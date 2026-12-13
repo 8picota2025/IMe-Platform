@@ -3,7 +3,8 @@ slug: como-elegir-cama-hospitalaria-electrica
 titulo_es: Cómo elegir una cama hospitalaria eléctrica en Colombia
 titulo_en: How to choose an electric hospital bed in Colombia
 cluster: movilidad-rehabilitacion
-tags: borrador, cama-hospitalaria, mobiliario, cotizacion
+tags: cama-hospitalaria, mobiliario, cotizacion
+publicado: si
 ---
 
 # Cómo elegir una cama hospitalaria eléctrica en Colombia
@@ -54,7 +55,7 @@ No. La aprobación no se garantiza. Hay que verificar el modelo en la consulta o
 
 # How to choose an electric hospital bed in Colombia
 
-This draft is for a clinic or hospital comparing electric beds in Colombia. It is not clinical instruction and it does not promise a patient outcome. The published list is the [furniture family](/en/families/mobiliario/).
+This guide is for a clinic or hospital comparing electric beds in Colombia. It is not clinical instruction and it does not promise a patient outcome. The published list is the [furniture family](/en/families/mobiliario/).
 
 Regulatory approval is not guaranteed. Checking a registration with INVIMA is a separate step. I-ME does not replace that check.
 

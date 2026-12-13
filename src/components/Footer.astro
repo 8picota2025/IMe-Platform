@@ -107,7 +107,7 @@ const gruposFooterBase: Array<{
         label: L('Distribuidores de robots en Colombia', 'Robot distributors in Colombia'),
       },
       {
-        href: path('/robotica-rehabilitacion/telepresencia'),
+        href: path('/robotica-rehabilitacion/comunicacion-videollamada'),
         label: L('Comunicación PadBot P2', 'PadBot P2 communication'),
       },
       { href: path('/compras-publicas'), label: L('Compras públicas', 'Public procurement') },
@@ -176,7 +176,9 @@ const gruposFooter = (
 ).map(grupo => ({
   ...grupo,
   enlaces: ocultarEnlaceTelepresencia
-    ? grupo.enlaces.filter(enlace => !enlace.href.includes('telepresencia'))
+    ? grupo.enlaces.filter(
+        enlace => !/comunicacion-videollamada|communication-video-calling/.test(enlace.href)
+      )
     : grupo.enlaces,
 }));
 ---

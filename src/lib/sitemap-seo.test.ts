@@ -30,6 +30,8 @@ describe('sitemap-seo', () => {
       '/en/surgical-light/',
       '/es/conocimiento/robots-en-colombia/',
       '/en/knowledge/robots-in-colombia/',
+      '/es/robotica-rehabilitacion/comunicacion-videollamada/',
+      '/en/robotics-rehabilitation/communication-video-calling/',
     ];
     for (const ruta of rutas) {
       const links = serializeSitemapItem({ url: `https://i-me.com.co${ruta}` }).links ?? [];
