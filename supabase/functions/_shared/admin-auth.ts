@@ -3,23 +3,9 @@
  */
 
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
+import { bearerToken, isServiceRoleToken } from './service-auth.ts';
 
 const DEFAULT_ROLES = new Set(['owner', 'admin', 'ventas', 'operaciones']);
-
-function isServiceRoleToken(token: string): boolean {
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
-  if (serviceKey && token === serviceKey) return true;
-  // Legacy JWT service_role (eyJ…) aunque el secret en Deno sea sb_secret_…
-  try {
-    const payloadPart = token.split('.')[1];
-    if (!payloadPart) return false;
-    const json = atob(payloadPart.replace(/-/g, '+').replace(/_/g, '/'));
-    const payload = JSON.parse(json) as { role?: string };
-    return payload.role === 'service_role';
-  } catch {
-    return false;
-  }
-}
 
 export async function requireAdmin(
   supabase: SupabaseClient,
@@ -28,10 +14,10 @@ export async function requireAdmin(
 ): Promise<
   { ok: true; userId: string | null; email: string | null; role: string | null } | { ok: false }
 > {
-  const token = (authHeader ?? '').replace(/^Bearer\s+/i, '').trim();
+  const token = bearerToken(authHeader);
   if (!token) return { ok: false };
 
-  if (isServiceRoleToken(token)) {
+  if (await isServiceRoleToken(token)) {
     return { ok: true, userId: null, email: null, role: 'service_role' };
   }
 

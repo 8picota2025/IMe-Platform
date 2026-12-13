@@ -39,27 +39,6 @@ interface Body {
   stamp?: boolean;
 }
 
-function isServiceRoleRequest(req: Request): boolean {
-  const auth = req.headers.get('authorization') ?? '';
-  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-  if (!token) return false;
-  const serviceRole = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
-  if (serviceRole && token === serviceRole) return true;
-  try {
-    const payloadPart = token.split('.')[1];
-    if (!payloadPart) return false;
-    const padded = payloadPart + '='.repeat((4 - (payloadPart.length % 4)) % 4);
-    const payload = JSON.parse(atob(padded.replace(/-/g, '+').replace(/_/g, '/'))) as {
-      role?: string;
-      ref?: string;
-    };
-    const projectRef = Deno.env.get('SUPABASE_URL')?.match(/https:\/\/([^.]+)\./)?.[1];
-    return payload.role === 'service_role' && (!projectRef || payload.ref === projectRef);
-  } catch {
-    return false;
-  }
-}
-
 Deno.serve(async req => {
   const origin = req.headers.get('origin');
   const corsRes = handleCors(req);
@@ -67,10 +46,8 @@ Deno.serve(async req => {
   if (req.method !== 'POST') return badRequest('Metodo no soportado', origin);
 
   const supabase = getServerSupabase();
-  if (!isServiceRoleRequest(req)) {
-    const auth = await requireAdmin(supabase, req.headers.get('authorization'), ROLES);
-    if (!auth.ok) return unauthorized(origin);
-  }
+  const auth = await requireAdmin(supabase, req.headers.get('authorization'), ROLES);
+  if (!auth.ok) return unauthorized(origin);
 
   const body = (await req.json().catch(() => ({}))) as Body;
   const pedidoId = (body.pedido_id ?? '').trim();

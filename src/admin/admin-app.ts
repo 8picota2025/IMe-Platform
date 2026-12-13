@@ -1228,7 +1228,7 @@ async function enviosView(): Promise<string> {
 async function resenasView(): Promise<string> {
   const { data, error } = await supabase!
     .from('resenas')
-    .select('*, productos(slug, nombre_es)')
+    .select('id, nombre, rating, comentario, aprobada, created_at, productos(slug, nombre_es)')
     .order('created_at', { ascending: false })
     .limit(200);
   if (error) return `<p class="admin-help">Error: ${escapeHtml(error.message)}</p>`;
@@ -9252,9 +9252,11 @@ function leerLineasOfertaDesdeDom(): CotizacionLineaOferta[] {
     if (tratamiento) linea.tratamiento_iva = tratamiento;
     const notas = row.querySelector<HTMLTextAreaElement>('[data-linea-notas]')?.value.trim() ?? '';
     if (notas) linea.notas = notas;
-    const nombreEn = row.querySelector<HTMLInputElement>('[data-linea-nombre-en]')?.value.trim() ?? '';
+    const nombreEn =
+      row.querySelector<HTMLInputElement>('[data-linea-nombre-en]')?.value.trim() ?? '';
     if (nombreEn) linea.nombre_en = nombreEn;
-    const notasEn = row.querySelector<HTMLTextAreaElement>('[data-linea-notas-en]')?.value.trim() ?? '';
+    const notasEn =
+      row.querySelector<HTMLTextAreaElement>('[data-linea-notas-en]')?.value.trim() ?? '';
     if (notasEn) linea.notas_en = notasEn;
     return linea;
   });
@@ -10024,7 +10026,11 @@ function bindCotizaciones() {
         moneda: validated.moneda,
         mercado: validated.mercado,
         locale: 'es',
-        idioma: idiomaOfertaAdmin(validated.moneda, validated.datosOferta, validated.condicionesDom),
+        idioma: idiomaOfertaAdmin(
+          validated.moneda,
+          validated.datosOferta,
+          validated.condicionesDom
+        ),
         productos: validated.lineasConMoneda,
         impuestos_incluidos: validated.datosOferta.get('impuestos_incluidos') === 'on',
       };

@@ -38,6 +38,10 @@ de producción; ninguna escritura aceptada, ningún dato de prueba creado).
 | P12 | Baja  | Sin `/.well-known/security.txt`; sin `Options -Indexes`.                                                                                                                                                                                                                   | Añadir ambos.                                                                                               |
 | P13 | Info  | Leaked password protection de Auth desactivada (advisor).                                                                                                                                                                                                                  | Activar en el dashboard.                                                                                    |
 
+> **Corrección P8 (2026-12-13):** el gateway no lo mitigaba en `validar-transferencia` ni en
+> `generar-embeddings`, desplegadas con `verify_jwt=false`. Corregido en `_shared/service-auth.ts`:
+> la clave debe coincidir con la del entorno o ser aceptada por Auth. Gravedad real: crítica.
+
 ## Verificado OK
 
 - Sondas anónimas: 15 tablas sensibles → 0 filas o 401; `productos.precio_costo` no existe
