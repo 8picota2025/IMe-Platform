@@ -11,6 +11,7 @@ import {
   type UnixRobot,
 } from '../data/robotica-ingenieria';
 import { ZUOWEI_PRODUCTOS } from '../data/zuowei-catalogo';
+import { esZuoweiInvimaEnTramite, NOTA_TRAMITE_EN, NOTA_TRAMITE_ES } from './zuowei-sin-venta';
 
 export interface ResumenLinea {
   hace: string[];
@@ -26,8 +27,8 @@ const AUDIENCIA_SERVICIO: Record<Locale, string> = {
 };
 
 const INVIMA_TRAMITE: Record<Locale, string> = {
-  es: 'Registro sanitario INVIMA en trámite.',
-  en: 'INVIMA sanitary registration in process.',
+  es: `${NOTA_TRAMITE_ES}.`,
+  en: `${NOTA_TRAMITE_EN}.`,
 };
 
 function oraciones(texto: string, max: number): string[] {
@@ -81,12 +82,17 @@ function resumenRobot(
 
 function resumenZuowei(producto: (typeof ZUOWEI_PRODUCTOS)[number], locale: Locale): ResumenLinea {
   const en = locale === 'en';
+  const tramite = esZuoweiInvimaEnTramite(producto);
   return {
     hace: oraciones(en ? producto.descripcion_corta_en : producto.descripcion_corta_es, 3),
     paraQuien: (en ? producto.aplicaciones_en : producto.aplicaciones_es).slice(0, 3),
     beneficios: (en ? producto.beneficios_en : producto.beneficios_es).slice(0, 3),
-    precio: en ? 'Not available for sale.' : 'No está a la venta.',
-    invima: INVIMA_TRAMITE[locale],
+    precio: tramite
+      ? INVIMA_TRAMITE[locale]
+      : en
+        ? 'Not available for sale.'
+        : 'No está a la venta.',
+    invima: tramite ? null : INVIMA_TRAMITE[locale],
   };
 }
 

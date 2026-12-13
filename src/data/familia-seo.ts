@@ -1117,8 +1117,8 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       label_en: 'Robot distributors and robotics engineering in Colombia and Latin America',
     },
     {
-      href_es: '/es/robotica-rehabilitacion/telepresencia/',
-      href_en: '/en/robotics-rehabilitation/telepresencia/',
+      href_es: '/es/robotica-rehabilitacion/comunicacion-videollamada/',
+      href_en: '/en/robotics-rehabilitation/communication-video-calling/',
       label_es: 'Comunicación y recepción en instalaciones',
       label_en: 'On-site communication and reception',
     },

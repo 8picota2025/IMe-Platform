@@ -26,23 +26,9 @@ function decodedTerms(): string[] {
 }
 
 /**
- * Usos ya publicados en main: la ruta de la página, el enlace del pie,
- * el slug de tipo del catálogo (`robots-`) y el id de filtro (`rv-`, value, data-vertical).
- * Cualquier otro uso de los dos últimos términos sigue fallando el test.
+ * Los dos últimos términos solo se toleran dentro del patrón de una
+ * RewriteRule (origen del 301). En HTML, JSON, textos y slugs públicos fallan.
  */
-const ALLOWLISTED_PREFIXES = [
-  '/es/robotica-rehabilitacion/',
-  '/en/robotics-rehabilitation/',
-  'robots-',
-  'rv-',
-  'data-vertical="',
-  "data-vertical='",
-  "data-vertical~='",
-  'value="',
-  "value='",
-];
-
-/** Los dos últimos términos se avisan, no tumban el test, solo en los prefijos de arriba. */
 const WARN_ONLY_INDEXES = new Set([ENCODED_TERMS.length - 2, ENCODED_TERMS.length - 1]);
 
 function termOccurs(text: string, term: string): boolean {
@@ -51,14 +37,14 @@ function termOccurs(text: string, term: string): boolean {
 }
 
 function isAllowlistedUse(text: string, at: number, term: string): boolean {
-  const lower = text.toLowerCase();
-  const needle = term.toLowerCase();
-  const preceded = ALLOWLISTED_PREFIXES.some(
-    prefix => lower.slice(at - prefix.length, at) === prefix
-  );
-  if (!preceded) return false;
-  const after = lower[at + needle.length] ?? '';
-  return after === '' || /[^a-z0-9_-]/.test(after);
+  const lineStart = text.lastIndexOf('\n', at - 1) + 1;
+  const lineEnd = text.indexOf('\n', at);
+  const line = text.slice(lineStart, lineEnd < 0 ? text.length : lineEnd);
+  const match = line.match(/^RewriteRule\s+(\S+)/i);
+  if (!match?.[1]) return false;
+  const patternStart = lineStart + line.indexOf(match[1]);
+  const patternEnd = patternStart + match[1].length;
+  return at >= patternStart && at + term.length <= patternEnd;
 }
 
 /** Índices que deben fallar el test. El 4 exige límite de palabra. */
@@ -148,17 +134,16 @@ describe('llm visibility guards', () => {
     expect(bannedTermIndexes('referencia interna sin el token corto')).toEqual([]);
   });
 
-  it('allowlists only the existing robotics page path', () => {
+  it('allows the term only inside a redirect source rule', () => {
     const term = Buffer.from(ENCODED_TERMS[ENCODED_TERMS.length - 2]!, 'base64').toString('utf8');
-    const esPath = `/es/robotica-rehabilitacion/${term}/`;
-    const enPath = `/en/robotics-rehabilitation/${term}/`;
     const warnIndex = ENCODED_TERMS.length - 2;
-    expect(bannedTermIndexes(`<a href="${esPath}">ficha</a>`)).toEqual([]);
-    expect(bannedTermIndexes(`footer ${enPath}`)).toEqual([]);
-    expect(bannedTermIndexes(`id="rv-${term}"`)).toEqual([]);
-    expect(bannedTermIndexes(`data-tipo="robots-${term}"`)).toEqual([]);
-    expect(bannedTermIndexes(`<option value="${term}">`)).toEqual([]);
-    expect(bannedTermIndexes(`data-vertical="${term}"`)).toEqual([]);
+    const rule = `RewriteRule ^es/robotica-rehabilitacion/${term}/?$ /es/robotica-rehabilitacion/comunicacion-videollamada/ [R=301,L]`;
+    expect(bannedTermIndexes(rule)).toEqual([]);
+    expect(bannedTermIndexes(`<a href="/es/robotica-rehabilitacion/${term}/">ficha</a>`)).toEqual([
+      warnIndex,
+    ]);
+    expect(bannedTermIndexes(`data-tipo="robots-${term}"`)).toEqual([warnIndex]);
+    expect(bannedTermIndexes(`id="rv-${term}"`)).toEqual([warnIndex]);
     expect(bannedTermIndexes(`nota ${term} suelta`)).toEqual([warnIndex]);
   });
 
@@ -232,14 +217,18 @@ describe('llm visibility guards', () => {
     }
   );
 
-  it.skipIf(!distReady && !mustScanDist)('built public files omit the encoded term list', () => {
-    if (!distReady) throw new Error('dist/ is required');
-    const scanned = filesUnder(DIST).filter(file => /\.(html|txt|md|xml|json)$/i.test(file));
-    const hits: string[] = [];
-    for (const file of scanned) {
-      const indexes = bannedTermIndexes(readFileSync(file, 'utf8'));
-      if (indexes.length > 0) hits.push(`${relative(DIST, file)} [${indexes.join(',')}]`);
-    }
-    expect(hits).toEqual([]);
-  }, 30_000);
+  it.skipIf(!distReady && !mustScanDist)(
+    'built public files omit the encoded term list',
+    () => {
+      if (!distReady) throw new Error('dist/ is required');
+      const scanned = filesUnder(DIST).filter(file => /\.(html|txt|md|xml|json)$/i.test(file));
+      const hits: string[] = [];
+      for (const file of scanned) {
+        const indexes = bannedTermIndexes(readFileSync(file, 'utf8'));
+        if (indexes.length > 0) hits.push(`${relative(DIST, file)} [${indexes.join(',')}]`);
+      }
+      expect(hits).toEqual([]);
+    },
+    30_000
+  );
 });

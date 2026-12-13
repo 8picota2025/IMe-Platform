@@ -28,6 +28,8 @@ describe('sitemap-seo', () => {
       '/en/digital-blood-pressure-monitors/',
       '/es/lampara-cialitica/',
       '/en/surgical-light/',
+      '/es/robotica-rehabilitacion/comunicacion-videollamada/',
+      '/en/robotics-rehabilitation/communication-video-calling/',
     ];
     for (const ruta of rutas) {
       const links = serializeSitemapItem({ url: `https://i-me.com.co${ruta}` }).links ?? [];
