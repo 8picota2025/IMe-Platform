@@ -3,7 +3,8 @@
 - Frontend: Astro estático en Hostinger vía FTP.
 - Backend: Supabase alojado, Edge Functions, Postgres, Auth y Storage.
 - CI/CD: workflows para CI, preprod, preview, producción, funciones, migraciones,
-  smoke y canary.
+  smoke y canary. Edge Functions: `docs/supabase-edge-deploy-ci.md`
+  (orden migración → deploy funciones; filtrado de secrets vacíos).
 - No Docker/systemd/nginx en repo.
 - No se confirmó entorno preprod accesible ni despliegue remoto en esta pasada.
 
