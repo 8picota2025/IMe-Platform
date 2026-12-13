@@ -76,6 +76,7 @@ const PATH_SEGMENT_PAIRS: Array<{ es: string; en: string }> = [
   { es: 'ciudades', en: 'cities' },
   { es: 'recursos', en: 'resources' },
   { es: 'compras-publicas', en: 'public-procurement' },
+  { es: 'camas-hospitalarias', en: 'hospital-beds' },
 ];
 
 /** Nested slug pairs under a localized section (e.g. conocimiento/publicar). */

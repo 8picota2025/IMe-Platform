@@ -116,7 +116,22 @@ const CENTRAL_EN: ConocimientoSnippet = {
   ],
 };
 
+const CAMA_ES: ConocimientoSnippet = {
+  title: 'Cómo elegir una cama hospitalaria eléctrica | I-ME',
+  h1: 'Cómo elegir una cama hospitalaria eléctrica en Colombia',
+  description:
+    'Guía para cotizar una cama hospitalaria eléctrica en Colombia. Qué pedir en la ficha. Sin indicación clínica.',
+};
+
+const CAMA_EN: ConocimientoSnippet = {
+  title: 'How to choose an electric hospital bed | I-ME',
+  h1: 'How to choose an electric hospital bed in Colombia',
+  description:
+    'Guide to quoting an electric hospital bed in Colombia. What to ask for on the sheet. No clinical instruction.',
+};
+
 const SNIPPETS: Record<string, Partial<Record<Locale, ConocimientoSnippet>>> = {
+  'como-elegir-cama-hospitalaria-electrica': { es: CAMA_ES, en: CAMA_EN },
   'registro-sanitario-invima-equipos-biomedicos': { es: REGISTRO_ES, en: REGISTRO_EN },
   'como-elegir-tensiometro-digital': { es: TENSIOMETRO_ES, en: TENSIOMETRO_EN },
   'central-monitoreo-multicama-o-monitores-independientes': { en: CENTRAL_EN },

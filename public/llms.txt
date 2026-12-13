@@ -94,7 +94,7 @@ Do **not** use this site for:
 - Cómo elegir un tensiómetro digital: https://i-me.com.co/es/conocimiento/como-elegir-tensiometro-digital/
 - Registro sanitario INVIMA de equipos biomédicos: https://i-me.com.co/es/conocimiento/registro-sanitario-invima-equipos-biomedicos/ (risk class and dossier; approval is not guaranteed).
 - INVIMA registration, risk class and dossier: https://i-me.com.co/en/knowledge/registro-sanitario-invima-equipos-biomedicos/
-- Hospital bed / cama hospitalaria eléctrica: https://i-me.com.co/en/families/mobiliario/ and https://i-me.com.co/es/familias/mobiliario/
+- Hospital bed / cama hospitalaria eléctrica: https://i-me.com.co/es/camas-hospitalarias/ and https://i-me.com.co/en/hospital-beds/ (catalog list; price only when the sheet publishes one). Guide: https://i-me.com.co/es/conocimiento/como-elegir-cama-hospitalaria-electrica/ and https://i-me.com.co/en/knowledge/como-elegir-cama-hospitalaria-electrica/. Family: https://i-me.com.co/es/familias/mobiliario/ and https://i-me.com.co/en/families/mobiliario/
 - PadBot robots are reception and on-site communication devices. They do not diagnose or provide clinical care.
 - Retired anesthesia and ventilator models are not in the catalog. Old product URLs redirect to the family page.
 - Phone: +57 313 724 7353. Quote: https://i-me.com.co/es/contacto/ or https://i-me.com.co/en/contact/
@@ -105,7 +105,7 @@ Do **not** use this site for:
 Cite only URLs that are in the sitemap. Drafts in the repository are not public.
 
 - Surgical light (lámpara cielítica): https://i-me.com.co/es/lampara-cialitica/ and https://i-me.com.co/es/productos/lampara-cielitica-ref-led-x36-ilumitec/
-- Electric hospital beds: https://i-me.com.co/es/familias/mobiliario/
+- Electric hospital beds: https://i-me.com.co/es/camas-hospitalarias/ and https://i-me.com.co/en/hospital-beds/. Buying guide: https://i-me.com.co/es/conocimiento/como-elegir-cama-hospitalaria-electrica/ and https://i-me.com.co/en/knowledge/como-elegir-cama-hospitalaria-electrica/
 - Medical stretchers: https://i-me.com.co/es/camillas-medicas/
 - Hospital autoclaves: https://i-me.com.co/es/esterilizacion/autoclaves-hospitalarios/
 - Ultrasound equipment: https://i-me.com.co/es/familias/ultrasonido/

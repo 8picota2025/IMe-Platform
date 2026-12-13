@@ -20,6 +20,7 @@ import {
 import { getFamiliaSeoCms } from '../../../lib/landings-cms';
 import { buildCatalogoIndex, paginateCatalogItems } from '../../../lib/catalogo';
 import { t } from '../../../i18n/utils';
+import { formatMoneda, tienePrecioPublico } from '../../../lib/format';
 import NotaPromoPadbot from '../../../components/NotaPromoPadbot.astro';
 import FamiliaRobotsShowcase from '../../../components/FamiliaRobotsShowcase.astro';
 
@@ -139,6 +140,34 @@ const jsonLd = combineJsonLd(
             <p style="color:var(--text-mid);margin:0.75rem 0 0;line-height:1.55">
               {content.intro_en}
             </p>
+            {slug === 'mobiliario' && (
+              <nav aria-label="Beds in the catalog" style="margin-top:1rem">
+                {relatedProducts.length > 0 && (
+                  <>
+                    <h2 style="font-size:1.05rem;margin:0 0 0.5rem">
+                      Hospital beds in this catalog
+                    </h2>
+                    <ul style="margin:0;padding-left:1.25rem;line-height:1.7">
+                      {relatedProducts.map(producto => (
+                        <li>
+                          <a href={`/en/products/${producto.slug}/`}>{producto.nombre}</a>
+                          {tienePrecioPublico(producto.precio)
+                            ? ` — ${formatMoneda(producto.precio, producto.moneda ?? 'COP', 'en')}`
+                            : ''}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <p style="margin:0.75rem 0 0">
+                  <a href="/en/knowledge/como-elegir-cama-hospitalaria-electrica/">
+                    electric hospital bed buying guide
+                  </a>
+                  {' · '}
+                  <a href="/en/hospital-beds/">Electric hospital beds</a>
+                </p>
+              </nav>
+            )}
             <p style="margin-top:1.25rem">
               <a class="btn btn-primary" href={catalogoFamilia}>
                 Browse {productos.length} family devices
@@ -155,7 +184,7 @@ const jsonLd = combineJsonLd(
             <p style="margin:0 0 1rem;line-height:1.6;color:var(--text-mid)">{p}</p>
           ))}
           {(slug === 'sala-cirugia' || slug === 'robots') && <NotaPromoPadbot locale={locale} />}
-          {relatedProducts.length > 0 && (
+          {relatedProducts.length > 0 && slug !== 'mobiliario' && (
             <nav aria-label="Related products" style="margin:1.25rem 0 0">
               <h2 style="font-size:1.05rem;margin:0 0 0.5rem">
                 {slug === 'mobiliario' ? 'Hospital beds in this catalog' : 'Related products'}
