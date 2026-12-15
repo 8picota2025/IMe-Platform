@@ -33,3 +33,6 @@ curl -sS -D - -o /tmp/gptbot-es.html -A 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, 
 Se espera **200** y un cuerpo no vacío en `/es/`, `/es/catalogo/`, una ficha 200 y un artículo de conocimiento. Lo mismo con `meta-externalagent/1.1`. `/admin` no debe quedar más abierto que hoy (401/403/redirect a login, no un 200 de panel).
 
 Esta PR no ejecuta el cambio en Hostinger ni el ping de IndexNow contra producción.
+
+Artefactos del repo para agentes (`llms.txt`, `llms-full.txt`, `index.md`): ver
+`docs/seo/markdown-para-agentes.md`.
