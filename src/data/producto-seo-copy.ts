@@ -86,7 +86,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
   // arreglos011126 — Mindray BC-10 y BC-30S (EN): título adaptado a cada modelo, ≤60 caracteres
   'analizador-hematologico-automatico-mindray-ref-bc-10-mindray': {
     en: {
-      title: 'Mindray BC-10 analyzer in Colombia | on request | I-ME',
+      title: 'Mindray BC-10 analyzer in Colombia | I-ME',
       description:
         'Mindray BC-10 hematology analyzer in Colombia. Request a quote by WhatsApp or online. Documentation per reference.',
       h1: 'Mindray BC-10 hematology analyzer in Colombia',
@@ -96,35 +96,34 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
   },
   'monitor-modular-de-paciente-ref-pm-200m-advanced': {
     es: {
-      title: 'PM-200M monitor en Colombia | cotización | I-ME',
+      title: 'Monitor modular PM-200M en Colombia | I-ME',
       description:
-        'Monitor modular de paciente PM-200M en Colombia. Cotice por WhatsApp o en línea. Sin precio publicado en la ficha.',
+        'Monitor modular de paciente PM-200M en Colombia. Solicite cotización por WhatsApp o en línea.',
       h1: 'Monitor modular de paciente PM-200M en Colombia',
       intro:
-        'Monitor modular de paciente PM-200M en Colombia. Cotice por WhatsApp o en línea. Sin precio publicado en la ficha.',
+        'Monitor modular de paciente PM-200M en Colombia. Solicite cotización por WhatsApp o en línea.',
     },
     en: {
-      title: 'PM-200M monitor in Colombia | on request | I-ME',
+      title: 'PM-200M modular patient monitor in Colombia | I-ME',
       description:
-        'PM-200M modular patient monitor in Colombia. Request it by WhatsApp or online. No public price on the sheet.',
+        'PM-200M modular patient monitor in Colombia. Request a quote by WhatsApp or online.',
       h1: 'PM-200M modular patient monitor in Colombia',
-      intro:
-        'PM-200M modular patient monitor in Colombia. Request it by WhatsApp or online. No public price on the sheet.',
+      intro: 'PM-200M modular patient monitor in Colombia. Request a quote by WhatsApp or online.',
     },
   },
   'analizador-bioquimico-semiautomatico-rayto-ref-rt-1904c-rayto': {
     en: {
-      title: 'Rayto RT-1904C analyzer in Colombia | on request | I-ME',
+      title: 'Rayto RT-1904C analyzer in Colombia | I-ME',
       description:
-        'Rayto RT-1904C semi-automatic biochemistry analyzer in Colombia. Request it by WhatsApp or online. No public price on the sheet.',
+        'Rayto RT-1904C semi-automatic biochemistry analyzer in Colombia. Request a quote by WhatsApp or online.',
       h1: 'Rayto RT-1904C biochemistry analyzer in Colombia',
       intro:
-        'Rayto RT-1904C semi-automatic biochemistry analyzer in Colombia. Request it by WhatsApp or online. No public price on the sheet.',
+        'Rayto RT-1904C semi-automatic biochemistry analyzer in Colombia. Request a quote by WhatsApp or online.',
     },
   },
   'lampara-cielitica-led-x3636-con-satelite-ref-led-x3636-ilumitec': {
     es: {
-      title: 'LED-X3636 lámpara en Colombia | precio | I-ME',
+      title: 'Lámpara cielítica LED-X3636 en Colombia | I-ME',
       description:
         'Lámpara cielítica LED-X3636 con satélite en Colombia. La ficha publica el precio con IVA. Cotice el envío por WhatsApp.',
       h1: 'Lámpara cielítica LED-X3636 con satélite en Colombia',
@@ -132,7 +131,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'Lámpara cielítica LED-X3636 con satélite en Colombia. La ficha publica el precio con IVA. Cotice el envío por WhatsApp.',
     },
     en: {
-      title: 'LED-X3636 surgical light in Colombia | priced | I-ME',
+      title: 'LED-X3636 surgical light in Colombia | I-ME',
       description:
         'LED-X3636 ceiling surgical light with satellite in Colombia. The sheet publishes a VAT price. Ask about shipping by WhatsApp.',
       h1: 'LED-X3636 ceiling surgical light in Colombia',
@@ -142,7 +141,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
   },
   'silla-de-ruedas-de-transporte-basica-en-acero-ref-kbe-9125t-konfort-plus': {
     es: {
-      title: 'KBE-9125T silla en Colombia | precio | I-ME',
+      title: 'Silla de ruedas KBE-9125T en Colombia | I-ME',
       description:
         'Silla de ruedas de transporte KBE-9125T, Konfort Plus, en Colombia. La ficha publica el precio con IVA. Envío por WhatsApp.',
       h1: 'Silla de ruedas de transporte KBE-9125T en Colombia',
@@ -150,7 +149,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'Silla de ruedas de transporte KBE-9125T, Konfort Plus, en Colombia. La ficha publica el precio con IVA. Envío por WhatsApp.',
     },
     en: {
-      title: 'KBE-9125T wheelchair in Colombia | priced | I-ME',
+      title: 'KBE-9125T wheelchair in Colombia | I-ME',
       description:
         'KBE-9125T transport wheelchair, Konfort Plus, in Colombia. The sheet publishes a VAT price. Ask about shipping by WhatsApp.',
       h1: 'KBE-9125T transport wheelchair in Colombia',
@@ -171,7 +170,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
   // arreglos011126 — Monitor M12 (EN): meta con «Request a quote», sin plazos de respuesta
   'monitor-de-paciente-ref-m12-biolight': {
     en: {
-      title: 'Biolight M12 monitor in Colombia | on request | I-ME',
+      title: 'Biolight M12 patient monitor in Colombia | I-ME',
       description:
         'Biolight M12 patient monitor in Colombia. Request a quote by WhatsApp or online. Shipping and technical support.',
       h1: 'Biolight M12 patient monitor in Colombia',
@@ -189,7 +188,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'Monitor de paciente Biolight S12 en Colombia, pantalla HD de 12,1 pulgadas. Cotice por WhatsApp o en línea. Envío y soporte técnico.',
     },
     en: {
-      title: 'Biolight S12 monitor in Colombia | on request | I-ME',
+      title: 'Biolight S12 patient monitor in Colombia | I-ME',
       description:
         'Biolight S12 patient monitor in Colombia, 12.1-inch HD display. Quote by WhatsApp or online. Shipping and technical support.',
       h1: 'Biolight S12 patient monitor in Colombia',
@@ -199,7 +198,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
   },
   'silla-de-ruedas-estandar-con-rin-estrella-kp-ref-kbe-9000d': {
     es: {
-      title: 'KBE-9000D silla en Colombia | precio | I-ME',
+      title: 'Silla de ruedas KBE-9000D en Colombia | I-ME',
       description:
         'Silla de ruedas estándar plegable KBE-9000D, Konfort Plus, en Colombia. Cotice por WhatsApp o en línea. Envío y soporte técnico.',
       h1: 'Silla de ruedas KBE-9000D en Colombia',
@@ -207,7 +206,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'Silla de ruedas estándar plegable KBE-9000D, Konfort Plus, en Colombia. Cotice por WhatsApp o en línea. Envío y soporte técnico.',
     },
     en: {
-      title: 'KBE-9000D wheelchair in Colombia | priced | I-ME',
+      title: 'KBE-9000D wheelchair in Colombia | I-ME',
       description:
         'Foldable standard wheelchair KBE-9000D, Konfort Plus, in Colombia. Quote by WhatsApp or online. Shipping and technical support.',
       h1: 'Wheelchair KBE-9000D in Colombia',

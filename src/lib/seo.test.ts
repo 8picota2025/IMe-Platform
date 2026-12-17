@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { formatMoneda } from './format';
 import {
   buildProductJsonLd,
   buildProductoPageTitle,
   buildProductoSeo,
+  resolverSeoFicha,
   truncateMetaDescription,
   buildServiciosSeo,
   buildServiciosFaqItems,
@@ -491,6 +493,83 @@ describe('buildProductoSeo', () => {
     expect(seo.description.toLowerCase()).toContain('esterilización');
     expect(seo.title).toMatch(/Esterilización/);
   });
+
+  it('muestra la cifra publicada y descarta un title que dice precio sin número', () => {
+    const precio = 339150;
+    const seo = buildProductoSeo(
+      {
+        nombre: 'Silla De Ruedas Estándar Con Rin Estrella KP',
+        descripcion_corta: 'Silla de ruedas plegable Konfort Plus.',
+        imagen_principal: null,
+        slug: 'silla-de-ruedas-estandar-con-rin-estrella-kp-ref-kbe-9000d',
+        precio,
+        moneda: 'COP',
+        referencia: 'KBE-9000D',
+      },
+      'es',
+      'Movilidad',
+      'Konfort Plus'
+    );
+    const cifra = formatMoneda(precio, 'COP', 'es');
+    expect(cifra).toBeTruthy();
+    expect(seo.title).toContain('KBE-9000D');
+    expect(seo.title.toLowerCase()).toContain('silla');
+    expect(seo.title).toContain(cifra!);
+    expect(seo.title.length).toBeLessThanOrEqual(60);
+    expect(seo.description).toContain(cifra!);
+    expect(seo.description).toContain('IVA 19% incluido');
+    expect(seo.description).toContain('Entrega en menos de 10 días hábiles');
+    expect(seo.description.toLowerCase()).toContain('silla');
+    expect(seo.description.length).toBeLessThanOrEqual(155);
+    const resuelto = resolverSeoFicha(
+      seo,
+      {
+        title: 'KBE-9000D silla en Colombia | precio | I-ME',
+        description: 'Cotice por WhatsApp. Sin precio publicado en la ficha.',
+      },
+      cifra
+    );
+    expect(resuelto.title).toBe(seo.title);
+    expect(resuelto.description).toContain(cifra!);
+  });
+
+  it('una descripción larga conserva el nombre junto al precio publicado', () => {
+    const larga =
+      'El Bastón Plegable con Empuñadura en T Konfort Plus está diseñado para ofrecer un apoyo seguro y estable a las personas con movilidad reducida.';
+    const seo = buildProductoSeo(
+      {
+        nombre: 'Baston Plegable Con Empuñadura En T Color Negro Konfort Plus',
+        descripcion_corta: larga,
+        imagen_principal: null,
+        slug: 'baston-plegable-kp4',
+        precio: 30940,
+        moneda: 'COP',
+        referencia: 'KP4-76085-20',
+      },
+      'es'
+    );
+    expect(seo.description.toLowerCase()).toContain('bast');
+    expect(seo.description).not.toMatch(/\ben\./i);
+    expect(seo.description).toContain('IVA 19% incluido');
+    expect(seo.description.length).toBeLessThanOrEqual(155);
+  });
+
+  it('un repuesto con precio no promete entrega en 10 días', () => {
+    const seo = buildProductoSeo(
+      {
+        nombre: 'Repuesto de cable ECG',
+        descripcion_corta: 'Cable de paciente.',
+        imagen_principal: null,
+        slug: 'repuesto-cable-ecg',
+        precio: 50000,
+        moneda: 'COP',
+        referencia: 'C-1',
+      },
+      'es'
+    );
+    expect(seo.description).toContain('sujeto a disponibilidad tras el pedido');
+    expect(seo.description).not.toContain('10 días hábiles');
+  });
 });
 
 describe('descripciones hermanas', () => {
@@ -620,6 +699,7 @@ describe('buildServiciosSeo', () => {
     expect(buildServiciosSeo('es').description).not.toMatch(/venta,\s*calibración/i);
     expect(buildServiciosSeo('en').title.toLowerCase()).toContain('renewal');
     expect(buildServiciosSeo('en').title.toLowerCase()).toContain('health sector');
+    expect(buildServiciosSeo('en').title.toLowerCase()).toContain('services');
   });
 });
 

@@ -20,8 +20,8 @@ export const INVIMA_CHECKLIST_EN = {
 } as const;
 
 export const INVIMA_REGISTRATION_EN = {
-  title: 'Medical device registration in Colombia (INVIMA) | I-ME',
-  h1: 'Medical device registration in Colombia (INVIMA)',
+  title: 'Medical device registration for foreign manufacturers | I-ME',
+  h1: 'Medical device registration for foreign manufacturers',
   description:
     'Medical device registration in Colombia for foreign manufacturers: INVIMA pathway and dossier support. Request an assessment. No approval is guaranteed.',
 } as const;

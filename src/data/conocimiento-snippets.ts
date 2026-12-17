@@ -18,7 +18,7 @@ const REGISTRO_ES: ConocimientoSnippet = {
   title: 'Registro sanitario INVIMA de equipos biomédicos | I-ME',
   h1: 'Registro sanitario INVIMA para equipos biomédicos',
   description:
-    'Clase de riesgo, dossier y qué revisar antes de fabricar o comprar equipos biomédicos en Colombia. I-ME evalúa el caso. La aprobación no se garantiza.',
+    'Registro sanitario INVIMA: clase de riesgo, dossier y qué revisar antes de comprar equipos biomédicos. I-ME evalúa el caso. La aprobación no se garantiza.',
   links: [
     {
       href: '/es/conocimiento/checklist-invima-compra-equipos-medicos/',

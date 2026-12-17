@@ -308,6 +308,13 @@ export function resolveMarcaSupabase(raw: {
   return resolveMarca(raw);
 }
 
+function textoDeLocale(locale: Locale, en: unknown, es: unknown): string {
+  const texto = (valor: unknown) => (typeof valor === 'string' ? valor.trim() : '');
+  const preferido = texto(locale === 'en' ? en : es);
+  const respaldo = texto(locale === 'en' ? es : en);
+  return preferido || respaldo;
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapProductoSupabase(raw: any, locale: Locale): Producto {
   const originalFamilySlug = familiaSlugPorId?.[raw.familia_id] ?? '';
@@ -321,9 +328,9 @@ function mapProductoSupabase(raw: any, locale: Locale): Producto {
       : raw.familia_id,
     familia_slug: familySlug,
     tipo_id: familyWasCorrected ? null : raw.tipo_id,
-    nombre: locale === 'en' ? raw.nombre_en : raw.nombre_es,
-    descripcion_corta: locale === 'en' ? raw.descripcion_corta_en : raw.descripcion_corta_es,
-    descripcion_larga: locale === 'en' ? raw.descripcion_larga_en : raw.descripcion_larga_es,
+    nombre: textoDeLocale(locale, raw.nombre_en, raw.nombre_es) || String(raw.slug ?? ''),
+    descripcion_corta: textoDeLocale(locale, raw.descripcion_corta_en, raw.descripcion_corta_es),
+    descripcion_larga: textoDeLocale(locale, raw.descripcion_larga_en, raw.descripcion_larga_es),
     especificaciones: raw.especificaciones ?? [],
     aplicaciones: (locale === 'en' ? raw.aplicaciones_en : raw.aplicaciones_es) ?? [],
     beneficios:
@@ -573,9 +580,9 @@ function mapProducto(raw: (typeof mockProductos)[0], locale: Locale): Producto {
     familia_id: correctedFamily?.id ?? raw.familia_id,
     familia_slug: familySlug,
     tipo_id: familyWasCorrected ? null : raw.tipo_id,
-    nombre: locale === 'en' ? raw.nombre_en : raw.nombre_es,
-    descripcion_corta: locale === 'en' ? raw.descripcion_corta_en : raw.descripcion_corta_es,
-    descripcion_larga: locale === 'en' ? raw.descripcion_larga_en : raw.descripcion_larga_es,
+    nombre: textoDeLocale(locale, raw.nombre_en, raw.nombre_es) || String(raw.slug ?? ''),
+    descripcion_corta: textoDeLocale(locale, raw.descripcion_corta_en, raw.descripcion_corta_es),
+    descripcion_larga: textoDeLocale(locale, raw.descripcion_larga_en, raw.descripcion_larga_es),
     especificaciones: raw.especificaciones,
     aplicaciones:
       (locale === 'en'

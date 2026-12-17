@@ -16,14 +16,15 @@ describe('SEO P0', () => {
     expect(buildPageTitle('Caminadores para adultos')).toBe('Caminadores para adultos | I-ME');
   });
 
-  it('home title is distributor-first with I-ME suffix (arreglos011126)', () => {
+  it('home title leads with the brand and keeps the distributor query', () => {
     const es = buildHomeSeo('es');
     const en = buildHomeSeo('en');
-    expect(es.title.endsWith('| I-ME')).toBe(true);
-    expect(en.title.endsWith('| I-ME')).toBe(true);
+    expect(es.title.startsWith('I-ME |')).toBe(true);
+    expect(en.title.startsWith('I-ME |')).toBe(true);
     expect(es.title.length).toBeLessThanOrEqual(60);
     expect(en.title.length).toBeLessThanOrEqual(60);
-    expect(en.title).toBe('Medical Equipment Distributor in Colombia | I-ME');
+    expect(en.title).toBe('I-ME | Medical equipment distributor in Colombia');
+    expect(es.title.toLowerCase()).toContain('distribuidor de equipos médicos');
     expect(en.title).not.toMatch(/INVIMA/);
     expect(es.description.length).toBeLessThanOrEqual(155);
     expect(en.description.length).toBeLessThanOrEqual(155);
@@ -124,7 +125,7 @@ describe('SEO P0', () => {
 
   it('EN services targets GSC B2B queries', () => {
     const en = buildServiciosSeo('en');
-    expect(en.title.toLowerCase()).toContain('leading');
+    expect(en.title.toLowerCase()).toContain('services');
     expect(en.title.toLowerCase()).toContain('renewal');
     expect(en.title.toLowerCase()).toContain('health sector');
     expect(en.description.toLowerCase()).toContain('calibration included');
