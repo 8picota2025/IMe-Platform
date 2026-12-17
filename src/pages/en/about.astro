@@ -1,5 +1,6 @@
 ---
 import DatosEmpresa from '../../components/DatosEmpresa.astro';
+import GarantiaAnticipo from '../../components/GarantiaAnticipo.astro';
 import GarantiaFabrica from '../../components/GarantiaFabrica.astro';
 import QueEsIme from '../../components/QueEsIme.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -89,6 +90,12 @@ const valueProp = [
       <div class="container">
         <QueEsIme locale={locale} headingId="about-que-es" />
         <GarantiaFabrica locale={locale} headingId="about-warranty" />
+      </div>
+    </section>
+
+    <section class="section section-off">
+      <div class="container">
+        <GarantiaAnticipo locale={locale} headingId="garantia-anticipo-about" />
       </div>
     </section>
 

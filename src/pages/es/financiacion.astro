@@ -4,6 +4,7 @@
  * Las condiciones definitivas se confirman por propuesta formal.
  */
 import Layout from '../../layouts/Layout.astro';
+import GarantiaAnticipo from '../../components/GarantiaAnticipo.astro';
 import SimuladorFinanciero from '../../components/SimuladorFinanciero.astro';
 import { buildPageTitle, buildCanonical, getInstitutionalOgImage } from '../../lib/seo';
 import { t } from '../../i18n/utils';
@@ -58,16 +59,7 @@ const canonical = buildCanonical('/es/financiacion');
 
     <div class="financiacion-confianza" role="note" aria-label="Mensaje de confianza">
       <p class="financiacion-confianza__eyebrow">Compre con total confianza</p>
-      <h2>Respaldo formal para operaciones de alto valor</h2>
-      <p>
-        En compras iguales o superiores a $15.000.000 COP, nuestra empresa emite automáticamente una
-        Póliza de Garantía de Anticipo, sin costo adicional para el cliente.
-      </p>
-      <p>
-        De esta manera protegemos su inversión y le brindamos un respaldo formal que garantiza el
-        cumplimiento de nuestras obligaciones, reafirmando nuestro compromiso con la transparencia,
-        la seguridad y la excelencia en el servicio.
-      </p>
+      <GarantiaAnticipo locale={locale} headingId="garantia-anticipo-financiacion" />
     </div>
 
     <!-- Características del plan (sin tasas reales) -->

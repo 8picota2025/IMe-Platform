@@ -4,6 +4,7 @@
  * 4 alternating about-grid sections + teal env-grid + CTA. CSS in site-faithful.css.
  * Catalog/quote buttons → new functions (/en/catalog, /en/contact).
  */
+import GarantiaAnticipo from '../../components/GarantiaAnticipo.astro';
 import Layout from '../../layouts/Layout.astro';
 import {
   buildServiciosSeo,
@@ -293,6 +294,12 @@ const jsonLd = combineJsonLd(
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="garantia-anticipo-services">
+      <div class="container" style="max-width:760px">
+        <GarantiaAnticipo locale={locale} headingId="garantia-anticipo-services" />
       </div>
     </section>
 

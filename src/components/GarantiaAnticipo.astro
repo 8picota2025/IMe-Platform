@@ -1,0 +1,37 @@
+---
+import type { Locale } from '../i18n/utils';
+import { GARANTIA_ANTICIPO_PARRAFOS, GARANTIA_ANTICIPO_TITULO } from '../data/identidad-publica';
+
+interface Props {
+  locale: Locale;
+  headingId?: string;
+}
+
+const { locale, headingId = 'garantia-anticipo-title' } = Astro.props;
+---
+
+<article class="garantia-anticipo" aria-labelledby={headingId}>
+  <h2 id={headingId}>{GARANTIA_ANTICIPO_TITULO[locale]}</h2>
+  {GARANTIA_ANTICIPO_PARRAFOS[locale].map(parrafo => <p>{parrafo}</p>)}
+</article>
+
+<style>
+  .garantia-anticipo {
+    color: var(--text);
+  }
+  .garantia-anticipo h2 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    font-size: var(--step-2);
+    line-height: 1.25;
+    margin: 0 0 0.75rem;
+  }
+  .garantia-anticipo p {
+    margin: 0 0 0.75rem;
+    line-height: 1.6;
+    max-width: 68ch;
+  }
+  .garantia-anticipo p:last-child {
+    margin-bottom: 0;
+  }
+</style>

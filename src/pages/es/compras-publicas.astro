@@ -1,4 +1,5 @@
 ---
+import GarantiaAnticipo from '../../components/GarantiaAnticipo.astro';
 import Layout from '../../layouts/Layout.astro';
 import {
   buildBreadcrumbJsonLd,
@@ -88,6 +89,7 @@ const familias = [
       Los equipos se cotizan con garantía del fabricante. Esta página no publica una vigencia.
       Cuando una ficha trae un plazo, ese plazo queda en la ficha.
     </p>
+    <GarantiaAnticipo locale={locale} headingId="garantia-anticipo-compras" />
     <h2>INVIMA</h2>
     <p class="modalidad-todo" role="note">
       TODO_CLIENTE — no hay un registro INVIMA general de I-ME para estas familias. El número se

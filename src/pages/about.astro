@@ -4,6 +4,7 @@
  * Canonical localized pages: /es/nosotros/ and /en/about/
  */
 import DatosEmpresa from '../components/DatosEmpresa.astro';
+import GarantiaAnticipo from '../components/GarantiaAnticipo.astro';
 import GarantiaFabrica from '../components/GarantiaFabrica.astro';
 import QueEsIme from '../components/QueEsIme.astro';
 import Layout from '../layouts/Layout.astro';
@@ -70,6 +71,12 @@ const jsonLd = combineJsonLd(
       <div class="container" style="max-width: 760px">
         <QueEsIme locale={locale} headingId="about-anchor-que-es" />
         <GarantiaFabrica locale={locale} headingId="about-anchor-warranty" />
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width: 760px">
+        <GarantiaAnticipo locale={locale} headingId="garantia-anticipo-about-anchor" />
       </div>
     </section>
 
