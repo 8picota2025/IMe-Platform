@@ -342,6 +342,18 @@ const ESTERILIZACION: ContentMap = {
     lead: 'Si la carga se atasca, el equipo espera canastas o están abriendo o ampliando la central, le ayudamos a dimensionar vapor y flujo con las referencias publicadas. La instalación y el soporte se escriben en la propuesta.',
     modalityLinks: [
       { title: 'Autoclaves hospitalarios', href: '/es/esterilizacion/autoclaves-hospitalarios/' },
+      {
+        title: 'Guía: autoclave y central de esterilización',
+        href: '/es/conocimiento/guia-autoclave-central-esterilizacion-colombia/',
+      },
+      {
+        title: 'Cómo dimensionar el autoclave según la carga',
+        href: '/es/conocimiento/dimensionar-autoclave-central-esterilizacion/',
+      },
+      {
+        title: 'Familia de esterilización',
+        href: '/es/familias/esterilizacion-control-infecciones/',
+      },
     ],
     formIntro:
       'Cuéntenos volumen aproximado, espacio y si es compra nueva o reemplazo. Le respondemos en clave de central, no de catálogo suelto.',
@@ -462,6 +474,18 @@ const ESTERILIZACION: ContentMap = {
     lead: 'If loads backlog, staff wait on baskets, or you are opening or expanding a central, we help size steam and workflow with the published references. Installation and support are written in the proposal.',
     modalityLinks: [
       { title: 'Hospital autoclaves', href: '/en/sterilization/autoclaves-hospitalarios/' },
+      {
+        title: 'Guide: autoclave and sterile processing',
+        href: '/en/knowledge/guia-autoclave-central-esterilizacion-colombia/',
+      },
+      {
+        title: 'How to size the autoclave from the load',
+        href: '/en/knowledge/dimensionar-autoclave-central-esterilizacion/',
+      },
+      {
+        title: 'Sterilization family',
+        href: '/en/families/esterilizacion-control-infecciones/',
+      },
     ],
     formIntro:
       'Share approximate volume, space and whether this is new or replacement. We reply in central language, not a random catalog dump.',
@@ -578,17 +602,21 @@ const ESTERILIZACION: ContentMap = {
 const IMAGENOLOGIA: ContentMap = {
   es: {
     tag: 'Imagen diagnóstica',
-    title:
-      'Equipos de imagenología: rayos X digital, arco en C, mamografía y ecografía en Colombia',
+    title: 'Rayos X, mamografía y arco en C en Colombia | I-ME',
     description:
-      'Equipos de imagenología en Colombia: rayos X digital, arco en C, mamografía y ecografía. I-ME cotiza cada referencia; el precio va en la propuesta.',
-    h1: 'Equipos de imagenología: rayos X digital, arco en C, mamografía y ecografía en Colombia',
-    lead: 'Elija la modalidad — rayos X digital, arco en C, mamografía o ecografía — y abra solo referencias del catálogo. El precio no se publica en esta página.',
+      'Equipos de imagenología en Colombia: rayos X digital, arco en C, mamografía y ecografía. Cada referencia se cotiza. Instalación y soporte en la propuesta.',
+    h1: 'Equipos de imagenología en Colombia',
+    lead: 'Elija la modalidad — rayos X digital, arco en C, mamografía o ecografía — y abra las fichas del catálogo. El precio de estos equipos va bajo cotización.',
     modalityLinks: [
       { title: 'Rayos X digital DR, fijos y móviles', href: '/es/imagenologia/rayos-x-digital/' },
       { title: 'Arco en C', href: '/es/imagenologia/arco-en-c/' },
       { title: 'Mamografía digital', href: '/es/imagenologia/mamografia-digital/' },
       { title: 'Ecografía y equipos de ultrasonido', href: '/es/familias/ultrasonido/' },
+      {
+        title: 'Licencia, blindaje y documentos de la sala',
+        href: '/es/conocimiento/sala-rayos-x-licencia-colombia/',
+      },
+      { title: 'Familia de imagenología', href: '/es/familias/radiologia/' },
     ],
     formIntro:
       'Díganos qué servicio quiere mover y en cuánto tiempo. Le respondemos como proyecto de imagen, no como lista de precios.',
@@ -695,16 +723,21 @@ const IMAGENOLOGIA: ContentMap = {
   },
   en: {
     tag: 'Diagnostic imaging',
-    title: 'Imaging equipment: digital X-ray, C-arm, mammography and ultrasound in Colombia',
+    title: 'X-ray, mammography and C-arm in Colombia | I-ME',
     description:
-      'Imaging equipment in Colombia: digital X-ray, C-arm, mammography and ultrasound. I-ME quotes each reference; the price is in the proposal.',
-    h1: 'Imaging equipment: digital X-ray, C-arm, mammography and ultrasound in Colombia',
-    lead: 'Choose the modality — digital X-ray, C-arm, mammography or ultrasound — and open only catalog references. The price is not published on this page.',
+      'Imaging equipment in Colombia: digital X-ray, C-arm, mammography and ultrasound. Each reference is quoted. Installation and support go in the proposal.',
+    h1: 'Imaging equipment in Colombia',
+    lead: 'Choose the modality — digital X-ray, C-arm, mammography or ultrasound — and open the catalog sheets. These units are priced on quotation.',
     modalityLinks: [
       { title: 'Digital DR X-ray, fixed and mobile', href: '/en/imaging/rayos-x-digital/' },
       { title: 'C-arm', href: '/en/imaging/arco-en-c/' },
       { title: 'Digital mammography', href: '/en/imaging/mamografia-digital/' },
       { title: 'Ultrasound equipment', href: '/en/families/ultrasonido/' },
+      {
+        title: 'Room license, shielding and documents',
+        href: '/en/knowledge/sala-rayos-x-licencia-colombia/',
+      },
+      { title: 'Imaging family', href: '/en/families/radiologia/' },
     ],
     formIntro:
       'Tell us which service you want to move and when. We reply as an imaging project, not a price list.',
@@ -816,29 +849,29 @@ const ROBOTICA: ContentMap = ROBOTICA_COPY;
 const MONITORES_BIOLIGHT: ContentMap = {
   es: {
     tag: 'UCI · Monitores Biolight',
-    title: 'Monitores Biolight P15 y S12 para UCI | Multiparamétricos | I-ME',
+    title: 'Monitores Biolight S12 y M12 para UCI | I-ME',
     description:
-      'Monitores de paciente Biolight P15 modular y S12 para UCI y áreas críticas en Colombia. Orientación I-ME: parámetros, central y soporte — sin catálogo infinito.',
-    h1: 'Monitores Biolight para UCI — P15 modular y S12 con criterio institucional',
-    lead: 'Si busca monitor multiparamétrico UCI, Biolight P15 o S12, o está renovando la central de monitoreo, le ayudamos a acotar módulos, alarmas y soporte con referencias reales del catálogo.',
+      'Monitores Biolight S12 y M12 para UCI en Colombia, y el modular PM-200M. Parámetros, central y cotización con I-ME. WhatsApp +57 313 724 7353.',
+    h1: 'Monitores Biolight S12 y M12 para UCI',
+    lead: 'Si busca monitor de signos vitales o multiparámetro para UCI, parta del Biolight S12, el M12 o el modular PM-200M. Los tres están activos. El precio va bajo cotización.',
     formIntro:
       'Indique servicio (UCI, urgencias, transporte), cantidad de puntos y si necesita central. Un asesor responde con alternativas Biolight publicadas.',
     primaryCta: 'Quiero orientación de monitores UCI',
     secondaryCta: 'Escribir por WhatsApp',
     tertiaryCta: 'Ver familia monitores',
     heroImage: '/assets/img/monitores-biolight-uci-es.webp',
-    heroImageAlt: 'Monitor de paciente Biolight P15 modular en UCI — I-ME Colombia',
+    heroImageAlt: 'Monitor de paciente Biolight para UCI — I-ME Colombia',
     problemTitle: 'Lo que suele fallar al comprar monitores UCI',
     problemBody:
       'No es “el que más parámetros en brochure”. Es modularidad real, alarmas usables en turno, central multicama, capacitación y soporte local. Un mismatch genera alarmas ignoradas y CapEx subutilizado.',
     solutionsTitle: 'Cómo acotamos el modelo Biolight',
     solutions: [
       {
-        pain: 'Necesitan P15 modular para UCI adulta con expansión futura',
-        help: 'Partimos del P15 publicado y definimos módulos obligatorios vs opcionales según protocolo.',
+        pain: 'Necesitan un modular para UCI adulta con expansión futura',
+        help: 'Partimos del PM-200M, que está activo, y definimos qué parámetros pide el servicio antes de cotizar.',
       },
       {
-        pain: 'Comparan S12 vs P12 para observación o pasillo crítico',
+        pain: 'Comparan S12 y M12 para observación o un pasillo crítico',
         help: 'Revisamos criticidad del servicio, transporte y conectividad antes de empujar un SKU.',
       },
       {
@@ -848,7 +881,7 @@ const MONITORES_BIOLIGHT: ContentMap = {
     ],
     audienceYes: [
       'Hospitales e IPS renovando monitoreo en UCI o áreas críticas',
-      'Biomédica / compras que buscan Biolight P15, S12 o equivalente documentado',
+      'Biomédica / compras que buscan Biolight S12, M12 o el modular PM-200M',
       'Proyectos con central multicama o expansión por fases',
     ],
     audienceNo: [
@@ -873,7 +906,7 @@ const MONITORES_BIOLIGHT: ContentMap = {
     scopeTitle: 'Qué cubrimos en esta conversación',
     scope: [
       'Tipología Biolight según servicio y criticidad',
-      'Referencias P15, S12, P12 y M12 del catálogo I-ME',
+      'Referencias activas S12, M12 y PM-200M del catálogo I-ME',
       'Alcance de instalación, capacitación y soporte en propuesta',
       'Financiación orientativa para instituciones',
     ],
@@ -897,12 +930,12 @@ const MONITORES_BIOLIGHT: ContentMap = {
     ],
     faqs: [
       {
-        q: '¿Tienen monitor Biolight P15 en catálogo?',
-        a: 'Sí. El P15 modular está publicado. Confirmamos configuración, módulos y disponibilidad al cotizar.',
+        q: '¿Qué monitores Biolight están activos?',
+        a: 'El S12 y el M12. El modular publicado en esta página es el PM-200M. Confirmamos configuración y disponibilidad al cotizar.',
       },
       {
         q: '¿Sirve el S12 para UCI?',
-        a: 'Depende del protocolo y criticidad. Lo evaluamos contra P15/P12 según parámetros y flujo del servicio.',
+        a: 'Depende del protocolo y de la criticidad. Lo comparamos con el M12 y con el PM-200M según parámetros y flujo del servicio.',
       },
       {
         q: '¿Incluyen instalación y capacitación?',
@@ -926,29 +959,29 @@ const MONITORES_BIOLIGHT: ContentMap = {
   },
   en: {
     tag: 'ICU · Biolight monitors',
-    title: 'Biolight P15 & S12 ICU patient monitors | Multiparameter | I-ME',
+    title: 'Biolight S12 and M12 ICU monitors | I-ME',
     description:
-      'Biolight modular P15 and S12 patient monitors for ICU and critical areas in Colombia. I-ME guidance on parameters, central station and support.',
-    h1: 'Biolight monitors for ICU — modular P15 and S12 with institutional criteria',
-    lead: 'Looking for an ICU multiparameter monitor, Biolight P15 or S12, or renewing a central station? We help narrow modules, alarms and support with real catalog references.',
+      'Biolight S12 and M12 ICU monitors in Colombia, plus the modular PM-200M. Parameters, central station and a quote from I-ME.',
+    h1: 'Biolight S12 and M12 monitors for ICU',
+    lead: 'For an ICU vital-signs or multiparameter monitor, start with the Biolight S12, the M12 or the modular PM-200M. All three are active. The price is on quotation.',
     formIntro:
       'Share service (ICU, ED, transport), number of points and whether you need a central station. An advisor replies with published Biolight options.',
     primaryCta: 'I want ICU monitor guidance',
     secondaryCta: 'Message on WhatsApp',
     tertiaryCta: 'See monitors family',
     heroImage: '/assets/img/biolight-icu-monitors-en.webp',
-    heroImageAlt: 'Biolight modular P15 patient monitor in ICU — I-ME Colombia',
+    heroImageAlt: 'Biolight patient monitor for ICU — I-ME Colombia',
     problemTitle: 'What usually goes wrong when buying ICU monitors',
     problemBody:
       'It is not “most parameters on the brochure”. It is real modularity, shift-usable alarms, multi-bed central, training and local support. A mismatch yields ignored alarms and underused CapEx.',
     solutionsTitle: 'How we narrow the Biolight model',
     solutions: [
       {
-        pain: 'Need modular P15 for adult ICU with future expansion',
-        help: 'We start from the published P15 and define mandatory vs optional modules by protocol.',
+        pain: 'Need a modular monitor for adult ICU with later expansion',
+        help: 'We start from the active PM-200M and define which parameters the service needs before quoting.',
       },
       {
-        pain: 'Comparing S12 vs P12 for observation or critical ward',
+        pain: 'Comparing S12 and M12 for observation or a critical ward',
         help: 'We review service criticality, transport and connectivity before pushing a SKU.',
       },
       {
@@ -958,7 +991,7 @@ const MONITORES_BIOLIGHT: ContentMap = {
     ],
     audienceYes: [
       'Hospitals and networks renewing ICU monitoring',
-      'Biomed / procurement seeking documented Biolight P15, S12 or equivalent',
+      'Biomed / procurement seeking the active Biolight S12, M12 or PM-200M',
       'Projects with multi-bed central or phased expansion',
     ],
     audienceNo: [
@@ -983,7 +1016,7 @@ const MONITORES_BIOLIGHT: ContentMap = {
     scopeTitle: 'What this conversation covers',
     scope: [
       'Biolight typology by service and criticality',
-      'P15, S12, P12 and M12 references in the I-ME catalog',
+      'Active S12, M12 and PM-200M references in the I-ME catalog',
       'Install, training and support scope in the proposal',
       'Indicative institutional financing',
     ],
@@ -1006,12 +1039,12 @@ const MONITORES_BIOLIGHT: ContentMap = {
     ],
     faqs: [
       {
-        q: 'Do you carry the Biolight P15 monitor?',
-        a: 'Yes. The modular P15 is published. We confirm configuration, modules and availability when quoting.',
+        q: 'Which Biolight monitors are active?',
+        a: 'The S12 and the M12. The modular unit on this page is the PM-200M. We confirm configuration and availability when quoting.',
       },
       {
         q: 'Is the S12 suitable for ICU?',
-        a: 'It depends on protocol and criticality. We evaluate it against P15/P12 by parameters and workflow.',
+        a: 'It depends on protocol and criticality. We compare it with the M12 and the PM-200M by parameters and workflow.',
       },
       {
         q: 'Do you include installation and training?',

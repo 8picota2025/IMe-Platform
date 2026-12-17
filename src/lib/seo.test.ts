@@ -570,6 +570,38 @@ describe('buildProductoSeo', () => {
     expect(seo.description).toContain('sujeto a disponibilidad tras el pedido');
     expect(seo.description).not.toContain('10 días hábiles');
   });
+
+  it('no corta «3 funciones» en el title ni en la meta de la cama KPC-BD02', () => {
+    const precio = 4211214;
+    const cifra = formatMoneda(precio, 'COP', 'es');
+    const seo = buildProductoSeo(
+      {
+        nombre: 'Cama Eléctrica 3 funciones',
+        descripcion_corta:
+          'La cama eléctrica de 3 funciones está diseñada para ofrecer comodidad al paciente y facilitar las labores de cuidado.',
+        imagen_principal: null,
+        slug: 'cama-electrica-3-funciones-ref-kpc-bd02',
+        precio,
+        moneda: 'COP',
+        referencia: 'KPC-BD02',
+        seo_keywords: ['cama hospitalaria eléctrica'],
+      },
+      'es',
+      'Mobiliario hospitalario',
+      'Konfort Plus'
+    );
+    expect(cifra).toBeTruthy();
+    expect(seo.title).toContain('3 funciones');
+    expect(seo.title).toContain('KPC-BD02');
+    expect(seo.title).toContain(cifra!);
+    expect(seo.title.length).toBeLessThanOrEqual(60);
+    expect(seo.description).toMatch(/3 funciones/i);
+    expect(seo.description).toContain(cifra!);
+    expect(seo.description).toContain('IVA 19% incluido');
+    expect(`${seo.title} ${seo.description}`).not.toMatch(
+      /\bcotice\b|sin precio|sin cifra inventada/i
+    );
+  });
 });
 
 describe('descripciones hermanas', () => {

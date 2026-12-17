@@ -100,6 +100,8 @@ export interface Borrador {
   cuerpo_en: string;
   /** `publicado: si` en la cabecera: entra en la build, no solo en el preview. */
   publicado: boolean;
+  /** YYYY-MM-DD. Si falta, la build usa la fecha fija del repo. */
+  fecha?: string;
 }
 
 const SEPARADOR_EN = /^<!--\s*en\s*-->$/m;
@@ -136,6 +138,7 @@ export function parseBorrador(raw: string): Borrador | null {
   const cluster = campos.get('cluster') ?? '';
   const [cuerpo_es = '', cuerpo_en = ''] = cuerpo.split(SEPARADOR_EN).map(parte => parte.trim());
   if (!slug || !titulo_es || !cluster || !cuerpo_es) return null;
+  const fecha = campos.get('fecha');
   return {
     slug,
     titulo_es,
@@ -148,5 +151,6 @@ export function parseBorrador(raw: string): Borrador | null {
     cuerpo_es,
     cuerpo_en,
     publicado: campos.get('publicado') === 'si',
+    ...(fecha ? { fecha } : {}),
   };
 }

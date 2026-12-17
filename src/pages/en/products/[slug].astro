@@ -27,6 +27,7 @@ import { normalizarEspecificaciones } from '../../../lib/especificaciones';
 import { getProductoSeoCopy } from '../../../data/producto-seo-copy';
 import { enlacesZuowei } from '../../../data/zuowei-catalogo';
 import { esFichaRobotGuia } from '../../../data/robots-colombia-guia';
+import { enlacesGuiaFicha } from '../../../data/enlaces-guias-ficha';
 import { esFichaZuowei, fichaZuoweiSinVenta } from '../../../lib/zuowei-sin-venta';
 import { fichaSinSchemaProducto } from '../../../lib/ficha-publica';
 
@@ -110,6 +111,7 @@ const enlaces = [
         },
       ]
     : []),
+  ...enlacesGuiaFicha(producto.slug, locale),
 ];
 const sinSchema = fichaSinSchemaProducto(locale, producto.slug);
 const noindex = producto.slug === 'test' || sinSchema;

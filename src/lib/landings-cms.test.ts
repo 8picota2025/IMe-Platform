@@ -127,12 +127,17 @@ const CLAVES_CORREGIDAS_POR_MIGRACION = new Map([
   ['ventiladores_mecanicos', '20261102140000_ventiladores_landing_sin_marcas.sql'],
   // Tanda UniX/SEO: meta de distribuidores de robots con la línea UniX.
   ['robotica_rehabilitacion', '20261213120100_robotica_opcion_comunicacion.sql'],
+  ['imagenologia', '20261217151500_campana_imagenologia_ctr.sql'],
+  ['monitores_biolight', '20261217151600_campana_monitores_biolight_ctr.sql'],
 ]);
 
 // Mismo criterio para familias: slug → migración que corrige su copy en BD.
 const SLUGS_FAMILIA_CORREGIDOS_POR_MIGRACION = new Map([
-  ['robots', '20261213150000_familia_robots_meta.sql'],
-  ['mobiliario', '20261213130000_familia_mobiliario_camas.sql'],
+  ['robots', '20261217151000_familia_robots_ctr.sql'],
+  ['mobiliario', '20261217151100_familia_mobiliario_ctr.sql'],
+  ['radiologia', '20261217151200_familia_radiologia_ctr.sql'],
+  ['monitores', '20261217151300_familia_monitores_ctr.sql'],
+  ['esterilizacion-control-infecciones', '20261217151400_familia_esterilizacion_ctr.sql'],
   ['movilidad-rehabilitacion', '20261217130000_familia_movilidad_title.sql'],
 ]);
 

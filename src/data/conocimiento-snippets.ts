@@ -142,6 +142,72 @@ const CAMA_ES: ConocimientoSnippet = {
     'Guía para cotizar una cama hospitalaria eléctrica en Colombia. Qué pedir en la ficha. Sin indicación clínica.',
 };
 
+const ROBOT_SEDE_ES: ConocimientoSnippet = {
+  title: 'Robot de recepción o entrega: qué revisar | I-ME',
+  h1: 'Robot de recepción o de entrega en una sede: qué revisar antes de comprarlo',
+  description:
+    'Qué medir en la sede antes de comprar un robot de recepción o de entrega en Colombia: pisos, puertas, Wi-Fi y soporte. I-ME.',
+};
+const ROBOT_SEDE_EN: ConocimientoSnippet = {
+  title: 'Reception or delivery robot: what to check | I-ME',
+  h1: 'Reception or delivery robot: what to check before you buy',
+  description:
+    'What to measure on site before buying a reception or delivery robot in Colombia: floors, doors, Wi-Fi and support.',
+};
+const SALA_RX_ES: ConocimientoSnippet = {
+  title: 'Sala de rayos X en Colombia: licencia y blindaje | I-ME',
+  h1: 'Montar una sala de rayos X en Colombia: licencia, blindaje y documentos',
+  description:
+    'Licencia de equipos de radiación ionizante, blindaje y documentos para una sala de rayos X en Colombia. Catálogo I-ME, bajo cotización.',
+};
+const SALA_RX_EN: ConocimientoSnippet = {
+  title: 'X-ray room in Colombia: license and shielding | I-ME',
+  h1: 'Setting up an X-ray room in Colombia: license, shielding and documents',
+  description:
+    'Ionizing-radiation license, shielding and documents for an X-ray room in Colombia. I-ME catalog, on quotation.',
+};
+const CAMA_TIPO_ES: ConocimientoSnippet = {
+  title: 'Cama manual, eléctrica o de UCI: cómo decidir | I-ME',
+  h1: 'Cama manual, eléctrica de 3 funciones o de UCI: cómo decidir la dotación',
+  description:
+    'Cómo decidir entre cama manual, eléctrica de 3 funciones y de UCI al dotar hospitalización en Colombia. Sin indicación clínica.',
+};
+const CAMA_TIPO_EN: ConocimientoSnippet = {
+  title: 'Manual, 3-function or ICU bed: how to choose | I-ME',
+  h1: 'Manual, 3-function or ICU bed: how to fit a ward',
+  description:
+    'How to choose a manual, 3-function or ICU bed when fitting a ward in Colombia. No clinical instruction.',
+};
+const AUTOCLAVE_DIM_ES: ConocimientoSnippet = {
+  title: 'Cómo dimensionar el autoclave de una central | I-ME',
+  h1: 'Central de esterilización: cómo dimensionar el autoclave según la carga real',
+  description:
+    'Cómo dimensionar el autoclave de una central en Colombia según la carga del día. 5075 y T-Max 6, bajo cotización. I-ME no alquila.',
+};
+const AUTOCLAVE_DIM_EN: ConocimientoSnippet = {
+  title: 'How to size a sterile-processing autoclave | I-ME',
+  h1: 'Sterile processing: sizing the autoclave from the real load',
+  description:
+    'How to size an autoclave in Colombia from the day’s load. 5075 and T-Max 6, on quotation. I-ME does not advertise rental.',
+};
+const MONITOR_SERVICIO_ES: ConocimientoSnippet = {
+  title: 'Monitor de signos vitales según el servicio | I-ME',
+  h1: 'Monitor de signos vitales para urgencias, hospitalización y traslado',
+  description:
+    'Monitor de signos vitales para urgencias, hospitalización y traslado en Colombia. S12, M12 y transporte. Precio bajo cotización.',
+};
+const MONITOR_SERVICIO_EN: ConocimientoSnippet = {
+  title: 'Vital signs monitor by hospital service | I-ME',
+  h1: 'Vital signs monitor for ER, ward and transport',
+  description:
+    'Vital signs monitor for the ER, the ward and transport in Colombia. S12, M12 and transport. Price on quotation.',
+};
+const AUTOCLAVE_GUIA_ES: ConocimientoSnippet = {
+  title: 'Autoclave y central de esterilización en Colombia | I-ME',
+  h1: 'Guía: autoclave y central de esterilización en Colombia',
+  description:
+    'Guía para cotizar un autoclave y dimensionar la central de esterilización en Colombia. Carga, espacio y referencias del catálogo I-ME.',
+};
 const CAMA_EN: ConocimientoSnippet = {
   title: 'How to choose an electric hospital bed | I-ME',
   h1: 'How to choose an electric hospital bed in Colombia',
@@ -154,6 +220,12 @@ const SNIPPETS: Record<string, Partial<Record<Locale, ConocimientoSnippet>>> = {
   'robots-in-colombia': { en: ROBOTS_EN },
   'repuestos-accesorios-monitor-signos-vitales': { es: REPUESTOS_MONITOR_ES },
   'como-elegir-cama-hospitalaria-electrica': { es: CAMA_ES, en: CAMA_EN },
+  'robot-recepcion-o-entrega-que-revisar': { es: ROBOT_SEDE_ES, en: ROBOT_SEDE_EN },
+  'sala-rayos-x-licencia-colombia': { es: SALA_RX_ES, en: SALA_RX_EN },
+  'cama-manual-electrica-o-uci': { es: CAMA_TIPO_ES, en: CAMA_TIPO_EN },
+  'dimensionar-autoclave-central-esterilizacion': { es: AUTOCLAVE_DIM_ES, en: AUTOCLAVE_DIM_EN },
+  'monitor-signos-vitales-por-servicio': { es: MONITOR_SERVICIO_ES, en: MONITOR_SERVICIO_EN },
+  'guia-autoclave-central-esterilizacion-colombia': { es: AUTOCLAVE_GUIA_ES },
   'registro-sanitario-invima-equipos-biomedicos': { es: REGISTRO_ES, en: REGISTRO_EN },
   'como-elegir-tensiometro-digital': { es: TENSIOMETRO_ES, en: TENSIOMETRO_EN },
   'central-monitoreo-multicama-o-monitores-independientes': { en: CENTRAL_EN },

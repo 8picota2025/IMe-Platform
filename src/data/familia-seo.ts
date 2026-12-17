@@ -131,11 +131,11 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
     title_es: 'Esterilización y control de infecciones hospitalarias | I-ME',
     title_en: 'Hospital sterilization and infection-control equipment | I-ME',
     description_es:
-      'Autoclaves, esterilizadores, desinfección y apoyo para centrales e instituciones de salud.',
+      'Autoclaves y equipos de esterilización para centrales en Colombia. Dimensionar por carga y espacio. Precio bajo cotización. WhatsApp +57 313 724 7353.',
     description_en:
-      'Autoclaves, sterilizers, disinfection and support equipment for sterile services and healthcare institutions.',
+      'Autoclaves and sterilization equipment for sterile processing in Colombia. Size by load and space. Price on quotation. WhatsApp +57 313 724 7353.',
     intro_es:
-      'Esta familia combina procesos, equipos y consumibles. La compra debe partir del material a procesar, capacidad, ciclo, infraestructura y trazabilidad requeridos.',
+      'Esta familia reúne autoclaves y apoyo para la central. La compra parte del material a procesar, la carga del día, el espacio y las utilidades. El precio de las referencias activas va bajo cotización.',
     intro_en:
       'This family combines processes, equipment and consumables. Purchasing starts from processed material, capacity, cycle, infrastructure and traceability needs.',
     body_es: [
@@ -154,7 +154,11 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
         a_en: 'From load types, daily volume and sterile-services workflow—not nominal liters alone.',
       },
     ],
-    relatedSlugs: [],
+    relatedSlugs: [
+      'autoclave-horizontal-ref-5075-tuttnauer',
+      'autoclave-ref-t-max-6-tuttnauer',
+      'esterilizador-de-vapor-ref-sdl-d0313-saikang',
+    ],
   },
   {
     slug: 'insumos-accesorios',
@@ -190,20 +194,20 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
   },
   {
     slug: 'mobiliario',
-    name_es: 'Camas hospitalarias eléctricas',
-    name_en: 'Electric hospital beds',
-    title_es: 'Camas hospitalarias eléctricas en Colombia | I-ME',
-    title_en: 'Electric hospital beds in Colombia | I-ME',
+    name_es: 'Camas hospitalarias y mobiliario hospitalario',
+    name_en: 'Hospital beds and hospital furniture',
+    title_es: 'Camas hospitalarias y mobiliario en Colombia | I-ME',
+    title_en: 'Hospital beds and hospital furniture in Colombia | I-ME',
     description_es:
-      'Camas hospitalarias eléctricas en Colombia. Compare los modelos publicados, incluida la manual, y pida cotización para el servicio.',
+      'Cama hospitalaria eléctrica, manual, camilla, carro y mesa de sobrecama en Colombia. Una referencia publica precio con IVA; el resto, bajo cotización.',
     description_en:
-      'Electric hospital beds in Colombia. Compare electric and manual models in the catalog, then request a quote for the ward.',
+      'Electric and manual hospital beds, stretchers, trolleys and overbed tables in Colombia. One reference shows a VAT price; the rest are on quotation.',
     intro_es:
-      'La cama hospitalaria se define por el servicio, el personal y el recorrido del área. La cama eléctrica hospitalaria cambia de posición con motores; la manual, con manivelas. Las dos se cotizan por referencia, no como un mueble genérico.',
+      'La cama hospitalaria se define por el servicio, el personal y el recorrido del área. La eléctrica cambia de posición con motores; la manual, con manivelas. La de 3 funciones KPC-BD02 publica precio en su ficha. El resto de la familia va bajo cotización.',
     intro_en:
-      'A hospital bed in Colombia is chosen for the ward, the staff and the route through the building. An electric hospital bed changes position with motors; a manual bed uses cranks. Both are quoted by reference, not as generic furniture.',
+      'A hospital bed is chosen for the ward, the staff and the route through the building. An electric bed changes position with motors; a manual bed uses cranks. The 3-function KPC-BD02 shows a price on its sheet. The rest of the family is on quotation.',
     body_es: [
-      'En el catálogo activo están la cama eléctrica Advanced B-1000 Pro, la B-2000 Plus y la Saikang V6K, y la cama hospitalaria manual Advanced B-2000. Las funciones y medidas de cada una están en su página; no se trasladan de un modelo a otro.',
+      'En el catálogo activo están la cama eléctrica de 3 funciones KPC-BD02, la Advanced B-1000 Pro, la B-2000 Plus, la Saikang V6K y la cama UCI Y8T, y la manual Advanced B-2000. Las funciones y medidas de cada una están en su página; no se trasladan de un modelo a otro.',
       'Esta familia también reúne camillas, carros y mesas del mismo entorno clínico. Las camillas de traslado están en emergencias, y las camas obstétricas en neonatología. Para cotizar, indique el espacio útil, las puertas y el uso previsto.',
     ],
     body_en: [
@@ -225,10 +229,12 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
       },
     ],
     relatedSlugs: [
+      'cama-electrica-3-funciones-ref-kpc-bd02',
+      'cama-uci-electrica-ref-y8t-saikang',
+      'cama-hospitalaria-electrica-ref-v6k-saikang',
       'cama-hospitalaria-electrica-ref-b-1000-pro-advanced',
       'cama-hospitalaria-electrica-ref-b-2000-plus-advanced',
       'cama-hospitalaria-manual-ref-b-2000-advanced',
-      'cama-hospitalaria-electrica-ref-v6k-saikang',
     ],
   },
   {
@@ -354,12 +360,12 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
     slug: 'robots',
     name_es: 'Robots de servicio e ingeniería robótica en Colombia',
     name_en: 'Service robots and robotics engineering in Colombia',
-    title_es: 'Robots de servicio e ingeniería robótica en Colombia | I-ME',
-    title_en: 'Service robots and robotics engineering in Colombia | I-ME',
+    title_es: 'Robots de servicio en Colombia: venta y cotización | I-ME',
+    title_en: 'Service robots for sale in Colombia | I-ME',
     description_es:
-      'Robots de servicio en Colombia: recepción, entrega, limpieza y humanoides. Catálogo I-ME con cotización por WhatsApp.',
+      'Venta de robots de servicio en Colombia: recepción, entrega, limpieza y humanoides. Catálogo I-ME, bajo cotización. WhatsApp +57 313 724 7353.',
     description_en:
-      'Service robots in Colombia: reception, delivery, cleaning and humanoids. I-ME catalog, quote by WhatsApp.',
+      'Service robots for sale in Colombia: reception, delivery, cleaning and humanoids. I-ME catalog, on quotation. WhatsApp +57 313 724 7353.',
     intro_es:
       'I-ME distribuye robots de servicio en Colombia y hace la ingeniería de integración: recepción, comunicación, logística interna, limpieza autónoma y educación, con navegación LiDAR SLAM sobre el plano real de la sede.',
     intro_en:
@@ -415,16 +421,16 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
     slug: 'radiologia',
     name_es: 'Imagenología y radiología',
     name_en: 'Medical imaging and radiology',
-    title_es: 'Mamografía digital y equipos de imagenología hospitalaria | I-ME',
-    title_en: 'Digital mammography & hospital imaging equipment | I-ME',
+    title_es: 'Equipos de imagenología y rayos X en Colombia | I-ME',
+    title_en: 'Imaging equipment and X-ray systems in Colombia | I-ME',
     description_es:
-      'Equipos de radiología e imagenología para instituciones de salud en Colombia: rayos X, detectores, mamografía y fluoroscopia.',
+      'Catálogo de imagenología en Colombia: rayos X, arco en C, mamografía y detector. La compra por modalidad está en los hubs. Precio bajo cotización.',
     description_en:
-      'Radiology and medical imaging equipment for healthcare institutions in Colombia: X-ray, detectors, mammography and fluoroscopy.',
+      'Imaging catalog in Colombia: X-ray, C-arm, mammography and detector. Buying pages live on the modality hubs. Price on quotation.',
     intro_es:
-      'Un proyecto de imagenología se define por flujo de pacientes, espacio disponible e integración con la operación radiológica; no por una ficha aislada.',
+      'Esta página es el catálogo de la familia. Para comprar por modalidad use rayos X digital, arco en C o mamografía: cada hub enlaza las fichas activas. El precio va bajo cotización.',
     intro_en:
-      'An imaging project follows patient flow, available space and radiology operations—not a single product sheet.',
+      'This page is the family catalog. To buy by modality, use digital X-ray, C-arm or mammography: each hub links the active sheets. The price is on quotation.',
     body_es: [
       'I-ME acompaña la selección de tipología — sistemas DR de techo, piso o móvil, detectores planos, mamografía y arco en C — según el servicio y el flujo previsto.',
       'Antes de cotizar se revisan condiciones de sala, requerimientos de instalación, integración y documentación aplicable para cada referencia. La validación regulatoria se confirma por equipo.',
@@ -460,12 +466,12 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
     slug: 'monitores',
     name_es: 'Monitores de signos vitales',
     name_en: 'Patient monitors',
-    title_es: 'Monitores Biolight S12/M12 y multiparamétricos UCI | I-ME',
-    title_en: 'Biolight S12/M12 & ICU multiparameter monitors | I-ME',
+    title_es: 'Monitores de signos vitales y multiparámetro en Colombia | I-ME',
+    title_en: 'Vital signs and multiparameter monitors in Colombia | I-ME',
     description_es:
-      'Monitores de paciente Biolight S12, M12 y multiparamétricos UCI para hospitales. Orientación I-ME: parámetros, modularidad y soporte en Colombia.',
+      'Monitor de signos vitales y multiparámetro en Colombia: Biolight S12 y M12, modular PM-200M y transporte. Precio bajo cotización. Soporte I-ME.',
     description_en:
-      'Biolight S12, M12 and ICU multiparameter patient monitors for hospitals. I-ME guidance on parameters, modularity and support in Colombia.',
+      'Vital signs and multiparameter monitors in Colombia: Biolight S12 and M12, modular PM-200M and transport. Price on quotation. I-ME support.',
     intro_es:
       'Elegir un monitor no es solo “pantalla grande”. En UCI, urgencias o transporte el criterio cambia: parámetros base, modularidad, alarma usable y cómo se integra a la estación central.',
     intro_en:
@@ -1109,6 +1115,18 @@ export interface FamiliaHubLink {
 const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
   robots: [
     {
+      href_es: '/es/conocimiento/robots-en-colombia/',
+      href_en: '/en/knowledge/robots-in-colombia/',
+      label_es: 'Guía: robots en Colombia',
+      label_en: 'Guide: robots in Colombia',
+    },
+    {
+      href_es: '/es/conocimiento/robot-recepcion-o-entrega-que-revisar/',
+      href_en: '/en/knowledge/robot-recepcion-o-entrega-que-revisar/',
+      label_es: 'Qué revisar antes de comprar un robot de recepción o entrega',
+      label_en: 'What to check before buying a reception or delivery robot',
+    },
+    {
       href_es:
         '/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/',
       href_en:
@@ -1156,6 +1174,30 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
     },
   ],
   mobiliario: [
+    {
+      href_es: '/es/conocimiento/como-elegir-cama-hospitalaria-electrica/',
+      href_en: '/en/knowledge/como-elegir-cama-hospitalaria-electrica/',
+      label_es: 'Cómo elegir una cama hospitalaria eléctrica',
+      label_en: 'How to choose an electric hospital bed',
+    },
+    {
+      href_es: '/es/conocimiento/cama-manual-electrica-o-uci/',
+      href_en: '/en/knowledge/cama-manual-electrica-o-uci/',
+      label_es: 'Cama manual, de 3 funciones o de UCI',
+      label_en: 'Manual, 3-function or ICU bed',
+    },
+    {
+      href_es: '/es/camas-hospitalarias/',
+      href_en: '/en/hospital-beds/',
+      label_es: 'Listado de camas hospitalarias eléctricas',
+      label_en: 'Electric hospital bed list',
+    },
+    {
+      href_es: '/es/productos/cama-electrica-3-funciones-ref-kpc-bd02/',
+      href_en: '/en/products/cama-electrica-3-funciones-ref-kpc-bd02/',
+      label_es: 'Cama eléctrica 3 funciones KPC-BD02',
+      label_en: '3-function electric bed KPC-BD02',
+    },
     {
       href_es: '/es/productos/cama-hospitalaria-electrica-ref-b-1000-pro-advanced/',
       href_en: '/en/products/cama-hospitalaria-electrica-ref-b-1000-pro-advanced/',
@@ -1215,8 +1257,20 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
     {
       href_es: '/es/monitores-biolight-uci/',
       href_en: '/en/biolight-icu-monitors/',
-      label_es: 'Guía Biolight S12 y P15 para UCI',
-      label_en: 'Biolight S12 and P15 ICU monitors',
+      label_es: 'Monitores Biolight S12 y M12 para UCI',
+      label_en: 'Biolight S12 and M12 ICU monitors',
+    },
+    {
+      href_es: '/es/conocimiento/monitor-signos-vitales-por-servicio/',
+      href_en: '/en/knowledge/monitor-signos-vitales-por-servicio/',
+      label_es: 'Monitor de signos vitales por servicio',
+      label_en: 'Vital signs monitor by service',
+    },
+    {
+      href_es: '/es/conocimiento/guia-monitores-multiparametricos-hospitalarios-colombia/',
+      href_en: '/en/knowledge/guia-monitores-multiparametricos-hospitalarios-colombia/',
+      label_es: 'Guía de monitores multiparamétricos hospitalarios',
+      label_en: 'Hospital multiparameter monitor guide',
     },
     {
       href_es: '/es/familias/cardiologia/',
@@ -1264,6 +1318,18 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       label_es: 'Autoclaves hospitalarios',
       label_en: 'Hospital autoclaves',
     },
+    {
+      href_es: '/es/conocimiento/guia-autoclave-central-esterilizacion-colombia/',
+      href_en: '/en/knowledge/guia-autoclave-central-esterilizacion-colombia/',
+      label_es: 'Guía: autoclave y central de esterilización',
+      label_en: 'Guide: autoclave and sterile processing',
+    },
+    {
+      href_es: '/es/conocimiento/dimensionar-autoclave-central-esterilizacion/',
+      href_en: '/en/knowledge/dimensionar-autoclave-central-esterilizacion/',
+      label_es: 'Cómo dimensionar el autoclave según la carga',
+      label_en: 'How to size the autoclave from the load',
+    },
   ],
   ultrasonido: [
     {
@@ -1297,6 +1363,18 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       href_en: '/en/imaging/arco-en-c/',
       label_es: 'Arco en C',
       label_en: 'C-arm',
+    },
+    {
+      href_es: '/es/imagenologia/mamografia-digital/',
+      href_en: '/en/imaging/mamografia-digital/',
+      label_es: 'Mamografía digital',
+      label_en: 'Digital mammography',
+    },
+    {
+      href_es: '/es/conocimiento/sala-rayos-x-licencia-colombia/',
+      href_en: '/en/knowledge/sala-rayos-x-licencia-colombia/',
+      label_es: 'Licencia y documentos de una sala de rayos X',
+      label_en: 'License and documents for an X-ray room',
     },
     {
       href_es: '/es/productos/mamografo-digital-dm166-series-ref-dm166-angell/',
