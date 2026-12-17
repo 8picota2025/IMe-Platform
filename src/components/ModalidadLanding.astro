@@ -38,6 +38,14 @@ const productBase = es ? '/es/productos/' : '/en/products/';
 const contactoHref = es ? '/es/contacto/' : '/en/contact/';
 const porSlug = new Map(productos.map(producto => [producto.slug, producto]));
 
+const enlaces = (pagina.enlaces ?? []).map(enlace => ({
+  href: es ? enlace.href_es : enlace.href_en,
+  label: es ? enlace.label_es : enlace.label_en,
+}));
+const faqs = (pagina.faq ?? []).map(item => ({
+  q: es ? item.q_es : item.q_en,
+  a: es ? item.a_es : item.a_en,
+}));
 const filasCapacidad = pagina.tablaCapacidad
   ? productos.flatMap(producto =>
       capacidadesPublicadas(normalizarEspecificaciones(producto.especificaciones)).map(fila => ({
@@ -56,14 +64,18 @@ const jsonLd = combineJsonLd(
     { name: parentLabel, url: buildCanonical(parentHref) },
     { name: h1, url: canonical },
   ]),
-  buildFaqJsonLd([
-    {
-      q: es ? '¿El precio está en esta página?' : 'Is the price on this page?',
-      a: es
-        ? 'No. Estas referencias se cotizan. El precio se confirma en la propuesta.'
-        : 'No. These references are quoted. The price is confirmed in the proposal.',
-    },
-  ])
+  buildFaqJsonLd(
+    faqs.length > 0
+      ? faqs
+      : [
+          {
+            q: es ? '¿Cómo se cotizan estas referencias?' : 'How are these references quoted?',
+            a: es
+              ? 'Bajo cotización, por referencia. La propuesta confirma instalación y soporte.'
+              : 'On quotation, by reference. The proposal confirms installation and support.',
+          },
+        ]
+  )
 );
 ---
 
@@ -97,6 +109,15 @@ const jsonLd = combineJsonLd(
 
   <section class="container modalidad-wrap">
     {body.map(parrafo => <p>{parrafo}</p>)}
+    {
+      enlaces.length > 0 && (
+        <nav class="modalidad-enlaces" aria-label={es ? 'Guías relacionadas' : 'Related guides'}>
+          {enlaces.map(enlace => (
+            <a href={enlace.href}>{enlace.label}</a>
+          ))}
+        </nav>
+      )
+    }
     {
       todo && (
         <p class="modalidad-todo" role="note">
@@ -153,6 +174,19 @@ const jsonLd = combineJsonLd(
         );
       })
     }
+    {
+      faqs.length > 0 && (
+        <section>
+          <h2>{es ? 'Preguntas de compra' : 'Buying questions'}</h2>
+          {faqs.map(item => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </section>
+      )
+    }
   </section>
 </Layout>
 
@@ -175,6 +209,12 @@ const jsonLd = combineJsonLd(
     padding: 0.9rem 1rem;
     border: 1px solid var(--border);
     background: var(--off);
+  }
+  .modalidad-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin: 1rem 0 1.25rem;
   }
   .modalidad-lista {
     list-style: none;

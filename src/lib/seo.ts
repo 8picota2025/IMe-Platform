@@ -237,13 +237,19 @@ function tipoVisible(nombre: string, referencia?: string | null): string {
     'tipo',
     'serie',
   ]);
+  const tokens = clean.split(' ').filter(Boolean);
   const kept: string[] = [];
-  for (const token of clean.split(' ').filter(Boolean)) {
+  for (let i = 0; i < tokens.length; i += 1) {
+    const token = tokens[i]!;
     const low = token.toLocaleLowerCase().replace(/\.$/, '');
     if (kept.length >= 2 && stop.has(low)) break;
     kept.push(token);
     if (kept.length >= 4) break;
-    if (kept.length >= 3 && low !== 'de' && low !== 'del' && low !== 'of') break;
+    const next = tokens[i + 1]?.toLocaleLowerCase().replace(/\.$/, '') ?? '';
+    // «3 funciones» es un solo tipo. Cortar en el número deja «Cama Eléctrica 3».
+    const completaNumero =
+      /^\d+$/.test(low) && /^(funcion|funciones|function|functions)$/.test(next);
+    if (kept.length >= 3 && low !== 'de' && low !== 'del' && low !== 'of' && !completaNumero) break;
   }
   while (kept.length > 0 && /^(de|del|of|the|con|en|with)$/i.test(kept[kept.length - 1]!)) {
     kept.pop();
@@ -361,9 +367,12 @@ export function buildAboutSeo(locale: Locale): SeoPageMeta {
   };
 }
 
-/** Snippet que anuncia un precio o una ausencia de precio y no da la cifra publicada. */
+/**
+ * Snippet que anuncia un precio o una ausencia de precio y no da la cifra publicada.
+ * En una ficha con precio público, «Cotice» / «sin precio» / «sin cifra inventada» también se descarta.
+ */
 const SNIPPET_MATA_CLICS =
-  /on request|no public price|sin precio publicado|\|\s*precio\s*\||\|\s*priced\s*\|/i;
+  /\bon request\b|\bno public price\b|\bsin precio\b|\bsin cifra inventada\b|\bcotice\b|\|\s*precio\s*\||\|\s*priced\s*\|/i;
 
 export function buildProductoSeo(
   producto: {
@@ -485,10 +494,15 @@ function metaConCola(lead: string, obligatoria: string, opcional: string): strin
   // Margen de 2: el punto que cierra el lead y el espacio antes de la cola.
   const recortar = (cola: string) =>
     stripDangling(compactMetaLead(lead, Math.max(24, 153 - cola.length)));
+  const abreConFunciones = /^\s*.{0,80}?\bfunciones?\b/i.test(lead);
+  const juntaSiConserva = (cuerpo: string, cola: string) => {
+    if (abreConFunciones && cuerpo && !/\bfunciones?\b/i.test(cuerpo)) return null;
+    return juntar(cuerpo, cola);
+  };
   const colaCompleta = [obligatoria, opcional].filter(Boolean).join(' ');
   return (
-    juntar(recortar(colaCompleta), colaCompleta) ??
-    juntar(recortar(obligatoria), obligatoria) ??
+    juntaSiConserva(recortar(colaCompleta), colaCompleta) ??
+    juntaSiConserva(recortar(obligatoria), obligatoria) ??
     truncateMetaDescription(obligatoria || lead)
   );
 }
@@ -512,17 +526,30 @@ function tituloConReferencia(
   const tipo = ref ? tipoVisible(nombre, ref) : '';
   const head = tipo && ref && !includesLoose(tipo, ref, locale) ? `${tipo} ${ref}` : tipo;
   const marcaSuffix = ` | ${BRAND}`;
-  if (head && precioTexto && ref) {
-    const conPrecio = `${head} | ${precioTexto}${marcaSuffix}`;
-    if (conPrecio.length <= 60 && includesLoose(conPrecio, ref, locale)) return conPrecio;
+  if (precioTexto) {
+    const cola = ` | ${precioTexto}${marcaSuffix}`;
+    const presupuesto = 60 - cola.length;
+    const candidatos = [head, ref, stripDangling(stripTrailingBrand(nombre))].filter(Boolean);
+    for (const candidato of candidatos) {
+      const cabeza =
+        candidato.length <= presupuesto
+          ? candidato
+          : shortenTitlePart(candidato, Math.max(presupuesto, 0));
+      if (!cabeza || presupuesto < 4) continue;
+      const titulo = `${cabeza}${cola}`;
+      if (
+        titulo.length <= 60 &&
+        (!ref || includesLoose(titulo, ref, locale) || titulo.startsWith(ref))
+      ) {
+        return titulo;
+      }
+    }
+    const minimo = `${ref ? `${ref} | ` : ''}${precioTexto}${marcaSuffix}`;
+    if (minimo.length <= 60) return minimo;
   }
   if (head && ref) {
     const sinPrecio = `${head}${marcaSuffix}`;
     if (sinPrecio.length <= 60 && includesLoose(sinPrecio, ref, locale)) return sinPrecio;
-  }
-  if (precioTexto) {
-    const insertado = base.replace(/\s\|\sI-ME$/i, ` | ${precioTexto} | I-ME`);
-    if (insertado !== base && insertado.length <= 60) return insertado;
   }
   return base;
 }

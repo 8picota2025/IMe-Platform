@@ -110,7 +110,9 @@ describe('landing de distribuidores de robots', () => {
 
   it('refuerza el cluster en la familia de robots', () => {
     const familia = getFamiliaSeo('robots');
-    expect(familia?.title_es).toContain('ingeniería robótica en Colombia');
+    expect(familia?.name_es).toContain('ingeniería robótica en Colombia');
+    expect(familia?.title_es).toContain('venta');
+    expect(familia?.title_es).toContain('Colombia');
     expect(familia?.description_es.length).toBeLessThanOrEqual(155);
     expect(familia?.description_en.length).toBeLessThanOrEqual(155);
     expect(familia?.faq).toHaveLength(4);

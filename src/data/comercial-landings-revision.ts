@@ -29,7 +29,7 @@ const REVISION_ES: readonly CampaignLandingRevision[] = [
   {
     id: 'imagenologia',
     path: '/es/imagenologia/',
-    h1: 'Equipos de imagenología: rayos X digital, arco en C, mamografía y ecografía en Colombia',
+    h1: 'Equipos de imagenología en Colombia',
     productSlugs: [
       'mamografo-digital-dm166-series-ref-dm166-angell',
       'arco-en-c-alc-280-series-ref-alc-280-angell',
@@ -84,7 +84,7 @@ const REVISION_ES: readonly CampaignLandingRevision[] = [
   {
     id: 'monitores_biolight',
     path: '/es/monitores-biolight-uci/',
-    h1: 'Monitores Biolight para UCI — P15 modular y S12 con criterio institucional',
+    h1: 'Monitores Biolight S12 y M12 para UCI',
     productSlugs: [
       'monitor-de-paciente-ref-s12-biolight',
       'monitor-de-paciente-ref-m12-biolight',

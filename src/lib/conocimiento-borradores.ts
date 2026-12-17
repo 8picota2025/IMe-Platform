@@ -77,6 +77,10 @@ async function articulosPublicadosEnRepo(locale: Locale): Promise<Articulo[]> {
     if (!borrador?.publicado) return [];
     const en = locale === 'en';
     if (en && !borrador.cuerpo_en) return [];
+    const fecha =
+      borrador.fecha && /^\d{4}-\d{2}-\d{2}$/.test(borrador.fecha)
+        ? `${borrador.fecha}T12:00:00.000Z`
+        : FECHA_ARTICULO_REPO;
     const nombreTema = TEMAS_CONOCIMIENTO[borrador.cluster]?.[locale]?.nombre;
     return [
       {
@@ -85,8 +89,8 @@ async function articulosPublicadosEnRepo(locale: Locale): Promise<Articulo[]> {
         titulo: en ? borrador.titulo_en || borrador.titulo_es : borrador.titulo_es,
         cuerpo: en ? borrador.cuerpo_en || borrador.cuerpo_es : borrador.cuerpo_es,
         publicado: true,
-        created_at: FECHA_ARTICULO_REPO,
-        updated_at: FECHA_ARTICULO_REPO,
+        created_at: fecha,
+        updated_at: fecha,
         cluster: temas.get(borrador.cluster) ?? {
           slug: borrador.cluster,
           nombre: nombreTema ?? borrador.cluster,

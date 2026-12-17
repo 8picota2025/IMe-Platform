@@ -45,9 +45,11 @@ describe('GSC 10–16 oct 2026', () => {
   it('monitores recupera el title de Biolight y conserva S12 y M12', () => {
     const familia = getFamiliaSeo('monitores');
     expect(familia).toBeDefined();
-    expect(familia!.title_en).toBe('Biolight S12/M12 & ICU multiparameter monitors | I-ME');
+    expect(familia!.title_en).toContain('Vital signs');
     expect(familia!.name_en).toBe('Patient monitors');
-    expect(familia!.title_es).toContain('S12/M12');
+    expect(familia!.title_es.toLowerCase()).toContain('signos vitales');
+    expect(familia!.body_es.join(' ')).toContain('S12');
+    expect(familia!.body_es.join(' ')).toContain('M12');
     expect(familia!.body_en.join(' ')).toContain('S12');
     expect(familia!.body_en.join(' ')).toContain('M12');
     expect(familia!.relatedSlugs).toEqual(

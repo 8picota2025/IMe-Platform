@@ -98,15 +98,15 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
     es: {
       title: 'Monitor modular PM-200M en Colombia | I-ME',
       description:
-        'Monitor modular de paciente PM-200M en Colombia. Solicite cotización por WhatsApp o en línea.',
+        'Monitor modular de paciente PM-200M en Colombia. Precio bajo cotización. Ficha y soporte por WhatsApp +57 313 724 7353.',
       h1: 'Monitor modular de paciente PM-200M en Colombia',
       intro:
-        'Monitor modular de paciente PM-200M en Colombia. Solicite cotización por WhatsApp o en línea.',
+        'Monitor modular de paciente PM-200M en Colombia. Precio bajo cotización. La ficha y el soporte se confirman por referencia.',
     },
     en: {
       title: 'PM-200M modular patient monitor in Colombia | I-ME',
       description:
-        'PM-200M modular patient monitor in Colombia. Request a quote by WhatsApp or online.',
+        'PM-200M modular patient monitor in Colombia. Price on quotation. Datasheet and support by WhatsApp.',
       h1: 'PM-200M modular patient monitor in Colombia',
       intro: 'PM-200M modular patient monitor in Colombia. Request a quote by WhatsApp or online.',
     },
@@ -172,28 +172,28 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
     en: {
       title: 'Biolight M12 patient monitor in Colombia | I-ME',
       description:
-        'Biolight M12 patient monitor in Colombia. Request a quote by WhatsApp or online. Shipping and technical support.',
+        'Biolight M12 patient monitor in Colombia. Price on quotation. Shipping and technical support by WhatsApp.',
       h1: 'Biolight M12 patient monitor in Colombia',
       intro:
-        'Biolight M12 patient monitor in Colombia. Request a quote by WhatsApp or online. Shipping and technical support.',
+        'Biolight M12 patient monitor in Colombia. Price on quotation. Shipping and technical support.',
     },
   },
   'monitor-de-paciente-ref-s12-biolight': {
     es: {
       title: 'Monitor Biolight S12 en Colombia | I-ME',
       description:
-        'Monitor de paciente Biolight S12 en Colombia, pantalla HD de 12,1 pulgadas. Cotice por WhatsApp o en línea. Envío y soporte técnico.',
+        'Monitor de paciente Biolight S12 en Colombia, pantalla HD de 12,1 pulgadas. Precio bajo cotización. Envío y soporte por WhatsApp.',
       h1: 'Monitor de paciente Biolight S12 en Colombia',
       intro:
-        'Monitor de paciente Biolight S12 en Colombia, pantalla HD de 12,1 pulgadas. Cotice por WhatsApp o en línea. Envío y soporte técnico.',
+        'Monitor de paciente Biolight S12 en Colombia, pantalla HD de 12,1 pulgadas. Precio bajo cotización. Envío y soporte técnico.',
     },
     en: {
       title: 'Biolight S12 patient monitor in Colombia | I-ME',
       description:
-        'Biolight S12 patient monitor in Colombia, 12.1-inch HD display. Quote by WhatsApp or online. Shipping and technical support.',
+        'Biolight S12 patient monitor in Colombia, 12.1-inch HD display. Price on quotation. Shipping and support by WhatsApp.',
       h1: 'Biolight S12 patient monitor in Colombia',
       intro:
-        'Biolight S12 patient monitor in Colombia, 12.1-inch HD display. Quote by WhatsApp or online. Shipping and technical support.',
+        'Biolight S12 patient monitor in Colombia, 12.1-inch HD display. Price on quotation. Shipping and technical support.',
     },
   },
   'silla-de-ruedas-estandar-con-rin-estrella-kp-ref-kbe-9000d': {
@@ -214,40 +214,58 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'Foldable standard wheelchair KBE-9000D, Konfort Plus, in Colombia. Quote by WhatsApp or online. Shipping and technical support.',
     },
   },
+  'cama-uci-electrica-ref-y8t-saikang': {
+    es: {
+      title: 'Cama UCI eléctrica Y8T Saikang en Colombia | I-ME',
+      description:
+        'Cama UCI eléctrica Y8T Saikang para hospitalización y cuidado intensivo en Colombia. Precio bajo cotización. WhatsApp +57 313 724 7353.',
+      h1: 'Cama UCI eléctrica Y8T Saikang',
+      intro:
+        'Cama UCI eléctrica Y8T de Saikang para hospitalización y cuidado intensivo. Precio bajo cotización. La configuración se confirma en la ficha.',
+    },
+    en: {
+      title: 'Y8T electric ICU bed Saikang in Colombia | I-ME',
+      description:
+        'Y8T electric ICU bed, Saikang, for inpatient and intensive care in Colombia. Price on quotation. WhatsApp +57 313 724 7353.',
+      h1: 'Y8T electric ICU bed, Saikang',
+      intro:
+        'Saikang Y8T electric ICU bed for inpatient and intensive care. Price on quotation. Configuration is confirmed on the sheet.',
+    },
+  },
   'sistema-de-rayos-x-dr-movil-ref-dr-mobile-angell': {
     es: {
       title: 'Sistema de rayos X DR móvil para hospitales en Colombia | I-ME',
       description:
-        'Sistema de rayos X DR móvil para hospitales en Colombia, con pantalla táctil de 19 pulgadas. El precio no está publicado: I-ME lo cotiza.',
+        'Sistema de rayos X DR móvil para hospitales en Colombia, con pantalla táctil de 19 pulgadas. Precio bajo cotización. Instalación en la propuesta.',
       h1: 'Sistema de rayos X DR móvil para hospitales',
       intro:
-        'Esta ficha es el sistema de rayos X DR móvil del catálogo. La descripción publicada incluye pantalla táctil de 19 pulgadas. No hay precio de lista: la cotización, la instalación y el servicio técnico se confirman por referencia.',
+        'Esta ficha es el sistema de rayos X DR móvil del catálogo. La descripción publicada incluye pantalla táctil de 19 pulgadas. El precio va bajo cotización; la instalación y el servicio técnico se confirman por referencia.',
     },
     en: {
-      title: 'Mobile DR system: DR system for hospitals, Colombia | I-ME',
+      title: 'Mobile DR X-ray system for hospitals in Colombia | I-ME',
       description:
-        'Quote a mobile DR system (DR system) for hospitals in Colombia. Catalog unit with a 19-inch touch screen; the price is confirmed in the proposal.',
+        'Mobile DR X-ray system for hospitals in Colombia, with a 19-inch touch screen. Price on quotation. Installation in the proposal.',
       h1: 'Mobile DR system for hospitals in Colombia',
       intro:
-        'This page is the catalog mobile DR X-ray system. The published summary includes a 19-inch touch screen. There is no list price: I-ME quotes the DR system by reference, including installation and technical service in the proposal.',
+        'This page is the catalog mobile DR X-ray system. The published summary includes a 19-inch touch screen. The price is on quotation; installation and technical service are confirmed per reference.',
     },
   },
   'dr-dinamico-de-brazo-ref-dr-uc-arm-angell': {
     es: {
-      title: 'Precio UC-arm y proveedor hospitalario en Colombia | I-ME',
+      title: 'DR de brazo UC-arm para hospitales en Colombia | I-ME',
       description:
-        'El precio del UC-arm no está publicado. I-ME es el proveedor en Colombia y cotiza este DR de brazo; la instalación se acuerda en la propuesta.',
-      h1: 'UC-arm: precio y proveedor en Colombia',
+        'DR dinámico de brazo UC-arm para hospitales en Colombia. Precio bajo cotización. La instalación se acuerda en la propuesta.',
+      h1: 'DR de brazo UC-arm en Colombia',
       intro:
-        'El precio del UC-arm no figura en el catálogo. I-ME es el proveedor y cotiza el DR dinámico de brazo por referencia. La instalación y el servicio técnico se escriben en la propuesta, no como una tarifa genérica.',
+        'I-ME cotiza el DR dinámico de brazo por referencia. La instalación y el servicio técnico se escriben en la propuesta.',
     },
     en: {
-      title: 'UC-arm price and supplier for hospitals, Colombia | I-ME',
+      title: 'UC-arm DR for hospitals in Colombia | I-ME',
       description:
-        'The UC-arm price is not listed. I-ME is the supplier in Colombia and quotes the dynamic UC-arm DR; installation is agreed in the proposal.',
-      h1: 'UC-arm price and supplier in Colombia',
+        'Dynamic UC-arm DR for hospitals in Colombia. Price on quotation. Installation is agreed in the proposal.',
+      h1: 'UC-arm DR in Colombia',
       intro:
-        'The UC-arm price is not on this page. I-ME is the supplier and quotes the dynamic UC-arm DR by reference. Installation and technical service are defined in the proposal, not as a generic rate.',
+        'I-ME quotes the dynamic UC-arm DR by reference. Installation and technical service are written in the proposal.',
     },
   },
 };

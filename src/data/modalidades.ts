@@ -10,6 +10,13 @@ export interface GrupoModalidad {
   slugs: string[];
 }
 
+export interface EnlaceModalidad {
+  href_es: string;
+  href_en: string;
+  label_es: string;
+  label_en: string;
+}
+
 export interface PaginaModalidad {
   slug: string;
   title_es: string;
@@ -27,6 +34,8 @@ export interface PaginaModalidad {
   tablaCapacidad?: boolean;
   todo_es?: string;
   todo_en?: string;
+  enlaces?: EnlaceModalidad[];
+  faq?: Array<{ q_es: string; a_es: string; q_en: string; a_en: string }>;
 }
 
 const DR_FIJO: GrupoModalidad = {
@@ -62,20 +71,54 @@ export const MODALIDADES_IMAGEN: PaginaModalidad[] = [
     title_es: 'Rayos X digital DR fijos y móviles en Colombia | I-ME',
     title_en: 'Fixed and mobile digital DR X-ray in Colombia | I-ME',
     description_es:
-      'Rayos X digital DR fijos, de sala y móviles del catálogo I-ME en Colombia. Compare referencias y solicite cotización; el precio no está publicado aquí.',
+      'Sistemas de rayos X móviles y DR de sala en Colombia. Compare el DR móvil, el de piso y el de techo del catálogo I-ME. Precio bajo cotización.',
     description_en:
-      'Fixed, room and mobile digital DR X-ray systems from the I-ME catalog in Colombia. Compare references and request a quote; no list price is published here.',
-    h1_es: 'Rayos X digital DR: equipos fijos y móviles',
-    h1_en: 'Digital DR X-ray: fixed and mobile systems',
+      'Mobile X-ray systems and room DR in Colombia. Compare the mobile, floor and ceiling DR units in the I-ME catalog. Price on quotation.',
+    h1_es: 'Sistemas de rayos X móviles y DR de sala',
+    h1_en: 'Mobile X-ray systems and room DR',
     intro_es:
-      'Esta página reúne los sistemas de rayos X digital DR que ya están en el catálogo, separados en equipos de sala y equipos móviles. El precio, la instalación y la documentación regulatoria se confirman por referencia.',
+      'Si busca un sistema de rayos X móvil o un DR de sala, aquí están las referencias activas, separadas por instalación. El precio va bajo cotización, por equipo, con instalación y documentos en la propuesta.',
     intro_en:
-      'This page lists the digital DR X-ray systems already in the catalog, split between room systems and mobile systems. Price, installation and regulatory documentation are confirmed per reference.',
+      'If you need a mobile X-ray system or a room DR, the active references are here, split by how they are installed. The price is on quotation, per unit, with installation and documents in the proposal.',
     body_es: [
-      'Los enlaces van a la URL canónica de cada ficha. dr-mobile y dr-uc-arm son alias que redirigen a esas fichas.',
+      'El grupo de equipos móviles reúne el DR móvil y el Lingxi. El de sala reúne techo, piso y mesa. dr-mobile y dr-uc-arm son alias que redirigen a la ficha canónica.',
     ],
     body_en: [
-      'Links go to each product’s canonical URL. dr-mobile and dr-uc-arm are aliases that redirect to those pages.',
+      'The mobile group lists the mobile DR and the Lingxi unit. The room group lists ceiling, floor and table systems. dr-mobile and dr-uc-arm redirect to the canonical sheet.',
+    ],
+    enlaces: [
+      {
+        href_es: '/es/imagenologia/',
+        href_en: '/en/imaging/',
+        label_es: 'Equipos de imagenología',
+        label_en: 'Imaging equipment',
+      },
+      {
+        href_es: '/es/conocimiento/sala-rayos-x-licencia-colombia/',
+        href_en: '/en/knowledge/sala-rayos-x-licencia-colombia/',
+        label_es: 'Licencia, blindaje y documentos de la sala',
+        label_en: 'Room license, shielding and documents',
+      },
+      {
+        href_es: '/es/productos/sistema-de-rayos-x-dr-movil-ref-dr-mobile-angell/',
+        href_en: '/en/products/sistema-de-rayos-x-dr-movil-ref-dr-mobile-angell/',
+        label_es: 'Sistema de rayos X DR móvil',
+        label_en: 'Mobile DR X-ray system',
+      },
+    ],
+    faq: [
+      {
+        q_es: '¿Qué diferencia un sistema de rayos X móvil de uno de sala?',
+        a_es: 'El móvil se desplaza entre áreas. El de sala (piso, techo o mesa) se instala en un recinto. La licencia, el blindaje y la energía se confirman para el servicio, no se copian de una ficha a otra.',
+        q_en: 'What separates a mobile X-ray system from a room system?',
+        a_en: 'The mobile unit moves between areas. A room system (floor, ceiling or table) is installed in a suite. License, shielding and power are confirmed for the service, not copied from one sheet to another.',
+      },
+      {
+        q_es: '¿Cómo se cotiza el DR móvil?',
+        a_es: 'Bajo cotización, por referencia. La propuesta incluye la instalación y el soporte que el servicio pida.',
+        q_en: 'How is the mobile DR quoted?',
+        a_en: 'On quotation, by reference. The proposal includes the installation and support the service asks for.',
+      },
     ],
     grupos: [DR_FIJO, DR_BRAZO, DR_MOVIL],
   },
@@ -84,9 +127,9 @@ export const MODALIDADES_IMAGEN: PaginaModalidad[] = [
     title_es: 'Arco en C para quirófano en Colombia | I-ME',
     title_en: 'C-arm systems for the operating room in Colombia | I-ME',
     description_es:
-      'Arcos en C del catálogo I-ME: ALC-280 Series y HUA II. Son dos referencias distintas. Cotice la que corresponda al servicio; no hay precio publicado.',
+      'Arco en C para quirófano en Colombia: ALC-280 Series y HUA II, dos referencias distintas. Precio bajo cotización, según el servicio.',
     description_en:
-      'C-arms in the I-ME catalog: ALC-280 Series and HUA II. They are two different references. Quote the one that fits the service; no price is published.',
+      'C-arm for the operating room in Colombia: ALC-280 Series and HUA II, two different references. Price on quotation, by service.',
     h1_es: 'Arco en C: ALC-280 Series y HUA II',
     h1_en: 'C-arm: ALC-280 Series and HUA II',
     intro_es:
@@ -108,15 +151,37 @@ export const MODALIDADES_IMAGEN: PaginaModalidad[] = [
         slugs: ['arco-en-c-alc-280-series-ref-alc-280-angell', 'arco-c-movil-dinamico-hua-ii'],
       },
     ],
+    enlaces: [
+      {
+        href_es: '/es/imagenologia/',
+        href_en: '/en/imaging/',
+        label_es: 'Equipos de imagenología',
+        label_en: 'Imaging equipment',
+      },
+      {
+        href_es: '/es/conocimiento/sala-rayos-x-licencia-colombia/',
+        href_en: '/en/knowledge/sala-rayos-x-licencia-colombia/',
+        label_es: 'Licencia y documentos de la sala',
+        label_en: 'Room license and documents',
+      },
+    ],
+    faq: [
+      {
+        q_es: '¿ALC-280 y HUA II son el mismo arco en C?',
+        a_es: 'No. Son dos fichas, con nombre e imagen distintos. Se cotiza la referencia que corresponda al quirófano.',
+        q_en: 'Are the ALC-280 and the HUA II the same C-arm?',
+        a_en: 'No. They are two sheets, with different names and images. Quote the reference that fits the operating room.',
+      },
+    ],
   },
   {
     slug: 'mamografia-digital',
     title_es: 'Mamografía digital para clínicas en Colombia | I-ME',
     title_en: 'Digital mammography for clinics in Colombia | I-ME',
     description_es:
-      'Mamografía digital del catálogo I-ME: DM156, DM166 y Fanghua. Abra cada ficha y cotice la referencia; no publicamos un precio único de mamógrafo.',
+      'Mamógrafo digital para clínicas en Colombia: DM156, DM166 y Fanghua. Cada ficha es una referencia. Precio bajo cotización.',
     description_en:
-      'Digital mammography in the I-ME catalog: DM156, DM166 and Fanghua. Open each sheet and quote the reference; there is no single mammography price.',
+      'Digital mammography for clinics in Colombia: DM156, DM166 and Fanghua. Each sheet is its own reference. Price on quotation.',
     h1_es: 'Mamografía digital en el catálogo I-ME',
     h1_en: 'Digital mammography in the I-ME catalog',
     intro_es:
@@ -136,29 +201,91 @@ export const MODALIDADES_IMAGEN: PaginaModalidad[] = [
         ],
       },
     ],
+    enlaces: [
+      {
+        href_es: '/es/imagenologia/',
+        href_en: '/en/imaging/',
+        label_es: 'Equipos de imagenología',
+        label_en: 'Imaging equipment',
+      },
+      {
+        href_es: '/es/familias/radiologia/',
+        href_en: '/en/families/radiologia/',
+        label_es: 'Familia de imagenología',
+        label_en: 'Imaging family',
+      },
+    ],
+    faq: [
+      {
+        q_es: '¿Hay un precio único de mamógrafo?',
+        a_es: 'No. DM156, DM166 y Fanghua se cotizan por separado. Las opciones de cada uno están solo en su ficha.',
+        q_en: 'Is there a single mammography price?',
+        a_en: 'No. DM156, DM166 and Fanghua are quoted separately. Options on each one stay on its own sheet.',
+      },
+    ],
   },
 ];
 
 export const MODALIDADES_ESTERILIZACION: PaginaModalidad[] = [
   {
     slug: 'autoclaves-hospitalarios',
-    title_es: 'Autoclaves hospitalarios: capacidades publicadas | I-ME',
-    title_en: 'Hospital autoclaves: published capacities | I-ME',
+    title_es: 'Autoclaves hospitalarios en Colombia | I-ME',
+    title_en: 'Hospital autoclaves in Colombia | I-ME',
     description_es:
-      'Autoclaves hospitalarios del catálogo I-ME. La tabla de capacidad solo muestra litros o STU que ya están en la ficha. El resto se cotiza sin cifra inventada.',
+      'Autoclaves hospitalarios en Colombia: 5075, T-Max 6 y SDL-D0313. La capacidad se muestra solo si la ficha la trae. El resto, bajo cotización.',
     description_en:
-      'Hospital autoclaves in the I-ME catalog. The capacity table shows only liters or STU already on the product sheet. Anything else is quoted without an invented figure.',
-    h1_es: 'Autoclaves hospitalarios del catálogo',
-    h1_en: 'Hospital autoclaves in the catalog',
+      'Hospital autoclaves in Colombia: 5075, T-Max 6 and SDL-D0313. Capacity is shown only when the sheet states it. The rest is on quotation.',
+    h1_es: 'Autoclaves hospitalarios en Colombia',
+    h1_en: 'Hospital autoclaves in Colombia',
     intro_es:
-      'Hay tres esterilizadores de vapor activos. Solo entran a la tabla las capacidades escritas en la ficha.',
+      'Tres esterilizadores de vapor están activos. La tabla copia litros o STU que la ficha ya escribe. Si la ficha no trae volumen, el equipo sigue en la lista y el precio queda bajo cotización.',
     intro_en:
-      'Three steam sterilizers are active. Only capacities written on the sheet go into the table.',
+      'Three steam sterilizers are active. The table copies liters or STU the sheet already states. If the sheet has no volume, the unit stays in the list and the price stays on quotation.',
     body_es: [
-      'Si una referencia no tiene volumen de cámara en su ficha, aparece en la lista y no en la tabla.',
+      'Para dimensionar la central, parta de la carga del día, no de un litro suelto. La guía de autoclave y el artículo de dimensionamiento están enlazados abajo.',
     ],
     body_en: [
-      'If a reference has no chamber volume on its sheet, it stays in the list and out of the table.',
+      'Size the central from the day’s load, not from a loose liter figure. The autoclave guide and the sizing article are linked below.',
+    ],
+    enlaces: [
+      {
+        href_es: '/es/esterilizacion/',
+        href_en: '/en/sterilization/',
+        label_es: 'Equipos de esterilización',
+        label_en: 'Sterilization equipment',
+      },
+      {
+        href_es: '/es/familias/esterilizacion-control-infecciones/',
+        href_en: '/en/families/esterilizacion-control-infecciones/',
+        label_es: 'Familia de esterilización',
+        label_en: 'Sterilization family',
+      },
+      {
+        href_es: '/es/conocimiento/guia-autoclave-central-esterilizacion-colombia/',
+        href_en: '/en/knowledge/guia-autoclave-central-esterilizacion-colombia/',
+        label_es: 'Guía: autoclave y central de esterilización',
+        label_en: 'Guide: autoclave and sterile processing',
+      },
+      {
+        href_es: '/es/conocimiento/dimensionar-autoclave-central-esterilizacion/',
+        href_en: '/en/knowledge/dimensionar-autoclave-central-esterilizacion/',
+        label_es: 'Cómo dimensionar el autoclave según la carga',
+        label_en: 'How to size the autoclave from the load',
+      },
+    ],
+    faq: [
+      {
+        q_es: '¿Cuánto cuesta un autoclave hospitalario?',
+        a_es: 'Estas referencias están bajo cotización. La propuesta sale del volumen de carga, del espacio y de la referencia, no de una tarifa única.',
+        q_en: 'How much does a hospital autoclave cost?',
+        a_en: 'These references are on quotation. The proposal follows load volume, space and the reference, not a single rate.',
+      },
+      {
+        q_es: '¿I-ME alquila autoclaves?',
+        a_es: 'El catálogo publicado es de venta y cotización. No hay un servicio de alquiler anunciado en esta página.',
+        q_en: 'Does I-ME rent autoclaves?',
+        a_en: 'The published catalog is for sale and quotation. This page does not advertise a rental service.',
+      },
     ],
     tablaCapacidad: true,
     grupos: [
