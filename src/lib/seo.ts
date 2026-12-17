@@ -14,7 +14,7 @@ import {
 } from './contacto-oficial';
 import { nivelDisponibilidad } from './disponibilidad-producto';
 import { normalizarEspecificaciones } from './especificaciones';
-import { normalizarMoneda, tienePrecioPublico } from './format';
+import { formatMoneda, normalizarMoneda, tienePrecioPublico } from './format';
 import { DESCRIPCION_ORGANIZACION, KNOWS_ABOUT_OFERTA } from '../data/identidad-publica';
 import { esFichaZuowei, fichaZuoweiSinVenta, specMencionaInvima } from './zuowei-sin-venta';
 
@@ -212,6 +212,46 @@ function normalizeCategoriaLabel(categoria: string): string {
 }
 
 /**
+ * Primeras palabras del nombre que dicen qué es el equipo, sin color, talla ni marca.
+ * No traduce ni añade términos que no estén en el nombre.
+ */
+function tipoVisible(nombre: string, referencia?: string | null): string {
+  let clean = stripTrailingBrand(nombre).replace(/\s+/g, ' ').trim();
+  if (referencia) {
+    const re = new RegExp(`\\b${escapeRegExp(referencia)}\\b`, 'i');
+    clean = clean.replace(re, ' ').replace(/\s+/g, ' ').trim();
+  }
+  const stop = new Set([
+    'con',
+    'en',
+    'color',
+    'talla',
+    'ref',
+    'referencia',
+    'modelo',
+    'mod',
+    'standard',
+    'with',
+    'for',
+    'kp',
+    'tipo',
+    'serie',
+  ]);
+  const kept: string[] = [];
+  for (const token of clean.split(' ').filter(Boolean)) {
+    const low = token.toLocaleLowerCase().replace(/\.$/, '');
+    if (kept.length >= 2 && stop.has(low)) break;
+    kept.push(token);
+    if (kept.length >= 4) break;
+    if (kept.length >= 3 && low !== 'de' && low !== 'del' && low !== 'of') break;
+  }
+  while (kept.length > 0 && /^(de|del|of|the|con|en|with)$/i.test(kept[kept.length - 1]!)) {
+    kept.pop();
+  }
+  return kept.join(' ');
+}
+
+/**
  * PDP title: `{nombre} | {categoría} | I-ME` when it fits.
  * Never declares a regulatory status unless it exists in that product's data.
  */
@@ -296,8 +336,8 @@ export function buildHomeSeo(locale: Locale): SeoPageMeta {
   return {
     // Título pedido en arreglos011126 (≤60). La marca va al final; "INVIMA" sin afirmar registro de todas las marcas.
     title: isEs
-      ? 'Distribuidor de equipos médicos en Colombia | I-ME'
-      : 'Medical Equipment Distributor in Colombia | I-ME',
+      ? 'I-ME | Distribuidor de equipos médicos en Colombia'
+      : 'I-ME | Medical equipment distributor in Colombia',
     description: isEs
       ? 'I-ME (i-me.com.co): distribuidor de equipos médicos en Colombia. Cotice por WhatsApp +57 313 724 7353.'
       : 'I-ME (i-me.com.co): medical equipment distributor in Colombia. Quote via WhatsApp +57 313 724 7353.',
@@ -321,6 +361,10 @@ export function buildAboutSeo(locale: Locale): SeoPageMeta {
   };
 }
 
+/** Snippet que anuncia un precio o una ausencia de precio y no da la cifra publicada. */
+const SNIPPET_MATA_CLICS =
+  /on request|no public price|sin precio publicado|\|\s*precio\s*\||\|\s*priced\s*\|/i;
+
 export function buildProductoSeo(
   producto: {
     nombre: string;
@@ -328,6 +372,11 @@ export function buildProductoSeo(
     imagen_principal: string | null;
     slug: string;
     seo_keywords?: string[];
+    /** Precio ya visible en la ficha, con IVA incluido. No se recalcula. */
+    precio?: number | null;
+    moneda?: string | null;
+    /** Modelo o referencia tal como figura en la ficha. */
+    referencia?: string | null;
   },
   locale: Locale,
   categoria?: string,
@@ -357,6 +406,22 @@ export function buildProductoSeo(
       ? categoria.trim()
       : undefined);
   const quoteCta = locale === 'en' ? 'Request a quote from I-ME.' : 'Solicite cotización a I-ME.';
+  const precioTexto = tienePrecioPublico(producto.precio)
+    ? formatMoneda(producto.precio, producto.moneda, locale)
+    : null;
+  const esRepuesto = /\brepuestos?\b/i.test(`${producto.nombre} ${producto.slug}`);
+  const plazo = esRepuesto
+    ? locale === 'en'
+      ? 'Delivery is subject to availability after the order.'
+      : 'Plazo de entrega sujeto a disponibilidad tras el pedido.'
+    : locale === 'en'
+      ? 'Delivery in under 10 business days.'
+      : 'Entrega en menos de 10 días hábiles.';
+  const precioFrase = precioTexto
+    ? locale === 'en'
+      ? `${precioTexto} with 19% VAT included. ${plazo}`
+      : `${precioTexto} con IVA 19% incluido. ${plazo}`
+    : '';
   // Sibling products frequently share one generic `descripcion_corta` (the same
   // paragraph for four belt sizes). Leading with the product name is what keeps
   // each meta description distinct.
@@ -368,21 +433,119 @@ export function buildProductoSeo(
   const baseDescription = descriptionIsDistinct
     ? rawDescription
     : `${producto.nombre.trim()}. ${rawDescription}`;
-  const seoTail = [primaryIntent ? `${primaryIntent}.` : '', quoteCta].filter(Boolean).join(' ');
-  const baseBudget = seoTail ? 154 - seoTail.length : 155;
-  const lead = compactMetaLead(baseDescription, Math.max(72, baseBudget));
-  const leadWithStop = /[.!?]$/.test(lead) ? lead : `${lead}.`;
-  const description = seoTail ? `${leadWithStop} ${seoTail}` : baseDescription;
+  const contacto = 'WhatsApp +57 313 724 7353.';
+  const description = precioFrase
+    ? metaConCola(
+        baseDescription,
+        precioFrase,
+        [primaryIntent ? `${primaryIntent}.` : '', contacto].filter(Boolean).join(' ')
+      )
+    : metaConCola(
+        baseDescription,
+        primaryIntent ? `${primaryIntent}.` : quoteCta,
+        primaryIntent ? quoteCta : ''
+      );
   const ogImage = producto.imagen_principal
     ? producto.imagen_principal.startsWith('http')
       ? producto.imagen_principal
       : `${SITE}${producto.imagen_principal}`
     : DEFAULT_OG_IMAGE;
   return {
-    title: buildProductoPageTitle(producto.nombre, locale, categoria, marca, primaryIntent),
-    description: truncateMetaDescription(description),
+    title: tituloConReferencia(
+      producto.nombre,
+      locale,
+      categoria,
+      marca,
+      primaryIntent,
+      producto.referencia,
+      precioTexto
+    ),
+    description,
     canonical: buildCanonical(`/${locale}/${segment}/${producto.slug}`),
     ogImage,
+  };
+}
+
+/**
+ * Reserva la cola (precio publicado o CTA) y recorta el lead si no cabe en 155.
+ * La cifra no se corta: es lo que el resultado de búsqueda tiene que mostrar.
+ */
+function metaConCola(lead: string, obligatoria: string, opcional: string): string {
+  const cierre = (value: string) => {
+    const trimmed = value.trim();
+    if (!trimmed) return '';
+    return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+  };
+  const juntar = (cuerpo: string, cola: string) => {
+    const cabeza = cierre(cuerpo);
+    if (!cabeza) return cola.length <= 155 ? cola : null;
+    const texto = cola ? `${cabeza} ${cola}` : cabeza;
+    return texto.length <= 155 ? texto : null;
+  };
+  // Margen de 2: el punto que cierra el lead y el espacio antes de la cola.
+  const recortar = (cola: string) =>
+    stripDangling(compactMetaLead(lead, Math.max(24, 153 - cola.length)));
+  const colaCompleta = [obligatoria, opcional].filter(Boolean).join(' ');
+  return (
+    juntar(recortar(colaCompleta), colaCompleta) ??
+    juntar(recortar(obligatoria), obligatoria) ??
+    truncateMetaDescription(obligatoria || lead)
+  );
+}
+
+/**
+ * Título de ficha ≤60: tipo + referencia publicada + precio, si caben.
+ * Sin referencia no se acorta el nombre: dos sillas no pueden compartir título.
+ */
+function tituloConReferencia(
+  nombre: string,
+  locale: Locale,
+  categoria: string | undefined,
+  marca: string | null | undefined,
+  primaryIntent: string | undefined,
+  referencia: string | null | undefined,
+  precioTexto: string | null
+): string {
+  const base = buildProductoPageTitle(nombre, locale, categoria, marca, primaryIntent);
+  const ref = referencia?.trim() ?? '';
+  if (!ref && !precioTexto) return base;
+  const tipo = ref ? tipoVisible(nombre, ref) : '';
+  const head = tipo && ref && !includesLoose(tipo, ref, locale) ? `${tipo} ${ref}` : tipo;
+  const marcaSuffix = ` | ${BRAND}`;
+  if (head && precioTexto && ref) {
+    const conPrecio = `${head} | ${precioTexto}${marcaSuffix}`;
+    if (conPrecio.length <= 60 && includesLoose(conPrecio, ref, locale)) return conPrecio;
+  }
+  if (head && ref) {
+    const sinPrecio = `${head}${marcaSuffix}`;
+    if (sinPrecio.length <= 60 && includesLoose(sinPrecio, ref, locale)) return sinPrecio;
+  }
+  if (precioTexto) {
+    const insertado = base.replace(/\s\|\sI-ME$/i, ` | ${precioTexto} | I-ME`);
+    if (insertado !== base && insertado.length <= 60) return insertado;
+  }
+  return base;
+}
+
+/**
+ * El copy editorial gana salvo cuando esconde la cifra publicada o dice
+ * «precio» / «on request» sin un número. En ese caso se usa el snippet generado.
+ */
+export function resolverSeoFicha(
+  base: SeoPageMeta,
+  copy?: { title: string; description: string } | null,
+  precioVisible?: string | null
+): SeoPageMeta {
+  if (!copy) return base;
+  const blob = `${copy.title} ${copy.description}`;
+  const mataClics = SNIPPET_MATA_CLICS.test(blob);
+  const cifra = precioVisible?.trim() ?? '';
+  const omitePrecio = cifra.length > 0 && !blob.includes(cifra);
+  if (mataClics || omitePrecio) return base;
+  return {
+    ...base,
+    title: copy.title,
+    description: truncateMetaDescription(copy.description),
   };
 }
 
@@ -406,7 +569,7 @@ export function buildServiciosSeo(locale: Locale): SeoPageMeta {
     title:
       locale === 'es'
         ? 'Servicios biomédicos en Colombia | venta, soporte técnico y financiamiento | I-ME'
-        : 'Leading health sector sales and renewal | I-ME',
+        : 'Health sector equipment renewal services | I-ME',
     description: truncateMetaDescription(
       locale === 'es'
         ? 'Instalación con calibración incluida, mantenimiento y soporte técnico de equipos biomédicos en Colombia. Venta y financiamiento para hospitales y clínicas.'
@@ -802,6 +965,8 @@ export function buildProductJsonLd(
     familiaSlug?: string;
     model?: string | null;
     especificaciones?: unknown[];
+    /** Nombre visible (H1). Si no se pasa, se usa el nombre de catálogo. */
+    name?: string | null;
   }
 ): Record<string, unknown> | null {
   const sinVenta = fichaZuoweiSinVenta(producto);
@@ -814,7 +979,7 @@ export function buildProductJsonLd(
     textoVisible(producto.descripcion_corta) ?? textoVisible(producto.descripcion_larga);
   const mpn = textoVisible(producto.mpn) ?? textoVisible(opts?.model);
   const input: PublishedProductSchemaInput = {
-    name: producto.nombre,
+    name: textoVisible(opts?.name) ?? producto.nombre,
     url: canonicalUrl,
     inLanguage: locale === 'en' ? 'en' : 'es-CO',
     additionalProperty: filasTecnicas(producto, locale, opts),

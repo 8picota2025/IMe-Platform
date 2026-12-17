@@ -235,8 +235,8 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
     slug: 'movilidad-rehabilitacion',
     name_es: 'Movilidad y rehabilitación',
     name_en: 'Mobility and rehabilitation',
-    title_es: 'Caminadores para adultos y sillas Konfort Plus | Movilidad | I-ME',
-    title_en: 'Adult walkers & Konfort Plus wheelchairs | Mobility | I-ME',
+    title_es: 'Movilidad y rehabilitación institucional | I-ME',
+    title_en: 'Mobility and rehabilitation equipment | I-ME',
     description_es:
       'Caminadores para adultos, rollators Konfort Plus, sillas de ruedas estándar y transporte. Orientación y cotización institucional en Colombia.',
     description_en:

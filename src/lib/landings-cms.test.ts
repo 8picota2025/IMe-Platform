@@ -133,6 +133,7 @@ const CLAVES_CORREGIDAS_POR_MIGRACION = new Map([
 const SLUGS_FAMILIA_CORREGIDOS_POR_MIGRACION = new Map([
   ['robots', '20261213150000_familia_robots_meta.sql'],
   ['mobiliario', '20261213130000_familia_mobiliario_camas.sql'],
+  ['movilidad-rehabilitacion', '20261217130000_familia_movilidad_title.sql'],
 ]);
 
 describe('seed de la tanda 1', () => {

@@ -7,13 +7,14 @@ import ProductoLanding from '../../../components/ProductoLanding.astro';
 import { t } from '../../../i18n/utils';
 import {
   buildProductoSeo,
-  truncateMetaDescription,
+  resolverSeoFicha,
   buildCanonical,
   buildProductJsonLd,
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   combineJsonLd,
 } from '../../../lib/seo';
+import { formatMoneda, tienePrecioPublico } from '../../../lib/format';
 import {
   CATALOG_INDEX_FETCH,
   getProductos,
@@ -75,8 +76,30 @@ interface Props {
 const { producto } = Astro.props as Props;
 const { familia, relacionados } = Astro.props as Props;
 
-const seoBase = buildProductoSeo(producto, locale, familia.nombre, producto.marca);
+const especificacionesSeo = normalizarEspecificaciones(producto.especificaciones);
+const modelo =
+  especificacionesSeo.find(item => /^(modelo|model|referencia|reference)$/i.test(item.clave))
+    ?.valor ?? null;
 const seoCopy = getProductoSeoCopy(producto.slug, locale);
+const seoBase = buildProductoSeo(
+  {
+    nombre: producto.nombre,
+    descripcion_corta: producto.descripcion_corta,
+    imagen_principal: producto.imagen_principal,
+    slug: producto.slug,
+    seo_keywords: producto.seo_keywords,
+    precio: producto.precio,
+    moneda: producto.moneda,
+    ...(modelo ? { referencia: modelo } : {}),
+  },
+  locale,
+  familia.nombre,
+  producto.marca
+);
+const precioTexto = tienePrecioPublico(producto.precio)
+  ? formatMoneda(producto.precio, producto.moneda, locale)
+  : null;
+const seo = resolverSeoFicha(seoBase, seoCopy, precioTexto);
 const enlaces = [
   ...enlacesZuowei(producto.slug, locale),
   ...(esFichaRobotGuia(producto.slug)
@@ -88,23 +111,14 @@ const enlaces = [
       ]
     : []),
 ];
-const seo = seoCopy
-  ? {
-      ...seoBase,
-      title: seoCopy.title,
-      description: truncateMetaDescription(seoCopy.description),
-    }
-  : seoBase;
 const sinSchema = fichaSinSchemaProducto(locale, producto.slug);
 const noindex = producto.slug === 'test' || sinSchema;
-const especificaciones = normalizarEspecificaciones(producto.especificaciones);
+const especificaciones = especificacionesSeo;
 const certificaciones = especificaciones
   .filter(item => /normativ/i.test(item.grupo ?? ''))
   .map(item => [item.clave, item.valor].filter(Boolean).join(': '))
   .filter(Boolean)
   .filter(item => !(esFichaZuowei(producto) && /invima/i.test(item)));
-const modelo = especificaciones.find(item => /^modelo$/i.test(item.clave))?.valor;
-
 const jsonLd = combineJsonLd(
   sinSchema
     ? null
@@ -112,6 +126,7 @@ const jsonLd = combineJsonLd(
         certificaciones,
         familiaSlug: familia.slug,
         ...(modelo ? { model: modelo } : {}),
+        ...(seoCopy?.h1 ? { name: seoCopy.h1 } : {}),
       }),
   ...(producto.preguntas_frecuentes.length > 0
     ? [buildFaqJsonLd(producto.preguntas_frecuentes, seo.canonical)]

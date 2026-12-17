@@ -53,16 +53,18 @@ describe('tienda catalogo', () => {
     expect(itemDeTienda(muleta, 'bastones')).toBe(false);
   });
 
-  it('arma title con precio y envío solo si hay rango', () => {
+  it('arma title y meta con el rango publicado', () => {
     const seo = textoSeoTienda('es', 'sillas', { min: 327250, max: 2971430, count: 25 });
     expect(seo.title).toContain('327');
-    expect(seo.title.toLowerCase()).toContain('envío a colombia');
+    expect(seo.title.endsWith('| I-ME')).toBe(true);
     expect(seo.description).toContain('10 días hábiles');
-    expect(seo.description).not.toMatch(/\$|COP|\d{3,}/);
-    expect(seo.description.toLowerCase()).toContain('cotice');
+    expect(seo.description).toContain('327');
+    expect(seo.description).toContain('IVA incluido');
+    expect(seo.description.length).toBeLessThanOrEqual(155);
+    expect(seo.description).toContain('flete');
     expect(
       textoSeoTienda('es', 'tensiometros', { min: 60829, max: 115418, count: 3 }).description
-    ).not.toMatch(/\$|COP|\d{3,}/);
+    ).toContain('60');
     expect(rangoPrecios([{ precio: null }, { precio: 100 }, { precio: 40 }])).toEqual({
       min: 40,
       max: 100,

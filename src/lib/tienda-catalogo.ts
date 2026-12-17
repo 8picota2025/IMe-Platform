@@ -63,7 +63,6 @@ export function textoSeoTienda(
   const min = formatMoneda(rango.min, 'COP', locale) ?? '';
   const max = formatMoneda(rango.max, 'COP', locale) ?? '';
   const es = locale === 'es';
-  const envio = es ? 'envío a Colombia' : 'shipping to Colombia';
   const entrega = es
     ? 'Entrega en menos de 10 días hábiles.'
     : 'Delivery in under 10 business days.';
@@ -74,12 +73,12 @@ export function textoSeoTienda(
     tensiometros: es ? 'Tensiómetros digitales' : 'Digital blood pressure monitors',
   } as const;
   const nombre = nombres[categoria];
-  const title = es ? `${nombre} desde ${min} | ${envio}` : `${nombre} from ${min} | ${envio}`;
-  // El precio sigue en el title, el lead y la ficha. La meta no publica cifras.
+  const title = es ? `${nombre} desde ${min} | I-ME` : `${nombre} from ${min} | I-ME`;
+  // La meta repite el rango ya calculado de las fichas: es la cifra que busca quien compara precios.
   const description = truncateMetaDescription(
     es
-      ? `${nombre} en el catálogo I-ME. Vea el precio en cada ficha o cotice por WhatsApp. Envío a Colombia. ${entrega}`
-      : `${nombre} in the I-ME catalog. See the price on each product page or request a quote. Shipping and support in Colombia.`
+      ? `${nombre} desde ${min} hasta ${max}, IVA incluido. ${entrega} El flete no está incluido.`
+      : `${nombre} from ${min} to ${max}, VAT included. ${entrega} Freight is not included.`
   );
   const h1 = es ? `${nombre} con precio publicado` : `${nombre} with a published price`;
   const lead = es
