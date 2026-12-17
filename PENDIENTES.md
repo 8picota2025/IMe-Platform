@@ -6,7 +6,7 @@
 
 - [ ] TODO_CLIENTE: aplicar las migraciones `20261217150000` a `20261217151600` y `20261217150200` solo con OK de Shoky. El build ya publica los artículos desde el repo; la tabla `articulos` y el CMS de landings no cambian hasta aplicar el SQL.
 - [ ] TODO_CLIENTE: confirmar el precio vigente de KPC-BD02 con Gestor Presupuestos. El snippet usa el precio público que ya resuelve el catálogo (IVA incluido). No está escrito en los artículos.
-- [ ] TODO_CLIENTE: el slug de SDL-D0450 sigue siendo `carro-informatico-clinico-ref-sdl-d0450-saikang`. El nombre visible pasa a «Esterilizador de mesa» porque el PDF del fabricante lo identifica como tabletop sterilizer. No hay litros ni clase inventados. Falta decidir si se cambia el slug con redirect.
+- [x] TODO_CLIENTE: SDL-D0450 pasa al slug `esterilizador-de-mesa-ref-sdl-d0450-saikang`. 301 de un solo salto desde `carro-informatico-clinico-ref-sdl-d0450-saikang` y desde `saikang-sdl-d0450`, en español y en inglés. El nombre visible es «Esterilizador de mesa SDL-D0450 Saikang» / «Tabletop Sterilizer SDL-D0450 Saikang». No hay litros, clase ni precio inventados. La migración `20261217150200` no escribió la fila (`sku` es NULL); la corrige `20261217160000`, que se aplica al desplegar tras el OK de Shoky.
 - [ ] BLOQUEANTE_LEGAL: no publicar estado INVIMA de estas familias hasta que IMvima lo verifique. La fecha del Diario Oficial de la Resolución 1811 de 2025 no se afirma; el artículo cita el artículo 47 y la página del Ministerio.
 
 ## Repuestos de equipos biomédicos (2026-12-10)

@@ -7,6 +7,7 @@
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fuenteEsEsterilizador } from './lib/saikang-clasificacion.mjs';
 
 const file = path.join(process.cwd(), 'src/data/mock-productos.json');
 const products = JSON.parse(await readFile(file, 'utf8'));
@@ -71,7 +72,12 @@ const fallback = {
 
 function profile(product, locale) {
   const source = `${product.nombre_es} ${product.nombre_en} ${product.familia_slug ?? ''}`;
-  return (categoryMap.find(item => item.test.test(source))?.[locale] ?? fallback[locale]);
+  // Un esterilizador de mesa no hereda el párrafo de carro clínico aunque el
+  // nombre viejo todavía diga «carro» o el inglés diga «tabletop».
+  const map = fuenteEsEsterilizador(source)
+    ? categoryMap.filter(item => !/\bcarro\b|trolley|\bcart\b/i.test(item.test.source))
+    : categoryMap;
+  return (map.find(item => item.test.test(source))?.[locale] ?? fallback[locale]);
 }
 
 function modelOf(product) {

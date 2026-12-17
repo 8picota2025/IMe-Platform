@@ -6,6 +6,7 @@
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { tipoSaikangPorFuente } from './lib/saikang-clasificacion.mjs';
 
 const ROOT = process.cwd();
 const PRODUCTS = path.join(ROOT, 'src/data/mock-productos.json');
@@ -59,7 +60,7 @@ function nombreComercial(producto) {
   else if (/medicine trolley/.test(source)) type = 'Carro de medicamentos';
   else if (/nursing trolley/.test(source)) type = 'Carro de enfermería';
   else if (/instrument trolley/.test(source)) type = 'Carro de instrumental';
-  else if (/computer|laptop|tablet|workstation|information.*cart/.test(source)) type = 'Carro informático clínico';
+  else if (tipoSaikangPorFuente(source)) type = tipoSaikangPorFuente(source);
   else if (/trolley|cart/.test(source)) type = 'Carro clínico';
   else if (/dialysis chair/.test(source)) type = 'Sillón de diálisis';
   else if (/blood donation chair/.test(source)) type = 'Sillón para donación de sangre';
@@ -78,7 +79,6 @@ function nombreComercial(producto) {
   else if (/shadowless|operating lamp/.test(source)) type = 'Lámpara quirúrgica';
   else if (/examining lamp/.test(source)) type = 'Lámpara de examen';
   else if (/pendant/.test(source)) type = 'Columna médica de techo';
-  else if (/sterilizer|autoclave/.test(source)) type = 'Esterilizador de vapor';
   else if (/mattress/.test(source)) type = 'Colchón hospitalario';
   else if (/bedside table/.test(source)) type = 'Mesa de noche hospitalaria';
   else if (/overbed table/.test(source)) type = 'Mesa de sobrecama';

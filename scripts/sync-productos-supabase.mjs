@@ -87,6 +87,10 @@ for (const producto of mockProductos) {
 
   const payload = {
     slug: producto.slug,
+    // El nombre visible es contenido. Sin estos campos, un sync deja en la fila
+    // el nombre anterior (como «Equipo de esterilización» en SDL-D0450).
+    ...(typeof producto.nombre_es === 'string' ? { nombre_es: producto.nombre_es } : {}),
+    ...(typeof producto.nombre_en === 'string' ? { nombre_en: producto.nombre_en } : {}),
     descripcion_corta_es: producto.descripcion_corta_es ?? '',
     descripcion_corta_en: producto.descripcion_corta_en ?? '',
     especificaciones: producto.especificaciones ?? [],
