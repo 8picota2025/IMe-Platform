@@ -78508,17 +78508,17 @@
   },
   {
     "id": "6fdb6ef3-41a2-4530-a5ab-9380b8e9430b",
-    "slug": "carro-informatico-clinico-ref-sdl-d0450-saikang",
+    "slug": "esterilizador-de-mesa-ref-sdl-d0450-saikang",
     "sku": "SDL-D0450",
     "familia_id": "12af966b-90d0-460c-a51a-a51b18b3f17d",
     "familia_slug": "esterilizacion-control-infecciones",
     "tipo_id": null,
     "nombre_es": "Esterilizador de mesa SDL-D0450 Saikang",
-    "nombre_en": "SDL-D0450 Tabletop Sterilizer",
-    "descripcion_corta_es": "Esterilizador de mesa Saikang SDL-D0450 para central de esterilización. La ficha del fabricante lo identifica como tabletop sterilizer. Precio bajo cotización.",
-    "descripcion_corta_en": "Saikang SDL-D0450 tabletop sterilizer for sterile processing. Price on quotation. Specifications stay on the manufacturer datasheet.",
-    "descripcion_larga_es": "El SDL-D0450 de Saikang está en la familia de esterilización. El nombre en inglés publicado en la ficha y el PDF del fabricante lo identifican como tabletop sterilizer (esterilizador de mesa). No se publica volumen de cámara en esta corrección: los parámetros se confirman en la ficha del fabricante antes de cotizar. Precio bajo cotización.",
-    "descripcion_larga_en": "Saikang SDL-D0450 is in the sterilization family. The published English name and the manufacturer PDF identify it as a tabletop sterilizer. Chamber volume is not stated in this correction: confirm parameters on the manufacturer datasheet before quoting. Price on quotation.",
+    "nombre_en": "Tabletop Sterilizer SDL-D0450 Saikang",
+    "descripcion_corta_es": "Esterilizador de mesa SDL-D0450 Saikang para central de esterilización. La ficha del fabricante lo identifica como tabletop sterilizer. Precio bajo cotización.",
+    "descripcion_corta_en": "Tabletop Sterilizer SDL-D0450 Saikang for sterile processing. Price on quotation. Specifications stay on the manufacturer datasheet.",
+    "descripcion_larga_es": "Esterilizador de mesa SDL-D0450 Saikang está en la familia de esterilización. El nombre en inglés publicado en la ficha y el PDF del fabricante lo identifican como tabletop sterilizer (esterilizador de mesa). No se publica volumen de cámara en esta corrección: los parámetros se confirman en la ficha del fabricante antes de cotizar. Precio bajo cotización.",
+    "descripcion_larga_en": "Tabletop Sterilizer SDL-D0450 Saikang is in the sterilization family. The published English name and the manufacturer PDF identify it as a tabletop sterilizer. Chamber volume is not stated in this correction: confirm parameters on the manufacturer datasheet before quoting. Price on quotation.",
     "especificaciones": [
       {
         "clave": "Modelo",
@@ -78560,8 +78560,8 @@
       "Saikang reference SDL-D0450, identified by the manufacturer as a tabletop sterilizer.",
       "Volume and configuration are confirmed on the manufacturer datasheet, not in a generic paragraph."
     ],
-    "valor_es": "Esterilizador de mesa SDL-D0450. La cotización parte de la ficha del fabricante.",
-    "valor_en": "SDL-D0450 tabletop sterilizer. The quote starts from the manufacturer datasheet.",
+    "valor_es": "Esterilizador de mesa SDL-D0450 Saikang. La cotización parte de la ficha del fabricante.",
+    "valor_en": "Tabletop Sterilizer SDL-D0450 Saikang. The quote starts from the manufacturer datasheet.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué es el SDL-D0450?",
@@ -78575,7 +78575,7 @@
     "preguntas_frecuentes_en": [
       {
         "q": "What is the SDL-D0450?",
-        "a": "It is the Saikang SDL-D0450 tabletop sterilizer. Volume and configuration are confirmed on the manufacturer datasheet before quoting."
+        "a": "It is the Saikang tabletop sterilizer SDL-D0450. Volume and configuration are confirmed on the manufacturer datasheet before quoting."
       },
       {
         "q": "Where are the SDL-D0450 specifications?",
@@ -78584,33 +78584,27 @@
     ],
     "marca": "Saikang",
     "seo_keywords_es": [
-      "Esterilizador de mesa SDL-D0450",
-      "SDL-D0450 Saikang",
-      "esterilizador de mesa Colombia",
+      "Esterilizador de mesa SDL-D0450 Saikang",
+      "esterilizador de mesa Saikang",
       "ficha técnica SDL-D0450"
     ],
     "seo_keywords_en": [
-      "SDL-D0450 tabletop sterilizer",
-      "Saikang SDL-D0450",
-      "tabletop sterilizer Colombia",
+      "Tabletop Sterilizer SDL-D0450 Saikang",
+      "Saikang tabletop sterilizer",
       "SDL-D0450 datasheet"
     ],
     "atributos": {
       "fabricante_url": "https://saikangmedical.com/en/product/sdl-d0450-features-and-highlights/",
       "manufacturer_pdf_url": "https://saikangmedical.com/wp-content/uploads/2025/09/SDL-D0450_Tabletop-Sterilizer_SaikangMedical-1.pdf",
       "seo_keywords_es": [
-        "Equipo de esterilización Ref. SDL-D0450 Saikang",
-        "equipo de esterilización Saikang",
-        "equipo de esterilización Colombia",
-        "ficha técnica SDL-D0450",
-        "cotizar SDL-D0450"
+        "Esterilizador de mesa SDL-D0450 Saikang",
+        "esterilizador de mesa Saikang",
+        "ficha técnica SDL-D0450"
       ],
       "seo_keywords_en": [
-        "SDL-D0450 Tabletop Sterilizer",
-        "Saikang equipo de esterilización",
-        "equipo de esterilización Colombia",
-        "SDL-D0450 datasheet",
-        "request a quote for SDL-D0450"
+        "Tabletop Sterilizer SDL-D0450 Saikang",
+        "Saikang tabletop sterilizer",
+        "SDL-D0450 datasheet"
       ],
       "beneficios_es": [
         "Referencia SDL-D0450 de Saikang, identificada por el fabricante como esterilizador de mesa.",
@@ -78622,7 +78616,30 @@
       ],
       "marca": "Saikang",
       "legacy_slugs": [
-        "saikang-sdl-d0450"
+        "saikang-sdl-d0450",
+        "carro-informatico-clinico-ref-sdl-d0450-saikang"
+      ],
+      "valor_es": "Esterilizador de mesa SDL-D0450 Saikang. La cotización parte de la ficha del fabricante.",
+      "valor_en": "Tabletop Sterilizer SDL-D0450 Saikang. The quote starts from the manufacturer datasheet.",
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué es el SDL-D0450?",
+          "a": "Es el esterilizador de mesa Saikang SDL-D0450. El fabricante lo publica como tabletop sterilizer. El volumen y la configuración se confirman en su ficha antes de cotizar."
+        },
+        {
+          "q": "¿Dónde consulto las especificaciones de SDL-D0450?",
+          "a": "En la ficha técnica del fabricante enlazada en esta página. Esta corrección no copia litros ni clase de esterilizador."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "What is the SDL-D0450?",
+          "a": "It is the Saikang tabletop sterilizer SDL-D0450. Volume and configuration are confirmed on the manufacturer datasheet before quoting."
+        },
+        {
+          "q": "Where are the SDL-D0450 specifications?",
+          "a": "On the manufacturer datasheet linked from this page. This correction does not copy liters or a sterilizer class."
+        }
       ]
     }
   },
