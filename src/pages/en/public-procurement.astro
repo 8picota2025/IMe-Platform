@@ -1,4 +1,5 @@
 ---
+import GarantiaAnticipo from '../../components/GarantiaAnticipo.astro';
 import Layout from '../../layouts/Layout.astro';
 import {
   buildBreadcrumbJsonLd,
@@ -84,6 +85,7 @@ const familias = [
       Equipment is quoted with the manufacturer warranty. This page does not publish a duration.
       When a sheet states a term, that term stays on the sheet.
     </p>
+    <GarantiaAnticipo locale={locale} headingId="garantia-anticipo-procurement" />
     <h2>INVIMA</h2>
     <p role="note" style="padding:0.9rem 1rem;background:var(--off);color:var(--text-mid)">
       TODO_CLIENTE — there is no blanket INVIMA registration for these families. A number is

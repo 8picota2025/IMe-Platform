@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n/utils';
+import { GARANTIA_ANTICIPO_PARRAFOS, GARANTIA_ANTICIPO_TITULO } from '../data/identidad-publica';
 
 export type LegalKind =
   | 'privacidad'
@@ -625,7 +626,7 @@ const esPages: LegalPage[] = [
     description:
       'Cobertura, exclusiones y procedimiento para garantías de equipos biomédicos, accesorios, consumibles y soporte posventa de I-ME.',
     badge: 'POLÍTICA COMERCIAL',
-    updated: '2026-06-30',
+    updated: '2026-12-17',
     sections: [
       {
         heading: 'Cobertura',
@@ -647,6 +648,10 @@ const esPages: LegalPage[] = [
           'El cliente debe enviar factura, número de pedido o cotización, producto, marca, modelo, serial cuando aplique, descripción de falla, evidencia fotográfica o video, ciudad y datos de contacto.',
           'I-ME indicará el siguiente paso: soporte remoto, revisión técnica, recolección, visita, envío a fabricante, reparación, cambio o concepto de no cobertura.',
         ],
+      },
+      {
+        heading: GARANTIA_ANTICIPO_TITULO.es,
+        body: [...GARANTIA_ANTICIPO_PARRAFOS.es],
       },
     ],
   },
@@ -1368,7 +1373,7 @@ const enPages: LegalPage[] = [
     description:
       'Coverage, exclusions and procedure for warranties on biomedical equipment, accessories, consumables and I-ME after-sales support.',
     badge: 'COMMERCIAL POLICY',
-    updated: '2026-06-30',
+    updated: '2026-12-17',
     sections: [
       {
         heading: 'Coverage',
@@ -1390,6 +1395,10 @@ const enPages: LegalPage[] = [
           'The customer must provide invoice, order or quote number, product, brand, model, serial number where applicable, failure description, photo or video evidence, city and contact details.',
           'I-ME will indicate the next step: remote support, technical inspection, collection, visit, manufacturer review, repair, exchange or non-coverage opinion.',
         ],
+      },
+      {
+        heading: GARANTIA_ANTICIPO_TITULO.en,
+        body: [...GARANTIA_ANTICIPO_PARRAFOS.en],
       },
     ],
   },

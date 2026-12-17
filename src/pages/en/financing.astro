@@ -2,6 +2,7 @@
 /**
  * Financing EN — indicative acquisition plans.
  */
+import GarantiaAnticipo from '../../components/GarantiaAnticipo.astro';
 import Layout from '../../layouts/Layout.astro';
 import { buildPageTitle, buildCanonical, getInstitutionalOgImage } from '../../lib/seo';
 
@@ -49,16 +50,7 @@ const canonical = buildCanonical('/en/financing');
 
     <div class="financing-confianza" role="note" aria-label="Trust message">
       <p class="financing-confianza__eyebrow">Buy with complete confidence</p>
-      <h2>Formal backing for higher-value purchases</h2>
-      <p>
-        For purchases equal to or above COP $15,000,000, our company automatically issues an Advance
-        Guarantee Policy at no additional cost to the customer.
-      </p>
-      <p>
-        This helps protect your investment and gives you formal backing that supports the
-        fulfillment of our obligations, reinforcing our commitment to transparency, security and
-        service excellence.
-      </p>
+      <GarantiaAnticipo locale={locale} headingId="garantia-anticipo-financing" />
     </div>
 
     <div class="financing-features">

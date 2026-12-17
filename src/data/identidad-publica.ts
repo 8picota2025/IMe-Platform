@@ -85,6 +85,37 @@ export const GARANTIA_ALCANCE: Record<Locale, string> = {
   en: 'If the product page publishes a different warranty, that text stands. The spare-parts page keeps its own text.',
 };
 
+/**
+ * Respaldo de anticipo, entrega y contrato para equipos de alto valor.
+ * Complementa la garantía de fábrica. No nombra aseguradora, porcentaje ni plazo.
+ * La frase de la entidad aseguradora es la aclaración de Shoky; el resto es su texto.
+ */
+export const GARANTIA_ANTICIPO_TITULO: Record<Locale, string> = {
+  es: 'GARANTÍA Y RESPALDO EN LA COMPRA DE NUESTROS EQUIPOS',
+  en: 'WARRANTY AND BACKING IN THE PURCHASE OF OUR EQUIPMENT',
+};
+
+export const GARANTIA_ANTICIPO_PARRAFOS: Record<Locale, readonly string[]> = {
+  es: [
+    'Para compras de equipos cuyo valor sea superior a $10.000.000 COP, nuestra empresa brindará un respaldo adicional para garantizar la tranquilidad y seguridad de nuestros clientes.',
+    'Como parte de nuestro compromiso, entregaremos un certificado de garantía de anticipo y cumplimiento, que respalda los recursos entregados por el cliente y nuestro compromiso con la entrega del equipo adquirido, de acuerdo con las condiciones y los plazos establecidos en el contrato.',
+    'Ese certificado de garantía de anticipo y cumplimiento está respaldado por una entidad aseguradora.',
+    'Adicionalmente, el contrato de compraventa contemplará las condiciones de mantenimiento, servicio técnico y acompañamiento, garantizando el respaldo necesario para el correcto funcionamiento del equipo y la atención posventa.',
+    'Nuestro compromiso es ofrecer mucho más que un equipo: brindamos seguridad en su inversión, cumplimiento en la entrega y respaldo durante el proceso de servicio y mantenimiento.',
+  ],
+  en: [
+    'For purchases of equipment valued above COP $10,000,000, our company will provide additional backing to ensure the peace of mind and security of our customers.',
+    'As part of our commitment, we will deliver a certificate of advance-payment and performance guarantee, which backs the resources provided by the customer and our commitment to deliver the equipment purchased, in accordance with the conditions and timeframes established in the contract.',
+    'That certificate of advance-payment and performance guarantee is backed by an insurance company.',
+    'In addition, the sales contract will set out the conditions for maintenance, technical service and support, ensuring the backing needed for the equipment to work properly and for after-sales care.',
+    'Our commitment is to offer much more than a piece of equipment: we provide security for your investment, fulfillment in delivery, and backing throughout the service and maintenance process.',
+  ],
+};
+
+export function markdownGarantiaAnticipo(locale: Locale): string {
+  return `## ${GARANTIA_ANTICIPO_TITULO[locale]}\n\n${GARANTIA_ANTICIPO_PARRAFOS[locale].join('\n\n')}`;
+}
+
 export function contactoPolitica(locale: Locale): string {
   return locale === 'en' ? '/en/contact/' : '/es/contacto/';
 }

@@ -51,6 +51,21 @@ La dirección de Medellín y el teléfono +57 313 724 7353 son los datos de cont
 - The factory warranty covers repair or replacement during the first year after purchase. We also offer repair service for a minimum of five years after the warranty ends.
 - If a product page publishes a different warranty, that page's text stands. The spare-parts page keeps its own text.
 
+## Advance-payment and performance guarantee
+
+This backing complements the factory warranty above. It applies to equipment purchases above COP $10,000,000. It does not change a different warranty published on a product page, and the spare-parts page keeps its own text. The insurer is not named.
+
+- Para compras de equipos cuyo valor sea superior a $10.000.000 COP, nuestra empresa brindará un respaldo adicional para garantizar la tranquilidad y seguridad de nuestros clientes.
+- Como parte de nuestro compromiso, entregaremos un certificado de garantía de anticipo y cumplimiento, que respalda los recursos entregados por el cliente y nuestro compromiso con la entrega del equipo adquirido, de acuerdo con las condiciones y los plazos establecidos en el contrato.
+- Ese certificado de garantía de anticipo y cumplimiento está respaldado por una entidad aseguradora.
+- Adicionalmente, el contrato de compraventa contemplará las condiciones de mantenimiento, servicio técnico y acompañamiento, garantizando el respaldo necesario para el correcto funcionamiento del equipo y la atención posventa.
+- Nuestro compromiso es ofrecer mucho más que un equipo: brindamos seguridad en su inversión, cumplimiento en la entrega y respaldo durante el proceso de servicio y mantenimiento.
+- For purchases of equipment valued above COP $10,000,000, our company will provide additional backing to ensure the peace of mind and security of our customers.
+- As part of our commitment, we will deliver a certificate of advance-payment and performance guarantee, which backs the resources provided by the customer and our commitment to deliver the equipment purchased, in accordance with the conditions and timeframes established in the contract.
+- That certificate of advance-payment and performance guarantee is backed by an insurance company.
+- In addition, the sales contract will set out the conditions for maintenance, technical service and support, ensuring the backing needed for the equipment to work properly and for after-sales care.
+- Our commitment is to offer much more than a piece of equipment: we provide security for your investment, fulfillment in delivery, and backing throughout the service and maintenance process.
+
 ## MCP server for AI assistants
 
 - Server URL (Streamable HTTP, no authentication to connect): https://nnfbucwiasuggyfoyydo.supabase.co/functions/v1/mcp-cliente
