@@ -4,6 +4,7 @@
  * facetas dinámicas, paginación y comparador (F2).
  */
 import Layout from '../../layouts/Layout.astro';
+import BuscadorGuiado from '../../components/BuscadorGuiado.astro';
 import CatalogoExplorer from '../../components/CatalogoExplorer.astro';
 import CatalogoGuias from '../../components/CatalogoGuias.astro';
 import { t } from '../../i18n/utils';
@@ -15,13 +16,11 @@ import {
   combineJsonLd,
 } from '../../lib/seo';
 import { buildCatalogoIndex, paginateCatalogItems } from '../../lib/catalogo';
-import { getFamilias } from '../../lib/datos';
 
 const locale = 'es';
 const seo = buildCatalogoSeo(locale);
 const items = await buildCatalogoIndex(locale);
 const catalogPage = paginateCatalogItems(items, 1);
-const familias = await getFamilias(locale);
 
 const itemListJsonLd = {
   '@context': 'https://schema.org',
@@ -53,19 +52,7 @@ const jsonLd = combineJsonLd(
   currentPath="/es/catalogo"
   jsonLd={jsonLd}
 >
-  <div
-    class="page-hero"
-    style="padding-top:130px;padding-bottom:var(--space-md);background:var(--off)"
-  >
-    <div class="container">
-      <span class="section-tag">{t(locale, 'catalogo.familias_titulo')}</span>
-      <h1>{t(locale, 'catalogo.titulo')}</h1>
-      <p style="color:var(--text-mid);max-width:560px;margin:0.75rem 0 0">
-        {items.length} equipos biomédicos en {familias.length} categorías. La documentación regulatoria
-        se confirma por referencia.
-      </p>
-    </div>
-  </div>
+  <BuscadorGuiado locale={locale} />
 
   <div class="container">
     <CatalogoGuias locale="es" />
@@ -77,19 +64,3 @@ const jsonLd = combineJsonLd(
     />
   </div>
 </Layout>
-
-<style>
-  .section-tag {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--t900);
-    background: var(--t100);
-    padding: 0.3rem 0.875rem;
-    border-radius: 999px;
-    margin-block-end: 0.75rem;
-  }
-</style>

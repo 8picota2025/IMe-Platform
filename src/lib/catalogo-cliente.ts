@@ -16,6 +16,7 @@ import {
   MAX_COMPARADOR,
   COMPARADOR_EVENT,
 } from './comparador';
+import { bindBuscadorGuiado } from './buscador-guiado-ui';
 
 const PAGE_SIZE = 48;
 const SEARCH_SYNONYMS: Record<string, string[]> = {
@@ -622,7 +623,12 @@ export function initCatalogo(locale: Locale): () => void {
   }
 
   function syncFiltrosUI(): void {
-    if (buscarInput) buscarInput.value = state.q;
+    if (buscarInput && buscarInput.value.trim() !== state.q) buscarInput.value = state.q;
+    document.querySelectorAll<HTMLButtonElement>('[data-buscador-chip]').forEach(btn => {
+      const activo = (btn.dataset['buscadorChip'] ?? '') === state.familia && state.familia !== '';
+      btn.classList.toggle('is-active', activo);
+      btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    });
     if (ordenSelect) ordenSelect.value = state.orden;
     familiaLista?.querySelectorAll<HTMLButtonElement>('[data-familia-filter]').forEach(btn => {
       const valor = btn.dataset['familiaFilter'] ?? '';
@@ -1047,34 +1053,74 @@ export function initCatalogo(locale: Locale): () => void {
     setFiltrosPanelOpen(false);
   }
 
-  // Búsqueda con debounce
+  // Búsqueda con debounce. En la página estática, vaciar la consulta
+  // vuelve al listado completo: la cabecera guiada no es un overview de familias.
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+  function aplicarTexto(newQ: string): void {
+    if (newQ && state.familia) {
+      state.familia = '';
+      state.tipo = '';
+      state.todos = true;
+    } else if (!newQ && state.todos && !state.familia && !staticPage) {
+      const noOtherFilters =
+        !state.tipo &&
+        state.comercial.size === 0 &&
+        !state.destacado &&
+        !state.nuevo &&
+        !state.disponible &&
+        state.modalidades.size === 0 &&
+        state.facetas.size === 0;
+      if (noOtherFilters) state.todos = false;
+    }
+    state.q = newQ;
+    state.pagina = 1;
+    syncFiltrosUI();
+    void applyFiltros();
+  }
   const onBuscarInput = () => {
     if (debounceTimer) clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
-      const newQ = buscarInput?.value.trim() ?? '';
-      if (newQ && state.familia) {
-        state.familia = '';
-        state.tipo = '';
-        state.todos = true;
-      } else if (!newQ && state.todos && !state.familia) {
-        const noOtherFilters =
-          !state.tipo &&
-          state.comercial.size === 0 &&
-          !state.destacado &&
-          !state.nuevo &&
-          !state.disponible &&
-          state.modalidades.size === 0 &&
-          state.facetas.size === 0;
-        if (noOtherFilters) state.todos = false;
-      }
-      state.q = newQ;
-      state.pagina = 1;
-      syncFiltrosUI();
-      applyFiltros();
-    }, 300);
+      aplicarTexto(buscarInput?.value.trim() ?? '');
+    }, 220);
   };
   buscarInput?.addEventListener('input', onBuscarInput);
+
+  const buscadorGuiado = bindBuscadorGuiado(locale, {
+    onCommitQuery: query => {
+      if (debounceTimer) clearTimeout(debounceTimer);
+      aplicarTexto(query.trim());
+    },
+    onSelectFamilia: slug => {
+      if (debounceTimer) clearTimeout(debounceTimer);
+      state.familia = slug;
+      state.tipo = '';
+      state.q = '';
+      state.pagina = 1;
+      state.todos = false;
+      syncFiltrosUI();
+      void applyFiltros();
+      scrollToResultados();
+    },
+  });
+
+  const onChipClick = (evento: MouseEvent) => {
+    const target = evento.target;
+    if (!(target instanceof Element)) return;
+    const btn = target.closest<HTMLButtonElement>('[data-buscador-chip]');
+    if (!btn) return;
+    if (debounceTimer) clearTimeout(debounceTimer);
+    const next = btn.dataset['buscadorChip'] ?? '';
+    state.familia = state.familia === next ? '' : next;
+    state.tipo = '';
+    state.q = '';
+    state.pagina = 1;
+    state.todos = state.familia === '' && staticPage;
+    buscadorGuiado.close();
+    syncFiltrosUI();
+    void applyFiltros();
+    if (state.familia) scrollToResultados();
+  };
+  document.addEventListener('click', onChipClick);
 
   const onOrdenChange = () => {
     state.orden = ordenSelect?.value || 'relevancia';
@@ -1562,6 +1608,9 @@ export function initCatalogo(locale: Locale): () => void {
   return () => {
     productImageObserver?.disconnect();
     if (debounceTimer) clearTimeout(debounceTimer);
+    buscarInput?.removeEventListener('input', onBuscarInput);
+    document.removeEventListener('click', onChipClick);
+    buscadorGuiado.cleanup();
     cleanupComparadorWindow?.();
     document.removeEventListener('click', onQuickViewClick);
     setFiltrosPanelOpen(false);
