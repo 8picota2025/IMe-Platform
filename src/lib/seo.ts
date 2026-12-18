@@ -460,14 +460,20 @@ export function buildProductoSeo(
       : `${SITE}${producto.imagen_principal}`
     : DEFAULT_OG_IMAGE;
   return {
-    title: tituloConReferencia(
-      producto.nombre,
+    title: tituloSdlD0450(
+      tituloConReferencia(
+        producto.nombre,
+        locale,
+        categoria,
+        marca,
+        primaryIntent,
+        producto.referencia,
+        precioTexto
+      ),
+      producto.slug,
       locale,
-      categoria,
-      marca,
-      primaryIntent,
-      producto.referencia,
-      precioTexto
+      producto.nombre,
+      marca
     ),
     description,
     canonical: buildCanonical(`/${locale}/${segment}/${producto.slug}`),
@@ -552,6 +558,26 @@ function tituloConReferencia(
     if (sinPrecio.length <= 60 && includesLoose(sinPrecio, ref, locale)) return sinPrecio;
   }
   return base;
+}
+
+/**
+ * El título corto de SDL-D0450 cabe en 60 sin el fabricante: «Esterilizador de mesa»
+ * ya llena el cupo de tipoVisible y Saikang queda fuera. Se reincorpora solo en
+ * esa ficha, en español, si el resultado sigue en 60. El resto de títulos no cambia.
+ */
+function tituloSdlD0450(
+  titulo: string,
+  slug: string,
+  locale: Locale,
+  nombre: string,
+  marca: string | null | undefined
+): string {
+  if (locale !== 'es' || slug !== 'esterilizador-de-mesa-ref-sdl-d0450-saikang') return titulo;
+  const fabricante = marca?.trim() || 'Saikang';
+  if (!fabricante || includesLoose(titulo, fabricante, locale)) return titulo;
+  if (!includesLoose(nombre, fabricante, locale)) return titulo;
+  const conMarca = titulo.replace(/\s*\|\s*I-ME\s*$/i, ` ${fabricante} | I-ME`);
+  return conMarca.length <= 60 ? conMarca : titulo;
 }
 
 /**

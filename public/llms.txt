@@ -103,7 +103,7 @@ I-ME runs a public MCP server. Reading this file is not enough to use it: the us
 
 ## Advance-payment and performance guarantee
 
-This backing complements the factory warranty above. It applies to equipment purchases above COP $10,000,000. It does not change a different warranty published on a product page, and the spare-parts page keeps its own text. The insurer is not named.
+This backing complements the factory warranty above. It applies to equipment purchases above COP $10,000,000. It does not change a different warranty published on a product page, and the spare-parts page keeps its own text.
 
 - Para compras de equipos cuyo valor sea superior a $10.000.000 COP, nuestra empresa brindará un respaldo adicional para garantizar la tranquilidad y seguridad de nuestros clientes.
 - Como parte de nuestro compromiso, entregaremos un certificado de garantía de anticipo y cumplimiento, que respalda los recursos entregados por el cliente y nuestro compromiso con la entrega del equipo adquirido, de acuerdo con las condiciones y los plazos establecidos en el contrato.

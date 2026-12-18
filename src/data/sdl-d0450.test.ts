@@ -130,11 +130,18 @@ describe('SDL-D0450 esterilizador de mesa', () => {
         for (const superficie of superficies) {
           expect(superficie).not.toMatch(PROHIBIDO);
           expect(superficie).not.toMatch(/equipo de esterilizaci[oó]n/i);
+          expect(superficie).not.toMatch(
+            /en esta corrección|in this correction|esta corrección|this correction/i
+          );
         }
         expect(seo.title).toContain('SDL-D0450');
+        expect(seo.title).toContain('Saikang');
         expect(seo.title).toContain(
           locale === 'es' ? 'Esterilizador de mesa' : 'Tabletop Sterilizer'
         );
+        if (locale === 'es') {
+          expect(seo.title).toBe('Esterilizador de mesa SDL-D0450 Saikang | I-ME');
+        }
         expect(camposFicha.nombre).toBe(NOMBRE[locale]);
         expect(jsonLd?.['name']).toBe(NOMBRE[locale]);
         expect(String(jsonLd?.['description'])).toContain(
@@ -200,6 +207,50 @@ describe('migración y 301 de SDL-D0450', () => {
     expect(cuerpo).toContain('seo_keywords_en');
     expect(cuerpo).not.toMatch(PROHIBIDO);
     expect(cuerpo).not.toMatch(/equipo de esterilizaci[oó]n/i);
+  });
+
+  it('el pulido posterior quita las notas internas y no reescribe otras filas', () => {
+    const pulido = readFileSync(
+      join(process.cwd(), 'supabase/migrations/20261217190000_sdl_d0450_pulido_copy.sql'),
+      'utf8'
+    );
+    const cuerpo = pulido
+      .split('\n')
+      .filter(line => !line.trim().startsWith('--'))
+      .join('\n');
+    expect(cuerpo).toContain("slug = 'esterilizador-de-mesa-ref-sdl-d0450-saikang'");
+    expect(cuerpo).not.toMatch(/WHERE slug IN/);
+    expect(cuerpo).toContain(
+      'El volumen de cámara se confirma en la ficha del fabricante antes de cotizar.'
+    );
+    expect(cuerpo).toContain(
+      'Chamber volume is confirmed on the manufacturer datasheet before quoting.'
+    );
+    expect(cuerpo).toContain('El volumen en litros y la clase se confirman en esa ficha.');
+    expect(cuerpo).toContain(
+      'Volume in liters and the sterilizer class are confirmed on that datasheet.'
+    );
+    expect(cuerpo).toMatch(/LIKE '%en esta corrección%'/);
+    expect(cuerpo).toMatch(/LIKE '%in this correction%'/);
+    expect(cuerpo).not.toMatch(/\b(DELETE|DROP|TRUNCATE|INSERT)\b/i);
+    expect(cuerpo).not.toMatch(/\d+\s*l(itros)?\b/i);
+    const fila = productoMock();
+    const copy = [
+      fila.descripcion_larga_es,
+      fila.descripcion_larga_en,
+      ...fila.preguntas_frecuentes_es.flatMap(item => [item.q, item.a]),
+      ...fila.preguntas_frecuentes_en.flatMap(item => [item.q, item.a]),
+      ...fila.atributos.preguntas_frecuentes_es.flatMap(item => [item.q, item.a]),
+      ...fila.atributos.preguntas_frecuentes_en.flatMap(item => [item.q, item.a]),
+    ].join('\n');
+    expect(copy).not.toMatch(
+      /en esta corrección|in this correction|esta corrección|this correction/i
+    );
+    expect(copy).toContain(
+      'El volumen de cámara se confirma en la ficha del fabricante antes de cotizar.'
+    );
+    expect(copy).toContain('Precio bajo cotización');
+    expect(copy).toContain('Price on quotation');
   });
 
   it('redirige el slug viejo y el legacy en un solo salto, en ES y EN', () => {
