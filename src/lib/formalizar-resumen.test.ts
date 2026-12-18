@@ -30,13 +30,24 @@ const base = {
 };
 
 it('omits empty client rows and stays in Spanish for a national quote', () => {
-  const html = htmlResumenFormalizar({ ...base, idioma: 'es', moneda: 'COP', email: 'compras@cliente.co', telefono: '+974 4000 1000' }, money);
+  const html = htmlResumenFormalizar(
+    {
+      ...base,
+      idioma: 'es',
+      moneda: 'COP',
+      email: 'compras@cliente.co',
+      telefono: '+974 4000 1000',
+    },
+    money
+  );
   expect(html).toContain('Correo:');
   expect(html).toContain('compras@cliente.co');
   expect(html).not.toContain('Email');
   expect(html).not.toContain('Unit price');
   expect(html).toContain('Precio unitario');
-  expect(html).not.toContain('i-me.com.co');
+  expect(html).toContain('/es/legal/condiciones-generales/');
+  expect(html).not.toContain('comercial1@i-me.com.co');
+  expect(html).not.toContain('info@i-me.com.co');
 });
 
 it('prints bilingual labels and keeps the Spanish line when there is no English version', () => {

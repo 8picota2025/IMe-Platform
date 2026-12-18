@@ -1,3 +1,5 @@
+import { htmlNotaCondiciones } from './condiciones-generales-oferta';
+
 /**
  * Resumen visible en la página de aceptación.
  * `es-en` muestra etiquetas y textos fijos en castellano e inglés.
@@ -104,10 +106,14 @@ export function htmlResumenFormalizar(
         ? `<h2>Terms</h2><pre class="formalizar__condiciones">${escapeHtml(condicionesEn)}</pre>`
         : ''
     }
+    ${htmlNotaCondiciones(cotizacion.idioma === 'en' ? 'en' : bilingue ? 'es-en' : 'es')}
   `;
 }
 
-export function saludoFormalizar(nombre: string | null | undefined, idioma: string | null | undefined): string {
+export function saludoFormalizar(
+  nombre: string | null | undefined,
+  idioma: string | null | undefined
+): string {
   const quien = String(nombre ?? '').trim() || 'cliente';
   if (idioma === 'es-en') {
     return `Hola ${quien}. Revisa la oferta. Puedes pagar por transferencia. Wompi solo aplica a pesos colombianos (COP). / Hello ${quien}. Review the offer. You can pay by bank transfer. Wompi applies to Colombian pesos (COP) only.`;

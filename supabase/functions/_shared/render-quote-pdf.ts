@@ -31,6 +31,7 @@ import {
 
 import { lineasDeResumen } from '../../../src/lib/quote-specs-summary.ts';
 import { quoteAnnexHasSpecContent } from '../../../src/lib/quote-pdf-annex.ts';
+import { bloquesCondiciones } from '../../../src/lib/condiciones-generales-oferta.ts';
 import {
   aplicarNotaImportesUsd,
   notaImportesUsd,
@@ -442,13 +443,7 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
 
   // ——— Página 1: COTIZACIÓN ———
   let page = doc.addPage([PAGE_W, PAGE_H]);
-  page.drawRectangle({
-    x: 0,
-    y: 0,
-    width: PAGE_W,
-    height: PAGE_H,
-    color: WHITE,
-  });
+  page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: WHITE });
 
   // Logo a la izquierda, dentro del margen. Altura contenida para no chocar con el cliente.
   let logoBottom = 18;
@@ -563,13 +558,7 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
   for (const [etiqueta, valor] of clienteCampos) {
     const lineasCampo = wrapByWidth(`${etiqueta}: ${valor}`, font, 9, leftColW).slice(0, 2);
     for (const linea of lineasCampo) {
-      drawText(page, linea, {
-        x: CONTENT_LEFT,
-        top: ry,
-        size: 9,
-        font,
-        maxWidth: leftColW,
-      });
+      drawText(page, linea, { x: CONTENT_LEFT, top: ry, size: 9, font, maxWidth: leftColW });
       ry += 12;
     }
   }
@@ -661,12 +650,7 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
       color: BLUE,
       maxWidth: pagoW,
     });
-    anotarEnlace(page, wompiLabel, wompiUrl, {
-      x: pagoX,
-      top: py,
-      size: 10,
-      font: bold,
-    });
+    anotarEnlace(page, wompiLabel, wompiUrl, { x: pagoX, top: py, size: 10, font: bold });
     py += 14;
   }
 
@@ -746,13 +730,7 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
 
   const newPage = (): PDFPage => {
     const p = doc.addPage([PAGE_W, PAGE_H]);
-    p.drawRectangle({
-      x: 0,
-      y: 0,
-      width: PAGE_W,
-      height: PAGE_H,
-      color: WHITE,
-    });
+    p.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: WHITE });
     return p;
   };
 
@@ -958,12 +936,7 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
       maxWidth: colXs[1]! - qtyX - 6,
     });
     refLines.forEach((linea, i) => {
-      drawText(p, linea, {
-        x: refX,
-        top: rowTop + 10 + i * refLineH,
-        size: 9,
-        font,
-      });
+      drawText(p, linea, { x: refX, top: rowTop + 10 + i * refLineH, size: 9, font });
     });
     descLines.forEach((line, i) => {
       drawText(p, line, {
@@ -988,13 +961,7 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
     drawRight(
       p,
       pendiente ? pendLabel : moneyPlain(item.precio_unitario, snapshot.moneda, localeNumero),
-      {
-        right: unitRight,
-        top: textTop,
-        size: pendiente ? 9 : 10,
-        font,
-        maxWidth: priceW,
-      }
+      { right: unitRight, top: textTop, size: pendiente ? 9 : 10, font, maxWidth: priceW }
     );
     drawRight(p, pendiente ? pendLabel : moneyPlain(item.subtotal, snapshot.moneda, localeNumero), {
       right: totalRight,
@@ -1013,14 +980,7 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
         : idioma === 'es-en'
           ? `Cotización / Quotation N° ${numeroVisible}`
           : `Cotización N° ${numeroVisible} (continuación)`,
-      {
-        x: tableLeft,
-        top: 28,
-        size: 11,
-        font: bold,
-        color: BLUE,
-        maxWidth: tableRight - tableLeft,
-      }
+      { x: tableLeft, top: 28, size: 11, font: bold, color: BLUE, maxWidth: tableRight - tableLeft }
     );
   };
 
@@ -1271,13 +1231,7 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
 
   // ——— Página consideraciones (boceto IPS p.2) ———
   page = doc.addPage([PAGE_W, PAGE_H]);
-  page.drawRectangle({
-    x: 0,
-    y: 0,
-    width: PAGE_W,
-    height: PAGE_H,
-    color: WHITE,
-  });
+  page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: WHITE });
   drawCentered(
     page,
     idioma === 'es-en'
@@ -1389,13 +1343,7 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
       if (indice > 0) {
         drawFooterBar(page, font, whatsappIcon);
         page = doc.addPage([PAGE_W, PAGE_H]);
-        page.drawRectangle({
-          x: 0,
-          y: 0,
-          width: PAGE_W,
-          height: PAGE_H,
-          color: WHITE,
-        });
+        page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: WHITE });
         drawCentered(page, 'Consideraciones de la oferta / Offer considerations (cont.)', {
           top: 56,
           size: 12,
@@ -1431,13 +1379,7 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
     if (cy <= 750) return;
     drawFooterBar(page, font, whatsappIcon);
     page = doc.addPage([PAGE_W, PAGE_H]);
-    page.drawRectangle({
-      x: 0,
-      y: 0,
-      width: PAGE_W,
-      height: PAGE_H,
-      color: WHITE,
-    });
+    page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: WHITE });
     drawCentered(
       page,
       idioma === 'en'
@@ -1483,13 +1425,7 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
   for (const annex of snapshot.annexes ?? []) {
     if (!quoteAnnexHasSpecContent(annex)) continue;
     page = doc.addPage([PAGE_W, PAGE_H]);
-    page.drawRectangle({
-      x: 0,
-      y: 0,
-      width: PAGE_W,
-      height: PAGE_H,
-      color: WHITE,
-    });
+    page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: WHITE });
 
     const titleParts = wrapByWidth(annex.nombre.toUpperCase(), bold, 13, 500).slice(0, 2);
     titleParts.forEach((line, i) => {
@@ -1550,13 +1486,7 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
       if (ay > 700) {
         drawFooterBar(page, font, whatsappIcon);
         page = doc.addPage([PAGE_W, PAGE_H]);
-        page.drawRectangle({
-          x: 0,
-          y: 0,
-          width: PAGE_W,
-          height: PAGE_H,
-          color: WHITE,
-        });
+        page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: WHITE });
         ay = 50;
       }
       drawText(page, et('Características Inteligentes:', 'Smart features:'), {
@@ -1570,24 +1500,12 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
         if (ay > 760) {
           drawFooterBar(page, font, whatsappIcon);
           page = doc.addPage([PAGE_W, PAGE_H]);
-          page.drawRectangle({
-            x: 0,
-            y: 0,
-            width: PAGE_W,
-            height: PAGE_H,
-            color: WHITE,
-          });
+          page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: WHITE });
           ay = 50;
         }
         const lines = wrapByWidth(`# ${c}`, font, 11, 470);
         for (const line of lines.slice(0, 3)) {
-          drawText(page, line, {
-            x: 55,
-            top: ay,
-            size: 11,
-            font,
-            maxWidth: 480,
-          });
+          drawText(page, line, { x: 55, top: ay, size: 11, font, maxWidth: 480 });
           ay += 14;
         }
         ay += 4;
@@ -1597,12 +1515,153 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
     drawFooterBar(page, font, whatsappIcon);
   }
 
+  dibujarCondicionesGenerales(doc, font, bold, idioma, whatsappIcon);
+
   const bytes = await doc.save();
   if (bytes.byteLength > MAX_BYTES) {
     throw new Error('PDF_RENDER_FAILED: PDF exceeds 8MB');
   }
   return bytes;
 };
+
+interface EnlaceCondicion {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  url: string;
+}
+
+function aplicarEnlacesCondicion(page: PDFPage, enlaces: EnlaceCondicion[]): void {
+  if (enlaces.length === 0) return;
+  const annots = enlaces.map(enlace =>
+    page.doc.context.register(
+      page.doc.context.obj({
+        Type: 'Annot',
+        Subtype: 'Link',
+        Rect: [enlace.x, enlace.y, enlace.x + enlace.w, enlace.y + enlace.h],
+        Border: [0, 0, 0],
+        A: {
+          Type: 'Action',
+          S: 'URI',
+          URI: PDFString.of(enlace.url),
+        },
+      })
+    )
+  );
+  page.node.set(PDFName.of('Annots'), page.doc.context.obj(annots));
+}
+
+function marcarFraseEnlace(
+  palabras: string[],
+  frase: string | undefined,
+  url: string | undefined
+): Array<{ text: string; href?: string }> {
+  const tokens = palabras.map(text => ({ text }) as { text: string; href?: string });
+  if (!frase || !url) return tokens;
+  const objetivo = frase.split(/\s+/).filter(Boolean);
+  const limpia = (palabra: string) => palabra.replace(/[.,;:]+$/g, '');
+  for (let i = 0; i <= palabras.length - objetivo.length; i += 1) {
+    const coincide = objetivo.every((parte, k) => limpia(palabras[i + k] ?? '') === parte);
+    if (!coincide) continue;
+    for (let k = 0; k < objetivo.length; k += 1) {
+      const token = tokens[i + k];
+      if (token) token.href = url;
+    }
+    break;
+  }
+  return tokens;
+}
+
+/** (B) al final del PDF, en cuerpo pequeño, sin tocar la caja de totales. */
+function dibujarCondicionesGenerales(
+  doc: PDFDocument,
+  font: PDFFont,
+  bold: PDFFont,
+  idioma: 'es' | 'en' | 'es-en',
+  whatsappIcon: PDFImage | null
+): void {
+  const locales: Array<'es' | 'en'> =
+    idioma === 'en' ? ['en'] : idioma === 'es-en' ? ['es', 'en'] : ['es'];
+  const maxTop = 786;
+  const left = CONTENT_LEFT;
+  const maxWidth = CONTENT_RIGHT - CONTENT_LEFT;
+  let page = doc.addPage([PAGE_W, PAGE_H]);
+  page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: WHITE });
+  let enlaces: EnlaceCondicion[] = [];
+  let top = 46;
+
+  const cerrar = () => {
+    aplicarEnlacesCondicion(page, enlaces);
+    enlaces = [];
+    drawFooterBar(page, font, whatsappIcon);
+  };
+  const saltar = () => {
+    cerrar();
+    page = doc.addPage([PAGE_W, PAGE_H]);
+    page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: WHITE });
+    top = 46;
+  };
+
+  locales.forEach((locale, indiceLocale) => {
+    if (indiceLocale > 0) top += 8;
+    for (const bloque of bloquesCondiciones(locale)) {
+      const size = bloque.destacado ? 9 : 8;
+      const fuente = bloque.destacado ? bold : font;
+      const color = bloque.destacado ? BLUE : INK;
+      const lh = size + 2.6;
+      const palabras = bloque.texto.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+      const tokens = marcarFraseEnlace(palabras, bloque.fraseEnlace, bloque.urlEnlace);
+      const space = fuente.widthOfTextAtSize(' ', size);
+      const anchoDe = (texto: string) => fuente.widthOfTextAtSize(winAnsi(texto), size);
+      const lineas: Array<typeof tokens> = [];
+      let linea: typeof tokens = [];
+      let ancho = 0;
+      for (const token of tokens) {
+        const w = anchoDe(token.text);
+        const extra = linea.length > 0 ? space : 0;
+        if (linea.length > 0 && ancho + extra + w > maxWidth) {
+          lineas.push(linea);
+          linea = [token];
+          ancho = w;
+        } else {
+          linea.push(token);
+          ancho += extra + w;
+        }
+      }
+      if (linea.length > 0) lineas.push(linea);
+      for (const fila of lineas) {
+        if (top + lh > maxTop) saltar();
+        let x = left;
+        const baseline = topY(top + size * 0.78);
+        fila.forEach((token, i) => {
+          const shown = winAnsi(token.text);
+          const w = fuente.widthOfTextAtSize(shown, size);
+          page.drawText(shown, {
+            x,
+            y: baseline,
+            size,
+            font: fuente,
+            color: token.href ? BLUE : color,
+          });
+          if (token.href) {
+            page.drawLine({
+              start: { x, y: baseline - 1 },
+              end: { x: x + w, y: baseline - 1 },
+              thickness: 0.4,
+              color: BLUE,
+            });
+            enlaces.push({ x, y: baseline - 1, w, h: size + 2, url: token.href });
+          }
+          x += w + (i < fila.length - 1 ? space : 0);
+        });
+        top += lh;
+      }
+      top += bloque.destacado ? 6 : 3;
+    }
+  });
+  cerrar();
+}
 
 function anotarEnlace(
   page: PDFPage,
