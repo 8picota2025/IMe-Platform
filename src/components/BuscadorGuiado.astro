@@ -1,0 +1,589 @@
+---
+/**
+ * Cabecera de búsqueda guiada del catálogo (PC y móvil).
+ * El autocompletado lo pinta buscador-guiado-ui.ts sobre el índice real.
+ */
+import { t, type Locale } from '../i18n/utils';
+import { buildCatalogoIndex } from '../lib/catalogo';
+import {
+  buildWhatsAppHref,
+  IME_WHATSAPP_DISPLAY,
+  IME_WHATSAPP_E164,
+} from '../lib/contacto-oficial';
+
+interface Props {
+  locale: Locale;
+  /** Línea secundaria, por ejemplo el número de página del listado paginado. */
+  nota?: string;
+}
+
+const { locale, nota } = Astro.props;
+const items = await buildCatalogoIndex(locale);
+const presentes = new Set(items.flatMap(item => [item.familia.slug, ...item.familias_filtro]));
+const catalogPath = locale === 'en' ? '/en/catalog/' : '/es/catalogo/';
+const tel = `tel:+${IME_WHATSAPP_E164}`;
+const whatsapp = buildWhatsAppHref(t(locale, 'catalogo.guiado_whatsapp'));
+
+const chips: Array<{ label: string; familia?: string; href?: string }> = [
+  { label: t(locale, 'catalogo.chip_uci'), familia: 'monitores' },
+  {
+    label: t(locale, 'catalogo.chip_esterilizacion'),
+    familia: 'esterilizacion-control-infecciones',
+  },
+  { label: t(locale, 'catalogo.chip_imagenes'), familia: 'radiologia' },
+  { label: t(locale, 'catalogo.chip_quirofano'), familia: 'sala-cirugia' },
+  { label: t(locale, 'catalogo.chip_robots'), familia: 'robots' },
+  { label: t(locale, 'catalogo.chip_repuestos'), href: '/es/repuestos-equipos-biomedicos/' },
+].filter(chip => !chip.familia || presentes.has(chip.familia));
+---
+
+<section class="buscador-guiado" aria-labelledby="buscador-guiado-titulo">
+  <div class="container">
+    <div class="buscador-guiado__caja">
+      <h1 id="buscador-guiado-titulo">
+        <span class="buscador-guiado__titulo-pc">{t(locale, 'catalogo.guiado_titulo')}</span>
+        <span class="buscador-guiado__titulo-movil"
+          >{t(locale, 'catalogo.guiado_titulo_movil')}</span
+        >
+      </h1>
+      <p class="buscador-guiado__subtitulo">
+        {t(locale, 'catalogo.guiado_subtitulo').replace('{n}', String(items.length))}
+      </p>
+      {nota && <p class="buscador-guiado__nota">{nota}</p>}
+      <form
+        id="buscador-guiado-form"
+        class="buscador-guiado__form"
+        role="search"
+        method="get"
+        action={catalogPath}
+      >
+        <div class="buscador-guiado__campo">
+          <svg
+            class="buscador-guiado__lupa"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <label class="buscador-guiado__sr" for="catalogo-buscar">
+            {t(locale, 'catalogo.buscar_label')}
+          </label>
+          <input
+            id="catalogo-buscar"
+            class="buscador-guiado__input"
+            name="q"
+            type="search"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="buscador-guiado-panel"
+            aria-haspopup="listbox"
+            autocomplete="off"
+            enterkeyhint="search"
+            spellcheck="false"
+            placeholder={t(locale, 'catalogo.guiado_placeholder')}
+          />
+          <button class="btn btn-primary buscador-guiado__submit" type="submit">
+            <span class="buscador-guiado__submit-texto">{t(locale, 'catalogo.guiado_buscar')}</span>
+            <svg
+              class="buscador-guiado__submit-icono"
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="M13 6l6 6-6 6"></path>
+            </svg>
+          </button>
+          <div id="buscador-guiado-panel" class="buscador-guiado__panel" hidden>
+            <div
+              id="buscador-guiado-resultados"
+              class="buscador-guiado__resultados"
+              role="listbox"
+              aria-label={t(locale, 'catalogo.guiado_productos')}
+            >
+            </div>
+            <div class="buscador-guiado__ayuda">
+              <p>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6.5 4.5h3l1.5 3.5-2 1.2a12 12 0 0 0 5.8 5.8l1.2-2 3.5 1.5v3A2 2 0 0 1 17.5 19 14.5 14.5 0 0 1 5 6.5a2 2 0 0 1 1.5-2z"
+                  ></path>
+                </svg>
+                <span>
+                  {t(locale, 'catalogo.guiado_ayuda')}{' '}
+                  <a href={tel}>{IME_WHATSAPP_DISPLAY}</a>
+                </span>
+              </p>
+              <a
+                class="buscador-guiado__hablar"
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t(locale, 'catalogo.guiado_hablar')}
+              </a>
+            </div>
+          </div>
+        </div>
+      </form>
+      <div id="buscador-guiado-estado" class="buscador-guiado__sr" role="status" aria-live="polite">
+      </div>
+      <div
+        class="buscador-guiado__chips"
+        role="group"
+        aria-label={t(locale, 'catalogo.guiado_chips')}
+      >
+        {
+          chips.map(chip =>
+            chip.href ? (
+              <a class="buscador-guiado__chip" href={chip.href}>
+                {chip.label}
+              </a>
+            ) : (
+              <button
+                type="button"
+                class="buscador-guiado__chip"
+                data-buscador-chip={chip.familia}
+                aria-pressed="false"
+              >
+                {chip.label}
+              </button>
+            )
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .buscador-guiado {
+    background: var(--off);
+    padding: 8.25rem 0 2.25rem;
+  }
+  .buscador-guiado__caja {
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+  .buscador-guiado h1 {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.75rem);
+    letter-spacing: -0.02em;
+  }
+  .buscador-guiado__titulo-movil {
+    display: none;
+  }
+  .buscador-guiado__subtitulo,
+  .buscador-guiado__nota {
+    text-align: center;
+    color: var(--text-mid);
+    max-width: 42rem;
+    margin: 0.85rem auto 0;
+  }
+  .buscador-guiado__nota {
+    margin-top: 0.35rem;
+    font-size: 0.92rem;
+  }
+  .buscador-guiado__form {
+    margin-top: 1.35rem;
+  }
+  .buscador-guiado__campo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--white);
+    border: 1px solid var(--border-mid);
+    border-radius: 999px;
+    padding: 0.35rem 0.35rem 0.35rem 1rem;
+    box-shadow: var(--shadow-md);
+  }
+  .buscador-guiado__campo:focus-within {
+    outline: 2px solid var(--t800);
+    outline-offset: 3px;
+  }
+  .buscador-guiado__lupa {
+    flex: none;
+    color: var(--t800);
+  }
+  .buscador-guiado__input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.05rem;
+    padding: 0.7rem 0.35rem;
+  }
+  .buscador-guiado__input:focus {
+    outline: none;
+  }
+  .buscador-guiado__input::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+  .buscador-guiado__submit {
+    border-radius: 999px;
+    padding-inline: 1.35rem;
+  }
+  .buscador-guiado__submit-icono {
+    display: none;
+  }
+  .buscador-guiado__panel {
+    position: absolute;
+    z-index: 40;
+    top: calc(100% + 0.65rem);
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    max-height: min(70vh, 640px);
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    text-align: start;
+  }
+  .buscador-guiado__panel[hidden] {
+    display: none;
+  }
+  .buscador-guiado__resultados {
+    overflow: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .buscador-guiado__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.8fr);
+  }
+  .buscador-guiado__col {
+    min-width: 0;
+    padding: 0.85rem 0.35rem 0.5rem;
+  }
+  .buscador-guiado__col--lateral {
+    border-left: 1px solid var(--border);
+    background: var(--off);
+  }
+  .buscador-guiado__cabeza {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.15rem 0.75rem 0.35rem;
+  }
+  .buscador-guiado__kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.35rem 0.75rem 0.25rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .buscador-guiado__cabeza .buscador-guiado__kicker {
+    margin: 0;
+  }
+  .buscador-guiado__ver {
+    width: auto;
+    margin: 0;
+    display: inline;
+    border: 0;
+    background: transparent;
+    color: var(--t800);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.2rem;
+  }
+  .buscador-guiado__ver:hover,
+  .buscador-guiado__opcion:hover,
+  .buscador-guiado__fila.is-active,
+  .buscador-guiado__opcion.is-active {
+    background: var(--t50);
+  }
+  .buscador-guiado__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius);
+  }
+  .buscador-guiado__producto {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .buscador-guiado__foto {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: var(--off2);
+    flex: none;
+  }
+  .buscador-guiado__textos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .buscador-guiado__nombre {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .buscador-guiado__nombre mark {
+    background: var(--t100);
+    color: var(--t900);
+    font-weight: 800;
+    border-radius: 3px;
+    padding: 0 0.1em;
+  }
+  .buscador-guiado__categoria,
+  .buscador-guiado__precio {
+    color: var(--text-mid);
+    font-size: 0.82rem;
+  }
+  .buscador-guiado__precio {
+    white-space: nowrap;
+  }
+  .buscador-guiado__cotizar {
+    border: 1.5px solid var(--t900);
+    background: var(--white);
+    color: var(--t900);
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .buscador-guiado__cotizar:hover {
+    background: var(--t50);
+    color: var(--t800);
+  }
+  .buscador-guiado__cotizar:focus-visible,
+  .buscador-guiado__ver:focus-visible,
+  .buscador-guiado__opcion:focus-visible,
+  .buscador-guiado__chip:focus-visible,
+  .buscador-guiado__hablar:focus-visible {
+    outline: 2px solid var(--t800);
+    outline-offset: 2px;
+  }
+  .buscador-guiado__opcion {
+    display: block;
+    width: calc(100% - 0.4rem);
+    margin: 0.1rem 0.2rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    text-align: start;
+    font: inherit;
+    font-weight: 600;
+    padding: 0.55rem 0.7rem;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .buscador-guiado__vacio {
+    margin: 0.4rem 0.85rem 0.8rem;
+    color: var(--text-mid);
+  }
+  .buscador-guiado__ayuda {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--t900);
+    color: var(--off);
+  }
+  .buscador-guiado__ayuda p {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin: 0;
+    min-width: 0;
+    text-align: start;
+  }
+  .buscador-guiado__ayuda p span {
+    min-width: 0;
+  }
+  .buscador-guiado__ayuda a {
+    color: inherit;
+    font-weight: 700;
+  }
+  a.buscador-guiado__hablar {
+    flex: none;
+    background: var(--white);
+    color: var(--t900);
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  a.buscador-guiado__hablar:hover {
+    background: var(--off);
+    color: var(--t900);
+  }
+  [data-theme='dark'] .buscador-guiado__ayuda {
+    background: var(--footer-bg);
+    color: var(--ink);
+  }
+  [data-theme='dark'] a.buscador-guiado__hablar {
+    background: var(--ink);
+    color: var(--footer-bg);
+  }
+  .buscador-guiado__chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.95rem;
+  }
+  .buscador-guiado__chip {
+    border: 1px solid var(--border-mid);
+    background: var(--white);
+    color: var(--t900);
+    border-radius: 999px;
+    padding: 0.48rem 0.95rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .buscador-guiado__chip:hover {
+    border-color: var(--t800);
+    color: var(--t800);
+  }
+  .buscador-guiado__chip.is-active {
+    background: var(--t900);
+    border-color: var(--t900);
+    color: var(--white);
+  }
+  .buscador-guiado__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 720px) {
+    .buscador-guiado {
+      padding: 6.5rem 0 1.25rem;
+    }
+    .buscador-guiado__titulo-pc {
+      display: none;
+    }
+    .buscador-guiado__titulo-movil {
+      display: inline;
+    }
+    .buscador-guiado__submit-texto {
+      display: none;
+    }
+    .buscador-guiado__submit-icono {
+      display: block;
+    }
+    .buscador-guiado__submit {
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      justify-content: center;
+    }
+    .buscador-guiado__panel {
+      max-height: calc(100dvh - 23rem);
+    }
+    .buscador-guiado__grid {
+      grid-template-columns: 1fr;
+    }
+    .buscador-guiado__col--lateral {
+      border-left: 0;
+      border-top: 1px solid var(--border);
+    }
+    .buscador-guiado__fila {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'producto cotizar'
+        'precio cotizar';
+    }
+    .buscador-guiado__producto {
+      grid-area: producto;
+    }
+    .buscador-guiado__precio {
+      grid-area: precio;
+      padding-left: calc(56px + 0.75rem);
+    }
+    .buscador-guiado__cotizar {
+      grid-area: cotizar;
+    }
+    .buscador-guiado__chips {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      padding-bottom: 0.2rem;
+    }
+    .buscador-guiado__chips::-webkit-scrollbar {
+      display: none;
+    }
+    .buscador-guiado__chip {
+      flex: none;
+      scroll-snap-align: start;
+    }
+    .buscador-guiado__ayuda {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .buscador-guiado__hablar {
+      text-align: center;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .buscador-guiado__chip,
+    .buscador-guiado__submit,
+    .buscador-guiado__cotizar {
+      transition: none;
+    }
+  }
+</style>

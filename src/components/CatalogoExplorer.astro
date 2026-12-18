@@ -48,18 +48,6 @@ const pagePath = (targetPage: number) =>
 <div id="catalogo-root" class="catalogo" data-static-page="true">
   <div id="catalogo-anuncios" class="sr-only" role="status" aria-live="polite"></div>
 
-  <!-- Buscador -->
-  <div class="catalogo__buscador">
-    <label for="catalogo-buscar" class="sr-only">{t(locale, 'catalogo.buscar_label')}</label>
-    <input
-      type="search"
-      id="catalogo-buscar"
-      class="catalogo__buscar-input"
-      placeholder={t(locale, 'catalogo.buscar_placeholder')}
-      autocomplete="off"
-    />
-  </div>
-
   <!-- Familia/tipo actual (navegación dentro de una categoría) -->
   <div id="catalogo-familia-actual" class="catalogo__familia-actual" hidden>
     <div class="catalogo__familia-actual-meta">
@@ -501,30 +489,6 @@ const pagePath = (targetPage: number) =>
 
   .catalogo {
     padding-block-start: var(--space-lg);
-  }
-
-  /* Buscador */
-  .catalogo__buscador {
-    margin-block-end: var(--space-sm);
-  }
-  @media (min-width: 900px) {
-    .catalogo__buscador {
-      margin-block-end: var(--space-lg);
-    }
-  }
-  .catalogo__buscar-input {
-    width: 100%;
-    max-width: 520px;
-    padding: 0.85rem 1.1rem;
-    border-radius: var(--radius);
-    border: 1px solid var(--border-mid);
-    background: var(--white);
-    font-size: 0.95rem;
-    color: var(--text);
-  }
-  .catalogo__buscar-input:focus-visible {
-    outline: 2px solid var(--t800);
-    outline-offset: 2px;
   }
 
   /* Familia actual */

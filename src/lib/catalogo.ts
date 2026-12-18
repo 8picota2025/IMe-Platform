@@ -26,6 +26,10 @@ export interface CatalogoIndexItem {
   nuevo: boolean;
   texto_busqueda: string;
   especificaciones_reducidas: Record<string, string>;
+  /** Referencia comercial. Entra en la búsqueda del buscador guiado. */
+  sku?: string | null;
+  /** Marca publicada. Nunca se inventa: null si el producto no la trae. */
+  marca?: string | null;
 }
 
 export const CATALOG_PAGE_SIZE = 48;
@@ -108,6 +112,8 @@ async function buildCatalogoIndexUncached(locale: Locale): Promise<CatalogoIndex
       [
         producto.nombre,
         producto.descripcion_corta,
+        producto.sku ?? '',
+        producto.marca ?? '',
         familia?.nombre ?? '',
         tipo?.nombre ?? '',
         ...Object.values(especificacionesReducidas),
@@ -132,6 +138,8 @@ async function buildCatalogoIndexUncached(locale: Locale): Promise<CatalogoIndex
       nuevo: producto.nuevo,
       texto_busqueda: textoBusqueda,
       especificaciones_reducidas: especificacionesReducidas,
+      sku: producto.sku,
+      marca: producto.marca,
     };
     if (producto.precio != null) item.precio = producto.precio;
     return item;
