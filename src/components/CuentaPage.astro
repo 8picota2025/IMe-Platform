@@ -193,8 +193,8 @@ const copy = {
             const nota =
               estado === 'enviada'
                 ? isEn
-                  ? 'Check your email to formalize'
-                  : 'Revisa tu email para formalizar'
+                  ? 'Check your email to formalize · <a href="/en/legal/general-conditions/">General conditions</a>'
+                  : 'Revisa tu email para formalizar · <a href="/es/legal/condiciones-generales/">Condiciones generales</a>'
                 : esc(String(c.mensaje ?? '').slice(0, 80));
             return [
               fecha(c.created_at),

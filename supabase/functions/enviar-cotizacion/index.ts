@@ -34,6 +34,12 @@ import { desgloseDeLineas, htmlBotonWompiViaFormalizar } from '../_shared/cotiza
 import { normalizeVisitorPhone } from '../../../src/lib/visitor-phone.ts';
 import { textoCliente } from '../../../src/lib/contacto-cliente.ts';
 import { resolverIdiomaCotizacion } from '../../../src/lib/idioma-cotizacion.ts';
+import {
+  htmlCondicionesGenerales,
+  htmlCuerpoCorreoPresupuesto,
+  htmlNotasDeEstaCotizacion,
+  textoNotaCondiciones,
+} from '../../../src/lib/condiciones-generales-oferta.ts';
 import { renderQuotePdf } from '../_shared/render-quote-pdf.ts';
 import {
   buildQuoteAnnexes,
@@ -781,12 +787,14 @@ Deno.serve(async req => {
       );
     }
     const totalTxt = `${totalPagar} ${oferta.moneda}`;
+    const idiomaMensaje = idioma === 'es-en' ? 'es-en' : locale;
+    const notaCondiciones = textoNotaCondiciones(idiomaMensaje);
     const mensaje =
       idioma === 'es-en'
-        ? `Hola ${String(row.nombre ?? '').trim() || 'cliente'} / Hello, presupuesto / quote ${numero} de I-ME por / for ${totalTxt}. Transferencia bancaria / Bank transfer: ${formalizarUrl}`
+        ? `Hola ${String(row.nombre ?? '').trim() || 'cliente'} / Hello, presupuesto / quote ${numero} de I-ME por / for ${totalTxt}. Transferencia bancaria / Bank transfer: ${formalizarUrl} ${notaCondiciones}`
         : locale === 'en'
-          ? `Hello ${String(row.nombre ?? '').trim() || 'there'}, here is I-ME quote ${numero} for ${totalTxt}. Pay by bank transfer or Wompi: ${formalizarUrl}`
-          : `Hola ${String(row.nombre ?? '').trim() || 'cliente'}, te compartimos el presupuesto ${numero} de I-ME por ${totalTxt}. Puedes pagar por transferencia o con Wompi: ${formalizarUrl}`;
+          ? `Hello ${String(row.nombre ?? '').trim() || 'there'}, here is I-ME quote ${numero} for ${totalTxt}. Pay by bank transfer or Wompi: ${formalizarUrl} ${notaCondiciones}`
+          : `Hola ${String(row.nombre ?? '').trim() || 'cliente'}, te compartimos el presupuesto ${numero} de I-ME por ${totalTxt}. Puedes pagar por transferencia o con Wompi: ${formalizarUrl} ${notaCondiciones}`;
     const digits = phone.e164.replace(/^\+/, '');
     whatsappUrl = `https://wa.me/${digits}?text=${encodeURIComponent(mensaje)}`;
     meta.quote_send_channel = 'whatsapp';
@@ -798,6 +806,7 @@ Deno.serve(async req => {
         : locale === 'en'
           ? 'cotizacion_oferta_cliente_en'
           : 'presupuesto';
+    const idiomaMensajeCorreo = idioma === 'es-en' ? 'es-en' : locale;
     const cuentaIdCorreo = (row as { cuenta_recaudo?: string | null }).cuenta_recaudo;
     const bancoPorDefecto = getDatosBancariosTransferencia();
     const datosBancarios =
@@ -870,6 +879,12 @@ Deno.serve(async req => {
       datos_bancarios: escapeHtml(datosBancarios),
       formalizar_url: formalizarUrl,
       formalizar_url_href: escapeHtml(formalizarUrl),
+      cuerpo_juridico: htmlCuerpoCorreoPresupuesto(idiomaMensajeCorreo),
+      condiciones_generales_html: htmlCondicionesGenerales(idiomaMensajeCorreo),
+      condiciones_cotizacion_html: htmlNotasDeEstaCotizacion(
+        condicionesCorreo,
+        idiomaMensajeCorreo
+      ),
     };
 
     let envio = await enviarEmailPlantilla(

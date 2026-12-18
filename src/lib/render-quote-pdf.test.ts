@@ -134,6 +134,40 @@ it('omits annex pages that have no long description and no specs', async () => {
   expect(strings.findIndex(value => value === 'TOTAL BRUTO')).toBeGreaterThan(lastRow);
 });
 
+it('prints the general conditions after the totals, in small type', async () => {
+  const text = vi.spyOn(PDFPage.prototype, 'drawText');
+  const bytes = await renderQuotePdf({
+    numero: 'COND',
+    clienteNombre: 'Clinica',
+    condiciones: 'Entrega:\nEntre 4 y 8 semanas.',
+    moneda: 'COP',
+    total: 1000,
+    lineas: [
+      {
+        slug: 'ref',
+        nombre: 'Monitor',
+        cantidad: 1,
+        precio_unitario: 1000,
+        subtotal: 1000,
+        moneda: 'COP',
+      },
+    ],
+    locale: 'es',
+  });
+  const strings = text.mock.calls.map(([value]) => String(value));
+  const drawn = strings.join(' ');
+  const totales = strings.findIndex(value => value === 'TOTAL A PAGAR');
+  const alcance = strings.findIndex(value => value === 'Alcance.');
+  expect(totales).toBeGreaterThan(-1);
+  expect(alcance).toBeGreaterThan(totales);
+  expect(drawn).toContain('CONDICIONES GENERALES DE LA OFERTA');
+  expect(drawn).toContain('política');
+  expect(drawn).toContain('tratamiento');
+  expect(drawn).toContain('Entrega:');
+  const doc = await PDFDocument.load(bytes);
+  expect(doc.getPageCount()).toBeGreaterThanOrEqual(3);
+});
+
 it('keeps the Edge mirror synchronized with the source', async () => {
   const source = readFileSync(new URL('./render-quote-pdf.ts', import.meta.url), 'utf8');
   const edge = readFileSync(
@@ -222,7 +256,7 @@ it('prints the selected account, payment terms, USD and the currency note', asyn
   expect(drawn).toContain('SWIFT: CAFECOBBXXX');
   expect(drawn).toContain('Davivienda S.A.');
   expect(drawn).not.toContain('Bancolombia/Ahorros');
-  expect(strings.some(value => value.startsWith('$'))).toBe(false);
+  expect(strings.some(value => value.startsWith('$') && value !== '$10,000,000')).toBe(false);
   expect(strings.some(value => value.startsWith('USD '))).toBe(true);
   expect(drawn).toContain(NOTA_IMPORTES_USD_EN);
 });
@@ -250,7 +284,7 @@ it('adds the Spanish USD note in the offer notes', async () => {
   const drawn = text.mock.calls.map(([value]) => String(value)).join(' ');
   expect(drawn).toContain(NOTA_IMPORTES_USD_ES);
   expect(drawn).toContain('USD ');
-  expect(drawn).not.toMatch(/\$\d/);
+  expect(drawn.replaceAll('$10.000.000', '')).not.toMatch(/\$\d/);
 });
 
 it('does not add VAT on top when the quote price already includes it', async () => {

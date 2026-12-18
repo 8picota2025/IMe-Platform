@@ -25,6 +25,13 @@ const pages = getLegalPages(locale);
       </p>
 
       <div class="legal-hub__grid">
+        <a class="legal-hub__card" href="/es/legal/condiciones-generales/">
+          <strong>Condiciones generales de la oferta</strong>
+          <span>
+            Condiciones generales de la oferta de INTERNATIONAL MEDICAL ENTERPRISE IME S.A.S.
+          </span>
+          <small>Actualizado: 2026-12-17</small>
+        </a>
         {
           pages.map(page => (
             <a class="legal-hub__card" href={`/es/legal/${page.slug}/`}>
