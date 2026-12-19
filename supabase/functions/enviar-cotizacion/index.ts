@@ -28,6 +28,7 @@ import {
 import { perfilComercialActivo, perfilPorUsuario } from '../_shared/asesor.ts';
 import { resolverAsesor } from '../../../src/lib/cotizacion-asesor.ts';
 import { validarEnvioCotizacion } from '../../../src/lib/cotizacion-envio.ts';
+import { htmlNotaCorreo, normalizarNotaCorreo } from '../../../src/lib/nota-correo.ts';
 import { verificarEnvioPermitido } from '../_shared/guarda-envio.ts';
 import { resumenIvaTexto } from '../../../src/lib/cotizacion-iva.ts';
 import { desgloseDeLineas, htmlBotonWompiViaFormalizar } from '../_shared/cotizacion-pago.ts';
@@ -162,6 +163,8 @@ interface Body {
   /** Opcional: persistir oferta del CMS justo antes de enviar (evita DOM vs DB). */
   productos?: unknown;
   condiciones?: string;
+  /** Override opcional de la nota visible en el cuerpo del correo. */
+  nota_correo?: string | null;
   validez_hasta?: string | null;
   moneda?: string;
   mercado?: string;
@@ -232,7 +235,10 @@ Deno.serve(async req => {
   }
 
   const loadRow = async (): Promise<
-    | { ok: true; row: CotizacionOfertaRow & { notas_internas?: string | null } }
+    | {
+        ok: true;
+        row: CotizacionOfertaRow & { notas_internas?: string | null; nota_correo?: string | null };
+      }
     | { ok: false; res: Response }
   > => {
     const { data, error } = await supabase
@@ -244,7 +250,10 @@ Deno.serve(async req => {
     if (!data) return { ok: false, res: notFound(origin) };
     return {
       ok: true,
-      row: data as CotizacionOfertaRow & { notas_internas?: string | null },
+      row: data as CotizacionOfertaRow & {
+        notas_internas?: string | null;
+        nota_correo?: string | null;
+      },
     };
   };
 
@@ -275,6 +284,7 @@ Deno.serve(async req => {
   const wantsPersist =
     body.productos !== undefined ||
     body.condiciones !== undefined ||
+    body.nota_correo !== undefined ||
     body.moneda !== undefined ||
     body.mercado !== undefined ||
     body.validez_hasta !== undefined ||
@@ -321,6 +331,9 @@ Deno.serve(async req => {
         checkPayload.moneda,
         row.locale === 'en' ? 'en' : 'es'
       );
+    }
+    if (body.nota_correo !== undefined) {
+      patch.nota_correo = normalizarNotaCorreo(body.nota_correo);
     }
     if (body.cuenta_recaudo !== undefined) {
       if (!cuentaRecaudoValida(body.cuenta_recaudo)) {
@@ -371,6 +384,11 @@ Deno.serve(async req => {
     const reloaded = await loadRow();
     if (!reloaded.ok) return reloaded.res;
     row = reloaded.row;
+  }
+
+  // Override de envío: en dry-run o cotización ya enviada no se persiste, pero el correo usa este valor.
+  if (body.nota_correo !== undefined) {
+    row = { ...row, nota_correo: normalizarNotaCorreo(body.nota_correo) };
   }
 
   const validado = validarEnvioCotizacion(row, { canal, exigirPreciosFirmes: dryRun });
@@ -559,6 +577,7 @@ Deno.serve(async req => {
         })),
         asesor: { nombre: nombreComercial, email: correoComercial, telefono: telefonoComercial },
         reply_to: asesor.replyTo,
+        nota_correo: normalizarNotaCorreo(row.nota_correo),
         pdf_preview_url: pdfPreviewUrl,
         pdf_preview_error: pdfPreviewError,
       }),
@@ -876,6 +895,7 @@ Deno.serve(async req => {
       validez: validezLabel,
       items_html: itemsToHtml(oferta.lineas, idioma === 'es-en' ? 'es-en' : locale),
       condiciones: escapeHtml(condicionesCorreo),
+      nota_correo_html: htmlNotaCorreo(row.nota_correo),
       datos_bancarios: escapeHtml(datosBancarios),
       formalizar_url: formalizarUrl,
       formalizar_url_href: escapeHtml(formalizarUrl),

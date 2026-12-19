@@ -30,6 +30,24 @@ describe('mapQuoteRow', () => {
     expect(quote.incompleta).toBe(true);
     expect(quote.cuenta_recaudo).toBeNull();
     expect(quote.condicion_pago).toBeNull();
+    expect(quote.nota_correo).toBeNull();
+  });
+
+  it('mapea la nota visible del correo y no usa notas internas', () => {
+    const quote = mapQuoteRow({
+      id: '44444444-4444-4444-8444-444444444444',
+      estado: 'nueva',
+      nombre: 'Ana',
+      email: 'ana@clinic.co',
+      telefono: '300',
+      moneda: 'COP',
+      productos: [],
+      condiciones: 'Entrega',
+      nota_correo: 'Los repuestos irán después.',
+      notas_internas: 'Llamar al proveedor',
+    });
+    expect(quote.nota_correo).toBe('Los repuestos irán después.');
+    expect(quote).not.toHaveProperty('notas_internas');
   });
 
   it('recupera numero, PDF y error desde metadata en esquema legado', () => {

@@ -44,6 +44,8 @@ export interface CotizacionOfertaRow {
   telefono?: string | null;
   productos?: unknown;
   condiciones?: string | null;
+  /** Nota corta opcional del cuerpo del correo al cliente. No es notas_internas. */
+  nota_correo?: string | null;
   validez_hasta?: string | null;
   precio_total_ofertado?: number | string | null;
   estado?: string | null;

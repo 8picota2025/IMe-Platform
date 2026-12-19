@@ -65,6 +65,25 @@ SET html = replace(
 WHERE clave IN ('presupuesto', 'presupuesto_es_en')
   AND html NOT LIKE '%cuerpo_juridico%';
 
+-- La nota opcional del correo, si ya está entre el saludo y el párrafo del asesor, se conserva.
+UPDATE email_templates
+SET html = replace(
+  html,
+  '<p>Hola <strong>{{cliente_nombre}}</strong>,</p>{{nota_correo_html}}<p>Soy <strong>{{nombre_comercial}}</strong>, asesor(a) comercial de I-ME. Te envío el presupuesto con el detalle completo.</p>',
+  '{{cuerpo_juridico}}{{nota_correo_html}}'
+)
+WHERE clave = 'presupuesto'
+  AND html NOT LIKE '%cuerpo_juridico%';
+
+UPDATE email_templates
+SET html = replace(
+  html,
+  '<p>Hola <strong>{{cliente_nombre}}</strong>,<br>Hello <strong>{{cliente_nombre}}</strong>,</p>{{nota_correo_html}}<p>Soy <strong>{{nombre_comercial}}</strong>, asesor(a) comercial de I-ME. Te envío el presupuesto con el detalle completo.<br>I am <strong>{{nombre_comercial}}</strong>, I-ME commercial advisor. Please find the full quotation attached.</p>',
+  '{{cuerpo_juridico}}{{nota_correo_html}}'
+)
+WHERE clave = 'presupuesto_es_en'
+  AND html NOT LIKE '%cuerpo_juridico%';
+
 UPDATE email_templates
 SET html = replace(
   html,
@@ -100,6 +119,18 @@ SET html = replace(
 )
 WHERE clave = 'cotizacion_oferta_cliente_en'
   AND html NOT LIKE '%cuerpo_juridico%';
+
+UPDATE email_templates
+SET html = replace(html, '{{cuerpo_juridico}}', '{{cuerpo_juridico}}{{nota_correo_html}}')
+WHERE clave IN (
+  'presupuesto',
+  'presupuesto_es_en',
+  'cotizacion_oferta_cliente',
+  'cotizacion_oferta_cliente_es',
+  'cotizacion_oferta_cliente_en'
+)
+AND html LIKE '%{{cuerpo_juridico}}%'
+AND html NOT LIKE '%nota_correo_html%';
 
 UPDATE email_templates
 SET html = html || '{{nota_condiciones}}'

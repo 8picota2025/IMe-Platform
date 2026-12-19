@@ -129,6 +129,7 @@ describe('construirCambiosCotizacion', () => {
           ciudad: 'Bogotá',
         },
         condiciones: 'Pago 100 % anticipado',
+        nota_correo: 'Los repuestos irán en una cotización complementaria.',
         validez_hasta: '2026-10-30',
         impuestos_incluidos: true,
         notas: 'Pedido por WhatsApp',
@@ -145,6 +146,7 @@ describe('construirCambiosCotizacion', () => {
         nit: '900.123.456-7',
         direccion_envio: 'Cra 7 # 1-2, Bogotá',
         condiciones: 'Pago 100 % anticipado',
+        nota_correo: 'Los repuestos irán en una cotización complementaria.',
         validez_hasta: '2026-10-30',
         impuestos_incluidos: true,
         productos: lineas,
@@ -155,7 +157,28 @@ describe('construirCambiosCotizacion', () => {
         '2026-10-01 12:00] Pedido por WhatsApp'
       );
       expect(r.cambios.campos).toContain('impuestos_incluidos');
+      expect(r.cambios.campos).toContain('nota_correo');
+      expect(r.cambios.patch.notas_internas).not.toBe(
+        'Los repuestos irán en una cotización complementaria.'
+      );
     }
+  });
+
+  it('guarda o borra nota_correo sin tocar notas_internas', () => {
+    const conNota = construirCambiosCotizacion(
+      { nota_correo: '  Envío parcial de equipos  ' },
+      filaEditable,
+      null,
+      hoy
+    );
+    expect(conNota.ok).toBe(true);
+    if (conNota.ok) {
+      expect(conNota.cambios.patch.nota_correo).toBe('Envío parcial de equipos');
+      expect(conNota.cambios.patch).not.toHaveProperty('notas_internas');
+    }
+    const limpia = construirCambiosCotizacion({ nota_correo: '' }, filaEditable, null, hoy);
+    expect(limpia.ok).toBe(true);
+    if (limpia.ok) expect(limpia.cambios.patch.nota_correo).toBeNull();
   });
 
   it('bloquea cotizaciones convertidas o ya enviadas', () => {
@@ -208,6 +231,20 @@ describe('detalleCotizacion / resumenCotizacion', () => {
     expect(detalle.owner?.nombre).toBe('Equipo Comercial I-ME');
     expect(detalle.lineas[0]).toMatchObject({ nombre: 'Monitor M12', cantidad: 1 });
     expect(JSON.stringify(detalle)).not.toContain('NO-DEBE-SALIR');
+    expect(detalle.nota_correo).toBeNull();
+  });
+
+  it('expone nota_correo y no mezcla notas_internas en ese campo', () => {
+    const detalle = detalleCotizacion(
+      {
+        ...filaEditable,
+        nota_correo: 'Cotización parcial: faltan repuestos.',
+        notas_internas: 'NO ENVIAR todavía, falta costo',
+      },
+      null
+    );
+    expect(detalle.nota_correo).toBe('Cotización parcial: faltan repuestos.');
+    expect(detalle.notas_internas).toBe('NO ENVIAR todavía, falta costo');
   });
 
   it('ignora estado: actualizar_cotizacion no cambia el estado ni envía', () => {

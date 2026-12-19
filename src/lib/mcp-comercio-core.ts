@@ -195,10 +195,10 @@ const COTIZACION_COLS_ARCHIVO = 'archived_at,archived_by,archived_reason';
 const COTIZACION_COLS_LISTA =
   'id,numero,estado,nombre,empresa,email,moneda,precio_total_ofertado,validez_hasta,created_by,updated_at,created_at,productos,metadata,pedido_id,impuestos_incluidos,' +
   COTIZACION_COLS_ARCHIVO;
-const COTIZACION_COLS_DETALLE = `${COTIZACION_COLS_LISTA},telefono,condiciones,nit,responsable_iva,direccion_envio,direccion_facturacion,notas_internas,send_error,pdf_storage_path,oferta_enviada_at,locale`;
+const COTIZACION_COLS_DETALLE = `${COTIZACION_COLS_LISTA},telefono,condiciones,nit,responsable_iva,direccion_envio,direccion_facturacion,notas_internas,nota_correo,send_error,pdf_storage_path,oferta_enviada_at,locale`;
 // Huella y envío solo necesitan estas columnas (sin PII adicional).
 const COTIZACION_COLS_ENVIO =
-  'id,numero,estado,email,telefono,moneda,productos,condiciones,validez_hasta,impuestos_incluidos,pedido_id,created_by';
+  'id,numero,estado,email,telefono,moneda,productos,condiciones,nota_correo,validez_hasta,impuestos_incluidos,pedido_id,created_by';
 
 /** Vigencia de una solicitud de envío: corta, para que no se apruebe una oferta vieja. */
 const ENVIO_COTIZACION_VENCE_MS = 4 * 60 * 60 * 1000;
@@ -613,6 +613,7 @@ async function ejecutarCotizacion(
       lineas: vista.lineas,
       asesor: vista.asesor,
       reply_to: vista.reply_to,
+      nota_correo: fila.nota_correo ?? vista.nota_correo ?? null,
     };
     const previa = await preparar(
       db,
@@ -1600,10 +1601,19 @@ const inputSchema = {
         'actualizar_cotizacion: {nombre, empresa, nit, email, telefono, ciudad, direccion_envio, direccion_facturacion}',
     },
     condiciones: { type: 'string' },
+    nota_correo: {
+      type: 'string',
+      description:
+        'actualizar_cotizacion: nota corta opcional (máx. 800) visible en el cuerpo del correo al cliente. Distinta de notas (internas). Vacío o null la borra. No entra al PDF.',
+    },
     validez_hasta: { type: 'string', description: 'YYYY-MM-DD' },
     moneda: { type: 'string', description: 'COP | USD' },
     impuestos_incluidos: { type: 'boolean' },
-    notas: { type: 'string' },
+    notas: {
+      type: 'string',
+      description:
+        'actualizar_cotizacion: se añade a notas_internas. Nunca se envía al cliente ni aparece en el correo o el PDF.',
+    },
     updated_at: {
       type: 'string',
       description: 'actualizar_cotizacion: control de concurrencia opcional',
@@ -1623,6 +1633,12 @@ const DESCRIPCIONES_HERRAMIENTA: Partial<Record<McpToolName, string>> = {
     'Devuelve una URL firmada (PUT, 2 h) para subir un PDF de ficha técnica al bucket fichas en propuestas/<slug>/. Requiere slug, sha256 y bytes.',
   buscar_cotizaciones:
     'Lista cotizaciones. Por defecto oculta archivadas. incluir_archivadas=true las muestra; solo_archivadas=true solo esas. estado admite perdida y declinada.',
+  obtener_cotizacion:
+    'Detalle de una cotización, incluido nota_correo (texto visible en el cuerpo del email al cliente) y notas_internas (solo uso interno; nunca van al correo ni al PDF).',
+  actualizar_cotizacion:
+    'Actualiza una cotización editable. nota_correo es la nota corta opcional del cuerpo del email al cliente. notas se añade a notas_internas y no se envía al cliente.',
+  preparar_envio_cotizacion:
+    'Dry-run del envío oficial. El resumen incluye nota_correo si está guardada: ese texto saldrá en el cuerpo del email, no en el PDF. Requiere aprobación de owner/admin.',
   cambiar_estado_cotizacion:
     'Cambia el estado comercial (nueva, en_revision, respondida, enviada, convertida, expirada, perdida, declinada) SIN enviar correo, WhatsApp ni PDF. Exige cotizacion_id, estado, motivo y actor. Audita quién, cuándo, motivo y estado anterior→nuevo. No escribe oferta_enviada_at.',
   archivar_cotizacion:

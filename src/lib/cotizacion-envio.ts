@@ -116,6 +116,7 @@ export async function huellaOferta(row: CotizacionOfertaRow): Promise<string> {
     condiciones_en: (row as { condiciones_en?: string | null }).condiciones_en ?? null,
     impuestos_incluidos:
       (row as { impuestos_incluidos?: boolean | null }).impuestos_incluidos ?? null,
+    nota_correo: String((row as { nota_correo?: string | null }).nota_correo ?? '').trim(),
   });
   return hashBytesSha256(new TextEncoder().encode(canonico));
 }

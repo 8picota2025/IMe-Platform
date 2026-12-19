@@ -120,6 +120,7 @@ export type FilaCotizacion = CotizacionOfertaRow & {
   direccion_envio?: string | null;
   direccion_facturacion?: string | null;
   notas_internas?: string | null;
+  nota_correo?: string | null;
 };
 
 export interface AsesorVista {
@@ -192,6 +193,7 @@ export function detalleCotizacion(
       descripcion: l.notas ?? null,
     })),
     condiciones: row.condiciones ?? '',
+    nota_correo: row.nota_correo ?? null,
     impuestos_incluidos: row.impuestos_incluidos ?? null,
     editable: !row.pedido_id && quoteEditable(row.estado),
     pedido_id: row.pedido_id ?? null,
@@ -371,6 +373,9 @@ export function construirCambiosCotizacion(
 
   if (args.condiciones !== undefined) {
     set('condiciones', texto(args.condiciones, 8000) || null);
+  }
+  if (args.nota_correo !== undefined) {
+    set('nota_correo', texto(args.nota_correo, 800) || null);
   }
   if (args.validez_hasta !== undefined) {
     if (args.validez_hasta === null || args.validez_hasta === '') {

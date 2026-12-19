@@ -97,9 +97,10 @@ Filtros opcionales: `q` (numero/nombre/empresa/email), `email`, `empresa`, `esta
 
 `{ "cotizacion_id": "uuid" }` → detalle completo: `cliente` (incl. NIT y direcciones), `lineas`
 (`slug, nombre, cantidad, precio_unitario, subtotal, moneda, precio_pendiente_validar, descripcion`),
-`condiciones`, `validez_hasta`, `impuestos_incluidos`, `estado`, `editable`, `enlaces`
+`condiciones`, `nota_correo`, `validez_hasta`, `impuestos_incluidos`, `estado`, `editable`, `enlaces`
 (`formalizar_url`, `pdf_url` firmado 1 h), `ultimo_error_envio`, `envio` (canal, `message_id`, `reply_to`) y
-`notas_internas`. **Nunca** devuelve el hash del token de formalización.
+`notas_internas`. `nota_correo` es la nota corta visible en el **cuerpo del email** al cliente.
+`notas_internas` es solo uso interno: **nunca** sale al correo ni al PDF. **Nunca** devuelve el hash del token de formalización.
 
 ### `actualizar_cotizacion`
 
@@ -112,9 +113,10 @@ opcionales, pero debe haber al menos uno.
 | `lineas`                       | **Reemplaza todas** las líneas. `[{ producto_id` _o_ `nombre` (línea libre)`, cantidad, precio_unitario > 0, descripcion?, piso? }]`. Precio ≤ 0 se rechaza (el MCP no deja líneas «pendiente de validar»); si `piso` > precio → usar `preparar_precio_bajo_piso`. |
 | `cliente`                      | `{ nombre, empresa, nit, email, telefono, ciudad, direccion_envio, direccion_facturacion }`. `ciudad` se añade a `direccion_envio` (`"Cra 7 # 1-2, Bogotá"`).                                                                                                      |
 | `condiciones`, `validez_hasta` | `validez_hasta` en `YYYY-MM-DD`, no pasada.                                                                                                                                                                                                                        |
+| `nota_correo`                  | Nota corta opcional (máx. 800) del **cuerpo del email** al cliente. Vacío o `null` la borra. No entra al PDF. Distinta de `notas`.                                                                                                                                 |
 | `moneda`                       | `COP` \| `USD`. Reetiqueta las líneas existentes si no se envían nuevas.                                                                                                                                                                                           |
 | `impuestos_incluidos`          | `true` = «precios incluyen IVA» (necesario para que el cliente pida factura electrónica al formalizar).                                                                                                                                                            |
-| `notas`                        | Se añade a `notas_internas` con fecha.                                                                                                                                                                                                                             |
+| `notas`                        | Se añade a `notas_internas` con fecha. Nunca se envía al cliente.                                                                                                                                                                                                  |
 | `updated_at`                   | Opcional: control de concurrencia (`CONCURRENT_UPDATE`).                                                                                                                                                                                                           |
 
 ```json
@@ -127,6 +129,7 @@ opcionales, pero debe haber al menos uno.
     ],
     "cliente": { "nit": "900123456-7", "ciudad": "Bogotá" },
     "condiciones": "Entrega 30 días. Pago 100 % anticipado.",
+    "nota_correo": "Enviamos ahora los equipos disponibles. Los repuestos siguen en cotización con proveedores y llegarán en una oferta complementaria.",
     "validez_hasta": "2026-10-30",
     "impuestos_incluidos": true
   }
@@ -252,7 +255,8 @@ y `actor`.
       "email": "comercial1@i-me.com.co",
       "telefono": "+57 …"
     },
-    "reply_to": "comercial1@i-me.com.co"
+    "reply_to": "comercial1@i-me.com.co",
+    "nota_correo": "Enviamos ahora los equipos disponibles. Los repuestos irán en una cotización complementaria."
   },
   "pdf_preview_url": "https://…/cotizaciones-pdf/<id>/preview.pdf?token=…",
   "aprobacion": "Un owner/admin debe aprobar esta solicitud en el CMS … Vence en 4 h."

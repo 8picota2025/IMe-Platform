@@ -4576,6 +4576,12 @@ async function cotizacionDetailView(): Promise<string> {
               text(row.condiciones_en)
             )}</textarea>
           </label>
+          <label class="admin-field" style="margin-top:12px"><span>Nota del correo al cliente (opcional)</span>
+            <textarea name="nota_correo" rows="3" maxlength="800" placeholder="Texto corto visible en el cuerpo del email. No es una nota interna ni entra al PDF." ${soloLectura ? 'disabled' : ''}>${escapeHtml(
+              text(row.nota_correo)
+            )}</textarea>
+            <span class="admin-help">El cliente la lee en el email. Distinta de las notas internas.</span>
+          </label>
           ${soloLectura ? '' : '<button class="admin-button" type="submit">Guardar oferta</button>'}
         </form>
       </div>
@@ -9460,6 +9466,7 @@ async function guardarOfertaAdmin(args: GuardarOfertaArgs): Promise<boolean> {
       productos: args.lineas,
       condiciones: args.condiciones || null,
       condiciones_en: condicionesEn || null,
+      nota_correo: String(args.datos.get('nota_correo') ?? '').trim() || null,
       validez_hasta: args.validez,
       precio_total_ofertado: totalPagarCotizacion(args.lineas, {
         impuestosIncluidos: args.datos.get('impuestos_incluidos') === 'on',
@@ -9472,7 +9479,7 @@ async function guardarOfertaAdmin(args: GuardarOfertaArgs): Promise<boolean> {
     })
     .eq('id', args.id);
   if (error) {
-    const faltaColumna = /ciudad|pais|idioma|condiciones_en/i.test(error.message);
+    const faltaColumna = /ciudad|pais|idioma|condiciones_en|nota_correo/i.test(error.message);
     toast(
       faltaColumna
         ? `No se pudo guardar la oferta: falta aplicar la migración de idioma y contacto del cliente (${error.message}).`
@@ -9967,6 +9974,7 @@ function bindCotizaciones() {
       canal,
       productos: validated.lineasConMoneda,
       condiciones: validated.condicionesDom,
+      nota_correo: String(validated.datosOferta.get('nota_correo') ?? '').trim(),
       validez_hasta: validated.validezDom.trim() || null,
       moneda: validated.moneda,
       mercado: validated.mercado,

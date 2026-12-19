@@ -327,6 +327,9 @@ IP limit → HTTP `429` + `Retry-After: 60`. Tool limits → tool result
 1. **Disable the surface (immediate, reversible):** redeploy the previous commit, or
    `supabase functions delete mcp-cliente --project-ref nnfbucwiasuggyfoyydo`.
    The operator server `mcp-comercio` is independent and unaffected.
+   Quote sending on that operator server accepts optional `nota_correo`: a short
+   client-visible email-body note, distinct from internal `notas` / `notas_internas`.
+   See `docs/mcp-ime-comercio-cotizaciones.md`.
 2. **Revoke every client token:**
    `update public.mcp_clientes set revocado_at = now(), revocado_motivo = 'rollback' where revocado_at is null;`
 3. **Full DB rollback — DESTRUCTIVE, owner approval required.** Back up first. Quote and

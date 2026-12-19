@@ -9,6 +9,7 @@ import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { resultadoPlantillaInactiva } from '../../../src/lib/cotizacion-oferta.ts';
 import { bloqueCondicionesPlantilla } from '../../../src/lib/condiciones-generales-oferta.ts';
 import { construirPayloadResend } from '../../../src/lib/email-payload.ts';
+import { inyectarNotaCorreoHtml } from '../../../src/lib/nota-correo.ts';
 
 export const DESTINATARIOS_INTERNOS = (
   Deno.env.get('MAILER_INTERNAL') ?? 'root@i-me.com.co,comercial1@i-me.com.co'
@@ -156,21 +157,21 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
   cotizacion_oferta_cliente: {
     asunto: 'Tu cotizacion I-ME — pago por transferencia {{referencia}}',
     html:
-      '<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#14201f;font-size:16px;line-height:1.5">{{cuerpo_juridico}}<p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Cliente:</strong> {{cliente_nombre}}</p><p><strong>Total a pagar:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul>' +
+      '<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#14201f;font-size:16px;line-height:1.5">{{cuerpo_juridico}}{{nota_correo_html}}<p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Cliente:</strong> {{cliente_nombre}}</p><p><strong>Total a pagar:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul>' +
       bloqueCondicionesPlantilla('Condiciones') +
       '<p><strong>Datos bancarios:</strong></p><pre style="font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;white-space:pre-wrap">{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pagar por transferencia</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p></div>',
   },
   cotizacion_oferta_cliente_es: {
     asunto: 'Tu cotizacion I-ME — pago por transferencia {{referencia}}',
     html:
-      '<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#14201f;font-size:16px;line-height:1.5">{{cuerpo_juridico}}<p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Cliente:</strong> {{cliente_nombre}}</p><p><strong>Total a pagar:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul>' +
+      '<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#14201f;font-size:16px;line-height:1.5">{{cuerpo_juridico}}{{nota_correo_html}}<p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Cliente:</strong> {{cliente_nombre}}</p><p><strong>Total a pagar:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul>' +
       bloqueCondicionesPlantilla('Condiciones') +
       '<p><strong>Datos bancarios:</strong></p><pre style="font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;white-space:pre-wrap">{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pagar por transferencia</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p></div>',
   },
   cotizacion_oferta_cliente_en: {
     asunto: 'Your I-ME quote — pay by bank transfer {{referencia}}',
     html:
-      '<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#14201f;font-size:16px;line-height:1.5">{{cuerpo_juridico}}<p><strong>Reference:</strong> {{referencia}}</p><p><strong>Customer:</strong> {{cliente_nombre}}</p><p><strong>Amount due:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Valid until:</strong> {{validez}}</p><p><strong>Products:</strong></p><ul>{{items_html}}</ul>' +
+      '<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#14201f;font-size:16px;line-height:1.5">{{cuerpo_juridico}}{{nota_correo_html}}<p><strong>Reference:</strong> {{referencia}}</p><p><strong>Customer:</strong> {{cliente_nombre}}</p><p><strong>Amount due:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Valid until:</strong> {{validez}}</p><p><strong>Products:</strong></p><ul>{{items_html}}</ul>' +
       bloqueCondicionesPlantilla('Terms') +
       '<p><strong>Bank details:</strong></p><pre style="font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;white-space:pre-wrap">{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pay by bank transfer</a></p><p>If the button does not work, copy this link:<br>{{formalizar_url}}</p><p>I-ME Team<br>comercial1@i-me.com.co</p></div>',
   },
@@ -184,6 +185,7 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
       '<div style="margin-top:6px;font-size:13px">Ref. {{referencia}}</div></div>' +
       '<div style="border:1px solid #d7e3e2;border-top:0;padding:18px 20px;border-radius:0 0 10px 10px;font-size:16px;line-height:1.5">' +
       '{{cuerpo_juridico}}' +
+      '{{nota_correo_html}}' +
       '<p><strong>Datos del cliente</strong><br>Nombre: {{cliente_nombre}}<br>Empresa: {{cliente_empresa}}<br>Email: {{cliente_email}}<br>Teléfono: {{cliente_telefono}}</p>' +
       '<p><strong>Asesor comercial</strong><br>{{nombre_comercial}}<br>{{correo_comercial}} · {{telefono_comercial}}</p>' +
       '<p><strong>Total a pagar:</strong> {{total}} {{moneda}} · <strong>Validez:</strong> {{validez}}</p>' +
@@ -207,6 +209,7 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
       '<div style="margin-top:6px;font-size:13px">Ref. {{referencia}}</div></div>' +
       '<div style="border:1px solid #d7e3e2;border-top:0;padding:18px 20px;border-radius:0 0 10px 10px;font-size:16px;line-height:1.5">' +
       '{{cuerpo_juridico}}' +
+      '{{nota_correo_html}}' +
       '<p><strong>Datos del cliente / Client</strong><br>Razón social / Company: {{cliente_empresa}}<br>NIT / Tax ID: {{cliente_nit}}<br>Contacto / Contact: {{cliente_nombre}}<br>Correo / Email: {{cliente_email}}<br>Teléfono / Phone: {{cliente_telefono}}<br>Dirección / Address: {{cliente_direccion}}<br>Ciudad / City: {{cliente_ciudad}}<br>País / Country: {{cliente_pais}}</p>' +
       '<p><strong>Emisor / Issuer</strong><br>International Medical Enterprise IME S.A.S.<br>NIT 901871720<br>{{correo_comercial}} · {{telefono_comercial}}<br>i-me.com.co</p>' +
       '<p><strong>Total a pagar / Amount due:</strong> {{total}} {{moneda}} · <strong>Validez / Valid until:</strong> {{validez}}</p>' +
@@ -443,6 +446,7 @@ export async function enviarEmailPlantilla(
   }
   if (vars.pago_wompi_html && !html.includes('pago_wompi_html')) body += vars.pago_wompi_html;
   if (vars.iva_resumen && !html.includes('iva_resumen')) body += `<p>${vars.iva_resumen}</p>`;
+  body = inyectarNotaCorreoHtml(html, body, vars.nota_correo_html ?? '');
   const resultados: string[] = [];
   const messageIds: string[] = [];
   let todosOk = true;
