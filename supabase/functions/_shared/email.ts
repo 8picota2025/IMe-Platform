@@ -8,6 +8,7 @@ import { lineasDeResumen } from '../../../src/lib/quote-specs-summary.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { resultadoPlantillaInactiva } from '../../../src/lib/cotizacion-oferta.ts';
 import { construirPayloadResend } from '../../../src/lib/email-payload.ts';
+import { inyectarNotaCorreoHtml } from '../../../src/lib/nota-correo.ts';
 
 export const DESTINATARIOS_INTERNOS = (
   Deno.env.get('MAILER_INTERNAL') ?? 'root@i-me.com.co,comercial1@i-me.com.co'
@@ -61,7 +62,12 @@ export function itemsToHtml(
   const unitLabel = locale === 'en' ? 'Unit' : locale === 'es-en' ? 'Unitario / Unit' : 'Unitario';
   const totalLabel =
     locale === 'en' ? 'Line total' : locale === 'es-en' ? 'Total / Line total' : 'Total';
-  const pendingLabel = locale === 'en' ? 'to be validated' : locale === 'es-en' ? 'por validar / to be validated' : 'por validar';
+  const pendingLabel =
+    locale === 'en'
+      ? 'to be validated'
+      : locale === 'es-en'
+        ? 'por validar / to be validated'
+        : 'por validar';
 
   return items
     .map(i => {
@@ -69,7 +75,12 @@ export function itemsToHtml(
       const nombreEs = escapeHtml(String(i.nombre ?? fallbackName));
       const nombreEn = String(i.nombre_en ?? '').trim();
       const nombre =
-        locale === 'es-en' && nombreEn && nombreEn.toLowerCase() !== String(i.nombre ?? '').trim().toLowerCase()
+        locale === 'es-en' &&
+        nombreEn &&
+        nombreEn.toLowerCase() !==
+          String(i.nombre ?? '')
+            .trim()
+            .toLowerCase()
           ? `${nombreEs}<br><span style="color:#3d5a63">${escapeHtml(nombreEn)}</span>`
           : nombreEs;
       const precio = formatMoney(i.precio_unitario, i.moneda, locale);
@@ -144,15 +155,15 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
   },
   cotizacion_oferta_cliente: {
     asunto: 'Tu cotizacion I-ME — pago por transferencia {{referencia}}',
-    html: '<h2>Hola {{cliente_nombre}}</h2><p>Hemos preparado tu cotizacion. Puedes pagar por transferencia bancaria o con Wompi por el total ofertado.</p><p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Total a pagar:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul><p><strong>Observaciones / condiciones:</strong></p><pre>{{condiciones}}</pre><p><strong>Datos bancarios:</strong></p><pre>{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pagar por transferencia</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p>',
+    html: '<h2>Hola {{cliente_nombre}}</h2>{{nota_correo_html}}<p>Hemos preparado tu cotizacion. Puedes pagar por transferencia bancaria o con Wompi por el total ofertado.</p><p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Total a pagar:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul><p><strong>Observaciones / condiciones:</strong></p><pre>{{condiciones}}</pre><p><strong>Datos bancarios:</strong></p><pre>{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pagar por transferencia</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p>',
   },
   cotizacion_oferta_cliente_es: {
     asunto: 'Tu cotizacion I-ME — pago por transferencia {{referencia}}',
-    html: '<h2>Hola {{cliente_nombre}}</h2><p>Hemos preparado tu cotizacion. Puedes pagar por transferencia bancaria o con Wompi por el total ofertado.</p><p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Total a pagar:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul><p><strong>Observaciones / condiciones:</strong></p><pre>{{condiciones}}</pre><p><strong>Datos bancarios:</strong></p><pre>{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pagar por transferencia</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p>',
+    html: '<h2>Hola {{cliente_nombre}}</h2>{{nota_correo_html}}<p>Hemos preparado tu cotizacion. Puedes pagar por transferencia bancaria o con Wompi por el total ofertado.</p><p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Total a pagar:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul><p><strong>Observaciones / condiciones:</strong></p><pre>{{condiciones}}</pre><p><strong>Datos bancarios:</strong></p><pre>{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pagar por transferencia</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p>',
   },
   cotizacion_oferta_cliente_en: {
     asunto: 'Your I-ME quote — pay by bank transfer {{referencia}}',
-    html: '<h2>Hello {{cliente_nombre}}</h2><p>We prepared your quote. You can pay by bank transfer or with Wompi for the quoted total.</p><p><strong>Reference:</strong> {{referencia}}</p><p><strong>Amount due:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Valid until:</strong> {{validez}}</p><p><strong>Products:</strong></p><ul>{{items_html}}</ul><p><strong>Notes / terms:</strong></p><pre>{{condiciones}}</pre><p><strong>Bank details:</strong></p><pre>{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pay by bank transfer</a></p><p>If the button does not work, copy this link:<br>{{formalizar_url}}</p><p>I-ME Team<br>comercial1@i-me.com.co</p>',
+    html: '<h2>Hello {{cliente_nombre}}</h2>{{nota_correo_html}}<p>We prepared your quote. You can pay by bank transfer or with Wompi for the quoted total.</p><p><strong>Reference:</strong> {{referencia}}</p><p><strong>Amount due:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Valid until:</strong> {{validez}}</p><p><strong>Products:</strong></p><ul>{{items_html}}</ul><p><strong>Notes / terms:</strong></p><pre>{{condiciones}}</pre><p><strong>Bank details:</strong></p><pre>{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pay by bank transfer</a></p><p>If the button does not work, copy this link:<br>{{formalizar_url}}</p><p>I-ME Team<br>comercial1@i-me.com.co</p>',
   },
   presupuesto: {
     asunto: 'Presupuesto I-ME {{referencia}} — {{cliente_nombre}}',
@@ -164,6 +175,7 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
       '<div style="margin-top:6px;font-size:13px">Ref. {{referencia}}</div></div>' +
       '<div style="border:1px solid #d7e3e2;border-top:0;padding:18px 20px;border-radius:0 0 10px 10px">' +
       '<p>Hola <strong>{{cliente_nombre}}</strong>,</p>' +
+      '{{nota_correo_html}}' +
       '<p>Soy <strong>{{nombre_comercial}}</strong>, asesor(a) comercial de I-ME. Te envío el presupuesto con el detalle completo.</p>' +
       '<p><strong>Datos del cliente</strong><br>Nombre: {{cliente_nombre}}<br>Empresa: {{cliente_empresa}}<br>Email: {{cliente_email}}<br>Teléfono: {{cliente_telefono}}</p>' +
       '<p><strong>Asesor comercial</strong><br>{{nombre_comercial}}<br>{{correo_comercial}} · {{telefono_comercial}}</p>' +
@@ -188,6 +200,7 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
       '<div style="margin-top:6px;font-size:13px">Ref. {{referencia}}</div></div>' +
       '<div style="border:1px solid #d7e3e2;border-top:0;padding:18px 20px;border-radius:0 0 10px 10px">' +
       '<p>Hola <strong>{{cliente_nombre}}</strong>,<br>Hello <strong>{{cliente_nombre}}</strong>,</p>' +
+      '{{nota_correo_html}}' +
       '<p>Soy <strong>{{nombre_comercial}}</strong>, asesor(a) comercial de I-ME. Te envío el presupuesto con el detalle completo.<br>' +
       'I am <strong>{{nombre_comercial}}</strong>, I-ME commercial advisor. Please find the full quotation attached.</p>' +
       '<p><strong>Datos del cliente / Client</strong><br>Razón social / Company: {{cliente_empresa}}<br>NIT / Tax ID: {{cliente_nit}}<br>Contacto / Contact: {{cliente_nombre}}<br>Correo / Email: {{cliente_email}}<br>Teléfono / Phone: {{cliente_telefono}}<br>Dirección / Address: {{cliente_direccion}}<br>Ciudad / City: {{cliente_ciudad}}<br>País / Country: {{cliente_pais}}</p>' +
@@ -409,6 +422,7 @@ export async function enviarEmailPlantilla(
   let body = render(html, vars);
   if (vars.pago_wompi_html && !html.includes('pago_wompi_html')) body += vars.pago_wompi_html;
   if (vars.iva_resumen && !html.includes('iva_resumen')) body += `<p>${vars.iva_resumen}</p>`;
+  body = inyectarNotaCorreoHtml(html, body, vars.nota_correo_html ?? '');
   const resultados: string[] = [];
   const messageIds: string[] = [];
   let todosOk = true;
