@@ -41,6 +41,7 @@ import {
   aplicarGuardrailInvima,
   detectarAccionHandoff,
 } from '../../../src/lib/asesor-guardrails.ts';
+import { aplicarMuroCanal } from '../../../src/lib/muro-canal.ts';
 import { IME_WHATSAPP_DISPLAY } from '../../../src/lib/contacto-oficial.ts';
 
 type Locale = 'es' | 'en';
@@ -253,8 +254,15 @@ Deno.serve(async req => {
       );
     }
 
-    const texto =
-      typeof data.reply_texto === 'string' ? aplicarGuardrailInvima(data.reply_texto.trim()) : '';
+    // MURO DE CANAL: same last barrier as WhatsApp (`whatsapp-imeia-reply`).
+    // Without this, archive-tool failures that write `_HECHO` / `Nota interna` /
+    // `ENC-IMEia` into `reply_texto` are served verbatim to the web widget.
+    const bruto = typeof data.reply_texto === 'string' ? data.reply_texto.trim() : '';
+    const muro = aplicarMuroCanal(bruto);
+    if (muro.bloqueado) {
+      logger.warn('muro-canal: contenido interno interceptado en turno web', { turnId });
+    }
+    const texto = muro.body ? aplicarGuardrailInvima(muro.body) : '';
     if (status === 'timeout' || (status === 'failed' && !texto)) {
       const isTimeout = status === 'timeout';
       return errorResponse(
