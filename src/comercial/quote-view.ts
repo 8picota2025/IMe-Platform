@@ -406,6 +406,7 @@ async function renderEditor(route: CotizacionesRoute): Promise<string> {
       direccion: null,
       idioma: 'es',
       condiciones_en: null,
+      nota_correo: null,
       incompleta: true,
       origen: 'pwa',
       editable: true,
@@ -536,6 +537,8 @@ async function renderEditor(route: CotizacionesRoute): Promise<string> {
         <p class="comercial-quote-total" data-quote-total>Total ${escapeHtml(formatQuoteMoney(totalPagarCotizacion(quote.productos, { impuestosIncluidos: quote.impuestos_incluidos === true, moneda: quote.moneda }), quote.moneda))}</p>
         <label class="comercial-field"><span>Condiciones / consideraciones de la oferta</span><textarea name="condiciones" rows="12" ${disabled}>${escapeHtml(aplicarNotaImportesUsd(quote.condiciones, quote.moneda, 'es'))}</textarea></label>
         <label class="comercial-field"><span>Condiciones en inglés (opcional)</span><textarea name="condiciones_en" rows="8" ${disabled}>${escapeHtml(quote.condiciones_en ?? '')}</textarea></label>
+        <label class="comercial-field"><span>Nota del correo al cliente (opcional)</span><textarea name="nota_correo" rows="3" maxlength="800" placeholder="Texto corto que el cliente verá en el cuerpo del email. No es una nota interna." ${disabled}>${escapeHtml(quote.nota_correo ?? '')}</textarea></label>
+        <p class="comercial-help">Visible en el cuerpo del email. No entra al PDF ni sustituye las condiciones. Distinta de las notas internas. Máximo 800 caracteres.</p>
         <p class="comercial-help">Secciones del boceto: Entrega, Costo de envío, Garantía, Instalación. Si no hay versión en inglés, la oferta bilingüe muestra el castellano. En USD se añade sola: ${escapeHtml(NOTA_IMPORTES_USD_ES)}</p>
         <p class="comercial-help" data-quote-hint role="status"></p>
       </form>
@@ -651,6 +654,7 @@ function readForm(root: HTMLElement): {
   validez_hasta: string | null;
   condiciones: string;
   condiciones_en: string;
+  nota_correo: string;
   impuestos_incluidos: boolean;
   cuenta_recaudo: string | null;
   condicion_pago: string | null;
@@ -710,6 +714,7 @@ function readForm(root: HTMLElement): {
     validez_hasta: String(data.get('validez_hasta') ?? '').trim() || null,
     condiciones: aplicarNotaImportesUsd(String(data.get('condiciones') ?? ''), moneda, 'es'),
     condiciones_en: String(data.get('condiciones_en') ?? '').trim(),
+    nota_correo: String(data.get('nota_correo') ?? '').trim(),
     impuestos_incluidos: data.get('impuestos_incluidos') === 'on',
     cuenta_recaudo: String(data.get('cuenta_recaudo') ?? '').trim() || null,
     condicion_pago: String(data.get('condicion_pago') ?? '').trim() || null,
@@ -839,6 +844,7 @@ function htmlPreview(root: HTMLElement): string {
       <p class="comercial-quote-total">Total ${escapeHtml(formatQuoteMoney(total, parsed.moneda))}</p>
       <p class="comercial-help">Condición de pago: ${escapeHtml(parsed.condicion_pago || 'Contado')}</p>
       <p class="comercial-help">Recaudo: ${escapeHtml(resumenCuentaRecaudo(cuentaRecaudoPorId(parsed.cuenta_recaudo, parsed.moneda)))}</p>
+      ${parsed.nota_correo ? `<p class="comercial-help"><strong>Nota del correo:</strong> ${escapeHtml(parsed.nota_correo)}</p>` : ''}
       ${parsed.condiciones ? `<pre class="comercial-quote-preview-terms">${escapeHtml(parsed.condiciones)}</pre>` : '<p class="comercial-help">Sin condiciones.</p>'}
     </article>`;
 }
@@ -1220,6 +1226,7 @@ export function bindCotizacionesView(container: HTMLElement): () => void {
         canal,
         productos: parsed.productos,
         condiciones: parsed.condiciones,
+        nota_correo: parsed.nota_correo,
         moneda: parsed.moneda,
         validez_hasta: parsed.validez_hasta,
         mercado: parsed.moneda === 'USD' ? 'INTL' : 'CO',

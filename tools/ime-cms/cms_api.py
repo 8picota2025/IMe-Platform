@@ -22,6 +22,7 @@ Subcommands:
   archive <id> --motivo          POST ?action=archivar (soft delete: archived_at/by/reason)
   unarchive <id> --motivo        POST ?action=desarchivar
   send  <id> [--whatsapp]        POST enviar-cotizacion {cotizacion_id, canal}  ** SENDS TO CLIENT **
+         [--nota-correo TEXT]    optional client-visible email body note (override)
                                  requires --yes-really-send
 """
 import argparse, base64, json, os, sys, urllib.request, urllib.error, urllib.parse
@@ -112,6 +113,11 @@ def main():
     se = sp.add_parser("send")
     se.add_argument("id")
     se.add_argument("--whatsapp", action="store_true")
+    se.add_argument(
+        "--nota-correo",
+        default=None,
+        help="optional client-visible email body note; overrides the saved nota_correo",
+    )
     se.add_argument("--yes-really-send", action="store_true")
     a = p.parse_args()
 
@@ -151,6 +157,8 @@ def main():
         if not a.yes_really_send:
             sys.exit("send envía el correo REAL al cliente. Repite con --yes-really-send tras aprobación.")
         body = {"cotizacion_id": a.id, "canal": "whatsapp" if a.whatsapp else "email"}
+        if a.nota_correo is not None:
+            body["nota_correo"] = a.nota_correo
         out(*fn(tok, "POST", "enviar-cotizacion", body=body))
 
 

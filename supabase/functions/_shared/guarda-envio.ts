@@ -18,9 +18,7 @@ export function contieneNoEnviar(...textos: unknown[]): boolean {
   return textos.some(t => NO_ENVIAR_RE.test(normalizarTexto(t)));
 }
 
-export type BloqueoEnvio =
-  | { ok: true }
-  | { ok: false; code: 'NO_ENVIAR_MARCADO'; message: string };
+export type BloqueoEnvio = { ok: true } | { ok: false; code: 'NO_ENVIAR_MARCADO'; message: string };
 
 export function verificarEnvioPermitido(row: Record<string, unknown>): BloqueoEnvio {
   const meta =
@@ -32,6 +30,7 @@ export function verificarEnvioPermitido(row: Record<string, unknown>): BloqueoEn
       row.condiciones,
       row.condiciones_en,
       row.notas_internas,
+      row.nota_correo,
       row.notas,
       meta.nota_envio,
       meta.notas
@@ -53,8 +52,22 @@ export function verificarNoEnviar(row: Record<string, unknown> | null | undefine
     row.metadata && typeof row.metadata === 'object' && !Array.isArray(row.metadata)
       ? (row.metadata as Record<string, unknown>)
       : {};
-  if (contieneNoEnviar(row.condiciones, row.condiciones_en, row.notas_internas, row.mensaje, meta.nota_envio, meta.notas)) {
-    return { ok: false, code: 'NO_ENVIAR_MARCADO', message: 'Marcado "NO ENVIAR": no se envía correo al cliente.' };
+  if (
+    contieneNoEnviar(
+      row.condiciones,
+      row.condiciones_en,
+      row.notas_internas,
+      row.nota_correo,
+      row.mensaje,
+      meta.nota_envio,
+      meta.notas
+    )
+  ) {
+    return {
+      ok: false,
+      code: 'NO_ENVIAR_MARCADO',
+      message: 'Marcado "NO ENVIAR": no se envía correo al cliente.',
+    };
   }
   return { ok: true };
 }

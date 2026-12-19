@@ -46,6 +46,7 @@ export const CAMPOS_GUARDADO_COTIZACION = [
   'pais',
   'idioma',
   'condiciones_en',
+  'nota_correo',
 ] as const;
 
 const MOTIVO_MAX = 500;

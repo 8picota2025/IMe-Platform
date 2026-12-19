@@ -65,6 +65,7 @@ import {
   type FilaEstadoCotizacion,
   type PlanOk,
 } from '../../../src/lib/cotizacion-estado.ts';
+import { normalizarNotaCorreo } from '../../../src/lib/nota-correo.ts';
 
 const FN_NAME = 'comercial-cotizacion';
 type ComercialRol = 'ventas' | 'admin' | 'owner';
@@ -107,7 +108,7 @@ const DETAIL_COLUMNS_BASE = [
   'archived_reason',
 ].join(',');
 
-const DETAIL_COLUMNS = `${DETAIL_COLUMNS_BASE},condicion_pago,condicion_pago_en,cuenta_recaudo,nit,direccion_facturacion,direccion_envio,ciudad,pais,idioma,condiciones_en`;
+const DETAIL_COLUMNS = `${DETAIL_COLUMNS_BASE},condicion_pago,condicion_pago_en,cuenta_recaudo,nit,direccion_facturacion,direccion_envio,ciudad,pais,idioma,condiciones_en,nota_correo`;
 
 const DETAIL_COLUMNS_SAFE = [
   'id',
@@ -176,6 +177,8 @@ interface SaveBody {
   pais?: string | null;
   condiciones_en?: string | null;
   condicion_pago_en?: string | null;
+  /** Nota corta visible en el cuerpo del correo al cliente. */
+  nota_correo?: string | null;
   /** "Precios incluyen IVA": habilita pedir factura electrónica al formalizar. */
   impuestos_incluidos?: boolean | null;
   cuenta_recaudo?: string | null;
@@ -256,6 +259,7 @@ function publicRow(
     pais: (row as { pais?: string | null }).pais ?? null,
     condiciones_en: (row as { condiciones_en?: string | null }).condiciones_en ?? null,
     condicion_pago_en: (row as { condicion_pago_en?: string | null }).condicion_pago_en ?? null,
+    nota_correo: normalizarNotaCorreo((row as { nota_correo?: string | null }).nota_correo),
     pedido_id: row.pedido_id ?? null,
     impuestos_incluidos: row.impuestos_incluidos ?? null,
     cuenta_recaudo: normalizarCuentaRecaudo(row.cuenta_recaudo),
@@ -819,6 +823,10 @@ async function handleSave(
   if (body.condicion_pago_en !== undefined) {
     canon.condicion_pago_en = normalizarCondicionPago(body.condicion_pago_en);
   }
+  // Omitirlo conserva el valor existente (compatibilidad con clientes que aún no envían el campo).
+  if (body.nota_correo !== undefined) {
+    canon.nota_correo = normalizarNotaCorreo(body.nota_correo);
+  }
   // `estado` del body no entra: proyectarGuardadoCotizacion lo descarta.
   // Cambiar estado sin avisar al cliente es POST ?action=cambiar-estado.
   const writable = proyectarGuardadoCotizacion(canon);
@@ -969,6 +977,7 @@ async function handleDuplicar(
     mercado: moneda === 'USD' ? 'INTL' : 'CO',
     productos,
     condiciones: row.condiciones,
+    nota_correo: normalizarNotaCorreo((row as { nota_correo?: string | null }).nota_correo),
     validez_hasta: row.validez_hasta,
     precio_total_ofertado: (
       await desgloseDeLineas(supabase, productos, {

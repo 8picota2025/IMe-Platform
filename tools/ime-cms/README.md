@@ -12,6 +12,9 @@ Todas las llamadas: headers apikey=<anon>, Authorization: Bearer <access_token>
 - Detalle: GET /functions/v1/comercial-cotizacion?id=<uuid>
 - Guardar: POST /functions/v1/comercial-cotizacion body = jelt_save.json (con "id" => update; sin id => insert estado nueva)
   **`estado` en el body se ignora.** No marca enviada ni avisa al cliente.
+  Campo opcional `nota_correo`: nota corta (máx. 800) visible en el cuerpo del email al cliente.
+  Distinta de `notas_internas` (nunca sale al cliente). Omitirla en un update conserva el valor guardado.
+  Enviar `""` o `null` la borra.
 - Vista previa: GET /functions/v1/comercial-cotizacion?action=pdf&id=<uuid>&fresh=1 -> {pdf_base64, numero, stored:false}
 - Estado (no envía): POST /functions/v1/comercial-cotizacion?action=cambiar-estado&id=<uuid>
   body {"estado":"perdida","motivo":"El cliente eligió otro proveedor"}
@@ -24,7 +27,10 @@ Todas las llamadas: headers apikey=<anon>, Authorization: Bearer <access_token>
 - Desarchivar: POST /functions/v1/comercial-cotizacion?action=desarchivar&id=<uuid>
   body {"motivo":"El cliente retomó la negociación"}
 - ENVIAR (no ejecutado salvo aprobación): POST /functions/v1/enviar-cotizacion body {"cotizacion_id":"<uuid>","canal":"email"}
+  Override opcional: `"nota_correo":"Los repuestos se cotizarán en un envío complementario."`
+  Si se omite, se usa la `nota_correo` guardada en la cotización. Vacía u omitida: el email no muestra bloque extra.
   CLI: python3 cms_api.py send <uuid> --yes-really-send
+  CLI override: python3 cms_api.py send <uuid> --nota-correo "Texto visible" --yes-really-send
 
 Nota: PostgREST directo sobre solicitudes_cotizacion devuelve 0 filas para rol ventas (RLS); usar la Edge Function.
 DELETE /comercial-cotizacion?id= ya no borra: archiva (solo admin/owner) con motivo fijo. Preferir `action=archivar`.

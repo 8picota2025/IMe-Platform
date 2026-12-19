@@ -91,6 +91,17 @@ describe('Streamable HTTP commerce MCP', () => {
     ).json();
     expect(listed.result.tools).toEqual(herramientasComercio());
     expect(listed.result.tools.map((tool: { name: string }) => tool.name)).toEqual(MCP_TOOLS);
+    const actualizar = listed.result.tools.find(
+      (tool: { name: string }) => tool.name === 'actualizar_cotizacion'
+    ) as {
+      description: string;
+      inputSchema: { properties: Record<string, { description?: string }> };
+    };
+    expect(actualizar.description).toContain('nota_correo');
+    expect(actualizar.inputSchema.properties.nota_correo?.description).toMatch(
+      /cuerpo del correo/i
+    );
+    expect(actualizar.inputSchema.properties.notas?.description).toMatch(/notas_internas/);
     const notification = await handler(
       request({ jsonrpc: '2.0', method: 'notifications/initialized' })
     );

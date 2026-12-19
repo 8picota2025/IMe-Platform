@@ -70,6 +70,8 @@ export interface QuotePublic {
   direccion: string | null;
   idioma: 'es' | 'es-en';
   condiciones_en: string | null;
+  /** Nota corta visible en el cuerpo del correo al cliente. */
+  nota_correo: string | null;
   incompleta: boolean;
   origen: 'pwa' | 'web';
   editable: boolean;
@@ -109,6 +111,7 @@ export interface QuoteSaveInput {
   direccion?: string;
   idioma?: 'es' | 'es-en';
   condiciones_en?: string;
+  nota_correo?: string | null;
 }
 
 /** Columnas presentes en prod actual (OpenAPI). */
@@ -120,7 +123,7 @@ const DETAIL_RICH =
   'id,numero,estado,nombre,empresa,email,telefono,moneda,mercado,validez_hasta,condiciones,productos,precio_total_ofertado,updated_at,created_at,pdf_storage_path,pdf_revision,send_error,metadata,crm_sync_status,created_by,locale,pedido_id,campaign,landing_path,origen,tipo_solicitud,impuestos_incluidos,archived_at,archived_by,archived_reason';
 
 /** Recaudo y condición de pago. Si la migración no está aplicada, se reintenta sin ellas. */
-const DETAIL_PAGO = `${DETAIL_RICH},condicion_pago,cuenta_recaudo,nit,direccion_facturacion,direccion_envio,ciudad,pais,idioma,condiciones_en`;
+const DETAIL_PAGO = `${DETAIL_RICH},condicion_pago,cuenta_recaudo,nit,direccion_facturacion,direccion_envio,ciudad,pais,idioma,condiciones_en,nota_correo`;
 
 function missingSchema(message?: string | null, code?: string | null): boolean {
   if (code && /^(PGRST204|42703|42883)$/i.test(code)) return true;
@@ -236,6 +239,7 @@ export function mapQuoteRow(raw: unknown, createdByNombre?: string | null): Quot
       texto: `${String(row.condiciones ?? '')}\n${String(row.condiciones_en ?? '')}`,
     }),
     condiciones_en: typeof row.condiciones_en === 'string' ? row.condiciones_en : null,
+    nota_correo: typeof row.nota_correo === 'string' ? row.nota_correo : null,
     incompleta: !check.ok,
     origen: pwa ? 'pwa' : 'web',
     editable: quoteEditable(String(row.estado ?? 'nueva')),
@@ -781,6 +785,9 @@ async function saveQuoteRest(
     condiciones_en: input.condiciones_en?.trim() || null,
     leida: true,
   };
+  if (input.nota_correo !== undefined) {
+    canon['nota_correo'] = String(input.nota_correo ?? '').trim() || null;
+  }
   if (typeof input.impuestos_incluidos === 'boolean') {
     canon['impuestos_incluidos'] = input.impuestos_incluidos;
   }
@@ -885,6 +892,7 @@ async function duplicarQuoteRest(id: string): Promise<EdgeFunctionResult<{ quote
     moneda: quote.moneda,
     validez_hasta: quote.validez_hasta,
     condiciones: quote.condiciones,
+    nota_correo: quote.nota_correo,
     productos: quote.productos,
     ...(typeof quote.impuestos_incluidos === 'boolean'
       ? { impuestos_incluidos: quote.impuestos_incluidos }
