@@ -17,3 +17,13 @@
 
 Validar en preprod: productos sin imagen/fabricante/referencia, duplicados,
 familias incorrectas, PDFs 404, filtros URL, paginación final y CTA por fulfillment.
+
+## Repuestos biomédicos (DOM-*)
+
+- Pilar `/es/repuestos-equipos-biomedicos/`: filtros por grupo, contador de referencias,
+  FAQ bajo H2, enlaces desde catálogo guiado y footer.
+- Fichas en `/es/productos/[slug]` con shell `RepuestoFicha` cuando el slug es de repuesto;
+  slugs de repuesto no compiten con landings de equipo en `getStaticPaths`.
+- Precio: COP con IVA cuando `repuestos-precios.json` tiene PVP; si no, copy «bajo cotización».
+- Build: con Supabase y tabla `repuestos_biomedicos` activa, filas CMS sustituyen campos;
+  sin tabla, JSON en repo. Documentación: `docs/catalogo-repuestos-biomedicos.md`.
