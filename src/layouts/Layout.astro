@@ -147,9 +147,12 @@ const commercialBarAllowed =
     </script>
     <script>
       import { initCotizacionClickDelegation } from '../lib/cotizacion-clicks';
+      import { initPdpCommerceClickDelegation } from '../lib/pdp-commerce-clicks';
 
       document.addEventListener('astro:page-load', initCotizacionClickDelegation);
+      document.addEventListener('astro:page-load', initPdpCommerceClickDelegation);
       initCotizacionClickDelegation();
+      initPdpCommerceClickDelegation();
     </script>
   </body>
 </html>

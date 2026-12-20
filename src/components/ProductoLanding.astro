@@ -3033,32 +3033,44 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   // CTA sticky tras pasar el CTA principal. Se oculta también mientras el
   // footer está a la vista: fijo abajo tapaba los enlaces legales del final,
   // incluido "Personalizar" cookies (retiro del consentimiento, ADR-0012).
-  const ctaPrincipal = document.getElementById('cta-principal');
-  const ctaSticky = document.getElementById('cta-sticky');
-  const ctaWatch = ctaPrincipal?.querySelector<HTMLElement>('[data-add-carrito]') ?? ctaPrincipal;
-  if (ctaWatch && ctaSticky) {
+  // View Transitions replace the PDP DOM; re-observe on every page-load.
+  let stickyObservers: IntersectionObserver[] = [];
+  function initStickyCta() {
+    stickyObservers.forEach(observer => observer.disconnect());
+    stickyObservers = [];
+    const ctaPrincipal = document.getElementById('cta-principal');
+    const ctaSticky = document.getElementById('cta-sticky');
+    const ctaWatch =
+      ctaPrincipal?.querySelector<HTMLElement>('[data-add-carrito]') ?? ctaPrincipal;
+    if (!ctaWatch || !ctaSticky) return;
     let principalVisible = true;
     let footerVisible = false;
     const sync = () => {
       ctaSticky.hidden = principalVisible || footerVisible;
     };
-    new IntersectionObserver(
+    const principalObserver = new IntersectionObserver(
       ([entry]) => {
         if (!entry) return;
         principalVisible = entry.isIntersecting;
         sync();
       },
       { rootMargin: '-80px 0px 0px 0px' }
-    ).observe(ctaWatch);
+    );
+    principalObserver.observe(ctaWatch);
+    stickyObservers.push(principalObserver);
     const footer = document.querySelector('footer[role="contentinfo"]');
     if (footer) {
-      new IntersectionObserver(([entry]) => {
+      const footerObserver = new IntersectionObserver(([entry]) => {
         if (!entry) return;
         footerVisible = entry.isIntersecting;
         sync();
-      }).observe(footer);
+      });
+      footerObserver.observe(footer);
+      stickyObservers.push(footerObserver);
     }
   }
+  initStickyCta();
+  document.addEventListener('astro:page-load', initStickyCta);
 
   // Lightbox: abrir desde imagen principal. Thumbs solo cambian preview.
   const lightbox = document.getElementById('galeria-lightbox') as HTMLDialogElement | null;
@@ -3115,68 +3127,9 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     });
   }
 
-  // Añadir a carrito / comprar ahora (cantidad + checkout)
-  const addCarritoBtn = document.querySelector<HTMLButtonElement>(
-    '#cta-principal [data-add-carrito]'
-  );
-  const checkoutPath = document.documentElement.lang.startsWith('en')
-    ? '/en/checkout/'
-    : '/es/checkout/';
-
-  const confirmarAdd = (btn: HTMLButtonElement) => {
-    const original = btn.dataset['labelAgregar'] ?? btn.textContent ?? '';
-    const agregado = btn.dataset['labelAgregado'] ?? original;
-    btn.textContent = agregado;
-    window.setTimeout(() => {
-      btn.textContent = original;
-    }, 1800);
-  };
-
-  let quantity = 1;
-  const quantityOutput = document.querySelector<HTMLOutputElement>('[data-pdp-quantity]');
-  const stockLimitRaw = Number(addCarritoBtn?.dataset['stock'] ?? '');
-  const stockLimit = Number.isFinite(stockLimitRaw) && stockLimitRaw > 0 ? stockLimitRaw : 99;
-  const renderQuantity = () => {
-    if (quantityOutput) quantityOutput.value = String(quantity);
-  };
-  document.querySelector('[data-pdp-quantity-decrease]')?.addEventListener('click', () => {
-    quantity = Math.max(1, quantity - 1);
-    renderQuantity();
-  });
-  document.querySelector('[data-pdp-quantity-increase]')?.addEventListener('click', () => {
-    quantity = Math.min(stockLimit, quantity + 1);
-    renderQuantity();
-  });
-
-  const addToCart = (goCheckout = false) => {
-    if (!addCarritoBtn) return;
-    const slug = addCarritoBtn.dataset['addCarrito'];
-    const nombre = addCarritoBtn.dataset['nombre'];
-    const precio = Number(addCarritoBtn.dataset['precio']);
-    const moneda = addCarritoBtn.dataset['moneda'] ?? 'COP';
-    const stockRaw = addCarritoBtn.dataset['stock'];
-    const stock = stockRaw ? Number(stockRaw) : null;
-    if (!slug || !nombre || Number.isNaN(precio)) return;
-    void import('../lib/carrito').then(({ agregarAlCarrito, abrirCarrito }) => {
-      agregarAlCarrito({ slug, nombre, precio, moneda, stock }, quantity);
-      confirmarAdd(addCarritoBtn);
-      if (goCheckout) {
-        window.location.href = checkoutPath;
-        return;
-      }
-      abrirCarrito();
-    });
-  };
-
-  addCarritoBtn?.addEventListener('click', () => addToCart(false));
-  document
-    .querySelector('[data-pdp-add-footer]')
-    ?.addEventListener('click', () => addToCart(false));
-  document.querySelector('[data-buy-now]')?.addEventListener('click', () => addToCart(true));
-  document.querySelector('[data-sticky-add-carrito]')?.addEventListener('click', event => {
-    event.preventDefault();
-    addToCart(false);
-  });
+  // Add-to-cart / buy-now / sticky / footer / quantity: document delegation in
+  // Layout (pdp-commerce-clicks.ts). Per-button listeners here died after the
+  // first ClientRouter navigation because this module script runs once.
 
   // Thumbs: actualizar imagen principal + estado activo (sin abrir lightbox)
   document.querySelectorAll<HTMLButtonElement>('[data-pdp-thumb]').forEach((btn, index) => {
