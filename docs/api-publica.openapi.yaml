@@ -1,0 +1,233 @@
+openapi: 3.0.3
+info:
+  title: I-ME API pública
+  version: 0.1.0
+  description: |
+    Catálogo, ficha de producto, solicitud de cotización y estado de registro
+    INVIMA ya publicado en i-me.com.co.
+
+    No expone precios de proveedor, costeo, márgenes, RFQ, negociaciones,
+    datos de otros clientes ni secretos. El único precio, si aparece, es el
+    precio público de la web (COP, IVA incluido). `null` significa que el
+    producto se cotiza.
+
+    No está desplegada. El despliegue exige OK literal de Shoky.
+  contact:
+    name: I-ME
+    url: https://i-me.com.co
+    email: comercial1@i-me.com.co
+servers:
+  - url: https://nnfbucwiasuggyfoyydo.supabase.co/functions/v1/api-publica
+    description: Previsto. No desplegado hasta OK de Shoky.
+tags:
+  - name: catalogo
+  - name: cotizacion
+  - name: invima
+paths:
+  /health:
+    get:
+      summary: Salud del servicio
+      operationId: health
+      responses:
+        '200':
+          description: El servicio responde
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  servicio: { type: string }
+                  version: { type: string }
+  /catalog:
+    get:
+      tags: [catalogo]
+      summary: Listado del catálogo público
+      operationId: listCatalog
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+        - in: query
+          name: offset
+          schema: { type: integer, minimum: 0, maximum: 5000, default: 0 }
+        - in: query
+          name: familia
+          schema: { type: string }
+          description: Slug de la familia, el mismo de la web.
+      responses:
+        '200':
+          description: Productos activos con ficha pública
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalogo'
+        '429':
+          $ref: '#/components/responses/Limite'
+  /product/{id}:
+    get:
+      tags: [catalogo]
+      summary: Ficha pública de un producto
+      operationId: getProduct
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+          description: Slug del producto o su UUID.
+      responses:
+        '200':
+          description: Ficha pública
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  producto: { $ref: '#/components/schemas/Producto' }
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '429':
+          $ref: '#/components/responses/Limite'
+  /quote-request:
+    post:
+      tags: [cotizacion]
+      summary: Solicitud de cotización
+      description: |
+        Entra al mismo flujo que el formulario de la web: fila en
+        `solicitudes_cotizacion` (origen `api_publica`) y aviso interno a
+        ventas. No devuelve precio.
+      operationId: requestQuote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Solicitud'
+      responses:
+        '201':
+          description: Solicitud registrada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  solicitud_id: { type: string, format: uuid }
+                  estado: { type: string, enum: [recibida] }
+                  ventas_notificadas: { type: boolean }
+                  mensaje: { type: string }
+        '400':
+          description: Datos incompletos o sin consentimiento
+        '429':
+          $ref: '#/components/responses/Limite'
+  /invima/status/{registro}:
+    get:
+      tags: [invima]
+      summary: Estado de registro INVIMA ya publicado
+      description: |
+        Solo lectura de lo que IMvima ya verificó y la web ya muestra.
+        No consulta el portal de INVIMA y no inventa un registro.
+        No devuelve titular ni fuente interna.
+      operationId: invimaStatus
+      parameters:
+        - in: path
+          name: registro
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Productos publicados con ese número
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EstadoInvima'
+        '404':
+          description: I-ME no publica un producto con ese número. No afirma ni niega que el registro exista.
+        '429':
+          $ref: '#/components/responses/Limite'
+components:
+  schemas:
+    Producto:
+      type: object
+      required: [id, slug, nombre, modo_compra, disponibilidad, url, invima]
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        sku: { type: string, nullable: true }
+        nombre: { type: string }
+        nombre_en: { type: string, nullable: true }
+        descripcion: { type: string, nullable: true }
+        descripcion_en: { type: string, nullable: true }
+        familia: { type: string, nullable: true }
+        modo_compra:
+          type: string
+          enum: [online_purchase, quote_required, personalized_attention]
+        precio_publico_cop:
+          type: integer
+          nullable: true
+          description: Precio público de la web, COP, IVA incluido. null = se cotiza.
+        disponibilidad:
+          type: string
+          enum: [in_stock, out_of_stock, on_backorder, unavailable]
+        imagen_url: { type: string, nullable: true }
+        url: { type: string, format: uri }
+        tiene_ficha: { type: boolean }
+        invima:
+          type: object
+          properties:
+            estado:
+              type: string
+              enum: [vigente, sin_registro, pendiente, no_aplica]
+            registro: { type: string, nullable: true }
+            vigencia: { type: string, format: date, nullable: true }
+    Catalogo:
+      type: object
+      properties:
+        ok: { type: boolean }
+        productos:
+          type: array
+          items: { $ref: '#/components/schemas/Producto' }
+        total: { type: integer, nullable: true }
+        limit: { type: integer }
+        offset: { type: integer }
+    Solicitud:
+      type: object
+      required: [nombre, email, telefono, consentimiento_datos]
+      properties:
+        nombre: { type: string, minLength: 2, maxLength: 160 }
+        email: { type: string, format: email }
+        telefono: { type: string, minLength: 7, maxLength: 40 }
+        productos:
+          type: array
+          maxItems: 20
+          items: { type: string }
+          description: Slugs de productos de interés.
+        mensaje: { type: string, maxLength: 2000 }
+        consentimiento_datos:
+          type: boolean
+          description: Debe ser true. Ley 1581 de 2012.
+    EstadoInvima:
+      type: object
+      properties:
+        ok: { type: boolean }
+        registro: { type: string }
+        productos:
+          type: array
+          items:
+            type: object
+            properties:
+              slug: { type: string }
+              nombre: { type: string }
+              estado: { type: string }
+              vigencia: { type: string, nullable: true }
+              url: { type: string }
+        nota: { type: string }
+  responses:
+    Limite:
+      description: 100 solicitudes por hora y por IP
+      headers:
+        Retry-After:
+          schema: { type: integer }
+    NoEncontrado:
+      description: No existe en el catálogo publicado
