@@ -1226,10 +1226,18 @@ const pagePath = (targetPage: number) =>
 <script>
   import { initCatalogo } from '../lib/catalogo-cliente';
 
-  const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
+  // ClientRouter swaps catalog DOM on revisit; this module script runs once per
+  // document, so bind on every astro:page-load (same class as contacto #332 / PDP #338).
   const catalogoWindow = window as Window & { __imeCatalogoCleanup?: (() => void) | null };
 
-  catalogoWindow.__imeCatalogoCleanup?.();
-  // initCatalogo lee familia/tipo desde ?familia=&tipo= (también acepta ?cat=).
-  catalogoWindow.__imeCatalogoCleanup = initCatalogo(locale);
+  function bootCatalogo() {
+    const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
+    catalogoWindow.__imeCatalogoCleanup?.();
+    // initCatalogo lee familia/tipo desde ?familia=&tipo= (también acepta ?cat=).
+    // Sin #catalogo-root (otras rutas) limpia listeners previos y no-op.
+    catalogoWindow.__imeCatalogoCleanup = initCatalogo(locale);
+  }
+
+  document.addEventListener('astro:page-load', bootCatalogo);
+  bootCatalogo();
 </script>
