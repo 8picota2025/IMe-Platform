@@ -40,6 +40,21 @@ describe('ventas', () => {
     if (!r.ok) expect(r.code).toBe('FORBIDDEN');
   });
 
+  it('el aviso nombra la referencia real y a quién pedirlo', () => {
+    const r = plan('ventas', [{ slug: 'otro', sku: 'SKU-A' }]);
+    if (r.ok) throw new Error('debía rechazarse');
+    expect(r.message).toContain('"monitor-a"');
+    expect(r.message).toMatch(/pide a catálogo o administración/i);
+    expect(r.message).not.toMatch(/otra referencia/i);
+  });
+
+  it.each(['excel_admin', 'quote_pdf', undefined])(
+    'el origen declarado (%s) no cambia la regla',
+    source => {
+      expect(plan('ventas', [{ slug: 'monitor-a', atributos: { source } }]).ok).toBe(false);
+    }
+  );
+
   it('rechaza el archivo completo si una fila ya existe', () => {
     expect(plan('ventas', [{ slug: 'nuevo' }, { slug: 'monitor-a' }]).ok).toBe(false);
   });
@@ -71,6 +86,14 @@ describe('roles de catálogo', () => {
     expect(choque.ok).toBe(false);
     if (!choque.ok) expect(choque.code).toBe('CONFLICT');
     expect(plan('admin', [{ slug: 'nuevo', activo: false, atributos }]).ok).toBe(true);
+  });
+
+  it('un Excel exportado con productos nacidos de una cotización se puede reimportar', () => {
+    const atributos = { origen_ingesta: 'quote_pdf', source: 'excel_admin' };
+    const filas = [{ slug: 'monitor-a', precio: 5, atributos }, { slug: 'nuevo' }];
+    const r = plan('admin', filas);
+    expect(r.ok && [r.actualizaciones.length, r.nuevas.length]).toEqual([1, 1]);
+    expect(plan('ventas', filas).ok).toBe(false);
   });
 
   it('detecta sku y slug de productos distintos', () => {

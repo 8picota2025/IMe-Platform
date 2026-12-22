@@ -23,9 +23,9 @@ const INTERNAL_MARKERS: RegExp[] = [
   /kanban/i,
   /tabl[oó]n/i,
   /coordinador\s+habitual/i,
-  // Word-boundary required: without it, catalog copy like "RGB-D" / "16GB-RAM"
-  // was treated as an internal token and the whole customer reply was replaced.
-  /\bgb-[a-z][a-z0-9-]*\b/i,
+  // Sin letra ni dígito delante: «RGB-D» o «16GB-RAM» son texto de catálogo. No sirve \b,
+  // que cuenta «_» como parte de la palabra y dejaría pasar «_gb-medical_».
+  /(?<![a-z0-9])gb-[a-z]/i,
 ];
 
 export function contieneContenidoInterno(texto: string): boolean {

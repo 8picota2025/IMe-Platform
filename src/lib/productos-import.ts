@@ -28,14 +28,16 @@ function clave(valor: unknown): string {
   return typeof valor === 'string' ? valor.trim() : '';
 }
 
-/** Ficha PDF importada desde una cotización: la interfaz promete crear un borrador. */
+/**
+ * Ficha PDF importada desde una cotización: la interfaz promete crear un borrador.
+ * `origen_ingesta` queda guardado en el producto y vuelve al reimportar un Excel exportado;
+ * esa vía se reconoce por `source`, que el panel sobrescribe en cada importación.
+ * Sólo afina el trato a quien edita el catálogo: los permisos dependen del rol.
+ */
 function vieneDeCotizacion(fila: FilaProducto): boolean {
-  const atributos = fila.atributos;
-  return (
-    typeof atributos === 'object' &&
-    atributos !== null &&
-    (atributos as FilaProducto).origen_ingesta === 'quote_pdf'
-  );
+  if (typeof fila.atributos !== 'object' || fila.atributos === null) return false;
+  const atributos = fila.atributos as FilaProducto;
+  return atributos.origen_ingesta === 'quote_pdf' && atributos.source !== 'excel_admin';
 }
 
 export function planificarImportacionProductos(input: {
@@ -68,18 +70,23 @@ export function planificarImportacionProductos(input: {
       };
     }
 
-    const id = (bySku ?? bySlug)?.id ?? fila.id;
+    const existente = bySku ?? bySlug;
+    const id = existente?.id ?? fila.id;
     if (!id) {
       nuevas.push(edita ? fila : { ...fila, activo: false });
       continue;
     }
     if (!edita || vieneDeCotizacion(fila)) {
+      const referencia = clave(existente?.slug) || slug || sku;
       return {
         ok: false,
         code: edita ? 'CONFLICT' : 'FORBIDDEN',
         message:
-          `Fila ${numero}: el producto "${slug || sku}" ya existe y esta importación solo crea borradores nuevos. ` +
-          'Búscalo en el catálogo o usa otra referencia. No se importó ninguna fila.',
+          `Fila ${numero}: el producto "${referencia}" ya existe (publicado o en borrador) y esta importación solo crea productos nuevos. ` +
+          (edita
+            ? `Actualiza "${referencia}" desde el catálogo del panel. `
+            : `Si está publicado, añádelo con el buscador; si es un borrador o hay que cambiarlo, pide a catálogo o administración que actualice "${referencia}". `) +
+          'No se importó ninguna fila.',
       };
     }
     const cambios: FilaProducto = { ...fila, id };
