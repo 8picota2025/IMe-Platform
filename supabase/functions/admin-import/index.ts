@@ -419,14 +419,16 @@ async function importProductos(
     }
   });
 
-  const [existingBySku, existingBySlug] = await Promise.all([
+  const ids = [...new Set(rows.map(row => String(row.id ?? '').trim()).filter(Boolean))];
+  const [existingBySku, existingBySlug, existingById] = await Promise.all([
     fetchExistingProductos(supabase, 'sku', [...skus]),
     fetchExistingProductos(supabase, 'slug', [...slugs]),
+    fetchExistingProductos(supabase, 'id', ids),
   ]);
 
   const plan = planificarImportacionProductos({
     filas: rows,
-    existentes: [...existingBySku, ...existingBySlug],
+    existentes: [...existingBySku, ...existingBySlug, ...existingById],
     rol,
   });
   if (!plan.ok) return plan;
@@ -454,7 +456,7 @@ async function importProductos(
 
 async function fetchExistingProductos(
   supabase: ReturnType<typeof getServerSupabase>,
-  column: 'sku' | 'slug',
+  column: 'sku' | 'slug' | 'id',
   values: string[]
 ): Promise<ProductoExistente[]> {
   const result: ProductoExistente[] = [];

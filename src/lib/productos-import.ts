@@ -24,6 +24,22 @@ export function puedeEditarCatalogo(rol: string): boolean {
   return ROLES_EDITAN_CATALOGO.has(rol);
 }
 
+const ACTIVO_SI = new Set(['1', 'true', 'yes', 'y', 'si', 'sí', 'x', 'verdadero']);
+const ACTIVO_NO = new Set(['0', 'false', 'no', 'n', 'falso']);
+
+/**
+ * Columna `activo` del Excel. Vacía o con un valor desconocido devuelve null: el producto
+ * nuevo nace en borrador y el existente conserva su estado (`planificarImportacionProductos`).
+ */
+export function leerActivoExcel(valor: unknown): { activo: boolean | null; reconocido: boolean } {
+  const texto = String(valor ?? '')
+    .trim()
+    .toLowerCase();
+  if (ACTIVO_SI.has(texto)) return { activo: true, reconocido: true };
+  if (ACTIVO_NO.has(texto)) return { activo: false, reconocido: true };
+  return { activo: null, reconocido: texto === '' };
+}
+
 function clave(valor: unknown): string {
   return typeof valor === 'string' ? valor.trim() : '';
 }
@@ -46,6 +62,7 @@ export function planificarImportacionProductos(input: {
   rol: string;
 }): PlanImportacionProductos {
   const edita = puedeEditarCatalogo(input.rol);
+  const porId = new Map(input.existentes.map(producto => [producto.id, producto]));
   const porSlug = new Map<string, ProductoExistente>();
   const porSku = new Map<string, ProductoExistente>();
   for (const producto of input.existentes) {
@@ -70,10 +87,10 @@ export function planificarImportacionProductos(input: {
       };
     }
 
-    const existente = bySku ?? bySlug;
-    const id = existente?.id ?? fila.id;
-    if (!id) {
-      nuevas.push(edita ? fila : { ...fila, activo: false });
+    const existente = bySku ?? bySlug ?? porId.get(clave(fila.id));
+    if (!existente && (edita || !fila.id)) {
+      // Sólo se publica con un valor explícito de quien edita el catálogo.
+      nuevas.push({ ...fila, activo: edita && fila.activo === true });
       continue;
     }
     if (!edita || vieneDeCotizacion(fila)) {
@@ -89,7 +106,7 @@ export function planificarImportacionProductos(input: {
           'No se importó ninguna fila.',
       };
     }
-    const cambios: FilaProducto = { ...fila, id };
+    const cambios: FilaProducto = { ...fila, id: existente?.id };
     // Sin un valor explícito, el producto conserva su estado de publicación.
     if (typeof cambios.activo !== 'boolean') delete cambios.activo;
     actualizaciones.push(cambios);

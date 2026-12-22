@@ -207,6 +207,20 @@ describe('admin-import', () => {
     expect(JSON.parse(productosEscritos[0] ?? '')).toEqual([{ slug: 'nuevo', activo: false }]);
   });
 
+  it.each([
+    { slug: 'nuevo' },
+    { slug: 'nuevo', activo: null },
+    { slug: 'nuevo', activo: 'quizás' },
+  ])('un producto nuevo sin publicación explícita nace en borrador: %j', async fila => {
+    expect((await importar('admin', fila)).status).toBe(200);
+    expect(JSON.parse(productosEscritos[0] ?? '')).toEqual([{ slug: 'nuevo', activo: false }]);
+  });
+
+  it.each([true, false])('un producto nuevo respeta activo=%j', async activo => {
+    await importar('admin', { slug: 'nuevo', activo });
+    expect(JSON.parse(productosEscritos[0] ?? '')).toEqual([{ slug: 'nuevo', activo }]);
+  });
+
   it('catalogo actualiza sin tocar la publicación', async () => {
     const fila = { slug: 'monitor-a', precio: 1, activo: null };
     expect((await importar('catalogo', fila)).status).toBe(200);

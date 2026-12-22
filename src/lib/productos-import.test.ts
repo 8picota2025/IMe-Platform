@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   agruparPorColumnas,
+  leerActivoExcel,
   planificarImportacionProductos,
   puedeEditarCatalogo,
 } from './productos-import';
@@ -75,6 +77,28 @@ describe('roles de catálogo', () => {
     expect(r.ok && r.actualizaciones[0]).toEqual({ slug: 'monitor-a', id: 'p1' });
   });
 
+  it.each([undefined, null, '', 'x'])(
+    'un producto nuevo con activo=%j nace en borrador',
+    activo => {
+      for (const rol of ['owner', 'admin', 'catalogo']) {
+        const r = plan(rol, [{ slug: 'nuevo', activo }]);
+        expect(r.ok && r.nuevas).toEqual([{ slug: 'nuevo', activo: false }]);
+      }
+    }
+  );
+
+  it('un id que no existe también es un producto nuevo', () => {
+    const r = plan('admin', [{ id: 'zz', slug: 'nuevo' }]);
+    expect(r.ok && r.nuevas).toEqual([{ id: 'zz', slug: 'nuevo', activo: false }]);
+    const existente = plan('admin', [{ id: 'p1', slug: 'renombrado' }]);
+    expect(existente.ok && existente.actualizaciones).toEqual([{ id: 'p1', slug: 'renombrado' }]);
+  });
+
+  it.each([true, false])('un producto nuevo respeta activo=%j', activo => {
+    const r = plan('admin', [{ slug: 'nuevo', activo }]);
+    expect(r.ok && r.nuevas[0]?.activo).toBe(activo);
+  });
+
   it('respeta un activo=false explícito', () => {
     const r = plan('admin', [{ slug: 'monitor-a', activo: false }]);
     expect(r.ok && r.actualizaciones[0]?.activo).toBe(false);
@@ -116,5 +140,32 @@ describe('agruparPorColumnas', () => {
       ],
       [{ a: 3 }],
     ]);
+  });
+});
+
+describe('leerActivoExcel', () => {
+  it.each([true, 1, '1', 'TRUE', 'Sí', 'si', 'yes', 'y', 'x', ' true ', 'Verdadero'])(
+    '%j publica',
+    valor => {
+      expect(leerActivoExcel(valor)).toEqual({ activo: true, reconocido: true });
+    }
+  );
+
+  it.each([false, 0, '0', 'FALSE', 'No', 'n', 'falso'])('%j es borrador', valor => {
+    expect(leerActivoExcel(valor)).toEqual({ activo: false, reconocido: true });
+  });
+
+  it.each([undefined, null, '', '  '])('%j queda sin indicar', valor => {
+    expect(leerActivoExcel(valor)).toEqual({ activo: null, reconocido: true });
+  });
+
+  it.each(['quizás', 'pendiente', 2, {}])('%j no se reconoce y no decide nada', valor => {
+    expect(leerActivoExcel(valor)).toEqual({ activo: null, reconocido: false });
+  });
+
+  it('el panel lee la columna activo con esta regla', () => {
+    const panel = readFileSync(new URL('../admin/admin-app.ts', import.meta.url), 'utf8');
+    expect(panel).toContain("leerActivoExcel(get('activo'))");
+    expect(panel).not.toMatch(/boolValue\('activo'/);
   });
 });
