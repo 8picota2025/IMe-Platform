@@ -22,7 +22,8 @@ jobs:
   deploy:
     name: Build · Deploy Producción
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # FTPS tarda alrededor del doble que FTP; un corte a media subida desincroniza el índice.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
 
