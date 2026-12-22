@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 const DIR = new URL('../.github/workflows/', import.meta.url);
 const workflows = readdirSync(DIR)
-  .filter(name => name.endsWith('.yml'))
+  .filter(name => /\.ya?ml$/.test(name))
   .map(name => ({ name, text: readFileSync(new URL(name, DIR), 'utf8') }));
 const get = name => workflows.find(w => w.name === name).text;
 
@@ -23,7 +23,9 @@ describe('workflows de despliegue', () => {
     for (const { name, text } of workflows) {
       expect(text, name).not.toMatch(/ftplib\.FTP\(/);
       expect(text, name).not.toContain('ssl:verify-certificate no');
-      if (/\blftp\b/.test(text)) expect(text, name).toContain('ftp:ssl-force true');
+      const conexiones = text.match(/open ftp:\/\/|lftp (--env-password )?-u /g) ?? [];
+      const forzadas = text.match(/ftp:ssl-force true/g) ?? [];
+      expect(forzadas.length, name).toBe(conexiones.length);
     }
   });
 
@@ -44,9 +46,19 @@ describe('workflows de despliegue', () => {
     expect(fn.indexOf('npm run test:edge')).toBeGreaterThan(0);
   });
 
+  it('los tests no reciben el token de Supabase', () => {
+    const fn = get('deploy-supabase-functions.yml');
+    expect(fn.indexOf('secrets.SUPABASE_ACCESS_TOKEN')).toBeGreaterThan(
+      fn.indexOf('npm run test:edge')
+    );
+  });
+
   it('las vistas previas de bots exigen la etiqueta "preview"', () => {
     const preview = get('deploy-preview.yml');
-    expect(preview).toContain("github.event.pull_request.user.type != 'Bot'");
-    expect(preview).toContain("contains(github.event.pull_request.labels.*.name, 'preview')");
+    expect(preview).toContain(
+      "(github.event.action != 'labeled' && github.event.pull_request.user.type != 'Bot')"
+    );
+    expect(preview).toContain("github.event.pull_request.state == 'open'");
+    expect(preview).not.toContain('pull_request_review');
   });
 });

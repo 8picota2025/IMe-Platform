@@ -48,6 +48,9 @@ jobs:
             lftp -u "$FTP_USER","$FTP_PASSWORD" "ftp://$FTP_HOST" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:check-hostname no; $1; bye"
           }
 
+          # Sin conexión, los "|| true" de abajo darían por borrado lo que no se pudo mirar.
+          lftp_run "cls -1 '${PREVIEW_PATH%/}/'" >/dev/null || { echo "No se pudo conectar por FTPS"; exit 1; }
+
           total=0; deleted=0; absent=0; failed=()
           for n in $PRS; do
             total=$((total + 1))

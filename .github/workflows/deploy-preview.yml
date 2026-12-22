@@ -4,8 +4,6 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled, closed]
     branches: [develop, main]
-  pull_request_review:
-    types: [submitted]
 
 concurrency:
   # Una etiqueta distinta de "preview" no despliega nada: va a un grupo propio para no
@@ -20,14 +18,16 @@ permissions:
 jobs:
   deploy:
     name: Build · Deploy Preview
-    # La vista previa comparte dominio con producción y con /admin. Los PR de bots solo se
-    # publican cuando una persona les pone la etiqueta "preview".
+    # La vista previa comparte dominio con producción y con /admin. Un PR de bot solo se publica
+    # al ponerle la etiqueta "preview", y solo ese commit: tras otro push hay que quitarla y
+    # volver a ponerla. Es un filtro contra publicaciones automáticas, no una barrera frente a
+    # quien pueda escribir ramas en el repo.
     if: >-
       github.event.action != 'closed' &&
+      github.event.pull_request.state == 'open' &&
       github.event.pull_request.draft == false &&
-      (github.event.action != 'labeled' || github.event.label.name == 'preview') &&
-      (github.event.pull_request.user.type != 'Bot' ||
-      contains(github.event.pull_request.labels.*.name, 'preview'))
+      ((github.event.action == 'labeled' && github.event.label.name == 'preview') ||
+      (github.event.action != 'labeled' && github.event.pull_request.user.type != 'Bot'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -115,7 +115,7 @@ jobs:
     name: Limpiar vista previa del PR cerrado
     if: github.event.action == 'closed'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Borrar carpetas de vista previa de PRs cerrados
         env:
@@ -243,14 +243,16 @@ jobs:
           ftp.cwd(root)
           numeric = [base for base in basenames(ftp) if re.fullmatch(r"[0-9]+", base)]
           ftp.quit()
-          targets = []
+          # El PR que se cierra va primero: si el tiempo se agota, quedan los restos antiguos,
+          # que recoge la siguiente limpieza.
+          targets = [current]
           for base in numeric:
+              if base == current:
+                  continue
               if pr_is_closed(base):
                   targets.append(base)
               else:
                   print(f"Se conserva /{base}/ (PR abierto o no es un PR)")
-          if current not in targets:
-              targets.append(current)
           print("Carpetas a borrar:", ", ".join(targets))
           for base in targets:
               print(f"Removing preview folder {base}")

@@ -22,8 +22,8 @@ jobs:
   deploy:
     name: Deploy Edge Functions
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     env:
-      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_PROJECT_REF: nnfbucwiasuggyfoyydo
     steps:
       - uses: actions/checkout@v5
@@ -47,6 +47,8 @@ jobs:
           version: latest
 
       - name: Push Edge Function secrets
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         # Solo se envian claves con valor: un GitHub secret ausente interpola a
         # cadena vacia y `secrets set` PISARIA el valor real en produccion
         # (incidentes 2026-07-03 y 2026-07-05).
@@ -131,6 +133,8 @@ jobs:
           fi
 
       - name: Deploy Edge Functions
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
           set -euo pipefail
           # esm.sh a veces responde 522 al bundlear; reintentar evita deploys atascados.
