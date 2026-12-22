@@ -7,20 +7,16 @@
  */
 
 import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
-import { badRequest, errorResponse, notFound, internalError } from '../_shared/errors.ts';
+import { badRequest, errorResponse, internalError } from '../_shared/errors.ts';
 import { replyToDeCotizacion } from '../_shared/asesor.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { checkRateLimit, clientIp } from '../_shared/rate-limit.ts';
 import { enviarEmailPlantilla, escapeHtml, DESTINATARIOS_INTERNOS } from '../_shared/email.ts';
-import { verificarNoEnviar } from '../_shared/guarda-envio.ts';
 import {
   datosBancariosTexto,
   getDatosBancariosTransferencia,
 } from '../_shared/transferencia-bancaria.ts';
-import {
-  textoCliente,
-  validarContactoClienteParaEnvio,
-} from '../../../src/lib/contacto-cliente.ts';
+import { textoCliente } from '../../../src/lib/contacto-cliente.ts';
 import { resolverIdiomaCotizacion } from '../../../src/lib/idioma-cotizacion.ts';
 import {
   cuentaRecaudoPorId,
@@ -30,12 +26,8 @@ import {
 } from '../../../src/lib/cotizacion-recaudo.ts';
 import {
   calcularTotalOfertado,
-  hashTokenSha256,
-  ofertaCompleta,
   parseLineasOferta,
   splitNombreApellido,
-  tokenExpirado,
-  type CotizacionOfertaRow,
 } from '../../../src/lib/cotizacion-oferta.ts';
 import {
   parseTratamientoIva,
@@ -44,7 +36,16 @@ import {
   tasaDeTratamiento,
 } from '../../../src/lib/cotizacion-iva.ts';
 import { desgloseDeLineas, enlaceWompiDeCotizacion } from '../_shared/cotizacion-pago.ts';
-import { crearOReusarPedidoWompiDesdeCotizacion } from '../_shared/cotizacion-pedido-wompi.ts';
+import { cargarCotizacionPagable } from '../_shared/cotizacion-acceso.ts';
+import {
+  cerrarIntentoSustituido,
+  prepararPedidoCotizacion,
+  publicarCheckout,
+  reclamarCotizacion,
+  verificarIntentoPrevio,
+} from '../_shared/cotizacion-pedido.ts';
+import { responderPagoRechazado } from '../_shared/pago-confirmado.ts';
+import { decidirIntentoPago } from '../../../src/lib/cotizacion-intento-pago.ts';
 import {
   buildDianInvoiceDraft,
   baseNetaDesdePrecioConIva,
@@ -81,140 +82,6 @@ const MIME_OK = new Set(['image/jpeg', 'image/png', 'image/webp', 'application/p
 
 function obtenerIp(req: Request): string {
   return clientIp(req);
-}
-
-async function loadCotizacionValidada(
-  supabase: ReturnType<typeof getServerSupabase>,
-  id: string,
-  token: string,
-  origin: string | null,
-  opts?: { permitirWompiPendiente?: boolean }
-): Promise<{ ok: true; row: CotizacionOfertaRow } | { ok: false; response: Response }> {
-  const { data, error } = await supabase
-    .from('solicitudes_cotizacion')
-    .select('*')
-    .eq('id', id)
-    .maybeSingle();
-  if (error) return { ok: false, response: internalError(error.message, origin) };
-  if (!data) return { ok: false, response: notFound(origin) };
-
-  const row = data as CotizacionOfertaRow;
-  // GUARDA 31-10-2026: cotización marcada NO ENVIAR no se formaliza ni dispara correos.
-  const guardaNoEnviar = verificarNoEnviar(row as unknown as Record<string, unknown>);
-  if (!guardaNoEnviar.ok) {
-    return {
-      ok: false,
-      response: errorResponse(
-        { code: guardaNoEnviar.code, message: guardaNoEnviar.message },
-        409,
-        origin
-      ),
-    };
-  }
-  const yaConvertida = Boolean(row.pedido_id) || row.estado === 'convertida';
-  if (yaConvertida) {
-    if (opts?.permitirWompiPendiente && row.pedido_id) {
-      const { data: pedidoPendiente } = await supabase
-        .from('pedidos')
-        .select('id, estado, proveedor_pago')
-        .eq('id', row.pedido_id)
-        .eq('proveedor_pago', 'wompi')
-        .eq('estado', 'pendiente')
-        .maybeSingle();
-      if (!pedidoPendiente) {
-        return {
-          ok: false,
-          response: errorResponse(
-            { code: 'COTIZACION_YA_CONVERTIDA', message: 'Esta cotizacion ya fue formalizada' },
-            409,
-            origin
-          ),
-        };
-      }
-    } else {
-      return {
-        ok: false,
-        response: errorResponse(
-          { code: 'COTIZACION_YA_CONVERTIDA', message: 'Esta cotizacion ya fue formalizada' },
-          409,
-          origin
-        ),
-      };
-    }
-  } else if (row.estado !== 'enviada' && row.estado !== 'respondida') {
-    return {
-      ok: false,
-      response: errorResponse(
-        {
-          code: 'COTIZACION_NO_ENVIADA',
-          message: 'La cotizacion no esta disponible para formalizar',
-        },
-        409,
-        origin
-      ),
-    };
-  }
-  if (tokenExpirado(row.formalizacion_token_expira_at)) {
-    return {
-      ok: false,
-      response: errorResponse(
-        { code: 'TOKEN_EXPIRADO', message: 'El enlace de formalizacion expiro' },
-        410,
-        origin
-      ),
-    };
-  }
-  if (!row.formalizacion_token_hash) {
-    return {
-      ok: false,
-      response: errorResponse(
-        {
-          code: 'TOKEN_INVALIDO',
-          message:
-            'Token invalido. Usa el enlace del correo mas reciente (los envios anteriores quedan sin efecto).',
-        },
-        401,
-        origin
-      ),
-    };
-  }
-  const hash = await hashTokenSha256(token);
-  if (hash !== row.formalizacion_token_hash) {
-    return {
-      ok: false,
-      response: errorResponse(
-        {
-          code: 'TOKEN_INVALIDO',
-          message:
-            'Token invalido. Usa el enlace del correo mas reciente (los envios anteriores quedan sin efecto).',
-        },
-        401,
-        origin
-      ),
-    };
-  }
-
-  const lineas = parseLineasOferta(row.productos);
-  const check = ofertaCompleta(lineas, row.condiciones);
-  if (!check.ok) {
-    return {
-      ok: false,
-      response: errorResponse({ code: check.error, message: 'Oferta incompleta' }, 422, origin),
-    };
-  }
-  const contacto = validarContactoClienteParaEnvio(row);
-  if (!contacto.ok) {
-    return {
-      ok: false,
-      response: errorResponse(
-        { code: contacto.code, message: contacto.message },
-        contacto.status,
-        origin
-      ),
-    };
-  }
-
-  return { ok: true, row };
 }
 
 function decodeComprobante(
@@ -283,11 +150,9 @@ Deno.serve(async req => {
     );
   }
 
-  const loaded = await loadCotizacionValidada(supabase, id, token, origin, {
-    permitirWompiPendiente: action === 'iniciar_pago_wompi',
-  });
+  const loaded = await cargarCotizacionPagable(supabase, id, token, origin);
   if (!loaded.ok) return loaded.response;
-  const row = loaded.row;
+  const { row, previo } = loaded;
   const lineas = parseLineasOferta(row.productos);
   const moneda = lineas[0]?.moneda || String(row.moneda ?? 'COP');
   const impuestosIncluidos =
@@ -412,14 +277,17 @@ Deno.serve(async req => {
     if (body.consentimiento_datos !== true) {
       return badRequest('consentimiento_datos requerido', origin);
     }
-    const creado = await crearOReusarPedidoWompiDesdeCotizacion(supabase, row);
-    if (!creado.ok) {
+    if (moneda.toUpperCase() !== 'COP') {
       return errorResponse(
-        { code: creado.code, message: creado.message },
-        creado.code === 'COTIZACION_YA_CONVERTIDA' ? 409 : 422,
+        { code: 'WOMPI_NO_DISPONIBLE', message: 'Wompi solo acepta pagos en pesos (COP).' },
+        422,
         origin
       );
     }
+    const creado = await prepararPedidoCotizacion(supabase, row, {
+      permitirPreciosPendientes: true,
+    });
+    if (!creado.ok) return await responderPagoRechazado(supabase, creado, origin);
     const redirectUrl = `${siteUrl}${locale === 'en' ? '/en/payment/result' : '/es/pago/resultado'}?ref=${encodeURIComponent(creado.pedidoId)}`;
     const pago = await enlaceWompiDeCotizacion({
       referencia: creado.pedidoId,
@@ -440,11 +308,7 @@ Deno.serve(async req => {
         origin
       );
     }
-    await supabase
-      .from('pedidos')
-      .update({ checkout_url: pago.url })
-      .eq('id', creado.pedidoId)
-      .eq('estado', 'pendiente');
+    await publicarCheckout(supabase, creado.pedidoId, 'wompi', pago.url);
     return new Response(
       JSON.stringify({
         ok: true,
@@ -463,6 +327,26 @@ Deno.serve(async req => {
   // ── registrar_transferencia ────────────────────────────────
   if (body.consentimiento_datos !== true) {
     return badRequest('consentimiento_datos requerido', origin);
+  }
+  // Un pago en linea abandonado no impide transferir, salvo que siga en curso o
+  // ya este aprobado.
+  const intento = decidirIntentoPago(previo, previo ? await verificarIntentoPrevio(previo) : null, {
+    proveedor: 'transferencia',
+    total,
+    moneda,
+  });
+  if (intento.accion === 'rechazar') {
+    return await responderPagoRechazado(
+      supabase,
+      {
+        ok: false,
+        code: intento.code,
+        message: intento.message,
+        status: intento.status,
+        ...(intento.code === 'PAGO_YA_RECIBIDO' && previo ? { pedidoPagadoId: previo.id } : {}),
+      },
+      origin
+    );
   }
   const mime = (body.comprobante_mime ?? '').trim().toLowerCase();
   const nombreArchivo = (body.comprobante_nombre ?? 'comprobante.pdf').trim().slice(0, 120);
@@ -686,9 +570,7 @@ Deno.serve(async req => {
 
   // Insertar pedido primero: solicitudes_cotizacion.pedido_id tiene FK a pedidos(id).
   // Luego claim atomico de la cotizacion. Si el claim pierde la carrera, limpia el pedido.
-  const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 16);
-  const notasPrevias = String((row as { notas_internas?: string }).notas_internas ?? '').trim();
-  const nota = `[${timestamp}] Cliente cargo comprobante. Pedido ${pedidoId.slice(0, 8)} pendiente de validacion.`;
+  const nota = `Cliente cargo comprobante. Pedido ${pedidoId.slice(0, 8)} pendiente de validacion.`;
 
   const { error: insertError } = await supabase.from('pedidos').insert({
     id: pedidoId,
@@ -762,22 +644,15 @@ Deno.serve(async req => {
     return internalError(`error creando pedido: ${insertError.message}`, origin);
   }
 
-  const { data: claimed, error: claimError } = await supabase
-    .from('solicitudes_cotizacion')
-    .update({
-      estado: 'convertida',
-      pedido_id: pedidoId,
-      precio_total_ofertado: total,
-      leida: true,
-      notas_internas: notasPrevias ? `${notasPrevias}\n${nota}` : nota,
-    })
-    .eq('id', id)
-    .in('estado', ['enviada', 'respondida'])
-    .is('pedido_id', null)
-    .select('id')
-    .maybeSingle();
+  const { reclamada, error: claimError } = await reclamarCotizacion(
+    supabase,
+    row,
+    pedidoId,
+    { estado: 'convertida', precio_total_ofertado: total },
+    nota
+  );
 
-  if (claimError || !claimed) {
+  if (claimError || !reclamada) {
     await supabase.from('pedidos').delete().eq('id', pedidoId);
     await supabase.storage.from('comprobantes-pago').remove([storagePath]);
     if (claimError) {
@@ -791,6 +666,13 @@ Deno.serve(async req => {
       409,
       origin
     );
+  }
+
+  if (previo && intento.accion === 'crear' && intento.cerrarPrevio) {
+    await cerrarIntentoSustituido(supabase, previo.id, intento.cerrarPrevio, {
+      id: pedidoId,
+      estado: 'pendiente_validacion',
+    });
   }
 
   if (fiscalCliente.solicitar_factura_electronica) {

@@ -224,6 +224,10 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
     asunto: 'Recibimos tu comprobante — pedido {{referencia}}',
     html: '<h2>Hola {{cliente_nombre}}</h2><p>Recibimos tu comprobante de transferencia para el pedido <strong>{{referencia}}</strong> por <strong>{{total}} {{moneda}}</strong>.</p><p>Nuestro equipo validara el pago y te confirmara por este correo.</p><p>Equipo I-ME</p>',
   },
+  pago_duplicado_interna: {
+    asunto: 'REVISAR: posible doble pago de una cotizacion — {{total}} {{moneda}}',
+    html: '<h2>Posible doble pago</h2><p>Se aprobo el pago del pedido <strong>{{pedido_id}}</strong> ({{proveedor}}, <strong>{{total}} {{moneda}}</strong>), pero su cotizacion ya estaba formalizada con el pedido <strong>{{otro_pedido_id}}</strong>.</p><p>El pedido quedo como pagado. <strong>No se ha despachado, facturado ni confirmado al cliente.</strong></p><p>Accion: revisar ambos pedidos en el CMS y, si el cliente pago dos veces, gestionar la devolucion.</p>',
+  },
   transferencia_comprobante_rechazado: {
     asunto: 'Comprobante no valido — reintenta la formalizacion {{referencia}}',
     html: '<h2>Hola {{cliente_nombre}}</h2><p>Revisamos el comprobante de transferencia asociado a tu presupuesto <strong>{{referencia}}</strong> y <strong>no pudo ser validado</strong>.</p><p><strong>Motivo:</strong> {{motivo}}</p><p>Por favor vuelve a realizar el pago (si aplica) y carga un comprobante valido para completar la formalizacion.</p><p><strong>Total ofertado:</strong> {{total}} {{moneda}}</p><p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Reintentar validacion del presupuesto</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Si tienes dudas, responde a este correo o escribenos a comercial1@i-me.com.co.</p><p>Equipo I-ME</p>',

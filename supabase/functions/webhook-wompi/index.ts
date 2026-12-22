@@ -16,19 +16,15 @@ import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
 import { badRequest, internalError, serviceUnavailable, unauthorized } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { getGatewayByProvider } from '../_shared/payment-gateway.ts';
-import {
-  notificarEstadoPedido,
-  notificarFulfillmentDropship,
-  registrarPedidoPagado,
-} from '../_shared/post-pago.ts';
+import { notificarEstadoPedido } from '../_shared/post-pago.ts';
+import { confirmarPagoPedido } from '../_shared/pago-confirmado.ts';
 import { withTelemetry, trackEvent } from '../_shared/telemetry.ts';
-import { claimPaidTransition, type PaymentStateClient } from '../../../src/lib/payment-state.ts';
 import { decidirEventoPago, ESTADOS_ABIERTOS } from '../../../src/lib/verificacion-pago.ts';
 import { pareceNumeroCotizacion } from '../../../src/lib/pedido-referencia.ts';
 import {
   buscarCotizacionPorNumero,
-  crearOReusarPedidoWompiDesdeCotizacion,
-} from '../_shared/cotizacion-pedido-wompi.ts';
+  recuperarPedidoDeCotizacion,
+} from '../_shared/cotizacion-pedido.ts';
 
 const FN_NAME = 'webhook-wompi';
 
@@ -116,9 +112,11 @@ Deno.serve(
     if (!pedido && pareceNumeroCotizacion(evento.referencia_pasarela)) {
       const cotizacion = await buscarCotizacionPorNumero(supabase, evento.referencia_pasarela);
       if (cotizacion) {
-        const creado = await crearOReusarPedidoWompiDesdeCotizacion(supabase, cotizacion, {
-          referenciaPasarelaOverride: evento.referencia_pasarela,
-        });
+        const creado = await recuperarPedidoDeCotizacion(
+          supabase,
+          cotizacion,
+          evento.referencia_pasarela
+        );
         if (creado.ok) {
           const reloaded = await supabase
             .from('pedidos')
@@ -187,52 +185,57 @@ Deno.serve(
       });
     }
 
-    let pagoReclamado = false;
-    let estadoActualizado = false;
+    const cerrarEvento = async () => {
+      await supabase
+        .from('eventos_pago')
+        .update({ procesado: true })
+        .eq('proveedor_pago', 'wompi')
+        .eq('event_id', evento.event_id);
+    };
 
     if (decision.accion === 'confirmar_pago') {
-      const claim = await claimPaidTransition(
-        supabase as unknown as PaymentStateClient,
-        pedidoRow.id
+      const pago = await confirmarPagoPedido(
+        supabase,
+        pedidoRow.id,
+        'wompi',
+        evento.event_id,
+        cerrarEvento
       );
-      if (claim.error) {
-        return internalError(`error reclamando pago confirmado: ${claim.error}`, origin);
+      if (!pago.ok) return internalError(`error confirmando pago: ${pago.error}`, origin);
+      if (pago.reclamado) {
+        void trackEvent(
+          FN_NAME,
+          pago.conflicto ? 'pago_duplicado_por_revisar' : 'pago_confirmado',
+          {
+            pedido_id: pedidoRow.id,
+            proveedor_pago: 'wompi',
+          }
+        );
       }
-      pagoReclamado = claim.claimed;
-    } else if (decision.accion === 'guardar_estado') {
-      // El predicado evita que una respuesta de verificacion obsoleta degrade
-      // un pago confirmado en paralelo por el webhook o la reconciliacion.
-      const { data: actualizado, error: actualizarError } = await supabase
-        .from('pedidos')
-        .update({
-          estado: decision.estado,
-          metadata: { ...(pedidoRow.metadata ?? {}), ultimo_evento_wompi: evento.event_id },
-        })
-        .eq('id', pedidoRow.id)
-        .in('estado', ESTADOS_ABIERTOS)
-        .select('id')
-        .maybeSingle();
-      if (actualizarError) {
-        return internalError(`error actualizando pedido: ${actualizarError.message}`, origin);
+    } else {
+      let estadoActualizado = false;
+      if (decision.accion === 'guardar_estado') {
+        // El predicado evita que una verificacion obsoleta degrade un pago
+        // confirmado en paralelo por el webhook o la reconciliacion.
+        const { data: actualizado, error: actualizarError } = await supabase
+          .from('pedidos')
+          .update({
+            estado: decision.estado,
+            metadata: { ...(pedidoRow.metadata ?? {}), ultimo_evento_wompi: evento.event_id },
+          })
+          .eq('id', pedidoRow.id)
+          .in('estado', ESTADOS_ABIERTOS)
+          .select('id')
+          .maybeSingle();
+        if (actualizarError) {
+          return internalError(`error actualizando pedido: ${actualizarError.message}`, origin);
+        }
+        estadoActualizado = actualizado !== null;
       }
-      estadoActualizado = actualizado !== null;
-    }
-
-    await supabase
-      .from('eventos_pago')
-      .update({ procesado: true })
-      .eq('proveedor_pago', 'wompi')
-      .eq('event_id', evento.event_id);
-
-    if (pagoReclamado) {
-      await registrarPedidoPagado(supabase, pedidoRow.id, 'wompi', evento.event_id);
-      await notificarFulfillmentDropship(supabase, pedidoRow.id, pedidoRow.items ?? []);
-      void trackEvent(FN_NAME, 'pago_confirmado', {
-        pedido_id: pedidoRow.id,
-        proveedor_pago: 'wompi',
-      });
-    } else if (estadoActualizado && decision.accion === 'guardar_estado') {
-      await notificarEstadoPedido(pedidoRow.id, decision.estado, pedidoRow.estado);
+      await cerrarEvento();
+      if (estadoActualizado && decision.accion === 'guardar_estado') {
+        await notificarEstadoPedido(pedidoRow.id, decision.estado, pedidoRow.estado);
+      }
     }
 
     return new Response(JSON.stringify({ ok: true }), {

@@ -14,15 +14,11 @@
 import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
 import { badRequest, internalError } from '../_shared/errors.ts';
 import { getGatewayByProvider } from '../_shared/payment-gateway.ts';
-import {
-  notificarEstadoPedido,
-  notificarFulfillmentDropship,
-  registrarPedidoPagado,
-} from '../_shared/post-pago.ts';
+import { notificarEstadoPedido } from '../_shared/post-pago.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { checkRateLimit, clientIp } from '../_shared/rate-limit.ts';
 import { decidirEventoPago, ESTADOS_ABIERTOS } from '../../../src/lib/verificacion-pago.ts';
-import { claimPaidTransition, type PaymentStateClient } from '../../../src/lib/payment-state.ts';
+import { confirmarPagoPedido } from '../_shared/pago-confirmado.ts';
 
 const REFERENCIA_REGEX = /^[a-zA-Z0-9-]{8,64}$/;
 
@@ -111,14 +107,8 @@ Deno.serve(async req => {
     const syntheticEventId = `reconcile:${referencia}:${Date.now()}`;
 
     if (decision.accion === 'confirmar_pago') {
-      const claim = await claimPaidTransition(supabase as unknown as PaymentStateClient, pedido.id);
-      if (claim.error) {
-        return internalError(`error reclamando pago confirmado: ${claim.error}`, origin);
-      }
-      if (claim.claimed) {
-        await registrarPedidoPagado(supabase, pedido.id, 'wompi', syntheticEventId);
-        await notificarFulfillmentDropship(supabase, pedido.id, pedido.items ?? []);
-      }
+      const pago = await confirmarPagoPedido(supabase, pedido.id, 'wompi', syntheticEventId);
+      if (!pago.ok) return internalError(`error confirmando pago: ${pago.error}`, origin);
       estado = 'pagado';
     } else if (decision.accion === 'guardar_estado') {
       const { data: actualizado, error: actualizarError } = await supabase

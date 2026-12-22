@@ -1,0 +1,96 @@
+/**
+ * Acceso público a una cotización con el enlace del correo (id + token).
+ * Mismas comprobaciones para formalizar-cotizacion y crear-pago.
+ */
+import { validarContactoClienteParaEnvio } from '../../../src/lib/contacto-cliente.ts';
+import { cotizacionAdmitePago } from '../../../src/lib/cotizacion-intento-pago.ts';
+import {
+  hashTokenSha256,
+  ofertaCompleta,
+  parseLineasOferta,
+  tokenExpirado,
+  type CotizacionOfertaRow,
+} from '../../../src/lib/cotizacion-oferta.ts';
+import { ESTADOS_PAGADOS } from '../../../src/lib/verificacion-pago.ts';
+import { cargarIntentoPrevio, type IntentoPrevioRow } from './cotizacion-pedido.ts';
+import { errorResponse, internalError } from './errors.ts';
+import { verificarNoEnviar } from './guarda-envio.ts';
+
+type SupabaseLike = {
+  from: (table: string) => any;
+};
+
+export async function cargarCotizacionPagable(
+  supabase: SupabaseLike,
+  id: string,
+  token: string,
+  origin: string | null,
+  /** crear-pago recibe el contacto en el formulario: no depende del de la cotización. */
+  opts: { exigirContacto: boolean } = { exigirContacto: true }
+): Promise<
+  | { ok: true; row: CotizacionOfertaRow; previo: IntentoPrevioRow | null }
+  | { ok: false; response: Response }
+> {
+  const negar = (code: string, message: string, status: number) => ({
+    ok: false as const,
+    response: errorResponse({ code, message }, status, origin),
+  });
+
+  const { data, error } = await supabase
+    .from('solicitudes_cotizacion')
+    .select('*')
+    .eq('id', id)
+    .maybeSingle();
+  if (error) return { ok: false, response: internalError(error.message, origin) };
+  if (!data) return negar('COTIZACION_NO_ENCONTRADA', 'Cotizacion no encontrada', 404);
+  const row = data as CotizacionOfertaRow;
+
+  // GUARDA 31-10-2026: cotización marcada NO ENVIAR no se formaliza ni dispara correos.
+  const guarda = verificarNoEnviar(row as unknown as Record<string, unknown>);
+  if (!guarda.ok) return negar(guarda.code, guarda.message, 409);
+
+  const { previo, error: previoError } = await cargarIntentoPrevio(supabase, row.pedido_id);
+  if (previoError) {
+    return { ok: false, response: internalError(previoError.message ?? 'pedido', origin) };
+  }
+  const admite = cotizacionAdmitePago(row, previo);
+  if (!admite.ok) return negar(admite.code, admite.message, admite.status);
+
+  // Un intento anterior pudo aprobarse aunque la cotizacion apunte a otro pedido
+  // (p. ej. se rechazo un comprobante y se reabrio): no se cobra dos veces.
+  const { data: pagado, error: pagadoError } = await supabase
+    .from('pedidos')
+    .select('id')
+    .eq('solicitud_cotizacion_id', row.id)
+    .in('estado', ESTADOS_PAGADOS)
+    .limit(1)
+    .maybeSingle();
+  if (pagadoError) {
+    return { ok: false, response: internalError(pagadoError.message ?? 'pedido', origin) };
+  }
+  if (pagado) {
+    return negar('PAGO_YA_RECIBIDO', 'Ya recibimos el pago de esta cotizacion.', 409);
+  }
+
+  if (tokenExpirado(row.formalizacion_token_expira_at)) {
+    return negar('TOKEN_EXPIRADO', 'El enlace de formalizacion expiro', 410);
+  }
+  if (
+    !row.formalizacion_token_hash ||
+    (await hashTokenSha256(token)) !== row.formalizacion_token_hash
+  ) {
+    return negar(
+      'TOKEN_INVALIDO',
+      'Token invalido. Usa el enlace del correo mas reciente (los envios anteriores quedan sin efecto).',
+      401
+    );
+  }
+
+  const check = ofertaCompleta(parseLineasOferta(row.productos), row.condiciones);
+  if (!check.ok) return negar(check.error, 'Oferta incompleta', 422);
+  if (opts.exigirContacto) {
+    const contacto = validarContactoClienteParaEnvio(row);
+    if (!contacto.ok) return negar(contacto.code, contacto.message, contacto.status);
+  }
+  return { ok: true, row, previo };
+}
