@@ -11,20 +11,41 @@
 
 import { CAMPANA_INVIMA_CONOCIMIENTO } from './invima-prediagnostico.ts';
 
-const MAX_NOMBRE_CHARS = 50;
-const MAX_NOMBRE_PALABRAS = 6;
-const NOMBRE_RE = /^[\p{L}\p{M}'’. -]+$/u;
+const MAX_SALUDO_CHARS = 30;
+const TRATAMIENTO = '(?:dra?|doctora?|sra?|srta|ing|lic|enf|prof|arq|mrs?|ms)';
+const TRATAMIENTO_RE = new RegExp(`^${TRATAMIENTO}\\.?$`, 'i');
+const TRATAMIENTO_PEGADO_RE = new RegExp(`^(${TRATAMIENTO}\\.)(?=\\p{L})`, 'iu');
+/** Correo, dígitos, controles e invisibles, variantes del punto, enlaces y dominios. */
+const NO_APTO_RE = /[@\p{N}\p{C}\u2028\u2029．。｡]|:\/\/|\p{L}\.\p{L}{2,}/u;
+const SEPARADOR_RE = /[(,&/|;:·–—[]| - /;
+const PALABRA_RE = /^(?:[\p{L}\p{M}'’-]+\.?|(?:\p{L}\.)+)$/u;
+const PARTICULAS = new Set(
+  'de del la las lo los el y e da das do dos di van von der den of the and'.split(' ')
+);
 
 type Metadata = Record<string, unknown> | null | undefined;
 
-/** Nombre apto para el saludo, o '' si no parece un nombre (la plantilla se lee igual). */
+/**
+ * Saludo corto: tratamiento, si lo hay, y como mucho las dos primeras palabras del nombre.
+ * Devuelve '' si el valor trae enlaces, correo, cifras o caracteres de control en cualquier
+ * parte, o si no queda nada que parezca un nombre (la plantilla se lee igual).
+ */
 export function nombreParaAcuse(nombre: string | null | undefined): string {
-  const limpio = (nombre ?? '').replace(/\s+/g, ' ').trim();
-  if (!limpio || limpio.length > MAX_NOMBRE_CHARS || !NOMBRE_RE.test(limpio)) return '';
-  // Un punto seguido de letra («sitio.com») lo convierten en enlace los clientes de correo.
-  if (/\.\S/.test(limpio)) return '';
-  if (limpio.split(' ').length > MAX_NOMBRE_PALABRAS) return '';
-  return limpio;
+  const original = (nombre ?? '').trim().replace(TRATAMIENTO_PEGADO_RE, '$1 ');
+  if (!original || NO_APTO_RE.test(original)) return '';
+
+  const palabras = (original.split(SEPARADOR_RE)[0] ?? '').split(/\s+/).filter(Boolean);
+  if (!palabras.every(palabra => PALABRA_RE.test(palabra))) return '';
+
+  const tratamiento = TRATAMIENTO_RE.test(palabras[0] ?? '') ? palabras.slice(0, 1) : [];
+  const elegidas = palabras.slice(tratamiento.length, tratamiento.length + 2);
+  while (elegidas.length > 0) {
+    const saludo = [...tratamiento, ...elegidas].join(' ');
+    const ultima = elegidas[elegidas.length - 1] ?? '';
+    if (saludo.length <= MAX_SALUDO_CHARS && !PARTICULAS.has(ultima.toLowerCase())) return saludo;
+    elegidas.pop();
+  }
+  return '';
 }
 
 export function captchaVerificado(metadata: Metadata): boolean {

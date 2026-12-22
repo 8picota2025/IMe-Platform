@@ -20,32 +20,48 @@ const base = { referencia: 'ref-1', nombre: 'Ana Pérez', campaign: 'esterilizac
 
 describe('nombreParaAcuse', () => {
   it.each([
-    'Ana Pérez',
-    'Dr. Juan Pérez',
-    "Siobhán O'Neill",
-    'María del Carmen Rodríguez-Gil',
-    'Jean-Luc D’Arcy',
-  ])('conserva el nombre corriente %s', nombre => {
-    expect(nombreParaAcuse(nombre)).toBe(nombre);
-  });
-
-  it('colapsa espacios y saltos de línea', () => {
-    expect(nombreParaAcuse('  Ana\n\tPérez ')).toBe('Ana Pérez');
+    ['Ana Pérez', 'Ana Pérez'],
+    ['  Ana   Pérez ', 'Ana Pérez'],
+    ['Dr. Juan Pérez', 'Dr. Juan Pérez'],
+    ['Dra.María Ñúñez', 'Dra. María Ñúñez'],
+    ['Ing Luis Gómez Ruiz', 'Ing Luis Gómez'],
+    ["Siobhán O'Neill", "Siobhán O'Neill"],
+    ['Jean-Luc D’Arcy', 'Jean-Luc D’Arcy'],
+    ['José María de la Cruz y Gómez', 'José María'],
+    ['María del Carmen Ruiz', 'María'],
+    ['Ana Pérez (Compras)', 'Ana Pérez'],
+    ['Pérez, Juan', 'Pérez'],
+    ['Pérez & Cía', 'Pérez'],
+    ['Pérez - Compras', 'Pérez'],
+    ['Clínica Norte S.A.S.', 'Clínica Norte'],
+    ['Su cuenta vence hoy llame ya', 'Su cuenta'],
+    ['Maximiliano Wolfeschlegelsteinhausen', 'Maximiliano'],
+  ])('«%s» → «%s»', (nombre, saludo) => {
+    expect(nombreParaAcuse(nombre)).toBe(saludo);
   });
 
   it.each([
     ['URL', 'Visita https://ejemplo.test'],
+    ['URL tras un separador', 'Ana Pérez (https://ejemplo.test)'],
     ['dominio sin esquema', 'Ana ejemplo.test'],
-    ['dominio con punto de ancho completo', 'Ana ejemplo．test'],
+    ['dominio tras un tratamiento', 'Dr.ejemplo.test'],
+    ['dominio de una letra', 'Ana t.co'],
+    ['dominio al final', 'Ana Pérez Gómez Ruiz, ejemplo.test'],
+    ['punto de ancho completo', 'Ana Pérez Gómez ejemplo．test'],
     ['HTML', '<b>Ana</b>'],
-    ['correo', 'ana@ejemplo.test'],
-    ['teléfono', 'Llame al 3001234567'],
-    ['demasiadas palabras', 'uno dos tres cuatro cinco seis siete'],
-    ['demasiado largo', 'a'.repeat(51)],
+    ['correo', 'Ana Pérez (ana@ejemplo.test)'],
+    ['dígitos', 'Ana Pérez Gómez 3001234567'],
+    ['salto de línea', 'Ana Pérez\nLlame ya'],
+    ['tabulador', 'Ana\tPérez'],
+    ['separador de línea Unicode', 'Ana\u2028Pérez'],
     ['caracteres invisibles', 'Ana\u202ePérez'],
+    ['palabra desmedida', 'a'.repeat(31)],
+    ['sólo tratamiento', 'Dr.'],
+    ['sólo partículas', 'de la'],
+    ['sólo signos', '(Compras)'],
     ['vacío', '   '],
     ['nulo', null],
-  ])('descarta %s', (_caso, nombre) => {
+  ])('sin nombre: %s', (_caso, nombre) => {
     expect(nombreParaAcuse(nombre)).toBe('');
   });
 });
@@ -93,7 +109,9 @@ describe('variablesAcuseCliente', () => {
 
   it('un nombre no apto deja el saludo sin nombre', () => {
     const vars = variablesAcuseCliente({ ...base, nombre: 'ver ejemplo.test', locale: 'es' });
-    expect(render(PLANTILLAS.es, vars)).toContain('<h2>Hola </h2>');
+    const html = render(PLANTILLAS.es, vars);
+    expect(html).toMatch(/<h2>Hola\s?<\/h2>/);
+    expect(html).not.toMatch(/ {2}|Hola\s*,/);
   });
 
   it('los datos de contacto y empresa quedan vacíos aunque la plantilla los pida', () => {

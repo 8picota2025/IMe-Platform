@@ -245,3 +245,16 @@ caso('el canary autenticado sigue sin guardar ni enviar nada', async () => {
     { solicitud: null, externas: [], escrituras: [] }
   );
 });
+
+caso('acuse: saludo corto al cliente y nombre completo al equipo', async () => {
+  for (const [nombre, saludo] of [
+    ['José María de la Cruz y Gómez', 'Hola José María</h2>'],
+    ['Dra.María Ñúñez (Compras)', 'Hola Dra. María Ñúñez</h2>'],
+    ['Su cuenta vence hoy llame ya', 'Hola Su cuenta</h2>'],
+    ['Ana Pérez ajeno.test', 'Hola </h2>'],
+  ] as const) {
+    const { cliente, interno } = await correosDe({ nombre });
+    assertStringIncludes(cliente, saludo);
+    assertStringIncludes(interno, nombre);
+  }
+});

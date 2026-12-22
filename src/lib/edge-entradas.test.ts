@@ -154,6 +154,15 @@ describe('registrar-lead-comercial', () => {
     expect(alEquipo()[0]?.html).toContain('TEXTO-LIBRE del visitante');
   });
 
+  it.each([
+    ['José María de la Cruz y Gómez', 'Hola José María</h2>'],
+    ['Dra.María Ñúñez (Compras)', 'Hola Dra. María Ñúñez</h2>'],
+  ])('saludo corto al cliente y nombre completo al equipo: %s', async (nombre, saludo) => {
+    await enviar({ nombre, turnstileToken: 'token-valido' });
+    expect(alCliente()[0]?.html).toContain(saludo);
+    expect(alEquipo()[0]?.html).toContain(nombre);
+  });
+
   it.each(['proyectos', 'pdf_descarga', 'herramienta'])(
     'sin captcha (%s): guarda el lead y avisa al equipo, sin acuse',
     async campaign => {
