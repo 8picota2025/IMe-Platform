@@ -31,6 +31,16 @@ export const ESTADOS_PREPAGO = [
   'cancelado',
 ] as const;
 
+/** El dinero esta recibido y no devuelto. */
+export const ESTADOS_PAGADOS = [
+  'pagado',
+  'procesando',
+  'preparando',
+  'enviado',
+  'entregado',
+  'retrasado',
+] as const;
+
 /** Estados que un resultado negativo de la pasarela sí puede cerrar. */
 export const ESTADOS_ABIERTOS = ['pendiente', 'error_verificacion'] as const;
 

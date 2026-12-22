@@ -10931,21 +10931,9 @@ function bindPedidoOperaciones() {
         return;
       }
       button.disabled = true;
-      const { data, error } = await supabase!.functions.invoke('emitir-factura-dian', {
-        body: { pedido_id: pedidoId, force_live: true },
-      });
+      const { data, message } = await reemitirFacturaDian(pedidoId);
       button.disabled = false;
-      if (error) {
-        const context = (error as { context?: unknown }).context;
-        let message = error.message;
-        if (context instanceof Response) {
-          try {
-            const json = (await context.json()) as { error?: { message?: string } };
-            if (json?.error?.message) message = json.error.message;
-          } catch {
-            /* ignore */
-          }
-        }
+      if (message) {
         toast(message);
         return;
       }
@@ -10960,6 +10948,31 @@ function bindPedidoOperaciones() {
       await render();
     });
   });
+}
+
+/** Reemite la factura; si el intento anterior quedó en duda, pide confirmarlo. */
+async function reemitirFacturaDian(
+  pedidoId: string,
+  confirmada = false
+): Promise<{ data: unknown; message: string | null }> {
+  const { data, error } = await supabase!.functions.invoke('emitir-factura-dian', {
+    body: { pedido_id: pedidoId, force_live: true, confirmar_reemision: confirmada },
+  });
+  if (!error) return { data, message: null };
+  const context = (error as { context?: unknown }).context;
+  const detalle =
+    context instanceof Response
+      ? ((await context.json().catch(() => null)) as {
+          error?: { code?: string; message?: string };
+        } | null)
+      : null;
+  const message = detalle?.error?.message ?? error.message;
+  if (!confirmada && detalle?.error?.code === 'REEMISION_REQUIERE_CONFIRMACION') {
+    if (confirm(`${message}\n\nConfirmas que la factura NO existe en Siigo?`)) {
+      return await reemitirFacturaDian(pedidoId, true);
+    }
+  }
+  return { data: null, message };
 }
 
 function bindFacturas() {
@@ -10981,12 +10994,10 @@ function bindFacturas() {
       if (!pedidoId) return;
       if (!confirm('Reemitir factura DIAN con el borrador actual del pedido?')) return;
       button.disabled = true;
-      const { data, error } = await supabase!.functions.invoke('emitir-factura-dian', {
-        body: { pedido_id: pedidoId, force_live: true },
-      });
+      const { data, message } = await reemitirFacturaDian(pedidoId);
       button.disabled = false;
-      if (error) {
-        toast(error.message);
+      if (message) {
+        toast(message);
         return;
       }
       const json = data as { ok?: boolean; estado?: string; error?: string };

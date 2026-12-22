@@ -315,6 +315,8 @@ export interface SiigoInvoicePayload {
 
 export interface SiigoInvoiceResult {
   ok: boolean;
+  /** Fallo del servidor de Siigo: la factura pudo crearse igualmente. */
+  incierto?: boolean;
   raw: unknown;
   estadoStamp: string;
   numeroFactura?: string;
@@ -342,6 +344,7 @@ export async function crearFactura(
   if (!res.ok) {
     return {
       ok: false,
+      incierto: res.status >= 500,
       raw: body,
       estadoStamp: 'error',
       error: extraerMensajeError(body, res.status),
