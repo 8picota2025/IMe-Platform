@@ -15,6 +15,7 @@ import {
   decidirIntentoPago,
   type IntentoPrevio,
 } from '../../../src/lib/cotizacion-intento-pago.ts';
+import { lineasNoDisponibles } from '../../../src/lib/cotizacion-disponibilidad.ts';
 import {
   calcularTotalOfertado,
   parseLineasOferta,
@@ -144,6 +145,14 @@ export async function fichasDeLineas(
     fichas: new Map(((data ?? []) as FichaCobro[]).map(p => [p.slug, p])),
     error,
   };
+}
+
+export function errorNoDisponible(nombres: string[]): ErrorPedidoCotizacion {
+  return fallo(
+    'PRODUCTO_NO_DISPONIBLE_TEMPORAL',
+    `Ya no esta disponible: ${nombres.join(', ')}. No realices el pago y contacta a tu asesor comercial; si ya transferiste, enviale el comprobante.`,
+    422
+  );
 }
 
 function clienteDeCotizacion(row: CotizacionOfertaRow): ClienteCobro {
@@ -404,6 +413,10 @@ export async function prepararPedidoCotizacion(
       ...(code === 'PAGO_YA_RECIBIDO' && previo ? { pedidoPagadoId: previo.id } : {}),
     };
   }
+
+  // Después de la pasarela: un pago ya recibido no debe contestarse "no disponible".
+  const agotados = lineasNoDisponibles(cobro.lineas, fichas);
+  if (agotados.length > 0) return errorNoDisponible(agotados);
 
   const guardarCliente = opts.guardarCliente ?? (() => upsertClienteCotizacion(supabase, cliente));
 

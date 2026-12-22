@@ -39,6 +39,8 @@ import { desgloseDeLineas, enlaceWompiDeCotizacion } from '../_shared/cotizacion
 import { cargarCotizacionPagable } from '../_shared/cotizacion-acceso.ts';
 import {
   cerrarIntentoSustituido,
+  errorNoDisponible,
+  fichasDeLineas,
   prepararPedidoCotizacion,
   publicarCheckout,
   reclamarCotizacion,
@@ -46,6 +48,7 @@ import {
 } from '../_shared/cotizacion-pedido.ts';
 import { responderPagoRechazado } from '../_shared/pago-confirmado.ts';
 import { decidirIntentoPago } from '../../../src/lib/cotizacion-intento-pago.ts';
+import { lineasNoDisponibles } from '../../../src/lib/cotizacion-disponibilidad.ts';
 import {
   buildDianInvoiceDraft,
   baseNetaDesdePrecioConIva,
@@ -210,6 +213,18 @@ Deno.serve(async req => {
       : cuentaElegida
         ? textoBancarioCuenta(cuentaElegida)
         : datosBancariosTexto(bancarios);
+
+  // Antes de mostrar datos bancarios o cobrar. iniciar_pago_wompi lo comprueba
+  // despues de verificar el intento anterior (ver prepararPedidoCotizacion).
+  if (action !== 'iniciar_pago_wompi') {
+    const { fichas, error: fichasError } = await fichasDeLineas(supabase, row);
+    if (fichasError) return internalError(fichasError.message ?? 'productos', origin);
+    const agotados = lineasNoDisponibles(lineas, fichas);
+    if (agotados.length > 0) {
+      const { code, message, status } = errorNoDisponible(agotados);
+      return errorResponse({ code, message }, status, origin);
+    }
+  }
 
   if (action === 'preview') {
     return new Response(
