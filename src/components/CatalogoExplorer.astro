@@ -1225,11 +1225,11 @@ const pagePath = (targetPage: number) =>
 
 <script>
   import { initCatalogo } from '../lib/catalogo-cliente';
+  import { enCadaPagina } from '../lib/ciclo-pagina';
 
-  const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
-  const catalogoWindow = window as Window & { __imeCatalogoCleanup?: (() => void) | null };
-
-  catalogoWindow.__imeCatalogoCleanup?.();
   // initCatalogo lee familia/tipo desde ?familia=&tipo= (también acepta ?cat=).
-  catalogoWindow.__imeCatalogoCleanup = initCatalogo(locale);
+  enCadaPagina('catalogo', '#catalogo-root', (_root, signal) => {
+    const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
+    signal.addEventListener('abort', initCatalogo(locale));
+  });
 </script>
