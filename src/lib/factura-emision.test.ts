@@ -68,11 +68,15 @@ describe('decidirEmision', () => {
     expect(decidir('pagado', colgada, true)).toEqual({ accion: 'emitir' });
   });
 
-  it('un error claro o un rechazo de la DIAN se pueden reintentar', () => {
+  it('un error claro, sin rastro en Siigo, se puede reintentar', () => {
     expect(decidir('pagado', factura({ estado: 'error' }))).toEqual({ accion: 'emitir' });
-    expect(decidir('pagado', factura({ estado: 'rechazada', respuesta: { id: 'x' } }))).toEqual({
-      accion: 'emitir',
-    });
+    expect(decidir('pagado', factura({ estado: 'rechazada' }))).toEqual({ accion: 'emitir' });
+  });
+
+  it('una factura rechazada por la DIAN ya existe en Siigo: exige confirmación', () => {
+    const rechazada = factura({ estado: 'rechazada', respuesta: { id: 'x' } });
+    expect(decidir('pagado', rechazada)).toMatchObject({ code: 'REEMISION_REQUIERE_CONFIRMACION' });
+    expect(decidir('pagado', rechazada, true)).toEqual({ accion: 'emitir' });
   });
 
   it('un error que pudo crear la factura en Siigo exige confirmación', () => {

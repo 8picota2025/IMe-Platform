@@ -63,13 +63,19 @@ export function decidirEmision(args: {
       };
     }
   }
-  const dudosa = enCurso || (factura.estado === 'error' && pudoCrearseEnSiigo(factura.respuesta));
-  if (dudosa && !confirmar) {
+  // Rechazada por la DIAN también cuenta: la factura ya existe en Siigo.
+  const existeONoSeSabe =
+    enCurso ||
+    ((factura.estado === 'error' || factura.estado === 'rechazada') &&
+      pudoCrearseEnSiigo(factura.respuesta));
+  if (existeONoSeSabe && !confirmar) {
     return {
       accion: 'rechazar',
       code: 'REEMISION_REQUIERE_CONFIRMACION',
       message:
-        'El intento anterior pudo crear la factura en Siigo. Revisa Siigo antes de reemitir para no duplicarla.',
+        factura.estado === 'rechazada'
+          ? 'La DIAN rechazo la factura, pero ya existe en Siigo. Corrigela alli; emitir otra puede duplicarla.'
+          : 'El intento anterior pudo crear la factura en Siigo. Revisa Siigo antes de reemitir para no duplicarla.',
     };
   }
   return { accion: 'emitir' };

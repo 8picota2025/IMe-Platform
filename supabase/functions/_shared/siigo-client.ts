@@ -315,7 +315,7 @@ export interface SiigoInvoicePayload {
 
 export interface SiigoInvoiceResult {
   ok: boolean;
-  /** Fallo del servidor de Siigo: la factura pudo crearse igualmente. */
+  /** Siigo falló o no devolvió la factura: pudo crearse igualmente. */
   incierto?: boolean;
   raw: unknown;
   estadoStamp: string;
@@ -336,7 +336,8 @@ export async function crearFactura(
     headers,
     body: JSON.stringify(payload),
   });
-  const body = (await res.json().catch(() => ({}))) as {
+  const body = ((await res.json().catch(() => null)) ?? {}) as {
+    id?: string;
     name?: string;
     stamp?: { status?: string; cufe?: string; errors?: string };
   };
@@ -348,6 +349,16 @@ export async function crearFactura(
       raw: body,
       estadoStamp: 'error',
       error: extraerMensajeError(body, res.status),
+    };
+  }
+
+  if (!body.id && !body.name) {
+    return {
+      ok: false,
+      incierto: true,
+      raw: body,
+      estadoStamp: 'error',
+      error: 'Siigo respondio sin identificar la factura',
     };
   }
 

@@ -36,6 +36,7 @@ import { notificarEstadoPedido } from '../_shared/post-pago.ts';
 import { pushClienteToTwenty } from '../_shared/twenty-commerce-sync.ts';
 import { cargarCotizacionPagable } from '../_shared/cotizacion-acceso.ts';
 import { prepararPedidoCotizacion, publicarCheckout } from '../_shared/cotizacion-pedido.ts';
+import { registrarFacturaPendiente } from '../_shared/factura-pendiente.ts';
 import { responderPagoRechazado } from '../_shared/pago-confirmado.ts';
 import { fiscalDesdeDesglose, itemsCheckoutExactos } from '../../../src/lib/cotizacion-cobro.ts';
 import { isPurchasable } from '../../../src/lib/commerce-policy.ts';
@@ -622,15 +623,7 @@ async function pagarCotizacion(args: {
 
   const { pedidoId, cobro } = pedido;
   if (fiscalCliente.solicitar_factura_electronica) {
-    await supabase.from('facturas_electronicas').upsert(
-      {
-        pedido_id: pedidoId,
-        estado: 'pendiente_pago',
-        proveedor: 'siigo',
-        payload: dianDraft ?? {},
-      },
-      { onConflict: 'pedido_id' }
-    );
+    await registrarFacturaPendiente(supabase, pedidoId, dianDraft);
   }
 
   let checkoutUrl = pedido.checkoutUrl;
@@ -1154,15 +1147,7 @@ Deno.serve(
     }
 
     if (fiscalCliente.solicitar_factura_electronica) {
-      await supabase.from('facturas_electronicas').upsert(
-        {
-          pedido_id: pedidoId,
-          estado: 'pendiente_pago',
-          proveedor: 'siigo',
-          payload: dianDraft ?? {},
-        },
-        { onConflict: 'pedido_id' }
-      );
+      await registrarFacturaPendiente(supabase, pedidoId, dianDraft);
     }
 
     if (descuento.cupon) {

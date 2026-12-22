@@ -10968,7 +10968,7 @@ async function reemitirFacturaDian(
       : null;
   const message = detalle?.error?.message ?? error.message;
   if (!confirmada && detalle?.error?.code === 'REEMISION_REQUIERE_CONFIRMACION') {
-    if (confirm(`${message}\n\nConfirmas que la factura NO existe en Siigo?`)) {
+    if (confirm(`${message}\n\nRevisaste Siigo y quieres emitir una factura nueva?`)) {
       return await reemitirFacturaDian(pedidoId, true);
     }
   }
