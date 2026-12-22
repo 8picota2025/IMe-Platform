@@ -12,6 +12,7 @@
  */
 
 import { canonicalPublicUrl, readAnalyticsLanding } from './analytics-landing';
+import { limpiarUrlAnalitica } from './enlace-privado';
 
 export const CONSENT_STORAGE_KEY = 'ime_consent';
 
@@ -189,7 +190,7 @@ export function loadAnalyticsScripts(ids: AnalyticsIds): boolean {
       cookie_domain: ids.analyticsDomain === 'auto' ? 'auto' : ids.analyticsDomain,
       page_location: pageLocation,
       ...(pagePath ? { page_path: pagePath } : {}),
-      page_referrer: landing?.page_referrer || document.referrer,
+      page_referrer: landing?.page_referrer || limpiarUrlAnalitica(document.referrer),
       page_title: landing?.page_title || document.title,
     });
   }
