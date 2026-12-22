@@ -19,7 +19,12 @@ import { badRequest, errorResponse, internalError } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { bearerToken } from '../_shared/service-auth.ts';
 import { checkRateLimit, clientIp } from '../_shared/rate-limit.ts';
-import { getPaymentGateway, type CheckoutItem, type Mercado } from '../_shared/payment-gateway.ts';
+import {
+  getGatewayByProvider,
+  getPaymentGateway,
+  type CheckoutItem,
+  type Mercado,
+} from '../_shared/payment-gateway.ts';
 import {
   buildDianInvoiceDraft,
   calculateFiscalSummary,
@@ -29,15 +34,10 @@ import {
 import { withTelemetry, trackEvent } from '../_shared/telemetry.ts';
 import { notificarEstadoPedido } from '../_shared/post-pago.ts';
 import { pushClienteToTwenty } from '../_shared/twenty-commerce-sync.ts';
-import {
-  calcularTotalOfertado,
-  hashTokenSha256,
-  ofertaCompleta,
-  parseLineasOferta,
-  tokenExpirado,
-  type CotizacionOfertaRow,
-  type CotizacionLineaOferta,
-} from '../../../src/lib/cotizacion-oferta.ts';
+import { cargarCotizacionPagable } from '../_shared/cotizacion-acceso.ts';
+import { prepararPedidoCotizacion, publicarCheckout } from '../_shared/cotizacion-pedido.ts';
+import { responderPagoRechazado } from '../_shared/pago-confirmado.ts';
+import { fiscalDesdeDesglose, itemsCheckoutExactos } from '../../../src/lib/cotizacion-cobro.ts';
 import { isPurchasable } from '../../../src/lib/commerce-policy.ts';
 import { resolveSubmittedPhone } from '../../../src/lib/visitor-phone.ts';
 import { liberarReservasPedido, reservarStockProducto } from '../_shared/stock-reservas.ts';
@@ -531,6 +531,165 @@ async function calcularDescuentoCupon(args: {
   return { ok: true, descuento: Math.max(0, Math.round(descuento)), cupon };
 }
 
+function fiscalMetadata(fiscal: ClienteFiscalProfile): Record<string, unknown> {
+  return {
+    solicitar_factura_electronica: fiscal.solicitar_factura_electronica,
+    tipo_documento: fiscal.tipo_documento,
+    numero_documento: fiscal.numero_documento,
+    tipo_persona: fiscal.tipo_persona,
+    razon_social: fiscal.razon_social,
+    responsable_iva: fiscal.responsable_iva === true,
+    agente_retencion: fiscal.agente_retencion === true,
+    agente_reteica: fiscal.agente_reteica === true,
+    email_facturacion: fiscal.email_facturacion,
+  };
+}
+
+/**
+ * Pago de una cotización: exactamente el total y el IVA de la oferta enviada.
+ * Mercado, moneda y pasarela salen de la oferta; sin envío, cupones ni retenciones.
+ */
+async function pagarCotizacion(args: {
+  supabase: ReturnType<typeof getServerSupabase>;
+  cotizacionId: string;
+  token: string;
+  cliente: ClienteRequest;
+  fiscalIn: FiscalRequest | undefined;
+  locale: 'es' | 'en';
+  origin: string | null;
+}): Promise<Response> {
+  const { supabase, cliente, locale, origin } = args;
+  const cargada = await cargarCotizacionPagable(supabase, args.cotizacionId, args.token, origin, {
+    exigirContacto: false,
+  });
+  if (!cargada.ok) return cargada.response;
+  const { row } = cargada;
+
+  const mercado: Mercado = row.mercado === 'INTL' ? 'INTL' : 'CO';
+  const moneda = String(row.moneda ?? 'COP')
+    .trim()
+    .toUpperCase();
+  const fiscalCliente = normalizeFiscal(args.fiscalIn, cliente, mercado, moneda);
+  const fiscalErrors = validateClienteFiscal(fiscalCliente, { moneda, mercado });
+  if (fiscalErrors.length > 0) {
+    return errorResponse(
+      {
+        code: 'DATOS_FISCALES_INVALIDOS',
+        message: 'Faltan datos fiscales requeridos para facturacion electronica',
+        details: fiscalErrors,
+      },
+      422,
+      origin
+    );
+  }
+
+  const contacto = {
+    nombre: String(cliente.nombre).trim(),
+    apellido: String(cliente.apellido).trim(),
+    email: String(cliente.email).trim().toLowerCase(),
+    telefono: String(cliente.telefono).trim(),
+    telefono_raw: cliente.telefono_raw ?? null,
+    institucion: cliente.institucion ?? null,
+  };
+  let dianDraft: ReturnType<typeof buildDianInvoiceDraft> = null;
+  const pedido = await prepararPedidoCotizacion(supabase, row, {
+    cliente: contacto,
+    guardarCliente: async () => {
+      const clienteId = await upsertCliente(supabase, cliente, fiscalCliente);
+      if (clienteId) void pushClienteToTwenty(supabase, clienteId);
+      return clienteId;
+    },
+    fiscal: (pedidoId, cobro, fichas) => {
+      const fiscal = fiscalDesdeDesglose(cobro, fichas);
+      dianDraft = buildDianInvoiceDraft({
+        referencia: pedidoId,
+        fiscal,
+        clienteFiscal: fiscalCliente,
+        moneda: cobro.moneda,
+      });
+      return {
+        solicitada: fiscalCliente.solicitar_factura_electronica,
+        metadata: {
+          locale,
+          fiscal: fiscalMetadata(fiscalCliente),
+          fiscal_resumen: fiscal,
+          dian_draft: dianDraft,
+        },
+      };
+    },
+  });
+  if (!pedido.ok) return await responderPagoRechazado(supabase, pedido, origin);
+
+  const { pedidoId, cobro } = pedido;
+  if (fiscalCliente.solicitar_factura_electronica) {
+    await supabase.from('facturas_electronicas').upsert(
+      {
+        pedido_id: pedidoId,
+        estado: 'pendiente_pago',
+        proveedor: 'siigo',
+        payload: dianDraft ?? {},
+      },
+      { onConflict: 'pedido_id' }
+    );
+  }
+
+  let checkoutUrl = pedido.checkoutUrl;
+  if (!checkoutUrl) {
+    const resultado = await getGatewayByProvider(cobro.proveedor).crearCheckout({
+      items: itemsCheckoutExactos(cobro).map(item => ({
+        producto_id: item.slug,
+        nombre: item.nombre,
+        cantidad: item.cantidad,
+        precio_unitario: item.precio_unitario,
+        moneda: cobro.moneda,
+      })),
+      cliente: {
+        nombre: contacto.nombre,
+        apellido: contacto.apellido,
+        email: contacto.email,
+        telefono: contacto.telefono,
+        ...(contacto.institucion ? { institucion: contacto.institucion } : {}),
+      },
+      mercado: cobro.mercado,
+      locale,
+      referencia: pedidoId,
+      total: cobro.total,
+      moneda: cobro.moneda,
+    });
+    checkoutUrl =
+      resultado.ok && resultado.checkout_url
+        ? await publicarCheckout(supabase, pedidoId, cobro.proveedor, resultado.checkout_url)
+        : null;
+    if (!checkoutUrl) {
+      // El pedido sigue pendiente y sin checkout: el siguiente intento lo reutiliza.
+      return errorResponse(
+        {
+          code: 'GATEWAY_ERROR',
+          message: 'No se pudo crear el checkout',
+          details: resultado.error,
+        },
+        502,
+        origin
+      );
+    }
+  }
+  if (pedido.created) await notificarEstadoPedido(pedidoId, 'pendiente');
+
+  void trackEvent(FN_NAME, 'pedido_creado', {
+    pedido_id: pedidoId,
+    mercado: cobro.mercado,
+    proveedor_pago: cobro.proveedor,
+    items_count: cobro.lineas.length,
+  });
+  return new Response(
+    JSON.stringify({ ok: true, checkout_url: checkoutUrl, referencia: pedidoId }),
+    {
+      status: 200,
+      headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
+    }
+  );
+}
+
 Deno.serve(
   withTelemetry(FN_NAME, async req => {
     const origin = req.headers.get('origin');
@@ -551,7 +710,7 @@ Deno.serve(
       typeof body.formalizacion_token === 'string' ? body.formalizacion_token.trim() : '';
     const usaCotizacionLocked = Boolean(cotizacionId && formalizacionToken);
 
-    let items = body.items;
+    const items = body.items;
     if (!usaCotizacionLocked) {
       if (!Array.isArray(items) || items.length === 0) {
         return badRequest('items requerido (array no vacio)', origin);
@@ -620,7 +779,8 @@ Deno.serve(
       moneda: monedaMercado,
       mercado,
     });
-    if (fiscalErrors.length > 0) {
+    // La cotización valida sus datos fiscales con su propio mercado y moneda.
+    if (!usaCotizacionLocked && fiscalErrors.length > 0) {
       return errorResponse(
         {
           code: 'DATOS_FISCALES_INVALIDOS',
@@ -655,69 +815,20 @@ Deno.serve(
       );
     }
 
-    // ── Cotización formalizada: precios locked (admin), no recalc catálogo ──
-    let lineasCotizacion: CotizacionLineaOferta[] | null = null;
-    let cotizacionAtribucion: CotizacionOfertaRow | null = null;
+    // ── Cotización formalizada: se cobra lo acordado, no el catálogo ──
     if (usaCotizacionLocked) {
-      const { data: cotizacionData, error: cotizacionError } = await supabase
-        .from('solicitudes_cotizacion')
-        .select('*')
-        .eq('id', cotizacionId)
-        .maybeSingle();
-      if (cotizacionError) {
-        return internalError(`error consultando cotizacion: ${cotizacionError.message}`, origin);
-      }
-      if (!cotizacionData) {
-        return errorResponse(
-          { code: 'COTIZACION_NO_ENCONTRADA', message: 'Cotizacion no encontrada' },
-          404,
-          origin
-        );
-      }
-      const cotizacion = cotizacionData as CotizacionOfertaRow;
-      cotizacionAtribucion = cotizacion;
-      if (cotizacion.pedido_id || cotizacion.estado === 'convertida') {
-        return errorResponse(
-          { code: 'COTIZACION_YA_CONVERTIDA', message: 'Esta cotizacion ya fue formalizada' },
-          409,
-          origin
-        );
-      }
-      if (cotizacion.estado !== 'enviada' && cotizacion.estado !== 'respondida') {
-        return errorResponse(
-          { code: 'COTIZACION_NO_ENVIADA', message: 'Cotizacion no disponible para formalizar' },
-          409,
-          origin
-        );
-      }
-      if (tokenExpirado(cotizacion.formalizacion_token_expira_at)) {
-        return errorResponse(
-          { code: 'TOKEN_EXPIRADO', message: 'El enlace de formalizacion expiro' },
-          410,
-          origin
-        );
-      }
-      if (!cotizacion.formalizacion_token_hash) {
-        return errorResponse({ code: 'TOKEN_INVALIDO', message: 'Token invalido' }, 401, origin);
-      }
-      const tokenHash = await hashTokenSha256(formalizacionToken);
-      if (tokenHash !== cotizacion.formalizacion_token_hash) {
-        return errorResponse({ code: 'TOKEN_INVALIDO', message: 'Token invalido' }, 401, origin);
-      }
-      lineasCotizacion = parseLineasOferta(cotizacion.productos);
-      const ofertaCheck = ofertaCompleta(lineasCotizacion, cotizacion.condiciones);
-      if (!ofertaCheck.ok) {
-        return errorResponse(
-          { code: ofertaCheck.error, message: 'Oferta incompleta' },
-          422,
-          origin
-        );
-      }
-      items = lineasCotizacion.map(l => ({ slug: l.slug, cantidad: l.cantidad }));
+      return await pagarCotizacion({
+        supabase,
+        cotizacionId,
+        token: formalizacionToken,
+        cliente,
+        fiscalIn: body.fiscal,
+        locale,
+        origin,
+      });
     }
 
     // ── Recalcular desde Supabase (NUNCA confiar en el cliente) ──
-    // Excepción: cotización formalizada → precio de la oferta (locked).
     if (!Array.isArray(items) || items.length === 0) {
       return badRequest('items requerido (array no vacio)', origin);
     }
@@ -755,13 +866,11 @@ Deno.serve(
 
     // Lista de precios B2B del cliente (server-side; el cliente nunca fija precios).
     // Exige sesión iniciada con ese email; si no, precio público.
-    // En cotización locked se ignora: manda el precio ofertado.
-    const listaPrecio = lineasCotizacion
-      ? null
-      : await obtenerListaPrecio(supabase, req.headers.get('authorization'), clienteIn.email);
-    const preciosLockedPorSlug = lineasCotizacion
-      ? new Map(lineasCotizacion.map(l => [l.slug, l]))
-      : null;
+    const listaPrecio = await obtenerListaPrecio(
+      supabase,
+      req.headers.get('authorization'),
+      clienteIn.email
+    );
 
     const checkoutItems: CheckoutItem[] = [];
     const itemsSnapshot: Array<Record<string, unknown>> = [];
@@ -781,20 +890,12 @@ Deno.serve(
         );
       }
 
-      const locked = preciosLockedPorSlug?.get(slug);
-      let precio: number | null;
-      if (locked) {
-        precio = locked.precio_unitario;
-      } else {
-        // Regla comercial: cualquier producto con precio vigente > 0 es comprable
-        // vía carrito (equipo o consumible). Sin precio → cotización, no checkout.
-        const precioBase = precioVigente(producto);
-        const precioPublico = precioBase === null ? null : Number(precioBase);
-        precio =
-          precioPublico === null
-            ? null
-            : aplicarListaPrecio(listaPrecio, producto.id, precioPublico);
-      }
+      // Regla comercial: cualquier producto con precio vigente > 0 es comprable
+      // vía carrito (equipo o consumible). Sin precio → cotización, no checkout.
+      const precioBase = precioVigente(producto);
+      const precioPublico = precioBase === null ? null : Number(precioBase);
+      const precio =
+        precioPublico === null ? null : aplicarListaPrecio(listaPrecio, producto.id, precioPublico);
       if (precio === null || Number.isNaN(precio) || precio <= 0) {
         return errorResponse(
           {
@@ -806,8 +907,8 @@ Deno.serve(
         );
       }
 
-      // Política única F4.2 (salvo cotización locked: precio ya negociado).
-      if (!lineasCotizacion) {
+      // Política única F4.2.
+      {
         const purchase = isPurchasable(
           {
             activo: producto.activo,
@@ -857,7 +958,7 @@ Deno.serve(
         }
       }
 
-      const monedaItem = locked?.moneda || producto.moneda;
+      const monedaItem = producto.moneda;
       if (monedaComun === null) monedaComun = monedaItem;
       if (monedaComun !== monedaItem) {
         return badRequest('todos los items deben tener la misma moneda', origin);
@@ -880,7 +981,6 @@ Deno.serve(
         cantidad,
         precio_unitario: precio,
         moneda: monedaItem,
-        ...(locked ? { precio_locked_cotizacion: true } : {}),
       });
       fiscalItems.push({
         producto_id: producto.id,
@@ -902,11 +1002,8 @@ Deno.serve(
 
     const moneda = monedaComun ?? 'COP';
     const subtotal = checkoutItems.reduce((acc, it) => acc + it.precio_unitario * it.cantidad, 0);
-    // Cotización locked: no cupones (precio ya negociado en la oferta).
     const cuponCodigo =
-      !lineasCotizacion && typeof body.cupon_codigo === 'string'
-        ? body.cupon_codigo.trim().toUpperCase()
-        : '';
+      typeof body.cupon_codigo === 'string' ? body.cupon_codigo.trim().toUpperCase() : '';
     const descuento = cuponCodigo
       ? await calcularDescuentoCupon({
           supabase,
@@ -950,10 +1047,8 @@ Deno.serve(
         mercado: mercado as Mercado,
         descuento_total: descuento.descuento,
         envio_total: envioTotal,
-        // productos.precio es siempre base sin IVA. Las ofertas formalizadas
-        // conservan su importe locked: su tratamiento fiscal ya fue acordado
-        // al emitir la cotizacion y no se le aplica este fallback.
-        default_iva_pct: lineasCotizacion ? 0 : parseEnvNumber('CO_DEFAULT_IVA_PCT', 19),
+        // productos.precio es siempre base sin IVA.
+        default_iva_pct: parseEnvNumber('CO_DEFAULT_IVA_PCT', 19),
         default_retencion_fuente_pct: parseEnvNumber('CO_DEFAULT_RETEFUENTE_PCT', 0),
         default_retencion_iva_pct: parseEnvNumber('CO_DEFAULT_RETEIVA_PCT', 0),
         default_retencion_ica_pct: parseEnvNumber('CO_DEFAULT_RETEICA_PCT', 0),
@@ -982,8 +1077,6 @@ Deno.serve(
     const { error: insertError } = await supabase.from('pedidos').insert({
       id: pedidoId,
       cliente_id: clienteId,
-      solicitud_cotizacion_id: cotizacionAtribucion ? cotizacionId : null,
-      lead_comercial_id: cotizacionAtribucion?.lead_comercial_id ?? null,
       cliente: {
         nombre: cliente.nombre,
         apellido: cliente.apellido,
@@ -1009,39 +1102,9 @@ Deno.serve(
       consentimiento_timestamp: new Date().toISOString(),
       metadata: {
         locale,
-        fiscal: {
-          solicitar_factura_electronica: fiscalCliente.solicitar_factura_electronica,
-          tipo_documento: fiscalCliente.tipo_documento,
-          numero_documento: fiscalCliente.numero_documento,
-          tipo_persona: fiscalCliente.tipo_persona,
-          razon_social: fiscalCliente.razon_social,
-          responsable_iva: fiscalCliente.responsable_iva === true,
-          agente_retencion: fiscalCliente.agente_retencion === true,
-          agente_reteica: fiscalCliente.agente_reteica === true,
-          email_facturacion: fiscalCliente.email_facturacion,
-        },
+        fiscal: fiscalMetadata(fiscalCliente),
         fiscal_resumen: fiscal,
         dian_draft: dianDraft,
-        ...(lineasCotizacion
-          ? {
-              solicitud_cotizacion_id: cotizacionId,
-              lead_comercial_id: cotizacionAtribucion?.lead_comercial_id ?? null,
-              origen: 'cotizacion',
-              precios_locked: true,
-              total_ofertado: calcularTotalOfertado(lineasCotizacion),
-              attribution: {
-                campaign: cotizacionAtribucion?.campaign ?? null,
-                landing_path: cotizacionAtribucion?.landing_path ?? null,
-                referrer: cotizacionAtribucion?.referrer ?? null,
-                analytics_session_id: cotizacionAtribucion?.analytics_session_id ?? null,
-                utm_source: cotizacionAtribucion?.utm_source ?? null,
-                utm_medium: cotizacionAtribucion?.utm_medium ?? null,
-                utm_campaign: cotizacionAtribucion?.utm_campaign ?? null,
-                utm_content: cotizacionAtribucion?.utm_content ?? null,
-                utm_term: cotizacionAtribucion?.utm_term ?? null,
-              },
-            }
-          : {}),
       },
     });
 
@@ -1051,7 +1114,7 @@ Deno.serve(
 
     // Reserva atómica post-pedido: evita doble venta de la última unidad.
     // Si falla cualquier ítem → libera todo y cancela el pedido.
-    if (!lineasCotizacion) {
+    {
       const correlationId = crypto.randomUUID();
       for (const item of checkoutItems) {
         const reserva = await reservarStockProducto(supabase, {
@@ -1088,18 +1151,6 @@ Deno.serve(
         pedido_id: pedidoId,
         items_count: checkoutItems.length,
       });
-    }
-
-    if (lineasCotizacion && cotizacionId) {
-      await supabase
-        .from('solicitudes_cotizacion')
-        .update({
-          estado: 'convertida',
-          pedido_id: pedidoId,
-          precio_total_ofertado: calcularTotalOfertado(lineasCotizacion),
-          leida: true,
-        })
-        .eq('id', cotizacionId);
     }
 
     if (fiscalCliente.solicitar_factura_electronica) {

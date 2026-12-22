@@ -21,7 +21,9 @@ import {
   splitNombreApellido,
   type CotizacionOfertaRow,
 } from '../../../src/lib/cotizacion-oferta.ts';
+import { itemsCheckoutExactos } from '../../../src/lib/cotizacion-cobro.ts';
 import { desgloseDeLineas } from '../_shared/cotizacion-pago.ts';
+import { reclamarCotizacion } from '../_shared/cotizacion-pedido.ts';
 
 const ROLES = new Set(['owner', 'admin', 'ventas']);
 
@@ -77,7 +79,8 @@ Deno.serve(async req => {
         .eq('id', row.pedido_id)
         .maybeSingle();
       const p = pedido as { id: string; checkout_url?: string | null; estado?: string } | null;
-      if (p?.checkout_url) {
+      // Solo si aun se puede pagar: el enlace de un pedido pagado o cerrado no sirve.
+      if (p?.checkout_url && p.estado === 'pendiente') {
         return new Response(
           JSON.stringify({
             ok: true,
@@ -267,8 +270,19 @@ Deno.serve(async req => {
   if (insertError) return internalError(`error creando pedido: ${insertError.message}`, origin);
 
   const gateway = getPaymentGateway(mercado);
+  // Stripe cobra la suma de los items: deben llevar el IVA de la oferta.
+  const exactos = itemsCheckoutExactos({ lineas, desglose });
   const resultado = await gateway.crearCheckout({
-    items: checkoutItems,
+    items:
+      exactos.length > 0
+        ? exactos.map(item => ({
+            producto_id: String(porSlug.get(item.slug)?.id ?? item.slug),
+            nombre: item.nombre,
+            cantidad: item.cantidad,
+            precio_unitario: item.precio_unitario,
+            moneda,
+          }))
+        : checkoutItems,
     cliente: {
       nombre,
       apellido,
@@ -304,20 +318,24 @@ Deno.serve(async req => {
     .update({ checkout_url: resultado.checkout_url ?? null })
     .eq('id', pedidoId);
 
-  const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 16);
-  const nota = `[${timestamp}] Convertida a pedido ${pedidoId.slice(0, 8)}.`;
-  const notasPrevias = String(row.notas_internas ?? '').trim();
-
-  await supabase
-    .from('solicitudes_cotizacion')
-    .update({
-      estado: 'convertida',
-      pedido_id: pedidoId,
-      precio_total_ofertado: total,
-      leida: true,
-      notas_internas: notasPrevias ? `${notasPrevias}\n${nota}` : nota,
-    })
-    .eq('id', id);
+  // Condicional: si el cliente inicio un pago o alguien la convirtio mientras
+  // tanto, este pedido (cuyo enlace nadie ha recibido) se descarta.
+  const claim = await reclamarCotizacion(
+    supabase,
+    row,
+    pedidoId,
+    { estado: 'convertida', precio_total_ofertado: total },
+    `Convertida a pedido ${pedidoId.slice(0, 8)}.`
+  );
+  if (!claim.reclamada) {
+    await supabase.from('pedidos').delete().eq('id', pedidoId);
+    if (claim.error) return internalError(claim.error.message ?? 'cotizacion', origin);
+    return errorResponse(
+      { code: 'COTIZACION_YA_CONVERTIDA', message: 'La cotizacion ya fue convertida' },
+      409,
+      origin
+    );
+  }
 
   return new Response(
     JSON.stringify({
