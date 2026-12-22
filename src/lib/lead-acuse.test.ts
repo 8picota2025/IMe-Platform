@@ -4,7 +4,9 @@ import {
   debeEnviarAcuseCliente,
   nombreParaAcuse,
   nombreParaAcuseEvento,
+  productosParaAcuse,
   variablesAcuseCliente,
+  variablesAcuseCotizacion,
 } from './lead-acuse';
 
 const PLANTILLAS = {
@@ -104,5 +106,46 @@ describe('nombreParaAcuseEvento', () => {
   it('saluda por el nombre sólo si el captcha se verificó', () => {
     expect(nombreParaAcuseEvento('Ana Pérez', { turnstile: 'verified' })).toBe('Ana Pérez');
     expect(nombreParaAcuseEvento('Ana Pérez', { turnstile: 'optional_evento' })).toBe('');
+  });
+});
+
+describe('acuse de cotización', () => {
+  const catalogo = new Map([
+    ['x1', { sku: 'SKU-X1', especificaciones: [{ clave: 'Modelo', valor: 'MOD-X1' }, null] }],
+  ]);
+  const linea = { slug: 'x1', nombre: 'Cama X1', cantidad: 2, subtotal: 10 };
+
+  it.each([
+    ['sku-x1', 'SKU-X1'],
+    [' MOD-X1 ', 'MOD-X1'],
+    ['ver ejemplo.test', undefined],
+  ])('modelo «%s» → %s', (modelo, esperado) => {
+    const [r] = productosParaAcuse([{ ...linea, modelo }], catalogo, 'es');
+    expect(r?.modelo).toBe(esperado);
+    expect(r).toMatchObject({ nombre: 'Cama X1', cantidad: 2, subtotal: 10 });
+  });
+
+  it('deriva la ficha del slug y acota la moneda', () => {
+    const url = 'https://i-me.com.co/?q=texto';
+    const [r] = productosParaAcuse([{ ...linea, url, moneda: 'x.test' }], catalogo, 'en');
+    expect(r?.url).toBe('https://i-me.com.co/en/products/x1/');
+    expect(r?.moneda).toBe('COP');
+  });
+
+  it.each(['es', 'en'] as const)('la plantilla %s conserva referencia y productos', locale => {
+    const html = render(
+      PLANTILLAS[locale],
+      variablesAcuseCotizacion({
+        referencia: 'ref-1',
+        nombre: 'Ana Pérez',
+        locale,
+        itemsHtml: '<li>2 x Cama X1</li>',
+        total: '10',
+        moneda: 'USD',
+        fecha: 'hoy',
+      })
+    );
+    for (const parte of ['Ana Pérez', 'ref-1', '2 x Cama X1']) expect(html).toContain(parte);
+    expect(html).not.toMatch(/<pre><\/pre>|\{\{/);
   });
 });

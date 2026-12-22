@@ -1,9 +1,10 @@
 /**
- * Acuse de recibo de `registrar-lead-comercial` al correo que escribe el visitante.
+ * Acuses de recibo al correo que escribe el visitante (`registrar-lead-comercial` y
+ * `registrar-cotizacion`).
  *
  * Reglas:
- * - Sólo se envía si el captcha quedó verificado; sin él, el lead se guarda y el
- *   equipo recibe el aviso interno igualmente.
+ * - El de leads sólo se envía si el captcha quedó verificado; sin él, el lead se guarda y
+ *   el equipo recibe el aviso interno igualmente. El de cotización se envía siempre.
  * - No repite texto libre del formulario. El único dato propio es el nombre, acotado.
  *   El mensaje completo va únicamente en el aviso interno.
  */
@@ -42,6 +43,11 @@ export function nombreParaAcuseEvento(nombre: string, metadata: Metadata): strin
   return captchaVerificado(metadata) ? nombreParaAcuse(nombre) : '';
 }
 
+const MENSAJE_ACUSE = {
+  es: 'Tu mensaje quedó registrado con esta solicitud.',
+  en: 'Your message was recorded with this request.',
+} as const;
+
 /** Variables de `cotizacion_confirmacion_cliente_{es,en}`, ya seguras para HTML. */
 export function variablesAcuseCliente(input: {
   referencia: string;
@@ -66,12 +72,84 @@ export function variablesAcuseCliente(input: {
     cliente_email: '',
     empresa: '',
     telefono: '',
-    mensaje: en
-      ? 'Your message was recorded with this request.'
-      : 'Tu mensaje quedó registrado con esta solicitud.',
+    mensaje: MENSAJE_ACUSE[input.locale],
     items_html: `<li>${resumen}</li>`,
     total: en ? 'To be confirmed' : 'Por validar',
     moneda: 'COP',
+    fecha: input.fecha,
+  };
+}
+
+export interface ProductoCatalogoAcuse {
+  sku?: string | null;
+  especificaciones?: unknown;
+}
+
+function monedaParaAcuse(moneda: unknown): string {
+  return typeof moneda === 'string' && /^[A-Z]{3}$/.test(moneda) ? moneda : 'COP';
+}
+
+/** La referencia pedida sólo se muestra si es la del catálogo, y con el texto del catálogo. */
+function modeloDeCatalogo(
+  pedido: string | undefined,
+  producto: ProductoCatalogoAcuse | undefined
+): string | null {
+  const buscado = pedido?.trim().toLowerCase();
+  if (!buscado || !producto) return null;
+  const candidatos: unknown[] = [producto.sku];
+  if (Array.isArray(producto.especificaciones)) {
+    for (const item of producto.especificaciones as Array<Record<string, unknown> | null>) {
+      if (/^(modelo|model)$/i.test(String(item?.clave ?? '').trim())) candidatos.push(item?.valor);
+    }
+  }
+  for (const valor of candidatos) {
+    if (typeof valor === 'string' && valor.trim().toLowerCase() === buscado) return valor.trim();
+  }
+  return null;
+}
+
+/**
+ * Líneas de producto del acuse. `nombre` debe venir ya de la base de datos; la ficha se
+ * deriva del slug y el modelo del catálogo, nunca de lo que envía el formulario.
+ */
+export function productosParaAcuse<
+  T extends { slug: string; nombre: string; modelo?: string; url?: string; moneda?: string },
+>(
+  productos: readonly T[],
+  catalogo: ReadonlyMap<string, ProductoCatalogoAcuse>,
+  locale: 'es' | 'en'
+): Array<Omit<T, 'modelo' | 'url' | 'moneda'> & { url: string; moneda: string; modelo?: string }> {
+  return productos.map(({ modelo, url: _url, moneda, ...resto }) => {
+    const referencia = modeloDeCatalogo(modelo, catalogo.get(resto.slug));
+    return {
+      ...resto,
+      url: `https://i-me.com.co/${locale === 'en' ? 'en/products' : 'es/productos'}/${resto.slug}/`,
+      moneda: monedaParaAcuse(moneda),
+      ...(referencia ? { modelo: referencia } : {}),
+    };
+  });
+}
+
+/** Variables de los acuses de `registrar-cotizacion`. `itemsHtml` y `total` ya escapados. */
+export function variablesAcuseCotizacion(input: {
+  referencia: string;
+  nombre: string;
+  locale: 'es' | 'en';
+  itemsHtml: string;
+  total: string;
+  moneda: string;
+  fecha: string;
+}): Record<string, string> {
+  return {
+    referencia: input.referencia,
+    cliente_nombre: nombreParaAcuse(input.nombre),
+    cliente_email: '',
+    empresa: '',
+    telefono: '',
+    mensaje: MENSAJE_ACUSE[input.locale],
+    items_html: input.itemsHtml,
+    total: input.total,
+    moneda: monedaParaAcuse(input.moneda),
     fecha: input.fecha,
   };
 }
