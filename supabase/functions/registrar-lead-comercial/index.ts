@@ -21,6 +21,11 @@ import {
   type CommercialLeadInput,
   type HorizonteCompra,
 } from '../../../src/lib/comercial-leads.ts';
+import {
+  debeEnviarAcuseCliente,
+  nombreParaAcuseEvento,
+  variablesAcuseCliente,
+} from '../../../src/lib/lead-acuse.ts';
 import { formatPhoneForEmail, resolveSubmittedPhone } from '../../../src/lib/visitor-phone.ts';
 import {
   CAMPANA_INVIMA_CONOCIMIENTO,
@@ -241,7 +246,7 @@ async function syncLeadWithTwenty(
 
 async function sendEventConfirmation(
   supabase: ReturnType<typeof getServerSupabase>,
-  lead: Pick<LeadRow, 'id' | 'campaign' | 'nombre' | 'email'>
+  lead: Pick<LeadRow, 'id' | 'campaign' | 'nombre' | 'email' | 'metadata'>
 ): Promise<boolean | undefined> {
   if (lead.campaign !== 'evento') return undefined;
   if (!lead.email) return false;
@@ -251,7 +256,7 @@ async function sendEventConfirmation(
       supabase,
       'evento_confirmacion_cliente',
       [lead.email],
-      { cliente_nombre: escapeHtml(lead.nombre) },
+      { cliente_nombre: escapeHtml(nombreParaAcuseEvento(lead.nombre, lead.metadata)) },
       lead.id,
       [],
       {
@@ -285,7 +290,10 @@ async function sendCommercialLeadEmails(
   const locale = lead.locale === 'en' ? 'en' : 'es';
   const referencia = lead.id;
   const esInvimaConocimiento = lead.campaign === CAMPANA_INVIMA_CONOCIMIENTO;
-  const vars = {
+  const fecha = new Date().toLocaleString(locale === 'en' ? 'en-US' : 'es-CO', {
+    timeZone: 'America/Bogota',
+  });
+  const varsInternas = {
     referencia: escapeHtml(referencia),
     cliente_nombre: escapeHtml(lead.nombre),
     cliente_email: escapeHtml(lead.email ?? ''),
@@ -303,10 +311,15 @@ async function sendCommercialLeadEmails(
         : `<li>Lead comercial (${escapeHtml(lead.campaign)})</li>`,
     total: 'Por validar',
     moneda: 'COP',
-    fecha: new Date().toLocaleString(locale === 'en' ? 'en-US' : 'es-CO', {
-      timeZone: 'America/Bogota',
-    }),
+    fecha,
   };
+  const varsCliente = variablesAcuseCliente({
+    referencia,
+    nombre: lead.nombre,
+    campaign: lead.campaign,
+    locale,
+    fecha,
+  });
   const destinatariosInternos = esInvimaConocimiento
     ? destinatariosInvimaConocimiento(DESTINATARIOS_INTERNOS)
     : DESTINATARIOS_INTERNOS;
@@ -315,20 +328,28 @@ async function sendCommercialLeadEmails(
     : undefined;
   const plantillaCliente =
     locale === 'en' ? 'cotizacion_confirmacion_cliente_en' : 'cotizacion_confirmacion_cliente_es';
-  const destinatariosCliente = lead.email ? [lead.email] : [];
+  // Sin captcha verificado (descargas, modal con widget caído) el lead se guarda y el
+  // equipo recibe el aviso, pero no se escribe a una dirección sin comprobar.
+  const destinatariosCliente = lead.email && debeEnviarAcuseCliente(lead) ? [lead.email] : [];
   try {
     const [interno, cliente] = await Promise.all([
       enviarEmailPlantilla(
         supabase,
         'cotizacion_interna',
         destinatariosInternos,
-        vars,
+        varsInternas,
         referencia,
         [],
         subjectOverride ? { subjectOverride } : {}
       ),
       destinatariosCliente.length
-        ? enviarEmailPlantilla(supabase, plantillaCliente, destinatariosCliente, vars, referencia)
+        ? enviarEmailPlantilla(
+            supabase,
+            plantillaCliente,
+            destinatariosCliente,
+            varsCliente,
+            referencia
+          )
         : Promise.resolve({ ok: true as const }),
     ]);
     if (!interno.ok) console.error('registrar-lead-comercial: email interno', interno.detalle);
