@@ -323,6 +323,7 @@ Deno.serve(async req => {
             precio_unitario: l.precio_unitario,
             subtotal: l.subtotal,
             moneda: l.moneda,
+            precio_pendiente: l.precio_pendiente_validar === true,
           })),
         },
         transferencia: {

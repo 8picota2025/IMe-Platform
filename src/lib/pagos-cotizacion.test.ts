@@ -1186,3 +1186,21 @@ it('pedido cancelado: remite al asesor, no dice que ya fue formalizada', async (
   }
   expect(mensaje(await convertir())).toMatch(/cancelado/);
 });
+
+it('vista previa: marca solo las líneas con precio pendiente y cobra las demás', async () => {
+  await sembrar({
+    productos: [
+      linea,
+      { ...linea, slug: 'b', nombre: 'B', precio_unitario: 0, precio_pendiente_validar: true },
+    ],
+  });
+  const cotizacion = (await vistaPrevia()).datos.cotizacion as Fila;
+  assertEquals(
+    (cotizacion.lineas as Fila[]).map(l => [l.slug, l.precio_pendiente]),
+    [
+      ['cama', false],
+      ['b', true],
+    ]
+  );
+  assertEquals(cotizacion.total, 1190);
+});
