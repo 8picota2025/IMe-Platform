@@ -51,6 +51,7 @@ function database(reason: string | null = null, opts: { failAdjuntos?: boolean }
   let failures = 0;
   const rpc = vi.fn(async (name: string, params?: Row) => {
     if (name === 'whatsapp_dispatch_drop_reason') return { data: reason, error: null };
+    if (name === 'whatsapp_gate_outbound_send') return { data: !reason, error: null };
     if (name === 'claim_whatsapp_agent_batch') {
       const claimed = rows.whatsapp_inbound_events!.filter(
         row => row.status === 'pending_agent' && row.agent_claim_token
@@ -436,6 +437,19 @@ describe('WhatsApp pipeline with mocked DB and HTTP (no real sends)', () => {
     expect(db.rows.whatsapp_inbound_events![1]?.status).toBe('pending_agent');
     await replyToWhatsAppBatch(db.client, graph, 'test.token', 'Respuesta', fetchImpl);
     expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+  it('final send barrier: a pause landing after canDispatch blocks the Graph POST', async () => {
+    const db = database();
+    const original = db.rpc.getMockImplementation()!;
+    db.rpc.mockImplementation(async (name: string, params?: Row) =>
+      name === 'whatsapp_gate_outbound_send' ? { data: false, error: null } : original(name, params)
+    );
+    const fetchImpl = vi.fn<typeof fetch>();
+    expect(
+      (await replyToWhatsAppBatch(db.client, graph, 'test.token', 'Respuesta', fetchImpl)).status
+    ).toBe(409);
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(db.rows.whatsapp_outbound_messages).toHaveLength(0);
   });
   it('does not resend an uncertain reply after the batch is reclaimed', async () => {
     const db = database();

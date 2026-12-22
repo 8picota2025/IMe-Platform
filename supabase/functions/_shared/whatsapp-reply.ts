@@ -1,6 +1,6 @@
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { sendWhatsAppText, type WhatsAppGraphConfig } from '../../../src/lib/whatsapp-cloud.ts';
-import { canDispatch, recipientForContact } from './whatsapp-dispatch.ts';
+import { canDispatch, gateOutboundSend, recipientForContact } from './whatsapp-dispatch.ts';
 
 export interface WhatsAppReplyResult {
   ok: boolean;
@@ -197,6 +197,12 @@ export async function replyToWhatsAppBatch(
     const released = await soltarReclamo(supabase, token);
     if (!released) return { ok: false, status: 503 };
     return { ok: false, status: 409, error: 'new_messages' };
+  }
+
+  if (!(await gateOutboundSend(supabase, latest.from_wa, reservation.data.id))) {
+    await descartarReservaPendiente(supabase, reservation.data.id);
+    await canDispatch(supabase, latest.from_wa).catch(() => false);
+    return { ok: false, status: 409 };
   }
 
   let uncertain = false;
