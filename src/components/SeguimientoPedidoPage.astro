@@ -58,7 +58,7 @@ const copy = {
     <h1>{copy.title}</h1>
     <p>{copy.description}</p>
 
-    <form class="commerce-route__form" method="post" data-order-tracking-form>
+    <form class="commerce-route__form" method="post" data-order-tracking-form data-locale={locale}>
       <label>
         <span>{copy.ref}</span>
         <input name="reference" autocomplete="off" required />
@@ -80,17 +80,21 @@ const copy = {
     </section>
   </section>
 
-  <script is:inline define:vars={{ isEn }}>
-    const form = document.querySelector('[data-order-tracking-form]');
-    form?.addEventListener('submit', event => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const reference = String(data.get('reference') || '').trim();
-      const email = String(data.get('email') || '').trim();
-      const text = isEn
-        ? `Hello I-ME, I want to check order/quote status. Reference: ${reference}. Email: ${email}.`
-        : `Hola I-ME, quiero consultar el estado de mi pedido/cotización. Referencia: ${reference}. Correo: ${email}.`;
-      window.location.href = `https://wa.me/573137247353?text=${encodeURIComponent(text)}`;
+  <script>
+    import { enCadaPagina } from '../lib/ciclo-pagina';
+
+    enCadaPagina<HTMLFormElement>('seguimiento', '[data-order-tracking-form]', form => {
+      const isEn = form.dataset.locale === 'en';
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const reference = String(data.get('reference') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const text = isEn
+          ? `Hello I-ME, I want to check order/quote status. Reference: ${reference}. Email: ${email}.`
+          : `Hola I-ME, quiero consultar el estado de mi pedido/cotización. Referencia: ${reference}. Correo: ${email}.`;
+        window.location.href = `https://wa.me/573137247353?text=${encodeURIComponent(text)}`;
+      });
     });
   </script>
 </Layout>

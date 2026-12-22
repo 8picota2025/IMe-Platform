@@ -17,9 +17,17 @@ const EXENTOS = new Set([
   'src/components/ProductoCard.astro', // delegado en document
   'src/components/Footer.astro', // delegado en document
   'src/components/PWABanner.astro', // pendiente: solo detecta el clic en el logo de la primera página
-  'src/components/CatalogoExplorer.astro', // PR #339
   'src/pages/pagoswompi.astro', // herramienta interna, sin navegación de vuelta
 ]);
+
+/** Astro tampoco repite los `is:inline` ya ejecutados: cuentan si buscan elementos. */
+function enlazaElDom(fuente: string): boolean {
+  return [...fuente.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].some(
+    ([, atributos = '', cuerpo = '']) =>
+      atributos.trim() === '' ||
+      (atributos.includes('is:inline') && /querySelector|getElementById/.test(cuerpo))
+  );
+}
 
 describe('scripts de páginas con ClientRouter', () => {
   it('se inicializan en cada astro:page-load', () => {
@@ -27,7 +35,7 @@ describe('scripts de páginas con ClientRouter', () => {
       const fuente = readFileSync(archivo, 'utf8');
       const esDocumentoPropio = fuente.includes('<html'); // admin, comercial…: sin ClientRouter
       return (
-        /^\s*<script>/m.test(fuente) &&
+        enlazaElDom(fuente) &&
         !esDocumentoPropio &&
         !EXENTOS.has(archivo) &&
         !/enCadaPagina[<(]|astro:page-load/.test(fuente)

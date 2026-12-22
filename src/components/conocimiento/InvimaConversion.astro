@@ -886,7 +886,10 @@ const copy = isEn
       );
       observer.observe(target);
     }
-    window.addEventListener('scroll', sync, { passive: true });
+    // Sin esto, la barra de una visita anterior seguía cambiando la clase de <html> en otras páginas.
+    const salida = new AbortController();
+    document.addEventListener('astro:before-swap', () => salida.abort(), { once: true });
+    window.addEventListener('scroll', sync, { passive: true, signal: salida.signal });
     button?.addEventListener('click', () => {
       target?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       target?.querySelector<HTMLElement>('input, select, textarea')?.focus({ preventScroll: true });
