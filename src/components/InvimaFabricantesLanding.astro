@@ -958,9 +958,9 @@ const jsonLd = combineJsonLd(
 
 <script>
   import { emitAnalyticsEvent } from '../lib/analytics';
+  import { enCadaPagina } from '../lib/ciclo-pagina';
 
-  const root = document.querySelector<HTMLElement>('[data-ifl-root]');
-  if (root) {
+  enCadaPagina('invima-landing', '[data-ifl-root]', (root, signal) => {
     root.querySelectorAll<HTMLAnchorElement>('[data-cta^="invima-"]').forEach(a => {
       a.addEventListener('click', () => {
         emitAnalyticsEvent('cta_clicked', {
@@ -987,8 +987,8 @@ const jsonLd = combineJsonLd(
         });
       };
       syncFloat();
-      window.addEventListener('scroll', syncFloat, { passive: true });
-      window.addEventListener('resize', syncFloat);
+      window.addEventListener('scroll', syncFloat, { passive: true, signal });
+      window.addEventListener('resize', syncFloat, { signal });
     }
-  }
+  });
 </script>

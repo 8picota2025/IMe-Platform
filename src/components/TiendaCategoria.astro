@@ -163,39 +163,38 @@ const jsonLd = combineJsonLd(
 </Layout>
 
 <script>
-  const lista = document.getElementById('tienda-lista');
-  const q = document.getElementById('tienda-q');
-  const orden = document.getElementById('tienda-orden');
-  if (
-    lista instanceof HTMLElement &&
-    q instanceof HTMLInputElement &&
-    orden instanceof HTMLSelectElement
-  ) {
-    const items = Array.from(lista.querySelectorAll('li'));
-    const aplicar = () => {
-      const texto = q.value.trim().toLocaleLowerCase();
-      const modo = orden.value;
-      const visibles = items.filter(item => {
-        const nombre = item.getAttribute('data-nombre') || '';
-        const ok = !texto || nombre.includes(texto);
-        item.hidden = !ok;
-        return ok;
-      });
-      visibles.sort((a, b) => {
-        if (modo === 'nombre') {
-          return (a.getAttribute('data-nombre') || '').localeCompare(
-            b.getAttribute('data-nombre') || ''
-          );
-        }
-        const ap = Number(a.getAttribute('data-precio') || Infinity);
-        const bp = Number(b.getAttribute('data-precio') || Infinity);
-        return ap - bp;
-      });
-      for (const item of visibles) lista.appendChild(item);
-    };
-    q.addEventListener('input', aplicar);
-    orden.addEventListener('change', aplicar);
-  }
+  import { enCadaPagina } from '../lib/ciclo-pagina';
+
+  enCadaPagina('tienda', '#tienda-lista', lista => {
+    const q = document.getElementById('tienda-q');
+    const orden = document.getElementById('tienda-orden');
+    if (q instanceof HTMLInputElement && orden instanceof HTMLSelectElement) {
+      const items = Array.from(lista.querySelectorAll('li'));
+      const aplicar = () => {
+        const texto = q.value.trim().toLocaleLowerCase();
+        const modo = orden.value;
+        const visibles = items.filter(item => {
+          const nombre = item.getAttribute('data-nombre') || '';
+          const ok = !texto || nombre.includes(texto);
+          item.hidden = !ok;
+          return ok;
+        });
+        visibles.sort((a, b) => {
+          if (modo === 'nombre') {
+            return (a.getAttribute('data-nombre') || '').localeCompare(
+              b.getAttribute('data-nombre') || ''
+            );
+          }
+          const ap = Number(a.getAttribute('data-precio') || Infinity);
+          const bp = Number(b.getAttribute('data-precio') || Infinity);
+          return ap - bp;
+        });
+        for (const item of visibles) lista.appendChild(item);
+      };
+      q.addEventListener('input', aplicar);
+      orden.addEventListener('change', aplicar);
+    }
+  });
 </script>
 
 <style>
