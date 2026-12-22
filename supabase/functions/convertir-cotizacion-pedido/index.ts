@@ -13,23 +13,29 @@ import {
 } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { requireAdmin } from '../_shared/admin-auth.ts';
-import { getPaymentGateway, type CheckoutItem, type Mercado } from '../_shared/payment-gateway.ts';
+import { getGatewayByProvider } from '../_shared/payment-gateway.ts';
 import {
-  calcularTotalOfertado,
-  ofertaCompleta,
-  parseLineasOferta,
   splitNombreApellido,
   type CotizacionOfertaRow,
 } from '../../../src/lib/cotizacion-oferta.ts';
-import { itemsCheckoutExactos } from '../../../src/lib/cotizacion-cobro.ts';
-import { desgloseDeLineas } from '../_shared/cotizacion-pago.ts';
-import { reclamarCotizacion } from '../_shared/cotizacion-pedido.ts';
+import {
+  calcularCobroCotizacion,
+  itemsCheckoutExactos,
+  mensajeRechazoParaAsesor,
+} from '../../../src/lib/cotizacion-cobro.ts';
+import { ofertaCambioTrasEnvio } from '../../../src/lib/oferta-huella.ts';
+import { admitePreciosPendientes } from '../../../src/lib/politica-precios-pendientes.ts';
+import {
+  COTIZACION_YA_PAGADA,
+  fichasDeLineas,
+  reclamarCotizacion,
+} from '../_shared/cotizacion-pedido.ts';
+import { liquidarSiYaSePago } from '../_shared/pago-confirmado.ts';
 
 const ROLES = new Set(['owner', 'admin', 'ventas']);
 
 interface Body {
   cotizacion_id?: string;
-  mercado?: string;
   locale?: string;
 }
 
@@ -71,6 +77,19 @@ Deno.serve(async req => {
     utm_term?: string | null;
   };
 
+  const pagada = await liquidarSiYaSePago(supabase, id);
+  if (!pagada.ok) return internalError(pagada.error, origin);
+  if (pagada.pedidoId) {
+    return errorResponse(
+      {
+        code: COTIZACION_YA_PAGADA.code,
+        message: `Esta cotizacion ya tiene un pedido pagado (${pagada.pedidoId.slice(0, 8)}).`,
+      },
+      409,
+      origin
+    );
+  }
+
   if (row.pedido_id || row.estado === 'convertida') {
     if (row.pedido_id) {
       const { data: pedido } = await supabase
@@ -94,20 +113,21 @@ Deno.serve(async req => {
           }
         );
       }
+      if (p?.estado === 'cancelado') {
+        return errorResponse(
+          {
+            code: 'COTIZACION_YA_CONVERTIDA',
+            message:
+              'El pedido de esta cotizacion esta cancelado. Crea una revision de la cotizacion para generar uno nuevo.',
+          },
+          409,
+          origin
+        );
+      }
     }
     return errorResponse(
       { code: 'COTIZACION_YA_CONVERTIDA', message: 'La cotizacion ya fue convertida' },
       409,
-      origin
-    );
-  }
-
-  const lineas = parseLineasOferta(row.productos);
-  const check = ofertaCompleta(lineas, row.condiciones);
-  if (!check.ok) {
-    return errorResponse(
-      { code: check.error, message: 'Completa precios y condiciones antes de convertir' },
-      422,
       origin
     );
   }
@@ -128,20 +148,32 @@ Deno.serve(async req => {
   }
 
   const { nombre, apellido } = splitNombreApellido(String(row.nombre ?? 'Cliente'));
-  const mercado: Mercado = body.mercado === 'INTL' || row.mercado === 'INTL' ? 'INTL' : 'CO';
   const locale = body.locale === 'en' || row.locale === 'en' ? 'en' : 'es';
-  const moneda = lineas[0]?.moneda || (mercado === 'CO' ? 'COP' : 'USD');
-  const impuestosIncluidos =
-    (row as { impuestos_incluidos?: unknown }).impuestos_incluidos === true;
-  const desglose = await desgloseDeLineas(supabase, lineas, {
-    impuestosIncluidos,
-    moneda,
+  if (await ofertaCambioTrasEnvio(row)) {
+    return errorResponse(
+      {
+        code: 'OFERTA_SIN_REENVIAR',
+        message:
+          'La oferta cambio despues del ultimo envio al cliente. Reenviala antes de convertirla.',
+      },
+      409,
+      origin
+    );
+  }
+  const { fichas, error: fichasError } = await fichasDeLineas(supabase, row);
+  if (fichasError) return internalError(fichasError.message ?? 'productos', origin);
+  const cobro = calcularCobroCotizacion(row, fichas, {
+    permitirPreciosPendientes: admitePreciosPendientes('enlace'),
   });
-  // Total a pagar (= desglose con IVA), no la suma neta pre-IVA.
-  const total =
-    desglose.total > 0
-      ? desglose.total
-      : Number(row.precio_total_ofertado) || calcularTotalOfertado(lineas);
+  if (!cobro.ok) {
+    return errorResponse(
+      { code: cobro.code, message: mensajeRechazoParaAsesor(cobro, String(row.moneda ?? 'COP')) },
+      422,
+      origin
+    );
+  }
+  // Moneda, mercado y pasarela salen de la oferta, no de quien convierte.
+  const { lineas, total, moneda, mercado } = cobro;
 
   const slugs = lineas.map(l => l.slug);
   const { data: productos, error: prodErr } = await supabase
@@ -154,7 +186,6 @@ Deno.serve(async req => {
     ((productos ?? []) as Array<Record<string, unknown>>).map(p => [String(p.slug), p])
   );
 
-  const checkoutItems: CheckoutItem[] = [];
   const itemsSnapshot: Array<Record<string, unknown>> = [];
 
   for (const linea of lineas) {
@@ -180,13 +211,6 @@ Deno.serve(async req => {
       locale === 'en' && producto.nombre_en
         ? String(producto.nombre_en)
         : String(producto.nombre_es ?? linea.nombre);
-    checkoutItems.push({
-      producto_id: String(producto.id),
-      nombre: nombreProducto,
-      cantidad: linea.cantidad,
-      precio_unitario: linea.precio_unitario,
-      moneda,
-    });
     itemsSnapshot.push({
       producto_id: producto.id,
       slug: linea.slug,
@@ -200,7 +224,6 @@ Deno.serve(async req => {
   }
 
   const pedidoId = crypto.randomUUID();
-  const proveedorFlow = mercado === 'CO' ? 'wompi' : 'stripe';
 
   const { data: clienteRow } = await supabase
     .from('clientes')
@@ -240,7 +263,7 @@ Deno.serve(async req => {
     total,
     moneda,
     mercado,
-    proveedor_pago: proveedorFlow,
+    proveedor_pago: cobro.proveedor,
     estado: 'pendiente',
     referencia_pasarela: pedidoId,
     facturacion_electronica_solicitada: false,
@@ -269,20 +292,15 @@ Deno.serve(async req => {
 
   if (insertError) return internalError(`error creando pedido: ${insertError.message}`, origin);
 
-  const gateway = getPaymentGateway(mercado);
   // Stripe cobra la suma de los items: deben llevar el IVA de la oferta.
-  const exactos = itemsCheckoutExactos({ lineas, desglose });
-  const resultado = await gateway.crearCheckout({
-    items:
-      exactos.length > 0
-        ? exactos.map(item => ({
-            producto_id: String(porSlug.get(item.slug)?.id ?? item.slug),
-            nombre: item.nombre,
-            cantidad: item.cantidad,
-            precio_unitario: item.precio_unitario,
-            moneda,
-          }))
-        : checkoutItems,
+  const resultado = await getGatewayByProvider(cobro.proveedor).crearCheckout({
+    items: itemsCheckoutExactos(cobro).map(item => ({
+      producto_id: String(porSlug.get(item.slug)?.id ?? item.slug),
+      nombre: item.nombre,
+      cantidad: item.cantidad,
+      precio_unitario: item.precio_unitario,
+      moneda,
+    })),
     cliente: {
       nombre,
       apellido,
@@ -324,12 +342,16 @@ Deno.serve(async req => {
     supabase,
     row,
     pedidoId,
-    { estado: 'convertida', precio_total_ofertado: total },
+    { estado: 'convertida' },
     `Convertida a pedido ${pedidoId.slice(0, 8)}.`
   );
   if (!claim.reclamada) {
     await supabase.from('pedidos').delete().eq('id', pedidoId);
     if (claim.error) return internalError(claim.error.message ?? 'cotizacion', origin);
+    if (claim.yaPagada) {
+      const { code, message, status } = COTIZACION_YA_PAGADA;
+      return errorResponse({ code, message }, status, origin);
+    }
     return errorResponse(
       { code: 'COTIZACION_YA_CONVERTIDA', message: 'La cotizacion ya fue convertida' },
       409,

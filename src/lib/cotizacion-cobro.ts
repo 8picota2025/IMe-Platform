@@ -33,6 +33,8 @@ export interface CobroRechazado {
   ok: false;
   code: string;
   message: string;
+  /** Solo con OFERTA_TOTAL_NO_COINCIDE. */
+  totales?: { acordado: number; calculado: number };
 }
 
 const CONTACTA = 'Contacta a tu asesor comercial para recibir una cotizacion actualizada.';
@@ -83,7 +85,10 @@ export function calcularCobroCotizacion(
     return rechazo('OFERTA_SIN_TOTAL', 'La oferta no tiene registrado su total.');
   }
   if (Math.abs(acordado - desglose.total) > TOLERANCIA) {
-    return rechazo('OFERTA_TOTAL_NO_COINCIDE', 'El total de la oferta cambio desde su envio.');
+    return {
+      ...rechazo('OFERTA_TOTAL_NO_COINCIDE', 'El total de la oferta cambio desde su envio.'),
+      totales: { acordado, calculado: desglose.total },
+    };
   }
 
   return {
@@ -170,4 +175,18 @@ export function fiscalDesdeDesglose(
     total: cobro.total,
     lineas,
   };
+}
+
+/** El mismo rechazo, dicho a quien puede arreglarlo desde el CMS. */
+export function mensajeRechazoParaAsesor(r: CobroRechazado, moneda: string): string {
+  if (r.totales) {
+    return `El cliente recibio un total de ${r.totales.acordado} ${moneda}, pero hoy la oferta suma ${r.totales.calculado} ${moneda} (suele ser un cambio de IVA en el producto). Revisa precios e IVA de cada linea, guarda o crea una revision, y reenvia la cotizacion antes de convertirla.`;
+  }
+  if (r.code === 'OFERTA_CON_PRECIOS_PENDIENTES') {
+    return 'Hay lineas con precio pendiente. Asigna los precios y reenvia la cotizacion antes de convertirla.';
+  }
+  if (r.code === 'OFERTA_MONEDA_AMBIGUA') {
+    return 'Las lineas y la cotizacion no tienen la misma moneda (COP o USD). Unificala y reenvia.';
+  }
+  return 'Completa precios y condiciones, guarda y envia la cotizacion antes de convertirla.';
 }

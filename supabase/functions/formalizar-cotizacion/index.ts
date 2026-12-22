@@ -24,22 +24,19 @@ import {
   textoBancarioCuenta,
   textoBancarioCuentaIdioma,
 } from '../../../src/lib/cotizacion-recaudo.ts';
-import {
-  calcularTotalOfertado,
-  parseLineasOferta,
-  splitNombreApellido,
-} from '../../../src/lib/cotizacion-oferta.ts';
+import { parseLineasOferta, splitNombreApellido } from '../../../src/lib/cotizacion-oferta.ts';
 import {
   parseTratamientoIva,
   resolverTratamientoLinea,
   resumenIvaTexto,
   tasaDeTratamiento,
 } from '../../../src/lib/cotizacion-iva.ts';
-import { desgloseDeLineas, enlaceWompiDeCotizacion } from '../_shared/cotizacion-pago.ts';
+import { enlaceWompiDeCotizacion } from '../_shared/cotizacion-pago.ts';
 import { cargarCotizacionPagable } from '../_shared/cotizacion-acceso.ts';
 import {
   cerrarIntentoSustituido,
   errorNoDisponible,
+  COTIZACION_YA_PAGADA,
   fichasDeLineas,
   pagoPrevioDe,
   prepararPedidoCotizacion,
@@ -47,6 +44,8 @@ import {
   reclamarCotizacion,
   verificarIntentoPrevio,
 } from '../_shared/cotizacion-pedido.ts';
+import { calcularCobroCotizacion } from '../../../src/lib/cotizacion-cobro.ts';
+import { admitePreciosPendientes } from '../../../src/lib/politica-precios-pendientes.ts';
 import { registrarFacturaPendiente } from '../_shared/factura-pendiente.ts';
 import { responderPagoRechazado } from '../_shared/pago-confirmado.ts';
 import { decidirIntentoPago } from '../../../src/lib/cotizacion-intento-pago.ts';
@@ -160,16 +159,6 @@ Deno.serve(async req => {
   const { row, previo } = loaded;
   const lineas = parseLineasOferta(row.productos);
   const moneda = lineas[0]?.moneda || String(row.moneda ?? 'COP');
-  const impuestosIncluidos =
-    (row as { impuestos_incluidos?: unknown }).impuestos_incluidos === true;
-  const desglose = await desgloseDeLineas(supabase, lineas, {
-    impuestosIncluidos,
-    moneda,
-  });
-  const total =
-    desglose.total > 0
-      ? desglose.total
-      : Number(row.precio_total_ofertado) || calcularTotalOfertado(lineas);
   const locale = row.locale === 'en' ? 'en' : 'es';
   const idioma = resolverIdiomaCotizacion({
     moneda,
@@ -179,6 +168,76 @@ Deno.serve(async req => {
     texto: `${row.condiciones ?? ''}\n${(row as { condiciones_en?: string | null }).condiciones_en ?? ''}`,
   });
   const siteUrl = (Deno.env.get('SITE_URL') ?? 'https://i-me.com.co').replace(/\/+$/, '');
+
+  if (action === 'iniciar_pago_wompi') {
+    if (body.consentimiento_datos !== true) {
+      return badRequest('consentimiento_datos requerido', origin);
+    }
+    if (moneda.toUpperCase() !== 'COP') {
+      return errorResponse(
+        { code: 'WOMPI_NO_DISPONIBLE', message: 'Wompi solo acepta pagos en pesos (COP).' },
+        422,
+        origin
+      );
+    }
+    const creado = await prepararPedidoCotizacion(supabase, row, {
+      permitirPreciosPendientes: admitePreciosPendientes('enlace'),
+    });
+    if (!creado.ok) return await responderPagoRechazado(supabase, creado, origin);
+    const redirectUrl = `${siteUrl}${locale === 'en' ? '/en/payment/result' : '/es/pago/resultado'}?ref=${encodeURIComponent(creado.pedidoId)}`;
+    const pago = await enlaceWompiDeCotizacion({
+      referencia: creado.pedidoId,
+      total: creado.total,
+      moneda: creado.moneda,
+      email: row.email,
+      nombre: row.nombre,
+      telefono: (row as { telefono?: string | null }).telefono ?? null,
+      redirectUrl,
+    });
+    if (!pago.url) {
+      return errorResponse(
+        {
+          code: 'WOMPI_NO_DISPONIBLE',
+          message: pago.error || 'No se pudo generar el enlace Wompi',
+        },
+        503,
+        origin
+      );
+    }
+    await publicarCheckout(supabase, creado.pedidoId, 'wompi', pago.url);
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        pedido_id: creado.pedidoId,
+        total: creado.total,
+        moneda: creado.moneda,
+        wompi_url: pago.url,
+      }),
+      {
+        status: 200,
+        headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
+      }
+    );
+  }
+
+  // Vista previa y transferencia: el mismo cobro que en línea, antes de mostrar
+  // importes o datos bancarios.
+  const { fichas, error: fichasError } = await fichasDeLineas(supabase, row);
+  if (fichasError) return internalError(fichasError.message ?? 'productos', origin);
+  const cobro = calcularCobroCotizacion(row, fichas, {
+    permitirPreciosPendientes: admitePreciosPendientes('enlace'),
+  });
+  if (!cobro.ok) {
+    return errorResponse({ code: cobro.code, message: cobro.message }, 422, origin);
+  }
+  const { desglose, total } = cobro;
+  const { impuestosIncluidos } = desglose;
+  const agotados = lineasNoDisponibles(lineas, fichas);
+  if (agotados.length > 0) {
+    const { code, message, status } = errorNoDisponible(agotados);
+    return errorResponse({ code, message }, status, origin);
+  }
+
   const cuentaId = (row as { cuenta_recaudo?: string | null }).cuenta_recaudo;
   const cuentaElegida = esCuentaRecaudoDefault(cuentaId, moneda)
     ? null
@@ -215,18 +274,6 @@ Deno.serve(async req => {
       : cuentaElegida
         ? textoBancarioCuenta(cuentaElegida)
         : datosBancariosTexto(bancarios);
-
-  // Antes de mostrar datos bancarios o cobrar. iniciar_pago_wompi lo comprueba
-  // despues de verificar el intento anterior (ver prepararPedidoCotizacion).
-  if (action !== 'iniciar_pago_wompi') {
-    const { fichas, error: fichasError } = await fichasDeLineas(supabase, row);
-    if (fichasError) return internalError(fichasError.message ?? 'productos', origin);
-    const agotados = lineasNoDisponibles(lineas, fichas);
-    if (agotados.length > 0) {
-      const { code, message, status } = errorNoDisponible(agotados);
-      return errorResponse({ code, message }, status, origin);
-    }
-  }
 
   if (action === 'preview') {
     return new Response(
@@ -282,57 +329,6 @@ Deno.serve(async req => {
           ...bancarios,
           texto: textoBancario,
         },
-      }),
-      {
-        status: 200,
-        headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
-      }
-    );
-  }
-
-  if (action === 'iniciar_pago_wompi') {
-    if (body.consentimiento_datos !== true) {
-      return badRequest('consentimiento_datos requerido', origin);
-    }
-    if (moneda.toUpperCase() !== 'COP') {
-      return errorResponse(
-        { code: 'WOMPI_NO_DISPONIBLE', message: 'Wompi solo acepta pagos en pesos (COP).' },
-        422,
-        origin
-      );
-    }
-    const creado = await prepararPedidoCotizacion(supabase, row, {
-      permitirPreciosPendientes: true,
-    });
-    if (!creado.ok) return await responderPagoRechazado(supabase, creado, origin);
-    const redirectUrl = `${siteUrl}${locale === 'en' ? '/en/payment/result' : '/es/pago/resultado'}?ref=${encodeURIComponent(creado.pedidoId)}`;
-    const pago = await enlaceWompiDeCotizacion({
-      referencia: creado.pedidoId,
-      total: creado.total,
-      moneda: creado.moneda,
-      email: row.email,
-      nombre: row.nombre,
-      telefono: (row as { telefono?: string | null }).telefono ?? null,
-      redirectUrl,
-    });
-    if (!pago.url) {
-      return errorResponse(
-        {
-          code: 'WOMPI_NO_DISPONIBLE',
-          message: pago.error || 'No se pudo generar el enlace Wompi',
-        },
-        503,
-        origin
-      );
-    }
-    await publicarCheckout(supabase, creado.pedidoId, 'wompi', pago.url);
-    return new Response(
-      JSON.stringify({
-        ok: true,
-        pedido_id: creado.pedidoId,
-        total: creado.total,
-        moneda: creado.moneda,
-        wompi_url: pago.url,
       }),
       {
         status: 200,
@@ -662,19 +658,21 @@ Deno.serve(async req => {
     return internalError(`error creando pedido: ${insertError.message}`, origin);
   }
 
-  const { reclamada, error: claimError } = await reclamarCotizacion(
-    supabase,
-    row,
-    pedidoId,
-    { estado: 'convertida', precio_total_ofertado: total },
-    nota
-  );
+  const {
+    reclamada,
+    yaPagada,
+    error: claimError,
+  } = await reclamarCotizacion(supabase, row, pedidoId, { estado: 'convertida' }, nota);
 
   if (claimError || !reclamada) {
     await supabase.from('pedidos').delete().eq('id', pedidoId);
     await supabase.storage.from('comprobantes-pago').remove([storagePath]);
     if (claimError) {
       return internalError(`error reservando cotizacion: ${claimError.message}`, origin);
+    }
+    if (yaPagada) {
+      const { code, message, status } = COTIZACION_YA_PAGADA;
+      return errorResponse({ code, message }, status, origin);
     }
     return errorResponse(
       {

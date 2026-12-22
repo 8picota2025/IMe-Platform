@@ -4,6 +4,7 @@
  */
 import { createClient } from '@supabase/supabase-js';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
+import type * as Politica from './politica-precios-pendientes';
 
 const URL_BASE = 'https://proyecto.supabase.test';
 const CLAVE = 'clave-de-prueba';
@@ -29,6 +30,19 @@ vi.mock('../../supabase/functions/_shared/supabase-server.ts', () => ({
   getServerSupabase: () =>
     createClient(URL_BASE, 'clave', { auth: { persistSession: false, autoRefreshToken: false } }),
 }));
+
+vi.mock('../../supabase/functions/_shared/render-quote-pdf.ts', () => ({
+  renderQuotePdf: async () => new Uint8Array([1]),
+}));
+const politica = vi.hoisted(() => ({ valor: 'solo_enlace' }));
+vi.mock('./politica-precios-pendientes.ts', async importar => {
+  const real = await importar<typeof Politica>();
+  return {
+    ...real,
+    admitePreciosPendientes: (via: 'enlace' | 'carrito') =>
+      real.admitePreciosPendientes(via, politica.valor as 'solo_enlace' | 'nunca'),
+  };
+});
 
 // ── PostgREST en memoria ─────────────────────────────────────
 type Fila = Record<string, unknown>;
@@ -135,6 +149,8 @@ let avisosCliente: string[];
 let consumos: number;
 /** Devuelve una respuesta para simular el fallo de una petición concreta. */
 let falla: ((metodo: string, ruta: string) => boolean) | null;
+/** Se ejecuta justo antes de atender una petición: simula algo que ocurre a la vez. */
+let antes: ((metodo: string, ruta: string) => void) | null;
 /** Falla solo la enésima petición que coincida (1 = la primera). */
 function fallarEn(metodo: string, texto: string, n = 1) {
   let vistas = 0;
@@ -144,6 +160,7 @@ function fallarEn(metodo: string, texto: string, n = 1) {
 async function redSimulada(entrada: RequestInfo | URL, init?: RequestInit): Promise<Response> {
   const req = new Request(entrada, init);
   const url = new URL(req.url);
+  antes?.(req.method, decodeURIComponent(url.pathname + url.search));
   if (falla?.(req.method, decodeURIComponent(url.pathname + url.search))) {
     return json({ code: 'XX000', message: 'fallo simulado' }, 500);
   }
@@ -164,7 +181,10 @@ async function redSimulada(entrada: RequestInfo | URL, init?: RequestInit): Prom
       consumos += 1;
       return json(1);
     }
+    if (url.pathname.endsWith('/rpc/ensure_cotizacion_numero')) return json('IME-Q-2026-0001');
+    if (url.pathname.endsWith('/rpc/claim_cotizacion_send')) return json([{ pdf_revision: 1 }]);
     if (url.pathname.startsWith('/rest/v1/rpc/')) return json([]);
+    if (url.pathname === '/auth/v1/user') return json({ id: ASESOR, email: 'asesor@ime.test' });
     if (url.pathname.startsWith('/rest/v1/')) {
       return await postgrest(url.pathname.slice('/rest/v1/'.length), req, url);
     }
@@ -235,6 +255,9 @@ beforeAll(async () => {
     'webhook-stripe',
     'consultar-pedido',
     'emitir-factura-dian',
+    'convertir-cotizacion-pedido',
+    'comercial-cotizacion',
+    'enviar-cotizacion',
   ]) {
     vi.stubGlobal('Deno', {
       env: { get: variable },
@@ -277,6 +300,7 @@ const hex = async (texto: string) =>
 
 const COT = 'a0000000-0000-4000-8000-000000000001';
 const TOKEN = 'token-de-prueba';
+const ASESOR = 'b0000000-0000-4000-8000-000000000001';
 const acceso = { cotizacion_id: COT, token: TOKEN };
 
 async function sembrar(cotizacion: Fila = {}, productos: Fila[] = []) {
@@ -290,7 +314,12 @@ async function sembrar(cotizacion: Fila = {}, productos: Fila[] = []) {
   avisosCliente = [];
   consumos = 0;
   falla = null;
+  antes = null;
+  politica.valor = 'solo_enlace';
   bd = {
+    admin_profiles: [
+      { user_id: ASESOR, email: 'asesor@ime.test', rol: 'ventas', activo: true, nombre: 'Asesor' },
+    ],
     productos,
     solicitudes_cotizacion: [
       {
@@ -338,7 +367,7 @@ const transferir = () =>
 const pagarCarrito = (extra: Fila = {}) =>
   llamar('crear-pago', {
     cotizacion_id: COT,
-    formalizacion_token: TOKEN,
+    formalizacion_token: acceso.token,
     cliente: {
       nombre: 'Ana',
       apellido: 'Prueba',
@@ -905,4 +934,255 @@ it.each([
   assertEquals(pedido(id).estado, estado);
   assertEquals([consumos, eventos('pago_confirmado').length], [confirmaciones, confirmaciones]);
   assertEquals(alertas().length, confirmaciones ? 0 : 1);
+});
+
+// ── El total acordado manda en todos los caminos ─────────────
+const servicio = { Authorization: `Bearer ${CLAVE}` };
+const convertir = () => llamar('convertir-cotizacion-pedido', { cotizacion_id: COT }, servicio);
+const vistaPrevia = () => llamar('formalizar-cotizacion', { ...acceso, action: 'preview' });
+const mensaje = (r: { datos: Fila }) => String((r.datos.error as Fila | undefined)?.message);
+const ficha = (extra: Fila) => ({
+  id: 'p1',
+  slug: 'cama',
+  activo: true,
+  disponible: true,
+  ...extra,
+});
+
+it('cambio de IVA tras el envío: ni la vista previa, ni la transferencia, ni el CMS recalculan', async () => {
+  await sembrar({}, [ficha({ tarifa_iva_pct: 0 })]);
+  for (const camino of [vistaPrevia, transferir, iniciar, pagarCarrito, convertir]) {
+    const r = await camino();
+    assertEquals([r.status, r.code], [422, 'OFERTA_TOTAL_NO_COINCIDE']);
+  }
+  expect(mensaje(await convertir())).toMatch(/1190.*1000.*reenvia/i);
+  assertEquals(pedidos().length, 0);
+  assertEquals([cot().precio_total_ofertado, cot().estado], [1190, 'enviada']);
+});
+
+it('sin cambios, vista previa, transferencia y conversión usan el total acordado', async () => {
+  for (const camino of [transferir, convertir]) {
+    await sembrar({}, [ficha({ tarifa_iva_pct: 19 })]);
+    assertEquals(((await vistaPrevia()).datos.cotizacion as Fila).total, 1190);
+    const r = await camino();
+    assertEquals([r.status, r.datos.total], [200, 1190], JSON.stringify(r.datos));
+    assertEquals([pedidos()[0]!.total, cot().precio_total_ofertado], [1190, 1190]);
+    assertEquals(cot().estado, 'convertida');
+  }
+});
+
+// ── Doble pago ───────────────────────────────────────────────
+/** Pago confirmado por un webhook anterior a este cambio: solo toca el pedido. */
+const pagadoSinLiquidar = (id: unknown) => (pedido(id).estado = 'pagado');
+
+it.each([
+  ['Wompi', iniciar],
+  ['transferencia', transferir],
+])(
+  '%s: si el intento anterior se paga justo antes de reclamar, no abre otro cobro',
+  async (_, abrir) => {
+    await sembrar();
+    const uno = (await iniciar()).datos.pedido_id;
+    pedido(uno).estado = 'rechazado';
+    wompi = { [String(uno)]: [{ status: 'DECLINED' }] };
+    antes = (metodo, ruta) => {
+      if (metodo === 'PATCH' && ruta.includes('/solicitudes_cotizacion')) pagadoSinLiquidar(uno);
+    };
+    assertEquals((await abrir()).code, 'PAGO_YA_RECIBIDO');
+    antes = null;
+    assertEquals(
+      pedidos().map(p => p.id),
+      [uno]
+    );
+    assertEquals([cot().estado, cot().pedido_id], ['convertida', uno]);
+  }
+);
+
+it('segundo pago con otro pedido ya pagado: queda por revisar aunque no se hubiera liquidado', async () => {
+  await sembrar();
+  const uno = (await iniciar()).datos.pedido_id;
+  await pagar(uno, 'DECLINED');
+  const dos = (await iniciar()).datos.pedido_id;
+  pagadoSinLiquidar(uno);
+  await pagar(dos);
+  assertEquals(
+    eventos('pago_duplicado_por_revisar').map(e => e.pedido_id),
+    [dos]
+  );
+  assertEquals([alertas().length, ventas().length], [1, 0]);
+  assertEquals([cot().estado, cot().pedido_id], ['convertida', uno]);
+});
+
+it('otro pedido se paga mientras se confirma este: se detecta tras reclamar', async () => {
+  await sembrar();
+  const uno = (await iniciar()).datos.pedido_id;
+  await pagar(uno, 'DECLINED');
+  const dos = (await iniciar()).datos.pedido_id;
+  antes = (metodo, ruta) => {
+    if (metodo === 'PATCH' && ruta.includes(`/pedidos?id=eq.${String(dos)}`))
+      pagadoSinLiquidar(uno);
+  };
+  await pagar(dos);
+  antes = null;
+  await pagar(dos);
+  assertEquals(
+    eventos('pago_duplicado_por_revisar').map(e => e.pedido_id),
+    [dos]
+  );
+  assertEquals([alertas().length, ventas().length, consumos], [1, 0, 0]);
+});
+
+it('una confirmación completa no se reetiqueta al consultarla', async () => {
+  await sembrar();
+  const uno = (await iniciar()).datos.pedido_id;
+  await pagar(uno);
+  bd.pedidos!.push({ ...structuredClone(pedido(uno)), id: 'otro', metadata: {} });
+  await llamar('consultar-pedido', { referencia: uno });
+  expect(pedido(uno).metadata).toMatchObject({ pago_confirmacion: { revision: null } });
+});
+
+// ── Despliegue mixto ─────────────────────────────────────────
+it.each([
+  ['abrir el enlace', vistaPrevia, 'PAGO_YA_RECIBIDO'],
+  ['reintentar', iniciar, 'PAGO_YA_RECIBIDO'],
+  ['pagar por carrito', pagarCarrito, 'PAGO_YA_RECIBIDO'],
+  ['convertir en el CMS', convertir, 'PAGO_YA_RECIBIDO'],
+  ['consultar', () => llamar('consultar-pedido', { referencia: pedidos()[0]!.id }), undefined],
+])('pagado con el webhook antiguo: %s liquida la cotización', async (_, accion, code) => {
+  await sembrar();
+  const uno = (await iniciar()).datos.pedido_id;
+  pagadoSinLiquidar(uno);
+  assertEquals(cot().estado, 'enviada');
+  assertEquals((await accion()).code, code);
+  assertEquals([cot().estado, cot().pedido_id, pedidos().length], ['convertida', uno, 1]);
+});
+
+it('dos pedidos pagados con el webhook antiguo: al abrir se avisa una sola vez', async () => {
+  await sembrar();
+  const uno = (await iniciar()).datos.pedido_id;
+  await pagar(uno, 'DECLINED');
+  const dos = (await iniciar()).datos.pedido_id;
+  pagadoSinLiquidar(uno);
+  pagadoSinLiquidar(dos);
+  await vistaPrevia();
+  await vistaPrevia();
+  assertEquals([eventos('pago_duplicado_por_revisar').length, alertas().length], [1, 1]);
+});
+
+// ── Oferta editada y no reenviada ────────────────────────────
+const asesor = { Authorization: 'Bearer sesion-del-asesor' };
+const guardar = (extra: Fila = {}) =>
+  llamar(
+    'comercial-cotizacion',
+    {
+      id: COT,
+      nombre: 'Ana Prueba',
+      email: 'compras@hospital.test',
+      telefono: '+573001112233',
+      moneda: 'COP',
+      condiciones: 'Pago anticipado',
+      productos: cot().productos,
+      ...extra,
+    },
+    asesor
+  );
+const enviarOferta = (extra: Fila = {}) =>
+  llamar('enviar-cotizacion', { cotizacion_id: COT, ...extra }, servicio);
+const tokenEnviado = () =>
+  new URL(String((cot().metadata as Fila).formalizacion_url)).searchParams.get('t')!;
+const linea = { slug: 'cama', nombre: 'Cama', cantidad: 1, precio_unitario: 1000, moneda: 'COP' };
+
+it.each([
+  ['precio', { productos: [{ ...linea, precio_unitario: 2000 }] }],
+  ['cantidad', { productos: [{ ...linea, cantidad: 2 }] }],
+  ['líneas', { productos: [linea, { ...linea, slug: 'b', nombre: 'B' }] }],
+  ['IVA de línea', { productos: [{ ...linea, tratamiento_iva: 'exento' }] }],
+  ['IVA incluido', { impuestos_incluidos: true }],
+  ['moneda', { moneda: 'USD' }],
+])('editar %s anula el enlace hasta reenviar; otro asesor puede editar', async (_, cambio) => {
+  await sembrar({ estado: 'respondida', created_by: 'otro-asesor' });
+  const r = await guardar(cambio);
+  assertEquals(r.status, 200, JSON.stringify(r.datos));
+  assertEquals((await vistaPrevia()).status, 401);
+  assertEquals((await iniciar()).status, 401);
+  assertEquals(pedidos().length, 0);
+});
+
+it('editar datos que no son importes conserva el enlace', async () => {
+  await sembrar({ estado: 'respondida' });
+  assertEquals((await guardar({ condiciones: 'Otra', ciudad: 'Cali' })).status, 200);
+  assertEquals((await vistaPrevia()).status, 200);
+});
+
+it('oferta cambiada por otra vía tras el envío: el enlace no cobra hasta reenviar', async () => {
+  await sembrar();
+  const envio = await enviarOferta();
+  assertEquals(envio.status, 200, JSON.stringify(envio.datos));
+  acceso.token = tokenEnviado();
+  try {
+    assertEquals((await vistaPrevia()).status, 200);
+    // El CMS de administración escribe la fila directamente.
+    Object.assign(cot(), {
+      estado: 'respondida',
+      productos: [{ ...linea, precio_unitario: 2000 }],
+      precio_total_ofertado: 2380,
+    });
+    for (const camino of [vistaPrevia, iniciar, transferir, pagarCarrito, convertir]) {
+      assertEquals((await camino()).code, 'OFERTA_SIN_REENVIAR');
+    }
+    assertEquals(pedidos().length, 0);
+    assertEquals((await enviarOferta()).status, 200);
+    acceso.token = tokenEnviado();
+    assertEquals(((await vistaPrevia()).datos.cotizacion as Fila).total, 2380);
+  } finally {
+    acceso.token = TOKEN;
+  }
+});
+
+it('la oferta se edita mientras el cliente inicia el pago: no se cobra el precio nuevo', async () => {
+  await sembrar({ estado: 'respondida' });
+  antes = (metodo, ruta) => {
+    if (metodo !== 'POST' || !ruta.endsWith('/pedidos')) return;
+    Object.assign(cot(), {
+      formalizacion_token_hash: null,
+      productos: [{ ...linea, precio_unitario: 2000 }],
+      precio_total_ofertado: 2380,
+    });
+  };
+  assertNotEquals((await iniciar()).status, 200);
+  assertEquals([pedidos().length, cot().pedido_id], [0, null]);
+});
+
+// ── Precios pendientes: una sola política ────────────────────
+it.each([
+  ['solo_enlace', 200],
+  ['nunca', 422],
+])('precios pendientes con política %s', async (valor, status) => {
+  const productos = [
+    linea,
+    { ...linea, slug: 'b', nombre: 'B', precio_unitario: 0, precio_pendiente_validar: true },
+  ];
+  for (const camino of [vistaPrevia, iniciar, transferir, convertir]) {
+    await sembrar({ productos }, [ficha({}), ficha({ id: 'p2', slug: 'b' })]);
+    politica.valor = valor;
+    const r = await camino();
+    assertEquals(r.status, status, JSON.stringify(r.datos));
+    if (status === 422) assertEquals(r.code, 'OFERTA_CON_PRECIOS_PENDIENTES');
+  }
+  await sembrar({ productos });
+  politica.valor = valor;
+  assertEquals((await pagarCarrito()).code, 'OFERTA_CON_PRECIOS_PENDIENTES');
+});
+
+it('pedido cancelado: remite al asesor, no dice que ya fue formalizada', async () => {
+  await sembrar();
+  const uno = (await iniciar()).datos.pedido_id;
+  pedido(uno).estado = 'cancelado';
+  for (const camino of [vistaPrevia, iniciar, pagarCarrito]) {
+    const r = await camino();
+    assertEquals(r.status, 409);
+    expect(mensaje(r)).toMatch(/cancelad.*asesor comercial/);
+    expect(mensaje(r)).not.toMatch(/formalizada/);
+  }
+  expect(mensaje(await convertir())).toMatch(/cancelado/);
 });

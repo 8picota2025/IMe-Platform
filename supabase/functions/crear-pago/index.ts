@@ -36,6 +36,7 @@ import { notificarEstadoPedido } from '../_shared/post-pago.ts';
 import { pushClienteToTwenty } from '../_shared/twenty-commerce-sync.ts';
 import { cargarCotizacionPagable } from '../_shared/cotizacion-acceso.ts';
 import { prepararPedidoCotizacion, publicarCheckout } from '../_shared/cotizacion-pedido.ts';
+import { admitePreciosPendientes } from '../../../src/lib/politica-precios-pendientes.ts';
 import { registrarFacturaPendiente } from '../_shared/factura-pendiente.ts';
 import { responderPagoRechazado } from '../_shared/pago-confirmado.ts';
 import { fiscalDesdeDesglose, itemsCheckoutExactos } from '../../../src/lib/cotizacion-cobro.ts';
@@ -595,6 +596,7 @@ async function pagarCotizacion(args: {
   let dianDraft: ReturnType<typeof buildDianInvoiceDraft> = null;
   const pedido = await prepararPedidoCotizacion(supabase, row, {
     cliente: contacto,
+    permitirPreciosPendientes: admitePreciosPendientes('carrito'),
     guardarCliente: async () => {
       const clienteId = await upsertCliente(supabase, cliente, fiscalCliente);
       if (clienteId) void pushClienteToTwenty(supabase, clienteId);

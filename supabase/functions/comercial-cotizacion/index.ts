@@ -54,6 +54,7 @@ import {
   sanitizarLineasComercial,
   type CotizacionOfertaRow,
 } from '../../../src/lib/cotizacion-oferta.ts';
+import { huellaOferta, type OfertaCobrable } from '../../../src/lib/oferta-huella.ts';
 import { desgloseDeLineas } from '../_shared/cotizacion-pago.ts';
 import {
   estadosDeBandeja,
@@ -836,7 +837,9 @@ async function handleSave(
     if (!UUID_RE.test(id)) return badRequest('id invalido', origin);
     let existing = await supabase
       .from('solicitudes_cotizacion')
-      .select('id, estado, updated_at, created_by, numero, pedido_id, archived_at')
+      .select(
+        'id, estado, updated_at, created_by, numero, pedido_id, archived_at, productos, moneda, impuestos_incluidos, precio_total_ofertado, formalizacion_token_hash'
+      )
       .eq('id', id)
       .maybeSingle();
     if (existing.error && isMissingSchema(existing.error.message)) {
@@ -853,7 +856,8 @@ async function handleSave(
       updated_at?: string | null;
       pedido_id: string | null;
       archived_at?: string | null;
-    };
+      formalizacion_token_hash?: string | null;
+    } & OfertaCobrable;
     if (row.archived_at) {
       return errorResponse(
         {
@@ -886,6 +890,13 @@ async function handleSave(
       );
     }
     let updatePayload: Record<string, unknown> = { ...writable };
+    // El enlace que ya tiene el cliente cobraria un precio que no ha recibido.
+    if (
+      row.formalizacion_token_hash &&
+      (await huellaOferta(row)) !== (await huellaOferta({ ...row, ...writable }))
+    ) {
+      updatePayload.formalizacion_token_hash = null;
+    }
     let updateError = (
       await supabase.from('solicitudes_cotizacion').update(updatePayload).eq('id', id)
     ).error;

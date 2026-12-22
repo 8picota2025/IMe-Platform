@@ -45,6 +45,13 @@ const YA_CONVERTIDA: RechazoIntento = {
   status: 409,
 };
 
+/** Mismo código, pero nada quedó formalizado: decide una persona. */
+const PEDIDO_CANCELADO: RechazoIntento = {
+  ...YA_CONVERTIDA,
+  message:
+    'El pedido de esta cotizacion fue cancelado. Contacta a tu asesor comercial para continuar.',
+};
+
 /** ¿Sigue sirviendo el enlace? No consulta a la pasarela: vale para la vista previa. */
 export function cotizacionAdmitePago(
   cotizacion: EstadoCotizacionPago,
@@ -61,6 +68,7 @@ export function cotizacionAdmitePago(
       status: 409,
     };
   }
+  if (previo?.estado === 'cancelado') return { ok: false, ...PEDIDO_CANCELADO };
   const reintentable =
     previo !== null &&
     PROVEEDORES_EN_LINEA.has(String(previo.proveedor_pago)) &&

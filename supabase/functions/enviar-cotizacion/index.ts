@@ -31,6 +31,7 @@ import { validarEnvioCotizacion } from '../../../src/lib/cotizacion-envio.ts';
 import { htmlNotaCorreo, normalizarNotaCorreo } from '../../../src/lib/nota-correo.ts';
 import { verificarEnvioPermitido } from '../_shared/guarda-envio.ts';
 import { resumenIvaTexto } from '../../../src/lib/cotizacion-iva.ts';
+import { huellaOferta } from '../../../src/lib/oferta-huella.ts';
 import { desgloseDeLineas, htmlBotonWompiViaFormalizar } from '../_shared/cotizacion-pago.ts';
 import { normalizeVisitorPhone } from '../../../src/lib/visitor-phone.ts';
 import { textoCliente } from '../../../src/lib/contacto-cliente.ts';
@@ -946,6 +947,14 @@ Deno.serve(async req => {
     meta.quote_send_reply_to = asesor.replyTo;
     meta.quote_send_asesor = asesor.correo;
   }
+
+  // Solo con el envío hecho: es lo que el cliente tiene delante (ver oferta-huella.ts).
+  meta.oferta_enviada_huella = await huellaOferta({
+    productos: inmutable ? row.productos : oferta.lineas,
+    moneda: oferta.moneda,
+    impuestos_incluidos: impuestosIncluidos,
+    precio_total_ofertado: totalPagar,
+  });
 
   const postUpdate: Record<string, unknown> = {
     estado: 'enviada',

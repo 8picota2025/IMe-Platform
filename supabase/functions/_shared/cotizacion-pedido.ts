@@ -25,6 +25,7 @@ import {
 import { roundMoney, type DesgloseCotizacion } from '../../../src/lib/cotizacion-iva.ts';
 import {
   ESTADOS_ABIERTOS,
+  ESTADOS_PAGADOS,
   idSesionStripe,
   type VerificacionPago,
 } from '../../../src/lib/verificacion-pago.ts';
@@ -289,9 +290,36 @@ function construirPedido(args: {
   };
 }
 
+/** Otro pedido ya pagado de la misma cotización. */
+async function otroPedidoPagado(
+  supabase: SupabaseLike,
+  cotizacionId: string,
+  pedidoId: string
+): Promise<{ id: string | null; error: { message?: string } | null }> {
+  const { data, error } = await supabase
+    .from('pedidos')
+    .select('id')
+    .eq('solicitud_cotizacion_id', cotizacionId)
+    .neq('id', pedidoId)
+    .in('estado', ESTADOS_PAGADOS)
+    .limit(1)
+    .maybeSingle();
+  return { id: (data as { id: string } | null)?.id ?? null, error };
+}
+
+export const COTIZACION_YA_PAGADA = {
+  code: 'PAGO_YA_RECIBIDO',
+  message: 'Ya recibimos el pago de esta cotizacion. No vuelvas a pagar.',
+  status: 409,
+};
+
 /**
- * Enlaza la cotización con `pedidoId` solo si sigue como se leyó. Es el árbitro
- * entre intentos simultáneos: gana uno y el resto recibe `false`.
+ * Enlaza la cotización con `pedidoId` solo si sigue como se leyó, incluido el
+ * enlace enviado: editar la oferta lo anula. Es el árbitro entre intentos
+ * simultáneos: gana uno y el resto recibe `false`.
+ *
+ * Tras ganar comprueba que ningún otro pedido se pagó entre tanto; si es así
+ * devuelve la cotización a ese pedido (`yaPagada`). Quien llama borra el suyo.
  */
 export async function reclamarCotizacion(
   supabase: SupabaseLike,
@@ -299,11 +327,11 @@ export async function reclamarCotizacion(
   pedidoId: string,
   cambios: Record<string, unknown>,
   nota: string
-): Promise<{ reclamada: boolean; error: { message?: string } | null }> {
+): Promise<{ reclamada: boolean; yaPagada: boolean; error: { message?: string } | null }> {
   const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 16);
   const previas = String((row as { notas_internas?: string | null }).notas_internas ?? '').trim();
   const linea = `[${timestamp}] ${nota}`;
-  const consulta = supabase
+  let consulta = supabase
     .from('solicitudes_cotizacion')
     .update({
       ...cambios,
@@ -313,12 +341,31 @@ export async function reclamarCotizacion(
     })
     .eq('id', row.id)
     .eq('estado', row.estado);
-  const { data, error } = await (
-    row.pedido_id ? consulta.eq('pedido_id', row.pedido_id) : consulta.is('pedido_id', null)
-  )
-    .select('id')
-    .maybeSingle();
-  return { reclamada: !error && data !== null, error };
+  consulta = row.pedido_id
+    ? consulta.eq('pedido_id', row.pedido_id)
+    : consulta.is('pedido_id', null);
+  consulta = row.formalizacion_token_hash
+    ? consulta.eq('formalizacion_token_hash', row.formalizacion_token_hash)
+    : consulta.is('formalizacion_token_hash', null);
+  const { data, error } = await consulta.select('id').maybeSingle();
+  if (error || data === null) return { reclamada: false, yaPagada: false, error };
+
+  const pagado = await otroPedidoPagado(supabase, row.id, pedidoId);
+  if (!pagado.error && !pagado.id) return { reclamada: true, yaPagada: false, error: null };
+  const { error: devolverError } = await supabase
+    .from('solicitudes_cotizacion')
+    .update(
+      pagado.id
+        ? { estado: 'convertida', pedido_id: pagado.id }
+        : { estado: row.estado, pedido_id: row.pedido_id ?? null }
+    )
+    .eq('id', row.id)
+    .eq('pedido_id', pedidoId);
+  return {
+    reclamada: false,
+    yaPagada: pagado.id !== null,
+    error: pagado.error ?? devolverError,
+  };
 }
 
 /** Cierra un intento sustituido. Su enlace firmado sigue vivo: ver pago-confirmado.ts. */
@@ -415,7 +462,7 @@ export async function prepararPedidoCotizacion(
   const cobro = calcularCobroCotizacion(row, fichas, {
     permitirPreciosPendientes: opts.permitirPreciosPendientes === true,
   });
-  if (!cobro.ok) return { ...cobro, status: 422 };
+  if (!cobro.ok) return fallo(cobro.code, cobro.message, 422);
 
   const cliente = opts.cliente ?? clienteDeCotizacion(row);
   if (!cliente.email.includes('@')) {
@@ -504,24 +551,30 @@ export async function prepararPedidoCotizacion(
     supabase,
     row,
     pedidoId,
-    {
-      // Filas antiguas quedaban convertida al iniciar el pago: vuelven a enviada
-      // hasta que haya un pago aprobado.
-      ...(row.estado === 'convertida' ? { estado: 'enviada' } : {}),
-      precio_total_ofertado: cobro.total,
-    },
+    // Filas antiguas quedaban convertida al iniciar el pago: vuelven a enviada
+    // hasta que haya un pago aprobado.
+    row.estado === 'convertida' ? { estado: 'enviada' } : {},
     `Cliente inicio pago ${cobro.proveedor}. Pedido ${pedidoId.slice(0, 8)}.`
   );
   if (!claim.reclamada) {
     // Nadie recibió este checkout todavía: se puede borrar sin riesgo.
     await supabase.from('pedidos').delete().eq('id', pedidoId);
     if (claim.error) return errorInterno('reclamar cotizacion', claim.error);
+    if (claim.yaPagada) return { ok: false, ...COTIZACION_YA_PAGADA };
     if (reintentos > 0) {
       const { data: actual } = await supabase
         .from('solicitudes_cotizacion')
         .select('*')
         .eq('id', row.id)
         .maybeSingle();
+      const enlace = (actual as CotizacionOfertaRow | null)?.formalizacion_token_hash ?? null;
+      if (actual && enlace !== (row.formalizacion_token_hash ?? null)) {
+        return fallo(
+          'OFERTA_SIN_REENVIAR',
+          'Tu asesor comercial esta actualizando esta oferta. Usa el enlace del proximo correo.',
+          409
+        );
+      }
       if (actual) {
         return await prepararPedidoCotizacion(
           supabase,

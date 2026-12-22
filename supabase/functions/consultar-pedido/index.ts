@@ -18,7 +18,7 @@ import { notificarEstadoPedido } from '../_shared/post-pago.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { checkRateLimit, clientIp } from '../_shared/rate-limit.ts';
 import { decidirEventoPago, ESTADOS_ABIERTOS } from '../../../src/lib/verificacion-pago.ts';
-import { confirmarPagoPedido } from '../_shared/pago-confirmado.ts';
+import { confirmarPagoPedido, liquidarSiYaSePago } from '../_shared/pago-confirmado.ts';
 
 const REFERENCIA_REGEX = /^[a-zA-Z0-9-]{8,64}$/;
 
@@ -34,6 +34,7 @@ interface PedidoRow {
   proveedor_pago?: string | null;
   items?: Array<{ producto_id: string }>;
   metadata?: Record<string, unknown> | null;
+  solicitud_cotizacion_id?: string | null;
 }
 
 function obtenerIp(req: Request): string {
@@ -77,7 +78,7 @@ Deno.serve(async req => {
 
   const { data, error } = await supabase
     .from('pedidos')
-    .select('id, estado, moneda, total, proveedor_pago, items, metadata')
+    .select('id, estado, moneda, total, proveedor_pago, items, metadata, solicitud_cotizacion_id')
     .eq('referencia_pasarela', referencia)
     .maybeSingle();
 
@@ -164,6 +165,11 @@ Deno.serve(async req => {
       cobro: null,
     });
     if (!pago.ok) console.error('consultar-pedido: efectos pendientes', pago.error);
+  }
+
+  if (pedido.solicitud_cotizacion_id) {
+    const pagada = await liquidarSiYaSePago(supabase, pedido.solicitud_cotizacion_id);
+    if (!pagada.ok) console.error('consultar-pedido: liquidar cotizacion', pagada.error);
   }
 
   return new Response(
