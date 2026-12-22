@@ -25,7 +25,6 @@ import {
 import { roundMoney, type DesgloseCotizacion } from '../../../src/lib/cotizacion-iva.ts';
 import {
   ESTADOS_ABIERTOS,
-  ESTADOS_PREPAGO,
   idSesionStripe,
   type VerificacionPago,
 } from '../../../src/lib/verificacion-pago.ts';
@@ -46,8 +45,30 @@ export interface ErrorPedidoCotizacion {
   code: string;
   message: string;
   status: number;
-  /** Pedido cuyo pago ya está aprobado en la pasarela (code PAGO_YA_RECIBIDO). */
-  pedidoPagadoId?: string;
+  /** Pago ya aprobado en la pasarela que falta confirmar (code PAGO_YA_RECIBIDO). */
+  pagoPrevio?: PagoPrevio;
+}
+
+export interface PagoPrevio {
+  pedidoId: string;
+  proveedor: 'wompi' | 'stripe';
+  referencia: string;
+  cobro: unknown;
+}
+
+export function pagoPrevioDe(
+  previo: IntentoPrevioRow | null,
+  verificacion: VerificacionPago | null
+): { pagoPrevio?: PagoPrevio } {
+  if (!previo || !verificacion?.ok || verificacion.estado !== 'pagado') return {};
+  return {
+    pagoPrevio: {
+      pedidoId: previo.id,
+      proveedor: previo.proveedor_pago === 'stripe' ? 'stripe' : 'wompi',
+      referencia: previo.referencia_pasarela ?? previo.id,
+      cobro: verificacion.raw,
+    },
+  };
 }
 
 export interface PedidoCotizacion {
@@ -401,16 +422,13 @@ export async function prepararPedidoCotizacion(
     return fallo('SIN_EMAIL', 'Cotizacion sin email de cliente', 422);
   }
 
-  const decision = decidirIntentoPago(
-    previo,
-    previo ? await verificarIntentoPrevio(previo) : null,
-    cobro
-  );
+  const verificacion = previo ? await verificarIntentoPrevio(previo) : null;
+  const decision = decidirIntentoPago(previo, verificacion, cobro);
   if (decision.accion === 'rechazar') {
     const { code, message, status } = decision;
     return {
       ...fallo(code, message, status),
-      ...(code === 'PAGO_YA_RECIBIDO' && previo ? { pedidoPagadoId: previo.id } : {}),
+      ...pagoPrevioDe(previo, verificacion),
     };
   }
 
@@ -536,24 +554,23 @@ export async function prepararPedidoCotizacion(
 /**
  * Pedido para un cobro que ya llegó firmado con el número IME-Q-… (PR #203).
  * El dinero está recibido: no se aplican las reglas que sirven para negar un
- * cobro nuevo, solo se deja el pago enlazado a un pedido.
+ * cobro nuevo, solo se deja el pago enlazado a un pedido propio. Si la cotización
+ * ya se cobró con otro, confirmarPagoPedido lo detecta como posible doble pago.
  */
 export async function recuperarPedidoDeCotizacion(
   supabase: SupabaseLike,
   row: CotizacionOfertaRow,
   referencia: string
-): Promise<{ ok: true; pedidoId: string } | { ok: false; code: string }> {
-  if (row.pedido_id) {
-    const { previo } = await cargarIntentoPrevio(supabase, row.pedido_id);
-    return previo?.proveedor_pago === 'wompi' &&
-      (ESTADOS_PREPAGO as readonly string[]).includes(previo.estado)
-      ? { ok: true, pedidoId: previo.id }
-      : { ok: false, code: 'COTIZACION_YA_CONVERTIDA' };
-  }
-
+): Promise<{ ok: true; pedidoId: string } | { ok: false; code: string; temporal: boolean }> {
+  const negar = (code: string) => ({ ok: false as const, code, temporal: false });
+  const fallar = (error: { message?: string }) => {
+    console.error('cotizacion-pedido: recuperar cobro', error.message);
+    return { ok: false as const, code: 'ERROR_TEMPORAL', temporal: true };
+  };
   const lineas = parseLineasOferta(row.productos);
-  if (lineas.length === 0) return { ok: false, code: 'OFERTA_INCOMPLETA' };
-  const { fichas } = await fichasDeLineas(supabase, row);
+  if (lineas.length === 0) return negar('OFERTA_INCOMPLETA');
+  const { fichas, error: fichasError } = await fichasDeLineas(supabase, row);
+  if (fichasError) return fallar(fichasError);
   const desglose: DesgloseCotizacion = await desgloseDeLineas(supabase, lineas, {
     impuestosIncluidos: row.impuestos_incluidos === true,
     moneda: 'COP',
@@ -562,9 +579,9 @@ export async function recuperarPedidoDeCotizacion(
     [Number(row.precio_total_ofertado), desglose.total, calcularTotalOfertado(lineas)].find(
       n => Number.isFinite(n) && n > 0
     ) ?? 0;
-  if (!(total > 0)) return { ok: false, code: 'TOTAL_INVALIDO' };
+  if (!(total > 0)) return negar('TOTAL_INVALIDO');
   const cliente = clienteDeCotizacion(row);
-  if (!cliente.email.includes('@')) return { ok: false, code: 'SIN_EMAIL' };
+  if (!cliente.email.includes('@')) return negar('SIN_EMAIL');
 
   const pedidoId = crypto.randomUUID();
   const { error } = await supabase.from('pedidos').insert(
@@ -596,7 +613,7 @@ export async function recuperarPedidoDeCotizacion(
       .maybeSingle();
     if (data?.id) return { ok: true, pedidoId: String(data.id) };
   }
-  return { ok: false, code: 'PEDIDO_INSERT_ERROR' };
+  return fallar(error);
 }
 
 /**
@@ -606,15 +623,14 @@ export async function recuperarPedidoDeCotizacion(
 export async function buscarCotizacionPorNumero(
   supabase: SupabaseLike,
   numero: string
-): Promise<CotizacionOfertaRow | null> {
+): Promise<{ row: CotizacionOfertaRow | null; error: { message?: string } | null }> {
   const n = numero.trim();
-  if (!n) return null;
+  if (!n) return { row: null, error: null };
   const { data, error } = await supabase
     .from('solicitudes_cotizacion')
     .select('*')
     .eq('numero', n)
     .in('estado', ['enviada', 'respondida', 'convertida'])
     .maybeSingle();
-  if (error || !data) return null;
-  return data as CotizacionOfertaRow;
+  return { row: (data as CotizacionOfertaRow | null) ?? null, error };
 }

@@ -119,7 +119,12 @@ Deno.serve(
     const sessionId = dataObject?.id ?? evento.referencia_pasarela;
 
     const verificacion = await gateway.verificarPago(sessionId);
-    const decision = decidirEventoPago(pedidoRow.estado, verificacion);
+    const decision = decidirEventoPago(
+      pedidoRow.estado,
+      verificacion,
+      null,
+      Boolean(pedidoRow.metadata?.pago_confirmacion)
+    );
 
     if (decision.accion === 'reintentar') {
       // Ni estado ni evento cambian: Stripe reenvía ante un no-2xx.
@@ -144,23 +149,25 @@ Deno.serve(
         .eq('event_id', evento.event_id);
     };
 
-    if (decision.accion === 'confirmar_pago') {
-      const pago = await confirmarPagoPedido(
-        supabase,
-        pedidoRow.id,
-        'stripe',
-        evento.event_id,
-        cerrarEvento
-      );
-      if (!pago.ok) return internalError(`error confirmando pago: ${pago.error}`, origin);
-      if (pago.reclamado) {
+    if (decision.accion === 'confirmar_pago' || decision.accion === 'reanudar') {
+      const pago = await confirmarPagoPedido(supabase, {
+        pedidoId: pedidoRow.id,
+        provider: 'stripe',
+        eventId: evento.event_id,
+        referencia: sessionId,
+        cobro: verificacion.ok ? verificacion.raw : null,
+      });
+      // El evento sigue abierto: el reenvio completa lo que falte.
+      if (!pago.ok) {
+        console.error('webhook-stripe: pago sin completar', pago.error);
+        return serviceUnavailable('PAGO_SIN_COMPLETAR', 'Pago sin completar; reintentar', origin);
+      }
+      await cerrarEvento();
+      if (pago.resultado !== 'ya_confirmado') {
         void trackEvent(
           FN_NAME,
-          pago.conflicto ? 'pago_duplicado_por_revisar' : 'pago_confirmado',
-          {
-            pedido_id: pedidoRow.id,
-            proveedor_pago: 'stripe',
-          }
+          pago.resultado === 'confirmado' ? 'pago_confirmado' : 'pago_por_revisar',
+          { pedido_id: pedidoRow.id, proveedor_pago: 'stripe', resultado: pago.resultado }
         );
       }
     } else {

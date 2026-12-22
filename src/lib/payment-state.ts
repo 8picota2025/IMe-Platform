@@ -46,14 +46,16 @@ export interface PaidTransitionClaim {
  */
 export async function claimPaidTransition(
   client: PaymentStateClient,
-  pedidoId: string
+  pedidoId: string,
+  /** `desde`: solo si sigue en el estado leído. `metadata`: se guarda en la misma escritura. */
+  opts: { desde?: string; metadata?: Record<string, unknown> } = {}
 ): Promise<PaidTransitionClaim> {
   const { data, error } = await client
     .from('pedidos')
-    .update({ estado: 'pagado' })
+    .update({ estado: 'pagado', ...(opts.metadata ? { metadata: opts.metadata } : {}) })
     .eq('id', pedidoId)
     .neq('estado', 'pagado')
-    .in('estado', ESTADOS_PREPAGO)
+    .in('estado', opts.desde ? ESTADOS_PREPAGO.filter(e => e === opts.desde) : ESTADOS_PREPAGO)
     .select('id')
     .maybeSingle();
 

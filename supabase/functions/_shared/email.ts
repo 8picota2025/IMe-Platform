@@ -224,9 +224,9 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
     asunto: 'Recibimos tu comprobante — pedido {{referencia}}',
     html: '<h2>Hola {{cliente_nombre}}</h2><p>Recibimos tu comprobante de transferencia para el pedido <strong>{{referencia}}</strong> por <strong>{{total}} {{moneda}}</strong>.</p><p>Nuestro equipo validara el pago y te confirmara por este correo.</p><p>Equipo I-ME</p>',
   },
-  pago_duplicado_interna: {
-    asunto: 'REVISAR: posible doble pago de una cotizacion — {{total}} {{moneda}}',
-    html: '<h2>Posible doble pago</h2><p>Se aprobo el pago del pedido <strong>{{pedido_id}}</strong> ({{proveedor}}, <strong>{{total}} {{moneda}}</strong>), pero su cotizacion ya estaba formalizada con el pedido <strong>{{otro_pedido_id}}</strong>.</p><p>El pedido quedo como pagado. <strong>No se ha despachado, facturado ni confirmado al cliente.</strong></p><p>Accion: revisar ambos pedidos en el CMS y, si el cliente pago dos veces, gestionar la devolucion.</p>',
+  pago_por_revisar_interna: {
+    asunto: 'REVISAR PAGO: {{motivo}} — {{referencia}}',
+    html: '<h2>{{motivo}}</h2><p><strong>Referencia:</strong> {{referencia}}</p><p>{{detalle}}</p><p><strong>Accion:</strong> {{accion}}</p>',
   },
   transferencia_comprobante_rechazado: {
     asunto: 'Comprobante no valido — reintenta la formalizacion {{referencia}}',

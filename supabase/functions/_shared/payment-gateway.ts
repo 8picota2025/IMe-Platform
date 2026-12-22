@@ -68,6 +68,8 @@ export interface CheckoutResult {
 
 export interface WebhookEvento {
   event_id: string;
+  /** Formato con el que se guardó hasta diciembre de 2026, sin el estado. */
+  event_id_anterior?: string;
   referencia_pasarela: string;
   payload: Record<string, unknown>;
 }
@@ -254,7 +256,9 @@ export class WompiGateway implements PaymentGateway {
     if (!eventId || !transaction?.reference) return null;
 
     return {
-      event_id: `${eventId}:${transaction.id ?? transaction.reference}`,
+      // Con el estado: una misma transacción avisa al aprobarse y al anularse.
+      event_id: `${eventId}:${transaction.id ?? transaction.reference}:${transaction.status}`,
+      event_id_anterior: `${eventId}:${transaction.id ?? transaction.reference}`,
       referencia_pasarela: String(transaction.reference),
       payload,
     };

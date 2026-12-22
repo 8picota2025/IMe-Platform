@@ -41,11 +41,13 @@ import {
   cerrarIntentoSustituido,
   errorNoDisponible,
   fichasDeLineas,
+  pagoPrevioDe,
   prepararPedidoCotizacion,
   publicarCheckout,
   reclamarCotizacion,
   verificarIntentoPrevio,
 } from '../_shared/cotizacion-pedido.ts';
+import { registrarFacturaPendiente } from '../_shared/factura-pendiente.ts';
 import { responderPagoRechazado } from '../_shared/pago-confirmado.ts';
 import { decidirIntentoPago } from '../../../src/lib/cotizacion-intento-pago.ts';
 import { lineasNoDisponibles } from '../../../src/lib/cotizacion-disponibilidad.ts';
@@ -345,7 +347,8 @@ Deno.serve(async req => {
   }
   // Un pago en linea abandonado no impide transferir, salvo que siga en curso o
   // ya este aprobado.
-  const intento = decidirIntentoPago(previo, previo ? await verificarIntentoPrevio(previo) : null, {
+  const verificacion = previo ? await verificarIntentoPrevio(previo) : null;
+  const intento = decidirIntentoPago(previo, verificacion, {
     proveedor: 'transferencia',
     total,
     moneda,
@@ -358,7 +361,7 @@ Deno.serve(async req => {
         code: intento.code,
         message: intento.message,
         status: intento.status,
-        ...(intento.code === 'PAGO_YA_RECIBIDO' && previo ? { pedidoPagadoId: previo.id } : {}),
+        ...pagoPrevioDe(previo, verificacion),
       },
       origin
     );
@@ -691,15 +694,7 @@ Deno.serve(async req => {
   }
 
   if (fiscalCliente.solicitar_factura_electronica) {
-    await supabase.from('facturas_electronicas').upsert(
-      {
-        pedido_id: pedidoId,
-        estado: 'pendiente_pago',
-        proveedor: 'siigo',
-        payload: dianDraft ?? {},
-      },
-      { onConflict: 'pedido_id' }
-    );
+    await registrarFacturaPendiente(supabase, pedidoId, dianDraft);
   }
 
   const refCorta = pedidoId.slice(0, 8).toUpperCase();

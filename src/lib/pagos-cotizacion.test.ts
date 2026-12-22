@@ -2,30 +2,33 @@
  * Pago de cotizaciones de extremo a extremo con red simulada: PostgREST en
  * memoria, Wompi, Stripe y Siigo de mentira. Ejecuta las funciones reales.
  */
-import { assert, assertEquals, assertNotEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { createClient } from '@supabase/supabase-js';
+import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 
 const URL_BASE = 'https://proyecto.supabase.test';
-const EVENTS_SECRET = 'eventos-de-prueba';
-for (const [clave, valor] of Object.entries({
+const CLAVE = 'clave-de-prueba';
+const ENTORNO: Record<string, string> = {
   SUPABASE_URL: URL_BASE,
-  SUPABASE_SERVICE_ROLE_KEY: 'clave-de-servicio-de-prueba',
   SITE_URL: 'https://sitio.test',
-  WOMPI_PUBLIC_KEY: 'pub_test_prueba',
-  WOMPI_PRIVATE_KEY: 'prv_test_prueba',
-  WOMPI_INTEGRITY_SECRET: 'integridad-de-prueba',
-  WOMPI_EVENTS_SECRET: EVENTS_SECRET,
-  STRIPE_SECRET_KEY: 'sk_test_prueba',
+  MAILER_INTERNAL: 'equipo@ime.test',
   SIIGO_USERNAME: 'u',
-  SIIGO_ACCESS_KEY: 'k',
   SIIGO_PARTNER_ID: 'ime',
   SIIGO_DOCUMENT_TYPE_ID: '1',
   SIIGO_SELLER_ID: '1',
   SIIGO_PAYMENT_TYPE_ID: '1',
   SIIGO_ACCOUNT_GROUP_ID: '1',
   SIIGO_TAX_MAP: '{"19":1,"0":2}',
-})) {
-  Deno.env.set(clave, valor);
-}
+};
+/** Toda clave o secreto vale lo mismo: aquí nada sale a la red. */
+const variable = (clave: string) =>
+  ENTORNO[clave] ??
+  (/^(SUPABASE|WOMPI|STRIPE|SIIGO|MAILER_API)_.*(KEY|SECRET)$/.test(clave) ? CLAVE : undefined);
+
+// El original importa supabase-js con `npm:`, que Node no resuelve.
+vi.mock('../../supabase/functions/_shared/supabase-server.ts', () => ({
+  getServerSupabase: () =>
+    createClient(URL_BASE, 'clave', { auth: { persistSession: false, autoRefreshToken: false } }),
+}));
 
 // ── PostgREST en memoria ─────────────────────────────────────
 type Fila = Record<string, unknown>;
@@ -35,6 +38,7 @@ const UNICOS: Record<string, string[][]> = {
   eventos_pago: [['proveedor_pago', 'event_id']],
   facturas_electronicas: [['pedido_id']],
   clientes: [['email']],
+  pedido_eventos: [['id']],
 };
 let reloj = 0;
 const ahora = () => new Date(Date.now() + reloj++).toISOString();
@@ -49,7 +53,8 @@ function cumple(fila: Fila, columna: string, expr: string): boolean {
   const punto = expr.indexOf('.');
   const op = expr.slice(0, punto);
   const valor = expr.slice(punto + 1);
-  const actual = fila[columna] ?? null;
+  const [campo = '', clave] = columna.split('->>');
+  const actual = (clave ? (fila[campo] as Fila | null)?.[clave] : fila[campo]) ?? null;
   if (op === 'is') return valor === 'null' ? actual === null : String(actual) === valor;
   if (actual === null) return false;
   if (op === 'eq') return String(actual) === valor;
@@ -115,16 +120,50 @@ async function postgrest(tabla: string, req: Request, url: URL): Promise<Respons
 
 // ── Pasarelas y Siigo ────────────────────────────────────────
 /** Transacciones por referencia; 'caida' simula que Wompi no responde. */
-let wompi: Record<string, Array<{ status: string }>> | 'caida';
-let sesiones: Record<string, { status: string; payment_status: string; importe: number }>;
+let wompi: Record<string, Array<Fila & { status: string }>> | 'caida';
+let sesiones: Record<
+  string,
+  { status: string; payment_status: string; importe: number; pedido: string }
+>;
 let facturasSiigo: number;
 let siigoFalla: boolean;
 let emisionesAutomaticas: string[];
+/** Respuesta de Siigo al crear la factura. */
+let siigoResponde: Fila;
+let correos: Array<{ to: string; subject: string; clave: string }>;
+let avisosCliente: string[];
+let consumos: number;
+/** Devuelve una respuesta para simular el fallo de una petición concreta. */
+let falla: ((metodo: string, ruta: string) => boolean) | null;
+/** Falla solo la enésima petición que coincida (1 = la primera). */
+function fallarEn(metodo: string, texto: string, n = 1) {
+  let vistas = 0;
+  falla = (m, ruta) => m === metodo && ruta.includes(texto) && ++vistas === n;
+}
 
-globalThis.fetch = (async (entrada: RequestInfo | URL, init?: RequestInit) => {
+async function redSimulada(entrada: RequestInfo | URL, init?: RequestInit): Promise<Response> {
   const req = new Request(entrada, init);
   const url = new URL(req.url);
+  if (falla?.(req.method, decodeURIComponent(url.pathname + url.search))) {
+    return json({ code: 'XX000', message: 'fallo simulado' }, 500);
+  }
+  if (url.hostname === 'api.resend.com') {
+    const { to, subject } = (await req.json()) as { to: string | string[]; subject: string };
+    const clave = req.headers.get('idempotency-key') ?? '';
+    if (clave && correos.some(c => c.clave === clave)) return json({ id: 'repetido' });
+    correos.push({ to: [to].flat().join(), subject, clave });
+    return json({ id: 'correo' });
+  }
   if (url.origin === URL_BASE) {
+    if (url.pathname === '/functions/v1/notificar-cliente') {
+      const aviso = (await req.json()) as { a_estado: string };
+      avisosCliente.push(aviso.a_estado);
+      return json({ ok: true });
+    }
+    if (url.pathname === '/rest/v1/rpc/consumir_stock_reservas_pedido') {
+      consumos += 1;
+      return json(1);
+    }
     if (url.pathname.startsWith('/rest/v1/rpc/')) return json([]);
     if (url.pathname.startsWith('/rest/v1/')) {
       return await postgrest(url.pathname.slice('/rest/v1/'.length), req, url);
@@ -138,7 +177,9 @@ globalThis.fetch = (async (entrada: RequestInfo | URL, init?: RequestInit) => {
   }
   if (url.hostname.includes('wompi')) {
     if (wompi === 'caida') return json({ error: {} }, 503);
-    return json({ data: wompi[url.searchParams.get('reference') ?? ''] ?? [] });
+    const reference = url.searchParams.get('reference') ?? '';
+    const base = { reference, currency: 'COP', amount_in_cents: 119_000 };
+    return json({ data: (wompi[reference] ?? []).map(t => ({ ...base, ...t })) });
   }
   if (url.hostname === 'api.stripe.com') {
     if (req.method === 'POST') {
@@ -150,11 +191,21 @@ globalThis.fetch = (async (entrada: RequestInfo | URL, init?: RequestInit) => {
           Number(datos.get(`line_items[${i}][quantity]`)) *
           Number(datos.get(`line_items[${i}][price_data][unit_amount]`));
       }
-      sesiones[id] = { status: 'open', payment_status: 'unpaid', importe };
+      const pedido = datos.get('client_reference_id') ?? '';
+      sesiones[id] = { status: 'open', payment_status: 'unpaid', importe, pedido };
       return json({ id, url: `https://checkout.stripe.com/c/pay/${id}` });
     }
     const id = url.pathname.split('/').pop() ?? '';
-    return sesiones[id] ? json({ id, ...sesiones[id] }) : json({}, 404);
+    const sesion = sesiones[id];
+    if (!sesion) return json({}, 404);
+    const { importe, pedido, ...estado } = sesion;
+    return json({
+      id,
+      ...estado,
+      amount_total: importe,
+      currency: 'usd',
+      client_reference_id: pedido,
+    });
   }
   if (url.hostname.includes('siigo')) {
     if (url.pathname.endsWith('/auth')) return json({ access_token: 't' });
@@ -162,28 +213,50 @@ globalThis.fetch = (async (entrada: RequestInfo | URL, init?: RequestInit) => {
       facturasSiigo += 1;
       await new Promise(r => setTimeout(r, 5));
       if (siigoFalla) return json({}, 504);
-      return json({ id: 's1', name: 'FV-1', stamp: { status: 'Accepted', cufe: 'c1' } });
+      return json(siigoResponde);
     }
     return json({ results: [{ id: '1', code: 'P', identification: '900' }] });
   }
   return json({});
-}) as typeof fetch;
+}
 
 // ── Funciones reales ─────────────────────────────────────────
 type Handler = (req: Request) => Promise<Response>;
 const funciones: Record<string, Handler> = {};
-async function cargar(nombre: string, importar: () => Promise<unknown>) {
-  Deno.serve = ((h: Handler) => {
-    funciones[nombre] = h;
-  }) as unknown as typeof Deno.serve;
-  await importar();
-}
-// Rutas literales: con ellas basta --allow-env, como en CI.
-await cargar('crear-pago', () => import('../crear-pago/index.ts'));
-await cargar('formalizar-cotizacion', () => import('../formalizar-cotizacion/index.ts'));
-await cargar('webhook-wompi', () => import('../webhook-wompi/index.ts'));
-await cargar('consultar-pedido', () => import('../consultar-pedido/index.ts'));
-await cargar('emitir-factura-dian', () => import('../emitir-factura-dian/index.ts'));
+beforeAll(async () => {
+  vi.stubGlobal('fetch', redSimulada);
+  for (const nivel of ['log', 'info', 'warn', 'error'] as const) {
+    vi.spyOn(console, nivel).mockImplementation(() => undefined);
+  }
+  for (const nombre of [
+    'crear-pago',
+    'formalizar-cotizacion',
+    'webhook-wompi',
+    'webhook-stripe',
+    'consultar-pedido',
+    'emitir-factura-dian',
+  ]) {
+    vi.stubGlobal('Deno', {
+      env: { get: variable },
+      serve: (h: Handler) => {
+        funciones[nombre] = h;
+      },
+    });
+    const ruta = new URL(`../../supabase/functions/${nombre}/index.ts`, import.meta.url).pathname;
+    await import(/* @vite-ignore */ ruta);
+  }
+}, 60_000);
+afterAll(async () => {
+  // Telemetría y CRM van sin esperar: que terminen antes de retirar los dobles.
+  await new Promise(r => setTimeout(r, 50));
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+const assertEquals = (real: unknown, esperado: unknown, detalle?: string) =>
+  expect(real, detalle).toEqual(esperado);
+const assertNotEquals = (real: unknown, otro: unknown) => expect(real).not.toEqual(otro);
+const assert = (valor: unknown) => expect(valor).toBeTruthy();
 
 async function llamar(nombre: string, cuerpo: unknown, headers: Record<string, string> = {}) {
   const res = await funciones[nombre]!(
@@ -212,6 +285,11 @@ async function sembrar(cotizacion: Fila = {}, productos: Fila[] = []) {
   facturasSiigo = 0;
   siigoFalla = false;
   emisionesAutomaticas = [];
+  siigoResponde = { id: 's1', name: 'FV-1', stamp: { status: 'Accepted', cufe: 'c1' } };
+  correos = [];
+  avisosCliente = [];
+  consumos = 0;
+  falla = null;
   bd = {
     productos,
     solicitudes_cotizacion: [
@@ -280,7 +358,7 @@ async function webhook(referencia: unknown, status: string, tx = `tx-${referenci
     timestamp: 1,
     signature: {
       properties: ['transaction.id', 'transaction.status'],
-      checksum: await hex(`${tx}${status}1${EVENTS_SECRET}`),
+      checksum: await hex(`${tx}${status}1${CLAVE}`),
     },
   });
 }
@@ -291,9 +369,27 @@ async function pagar(referencia: unknown, status = 'APPROVED') {
   return await webhook(referencia, status);
 }
 
-function caso(nombre: string, fn: () => Promise<void>) {
-  Deno.test({ name: nombre, sanitizeOps: false, sanitizeResources: false, fn });
+async function webhookStripe(sesion: string, pedidoId: unknown) {
+  const cuerpo = {
+    id: `evt_${sesion}`,
+    type: 'checkout.session.completed',
+    data: { object: { id: sesion, client_reference_id: pedidoId } },
+  };
+  const t = Math.floor(Date.now() / 1000);
+  const texto = (v: string) => new TextEncoder().encode(v);
+  const clave = await crypto.subtle.importKey(
+    'raw',
+    texto(CLAVE),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const firma = await crypto.subtle.sign('HMAC', clave, texto(`${t}.${JSON.stringify(cuerpo)}`));
+  const v1 = [...new Uint8Array(firma)].map(b => b.toString(16).padStart(2, '0')).join('');
+  return await llamar('webhook-stripe', cuerpo, { 'stripe-signature': `t=${t},v1=${v1}` });
 }
+
+const caso = it;
 
 // ── Fallo temporal de verificación ───────────────────────────
 caso('Wompi caído: 503, pedido intacto y el reenvío confirma una sola vez', async () => {
@@ -533,7 +629,7 @@ const emitir = (id: unknown, extra: Fila = {}) =>
   llamar(
     'emitir-factura-dian',
     { pedido_id: id, force_live: true, ...extra },
-    { Authorization: 'Bearer clave-de-servicio-de-prueba' }
+    { Authorization: `Bearer ${CLAVE}` }
   );
 
 caso('factura: no sin pago, automática al pagar y una sola con llamadas a la vez', async () => {
@@ -567,4 +663,246 @@ caso('factura: resultado incierto de Siigo exige confirmar', async () => {
   assertEquals((await emitir(id)).code, 'REEMISION_REQUIERE_CONFIRMACION');
   assertEquals(facturasSiigo, 1);
   assertEquals((await emitir(id, { confirmar_reemision: true })).datos.estado, 'emitida');
+});
+
+// ── Efectos reanudables ──────────────────────────────────────
+const alertas = () => correos.filter(c => c.subject.includes('REVISAR'));
+const ventas = () => correos.filter(c => !c.subject.includes('REVISAR'));
+
+it.each([
+  ['la lectura del pedido', 'GET', 'pedidos?select=id,cliente_id,total'],
+  ['el registro del pago', 'POST', 'pedido_eventos'],
+  ['el stock', 'POST', 'rpc/consumir_stock'],
+  ['la factura', 'POST', 'functions/v1/emitir-factura-dian'],
+  ['el aviso al cliente', 'POST', 'functions/v1/notificar-cliente'],
+])('si falla %s, el reenvío completa los efectos una sola vez', async (_, metodo, texto) => {
+  await sembrar();
+  await pagarCarrito({ fiscal: FISCAL });
+  const id = pedidos()[0]!.id;
+  avisosCliente = [];
+  fallarEn(metodo, texto);
+  assertNotEquals((await pagar(id)).status, 200);
+  assertEquals(pedido(id).estado, 'pagado');
+  assertEquals(bd.eventos_pago![0]!.procesado, false);
+
+  assertEquals((await pagar(id)).status, 200);
+  await pagar(id);
+  await webhook(id, 'APPROVED', 'otra-tx');
+  assertEquals(bd.eventos_pago![0]!.procesado, true);
+  assertEquals(eventos('pago_confirmado').length, 1);
+  assertEquals(emisionesAutomaticas, [id]);
+  assertEquals(consumos, 1);
+  assertEquals(ventas().length, 1);
+  assertEquals(avisosCliente, ['pagado']);
+  assertEquals(bd.clientes![0]!.total_pedidos, 1);
+});
+
+it('consultar-pedido también completa los efectos pendientes', async () => {
+  await sembrar();
+  const id = (await iniciar()).datos.pedido_id;
+  fallarEn('POST', 'rpc/consumir_stock');
+  await pagar(id);
+  const r = await llamar('consultar-pedido', { referencia: id });
+  assertEquals([r.status, r.datos.estado], [200, 'pagado']);
+  assertEquals([consumos, eventos('pago_confirmado').length, ventas().length], [1, 1, 1]);
+});
+
+it('webhook y consulta a la vez no repiten efectos', async () => {
+  await sembrar();
+  const id = (await iniciar()).datos.pedido_id;
+  wompi = { [String(id)]: [{ status: 'APPROVED' }] };
+  await Promise.all([
+    webhook(id, 'APPROVED'),
+    llamar('consultar-pedido', { referencia: id }),
+    llamar('consultar-pedido', { referencia: id }),
+  ]);
+  await webhook(id, 'APPROVED');
+  assertEquals([consumos, eventos('pago_confirmado').length, ventas().length], [1, 1, 1]);
+  assertEquals(avisosCliente, ['pagado']);
+});
+
+it('un pago anterior a este cambio no repite efectos', async () => {
+  await sembrar();
+  const id = (await iniciar()).datos.pedido_id;
+  pedido(id).estado = 'pagado';
+  await pagar(id);
+  await llamar('consultar-pedido', { referencia: id });
+  assertEquals([consumos, correos.length], [0, 0]);
+});
+
+// ── Pedido cancelado ─────────────────────────────────────────
+it.each([true, false])(
+  'confirmado y luego cancelado: el reenvío no lo revive (%s)',
+  async nuevo => {
+    await sembrar();
+    const id = (await iniciar()).datos.pedido_id;
+    wompi = { [String(id)]: [{ status: 'APPROVED' }] };
+    await llamar('consultar-pedido', { referencia: id });
+    assertEquals(pedido(id).estado, 'pagado');
+    pedido(id).estado = 'cancelado';
+    // Pedido confirmado con el código anterior: solo queda el evento.
+    if (!nuevo) pedido(id).metadata = {};
+    assertEquals((await webhook(id, 'APPROVED')).status, 200);
+    assertEquals(pedido(id).estado, 'cancelado');
+    assertEquals([consumos, eventos('pago_confirmado').length, ventas().length], [1, 1, 1]);
+  }
+);
+
+it('primera aprobación sobre un pedido cancelado: registra y avisa, no despacha', async () => {
+  await sembrar();
+  await pagarCarrito({ fiscal: FISCAL });
+  const id = pedidos()[0]!.id;
+  avisosCliente = [];
+  pedido(id).estado = 'cancelado';
+  await pagar(id);
+  await pagar(id);
+  assertEquals(pedido(id).estado, 'pagado');
+  assertEquals(eventos('pago_por_revisar').length, 1);
+  assertEquals([emisionesAutomaticas.length, avisosCliente.length, consumos], [0, 0, 0]);
+  assertEquals([alertas().length, ventas().length], [1, 0]);
+  assertNotEquals((await iniciar()).status, 200);
+});
+
+// ── Recuperación IME-Q ───────────────────────────────────────
+it.each([
+  ['buscar la cotización', 'GET', 'solicitudes_cotizacion?select=*&numero'],
+  ['crear el pedido', 'POST', 'rest/v1/pedidos'],
+])('IME-Q pagado: un fallo al %s pide reenvío y luego se recupera', async (_, metodo, texto) => {
+  await sembrar();
+  fallarEn(metodo, texto);
+  assertEquals((await pagar('IME-Q-2026-0001')).status, 503);
+  assertEquals((await pagar('IME-Q-2026-0001')).status, 200);
+  assertEquals(
+    pedidos().map(p => p.estado),
+    ['pagado']
+  );
+  assertEquals(cot().estado, 'convertida');
+});
+
+it('IME-Q pagado sobre una cotización ya cobrada: crea el pedido y avisa', async () => {
+  await sembrar();
+  const uno = (await iniciar()).datos.pedido_id;
+  await pagar(uno);
+  await pagar('IME-Q-2026-0001');
+  assertEquals(pedidos().length, 2);
+  assertEquals(eventos('pago_duplicado_por_revisar').length, 1);
+  assertEquals([cot().pedido_id, alertas().length], [uno, 1]);
+});
+
+it('IME-Q pagado sin cotización: avisa al equipo', async () => {
+  await sembrar();
+  assertEquals((await pagar('IME-Q-2026-9999')).status, 200);
+  assertEquals([pedidos().length, alertas().length], [0, 1]);
+});
+
+// ── Anulación en la pasarela ─────────────────────────────────
+it('VOIDED tras APPROVED: avisa una vez y no toca el pedido', async () => {
+  await sembrar();
+  const id = (await iniciar()).datos.pedido_id;
+  await pagar(id);
+  assertEquals((await pagar(id, 'VOIDED')).status, 200);
+  await pagar(id, 'VOIDED');
+  assertEquals(pedido(id).estado, 'pagado');
+  assertEquals([eventos('pago_anulado_por_revisar').length, alertas().length], [1, 1]);
+});
+
+it('un evento guardado con el id antiguo se sigue reconociendo', async () => {
+  await sembrar();
+  const id = (await iniciar()).datos.pedido_id;
+  bd.eventos_pago = [
+    {
+      proveedor_pago: 'wompi',
+      event_id: `transaction.updated:tx-${id}`,
+      procesado: true,
+      payload: { data: { transaction: { status: 'APPROVED' } } },
+    },
+  ];
+  assertEquals((await pagar(id)).datos.duplicate, true);
+  pedido(id).estado = 'pagado';
+  await pagar(id, 'VOIDED');
+  assertEquals(alertas().length, 1);
+});
+
+// ── Importe, moneda y referencia del cobro ───────────────────
+it.each([
+  ['importe menor', { amount_in_cents: 100 }],
+  ['importe mayor', { amount_in_cents: 119_100 }],
+  ['otra moneda', { currency: 'USD' }],
+  ['otra referencia', { reference: 'otro-pedido' }],
+])('cobro con %s: no confirma, no factura y avisa una vez', async (_, cambio) => {
+  await sembrar();
+  await pagarCarrito({ fiscal: FISCAL });
+  const id = pedidos()[0]!.id;
+  avisosCliente = [];
+  wompi = { [String(id)]: [{ status: 'APPROVED', ...cambio }] };
+  assertEquals((await webhook(id, 'APPROVED')).status, 200);
+  const consulta = await llamar('consultar-pedido', { referencia: id });
+  assertEquals(consulta.datos.estado, 'pendiente');
+  assertEquals(pedido(id).estado, 'error_verificacion');
+  assertEquals(eventos('pago_importe_por_revisar').length, 1);
+  assertEquals([emisionesAutomaticas.length, consumos, avisosCliente.length], [0, 0, 0]);
+  assertEquals([alertas().length, ventas().length], [1, 0]);
+  assertEquals((await emitir(id)).code, 'PEDIDO_NO_PAGADO');
+  assertEquals((await iniciar()).code, 'PAGO_YA_RECIBIDO');
+});
+
+// ── Factura: filas y respuestas dudosas ──────────────────────
+it('volver a iniciar el pago no pisa una factura emitida', async () => {
+  await sembrar();
+  await pagarCarrito({ fiscal: FISCAL });
+  Object.assign(bd.facturas_electronicas![0]!, { estado: 'emitida', numero_factura: 'FV-9' });
+  await pagarCarrito({ fiscal: FISCAL });
+  assertEquals(
+    bd.facturas_electronicas!.map(f => f.estado),
+    ['emitida']
+  );
+});
+
+it.each([
+  ['un 200 sin identificador', {}],
+  ['un rechazo de la DIAN', { id: 's1', name: 'FV-1', stamp: { status: 'Rejected' } }],
+])('%s no se reemite sin confirmar', async (_, respuesta) => {
+  await sembrar();
+  await pagarCarrito({ fiscal: FISCAL });
+  const id = pedidos()[0]!.id;
+  await pagar(id);
+  siigoResponde = respuesta;
+  await emitir(id);
+  assertNotEquals(bd.facturas_electronicas![0]!.estado, 'emitida');
+  assertEquals((await emitir(id)).code, 'REEMISION_REQUIERE_CONFIRMACION');
+  assertEquals(facturasSiigo, 1);
+});
+
+it.each([
+  ['exacto', 0, 'pagado', 1],
+  ['distinto', -500, 'error_verificacion', 0],
+])('Stripe con importe %s', async (_, ajuste, estado, confirmaciones) => {
+  await sembrar({
+    moneda: 'USD',
+    mercado: 'INTL',
+    precio_total_ofertado: 100,
+    productos: [
+      {
+        slug: 'x',
+        nombre: 'X',
+        cantidad: 1,
+        precio_unitario: 100,
+        moneda: 'USD',
+        tratamiento_iva: 'exento',
+      },
+    ],
+  });
+  await pagarCarrito();
+  const id = pedidos()[0]!.id;
+  const sesion = sesiones['cs_test_1']!;
+  sesion.status = 'complete';
+  sesion.payment_status = 'paid';
+  sesion.importe += ajuste;
+  fallarEn('POST', confirmaciones ? 'rpc/consumir_stock' : 'pedido_eventos');
+  assertEquals((await webhookStripe('cs_test_1', id)).status, 503);
+  assertEquals((await webhookStripe('cs_test_1', id)).status, 200);
+  await webhookStripe('cs_test_1', id);
+  assertEquals(pedido(id).estado, estado);
+  assertEquals([consumos, eventos('pago_confirmado').length], [confirmaciones, confirmaciones]);
+  assertEquals(alertas().length, confirmaciones ? 0 : 1);
 });

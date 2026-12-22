@@ -130,6 +130,10 @@ export function idSesionStripe(checkoutUrl: string | null | undefined): string |
 export type DecisionEventoPago =
   | { accion: 'confirmar_pago' }
   | { accion: 'guardar_estado'; estado: EstadoVerificado }
+  /** El pago ya se confirmó: no se vuelve a cobrar, solo se completa lo que falte. */
+  | { accion: 'reanudar' }
+  /** La pasarela anuló un cobro ya confirmado: lo revisa una persona. */
+  | { accion: 'avisar_anulacion' }
   /** Nada que hacer: el evento queda procesado. */
   | { accion: 'sin_cambios' }
   /** Aún sin resultado: 2xx, pero el evento queda abierto para el siguiente aviso. */
@@ -145,8 +149,21 @@ export type DecisionEventoPago =
 export function decidirEventoPago(
   estadoPedido: string,
   verificacion: VerificacionPago,
-  estadoEvento?: string | null
+  estadoEvento?: string | null,
+  /** `pedidos.metadata.pago_confirmacion` presente. */
+  yaConfirmado = false
 ): DecisionEventoPago {
+  if (
+    String(estadoEvento ?? '').toUpperCase() === 'VOIDED' &&
+    (ESTADOS_PAGADOS as readonly string[]).includes(estadoPedido)
+  ) {
+    if (!verificacion.ok) return { accion: 'reintentar', motivo: verificacion.motivo };
+    // Con otro cobro aprobado o en curso de la misma referencia, el pago sigue en pie.
+    if (verificacion.estado !== 'pagado' && !verificacion.enCurso) {
+      return { accion: 'avisar_anulacion' };
+    }
+  }
+  if (yaConfirmado) return { accion: 'reanudar' };
   if (!esEstadoPrepago(estadoPedido)) return { accion: 'sin_cambios' };
   if (!verificacion.ok) return { accion: 'reintentar', motivo: verificacion.motivo };
   if (verificacion.estado === 'pagado') return { accion: 'confirmar_pago' };

@@ -13,11 +13,7 @@ import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
 import { badRequest, internalError, serviceUnavailable, unauthorized } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { getGatewayByProvider } from '../_shared/payment-gateway.ts';
-import {
-  notificarEstadoPedido,
-  notificarFulfillmentDropship,
-  registrarPedidoPagado,
-} from '../_shared/post-pago.ts';
+import { notificarEstadoPedido, registrarPedidoPagado } from '../_shared/post-pago.ts';
 import { withTelemetry, trackEvent } from '../_shared/telemetry.ts';
 
 const FN_NAME = 'webhook-bold';
@@ -136,7 +132,6 @@ Deno.serve(
 
     if (!eraPagado && nuevoEstado === 'pagado') {
       await registrarPedidoPagado(supabase, pedidoRow.id, 'wompi', evento.event_id);
-      await notificarFulfillmentDropship(supabase, pedidoRow.id, pedidoRow.items ?? []);
       void trackEvent(FN_NAME, 'pago_confirmado', {
         pedido_id: pedidoRow.id,
         proveedor_pago: 'wompi',

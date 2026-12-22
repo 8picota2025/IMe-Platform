@@ -1,10 +1,10 @@
 /**
- * Efectos de un pago aprobado por la pasarela. Punto único para
+ * Confirmación de un pago aprobado por la pasarela. Punto único para
  * webhook-wompi, webhook-stripe, consultar-pedido y el reintento desde el enlace.
  *
- * Orden: 1) liquidar la cotización, 2) reclamar el pedido, 3) efectos. Si algo
- * falla en 1 o 2 se devuelve error, la pasarela reenvía y ambos pasos se pueden
- * repetir. Los efectos solo los ejecuta quien gana el paso 2.
+ * Orden: 1) contrastar el cobro, 2) liquidar la cotización, 3) reclamar el
+ * pedido dejando en él la marca `pago_confirmacion`, 4) efectos. Todo se puede
+ * repetir: con la marca puesta, un reenvío solo completa los efectos que falten.
  */
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { claimPaidTransition, type PaymentStateClient } from '../../../src/lib/payment-state.ts';
@@ -12,15 +12,17 @@ import {
   decidirLiquidacion,
   type EstadoCotizacionPago,
 } from '../../../src/lib/cotizacion-intento-pago.ts';
-import { ESTADOS_ABIERTOS } from '../../../src/lib/verificacion-pago.ts';
-import { DESTINATARIOS_INTERNOS, enviarEmailPlantilla, escapeHtml } from './email.ts';
+import { diferenciaDeCobro } from '../../../src/lib/cobro-pasarela.ts';
+import { ESTADOS_ABIERTOS, esEstadoPrepago } from '../../../src/lib/verificacion-pago.ts';
+import {
+  avisarPagoPorRevisar,
+  ejecutarEfectos,
+  registrarEventoUnico,
+  type ResultadoEfectos,
+} from './efectos-pago.ts';
 import type { ErrorPedidoCotizacion } from './cotizacion-pedido.ts';
 import { errorResponse } from './errors.ts';
-import {
-  notificarFulfillmentDropship,
-  registrarPedidoPagado,
-  type ProveedorPagoConfirmado,
-} from './post-pago.ts';
+import { registrarPedidoPagado, type ProveedorPagoConfirmado } from './post-pago.ts';
 
 interface PedidoPagado {
   id: string;
@@ -29,6 +31,8 @@ interface PedidoPagado {
   items: Array<{ producto_id: string }> | null;
   total: number | string | null;
   moneda: string | null;
+  proveedor_pago: string | null;
+  metadata: Record<string, unknown> | null;
 }
 
 type Liquidacion = { ok: true; conflictoCon: string | null } | { ok: false; error: string };
@@ -91,79 +95,221 @@ async function liquidarCotizacion(
   return { ok: false, error: 'la cotizacion cambio durante la liquidacion' };
 }
 
-async function avisarPosibleDoblePago(
+type MotivoRevision = 'duplicado' | 'pedido_cancelado';
+
+/** Se guarda en `pedidos.metadata` en la misma escritura que marca el pago. */
+interface PagoConfirmacion {
+  provider: ProveedorPagoConfirmado;
+  event_id: string;
+  de_estado: string;
+  revision: MotivoRevision | null;
+  pedido_vigente: string | null;
+}
+
+/** Eventos que prueban que el pago del pedido ya se confirmó alguna vez. */
+const EVENTOS_CONFIRMADO = [
+  'pago_confirmado',
+  'transferencia_validada',
+  'pago_por_revisar',
+  'pago_duplicado_por_revisar',
+];
+
+/** El dinero entró, pero no se despacha, factura ni confirma sin que alguien decida. */
+async function dejarPorRevisar(
   supabase: SupabaseClient,
   pedido: PedidoPagado,
-  otroPedidoId: string,
+  marca: PagoConfirmacion
+): Promise<ResultadoEfectos> {
+  const importe = `${pedido.total ?? ''} ${pedido.moneda ?? 'COP'}`;
+  const duplicado = marca.revision === 'duplicado';
+  return await ejecutarEfectos(supabase, pedido.id, [
+    [
+      'registro',
+      async () =>
+        (
+          await registrarEventoUnico(supabase, {
+            pedido_id: pedido.id,
+            tipo: duplicado ? 'pago_duplicado_por_revisar' : 'pago_por_revisar',
+            de_estado: marca.de_estado,
+            a_estado: 'pagado',
+            metadata: { ...marca },
+          })
+        ).ok,
+    ],
+    [
+      'aviso',
+      () =>
+        avisarPagoPorRevisar(supabase, {
+          motivo: duplicado ? 'Posible doble pago' : 'Pago de un pedido cancelado',
+          referencia: pedido.id,
+          detalle: duplicado
+            ? `Se aprobo un pago de ${importe} (${marca.provider}), pero su cotizacion ya estaba formalizada con el pedido ${marca.pedido_vigente}.`
+            : `Se aprobo un pago de ${importe} (${marca.provider}) cuando el pedido ya estaba cancelado.`,
+          accion:
+            'El pedido quedo como pagado, sin despachar, facturar ni confirmar al cliente. Revisalo en el CMS y decide si se atiende o se devuelve el dinero.',
+          clave: pedido.id,
+        }),
+    ],
+  ]);
+}
+
+/**
+ * Cobro que no corresponde al pedido: no se da por pagado. Queda en
+ * error_verificacion, que ni factura ni despacha ni permite cobrar otra vez.
+ */
+async function retenerCobro(
+  supabase: SupabaseClient,
+  pedido: PedidoPagado,
+  diferencia: string,
   provider: ProveedorPagoConfirmado,
   eventId: string
-): Promise<void> {
-  await supabase.from('pedido_eventos').insert({
+): Promise<boolean> {
+  const { error } = await supabase
+    .from('pedidos')
+    .update({ estado: 'error_verificacion' })
+    .eq('id', pedido.id)
+    .eq('estado', 'pendiente');
+  if (error) return false;
+  const evento = await registrarEventoUnico(supabase, {
     pedido_id: pedido.id,
-    tipo: 'pago_duplicado_por_revisar',
+    tipo: 'pago_importe_por_revisar',
     de_estado: pedido.estado,
-    a_estado: 'pagado',
-    metadata: { provider, event_id: eventId, pedido_vigente: otroPedidoId },
+    metadata: { provider, event_id: eventId, diferencia },
   });
-  const envio = await enviarEmailPlantilla(
-    supabase,
-    'pago_duplicado_interna',
-    DESTINATARIOS_INTERNOS,
-    {
-      referencia: escapeHtml(pedido.id.slice(0, 8).toUpperCase()),
-      pedido_id: escapeHtml(pedido.id),
-      otro_pedido_id: escapeHtml(otroPedidoId),
-      total: escapeHtml(String(pedido.total ?? '')),
-      moneda: escapeHtml(String(pedido.moneda ?? 'COP')),
-      proveedor: escapeHtml(provider),
-    },
-    pedido.id
-  );
-  if (!envio.ok) console.error('pago-confirmado: aviso de doble pago', envio.detalle);
+  if (!evento.ok) return false;
+  if (!evento.nuevo) return true;
+  const avisado = await avisarPagoPorRevisar(supabase, {
+    motivo: 'El cobro no coincide con el pedido',
+    referencia: pedido.id,
+    detalle: `${diferencia} Pasarela: ${provider}.`,
+    accion:
+      'El pedido no se marco como pagado. Compara el cobro en la pasarela y, si es correcto, cambia el estado en el CMS; si no, gestiona la devolucion.',
+    clave: `importe:${pedido.id}`,
+  });
+  // Sin aviso no cuenta como registrado: el reenvio lo intenta de nuevo.
+  if (!avisado) await supabase.from('pedido_eventos').delete().eq('id', evento.id);
+  return avisado;
 }
 
 export type ResultadoPagoConfirmado =
-  | { ok: true; reclamado: boolean; conflicto: boolean }
-  | { ok: false; error: string };
+  | { ok: true; resultado: 'confirmado' | 'ya_confirmado' | 'por_revisar' | 'retenido' }
+  /** `pagado`: el pago quedó guardado y solo faltan efectos. */
+  | { ok: false; error: string; pagado: boolean };
 
 export async function confirmarPagoPedido(
   supabase: SupabaseClient,
+  args: {
+    pedidoId: string;
+    provider: 'wompi' | 'stripe';
+    eventId: string;
+    /** Referencia consultada y respuesta de la pasarela, para contrastar el cobro. */
+    referencia: string;
+    cobro: unknown;
+  }
+): Promise<ResultadoPagoConfirmado> {
+  const { pedidoId, provider, eventId } = args;
+  const fallo = (error: string) => ({ ok: false as const, error, pagado: false });
+
+  for (let intento = 0; intento < 3; intento += 1) {
+    const { data, error } = await supabase
+      .from('pedidos')
+      .select('id, estado, solicitud_cotizacion_id, items, total, moneda, proveedor_pago, metadata')
+      .eq('id', pedidoId)
+      .maybeSingle();
+    if (error) return fallo(error.message);
+    if (!data) return fallo('pedido no encontrado');
+    const pedido = data as PedidoPagado;
+
+    const marca = pedido.metadata?.pago_confirmacion as PagoConfirmacion | undefined;
+    if (marca) return await completar(supabase, pedido, marca, 'ya_confirmado');
+    if (!esEstadoPrepago(pedido.estado)) return { ok: true, resultado: 'ya_confirmado' };
+
+    // Confirmado antes de existir la marca y cancelado después: no se revive.
+    const { data: previo, error: previoError } = await supabase
+      .from('pedido_eventos')
+      .select('id')
+      .eq('pedido_id', pedidoId)
+      .in('tipo', EVENTOS_CONFIRMADO)
+      .limit(1)
+      .maybeSingle();
+    if (previoError) return fallo(previoError.message);
+    if (previo) return { ok: true, resultado: 'ya_confirmado' };
+
+    const diferencia = diferenciaDeCobro(pedido, args.cobro, args.referencia);
+    if (diferencia) {
+      return (await retenerCobro(supabase, pedido, diferencia, provider, eventId))
+        ? { ok: true, resultado: 'retenido' }
+        : fallo('no se pudo registrar el cobro por revisar');
+    }
+
+    const liquidacion = await liquidarCotizacion(supabase, pedido);
+    if (!liquidacion.ok) return fallo(liquidacion.error);
+    const nueva: PagoConfirmacion = {
+      provider,
+      event_id: eventId,
+      de_estado: pedido.estado,
+      revision: liquidacion.conflictoCon
+        ? 'duplicado'
+        : pedido.estado === 'cancelado'
+          ? 'pedido_cancelado'
+          : null,
+      pedido_vigente: liquidacion.conflictoCon,
+    };
+    const claim = await claimPaidTransition(supabase as unknown as PaymentStateClient, pedidoId, {
+      desde: pedido.estado,
+      metadata: { ...(pedido.metadata ?? {}), pago_confirmacion: nueva },
+    });
+    if (claim.error) return fallo(claim.error);
+    if (claim.claimed) {
+      return await completar(supabase, { ...pedido, estado: 'pagado' }, nueva, 'confirmado');
+    }
+    // Cambió entre la lectura y el reclamo (otro aviso, una cancelación): releer.
+  }
+  return fallo('el pedido cambio durante la confirmacion');
+}
+
+async function completar(
+  supabase: SupabaseClient,
+  pedido: PedidoPagado,
+  marca: PagoConfirmacion,
+  resultado: 'confirmado' | 'ya_confirmado'
+): Promise<ResultadoPagoConfirmado> {
+  const efectos = marca.revision
+    ? await dejarPorRevisar(supabase, pedido, marca)
+    : await registrarPedidoPagado(supabase, pedido.id, marca.provider, marca.event_id, {
+        deEstado: marca.de_estado,
+      });
+  if (efectos !== 'completo') {
+    return { ok: false, error: `efectos del pago: ${efectos}`, pagado: true };
+  }
+  return { ok: true, resultado: marca.revision ? 'por_revisar' : resultado };
+}
+
+/** Cobro anulado en la pasarela después de confirmado. No devuelve ni acredita nada. */
+export async function avisarPagoAnulado(
+  supabase: SupabaseClient,
   pedidoId: string,
   provider: ProveedorPagoConfirmado,
-  eventId: string,
-  /** Se ejecuta con el pago ya guardado y antes de los avisos (p. ej. cerrar el evento). */
-  alGuardar?: () => Promise<void>
-): Promise<ResultadoPagoConfirmado> {
-  const { data, error } = await supabase
-    .from('pedidos')
-    .select('id, estado, solicitud_cotizacion_id, items, total, moneda')
-    .eq('id', pedidoId)
-    .maybeSingle();
-  if (error) return { ok: false, error: error.message };
-  if (!data) return { ok: false, error: 'pedido no encontrado' };
-  const pedido = data as PedidoPagado;
-
-  const liquidacion = await liquidarCotizacion(supabase, pedido);
-  if (!liquidacion.ok) return { ok: false, error: liquidacion.error };
-
-  const claim = await claimPaidTransition(supabase as unknown as PaymentStateClient, pedido.id);
-  if (claim.error) return { ok: false, error: claim.error };
-  await alGuardar?.();
-
-  const conflicto = liquidacion.conflictoCon;
-  if (!claim.claimed) return { ok: true, reclamado: false, conflicto: conflicto !== null };
-
-  if (conflicto) {
-    // El dinero entró, así que el pedido queda pagado; pero no se despacha,
-    // factura ni confirma al cliente hasta que alguien lo revise.
-    await avisarPosibleDoblePago(supabase, pedido, conflicto, provider, eventId);
-    return { ok: true, reclamado: true, conflicto: true };
-  }
-  await registrarPedidoPagado(supabase, pedido.id, provider, eventId, {
-    deEstado: pedido.estado,
+  eventId: string
+): Promise<boolean> {
+  const evento = await registrarEventoUnico(
+    supabase,
+    {
+      pedido_id: pedidoId,
+      tipo: 'pago_anulado_por_revisar',
+      metadata: { provider, event_id: eventId },
+    },
+    eventId
+  );
+  if (!evento.ok) return false;
+  return await avisarPagoPorRevisar(supabase, {
+    motivo: 'La pasarela anulo un pago confirmado',
+    referencia: pedidoId,
+    detalle: `${provider} anulo el cobro de este pedido despues de aprobarlo.`,
+    accion:
+      'El pedido no se modifico. Deten el despacho si procede y revisa la factura y la devolucion.',
+    clave: `anulado:${eventId}`,
   });
-  await notificarFulfillmentDropship(supabase, pedido.id, pedido.items ?? []);
-  return { ok: true, reclamado: true, conflicto: false };
 }
 
 /**
@@ -175,24 +321,16 @@ export async function responderPagoRechazado(
   rechazo: ErrorPedidoCotizacion,
   origin: string | null
 ): Promise<Response> {
-  if (rechazo.pedidoPagadoId) {
-    const { data } = await supabase
-      .from('pedidos')
-      .select('proveedor_pago')
-      .eq('id', rechazo.pedidoPagadoId)
-      .maybeSingle();
-    const provider =
-      (data as { proveedor_pago?: string } | null)?.proveedor_pago === 'stripe'
-        ? 'stripe'
-        : 'wompi';
-    const pago = await confirmarPagoPedido(
-      supabase,
-      rechazo.pedidoPagadoId,
-      provider,
-      `reintento:${rechazo.pedidoPagadoId}:${Date.now()}`
-    );
+  const { pagoPrevio, code, message, status } = rechazo;
+  if (pagoPrevio) {
+    const pago = await confirmarPagoPedido(supabase, {
+      pedidoId: pagoPrevio.pedidoId,
+      provider: pagoPrevio.proveedor,
+      eventId: `reintento:${pagoPrevio.pedidoId}:${Date.now()}`,
+      referencia: pagoPrevio.referencia,
+      cobro: pagoPrevio.cobro,
+    });
     if (!pago.ok) console.error('pago-confirmado: confirmar en reintento', pago.error);
   }
-  const { code, message, status } = rechazo;
   return errorResponse({ code, message }, status, origin);
 }

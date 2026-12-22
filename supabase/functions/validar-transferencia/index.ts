@@ -16,7 +16,7 @@ import {
 } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { requireAdmin } from '../_shared/admin-auth.ts';
-import { notificarFulfillmentDropship, registrarPedidoPagado } from '../_shared/post-pago.ts';
+import { registrarPedidoPagado } from '../_shared/post-pago.ts';
 
 const ROLES = new Set(['owner', 'admin', 'ventas', 'operaciones']);
 
@@ -111,10 +111,12 @@ Deno.serve(async req => {
   }
 
   const eventId = `transferencia-validada:${pedidoId}:${Date.now()}`;
-  await registrarPedidoPagado(supabase, pedidoId, 'transferencia', eventId, {
+  const efectos = await registrarPedidoPagado(supabase, pedidoId, 'transferencia', eventId, {
     deEstado,
   });
-  await notificarFulfillmentDropship(supabase, pedidoId, pedido.items ?? []);
+  if (efectos !== 'completo') {
+    console.error('validar-transferencia: efectos sin completar', { pedidoId, efectos });
+  }
 
   return new Response(
     JSON.stringify({

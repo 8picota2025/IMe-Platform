@@ -107,9 +107,18 @@ Deno.serve(async req => {
     const syntheticEventId = `reconcile:${referencia}:${Date.now()}`;
 
     if (decision.accion === 'confirmar_pago') {
-      const pago = await confirmarPagoPedido(supabase, pedido.id, 'wompi', syntheticEventId);
-      if (!pago.ok) return internalError(`error confirmando pago: ${pago.error}`, origin);
-      estado = 'pagado';
+      const pago = await confirmarPagoPedido(supabase, {
+        pedidoId: pedido.id,
+        provider: 'wompi',
+        eventId: syntheticEventId,
+        referencia,
+        cobro: verificacion.ok ? verificacion.raw : null,
+      });
+      if (!pago.ok && !pago.pagado) {
+        return internalError(`error confirmando pago: ${pago.error}`, origin);
+      }
+      // Retenido: el cobro no coincide y lo revisa el equipo. No se invita a pagar otra vez.
+      estado = pago.ok && pago.resultado === 'retenido' ? 'pendiente' : 'pagado';
     } else if (decision.accion === 'guardar_estado') {
       const { data: actualizado, error: actualizarError } = await supabase
         .from('pedidos')
@@ -143,6 +152,18 @@ Deno.serve(async req => {
     }
     // 'reintentar': no se pudo preguntar. Se responde el estado guardado y la
     // siguiente consulta vuelve a verificar.
+  }
+
+  // Pago guardado cuyos efectos quedaron a medias: la consulta los completa.
+  if (pedido.metadata?.pago_confirmacion && pedido.proveedor_pago !== 'transferencia') {
+    const pago = await confirmarPagoPedido(supabase, {
+      pedidoId: pedido.id,
+      provider: pedido.proveedor_pago === 'stripe' ? 'stripe' : 'wompi',
+      eventId: `reconcile:${referencia}`,
+      referencia,
+      cobro: null,
+    });
+    if (!pago.ok) console.error('consultar-pedido: efectos pendientes', pago.error);
   }
 
   return new Response(
