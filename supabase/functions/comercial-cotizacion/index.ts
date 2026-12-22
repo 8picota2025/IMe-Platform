@@ -897,23 +897,39 @@ async function handleSave(
     ) {
       updatePayload.formalizacion_token_hash = null;
     }
-    let updateError = (
-      await supabase.from('solicitudes_cotizacion').update(updatePayload).eq('id', id)
-    ).error;
+    // Sin pedido en la propia escritura: el cliente pudo iniciar el pago tras la lectura.
+    const guardar = () =>
+      supabase
+        .from('solicitudes_cotizacion')
+        .update(updatePayload)
+        .eq('id', id)
+        .is('pedido_id', null)
+        .select('id')
+        .maybeSingle();
+    let guardado = await guardar();
     for (
       let attempt = 0;
-      attempt < 4 && updateError && isMissingSchema(updateError.message);
+      attempt < 4 && guardado.error && isMissingSchema(guardado.error.message);
       attempt += 1
     ) {
-      const missing = updateError.message.match(/'([a-z0-9_]+)'/i)?.[1];
+      const missing = guardado.error.message.match(/'([a-z0-9_]+)'/i)?.[1];
       if (!missing || !(missing in updatePayload)) break;
       delete updatePayload[missing];
       updatePayload = { ...updatePayload };
-      updateError = (
-        await supabase.from('solicitudes_cotizacion').update(updatePayload).eq('id', id)
-      ).error;
+      guardado = await guardar();
     }
-    if (updateError) return internalError(updateError.message, origin);
+    if (guardado.error) return internalError(guardado.error.message, origin);
+    if (!guardado.data) {
+      return errorResponse(
+        {
+          code: 'COTIZACION_INMUTABLE',
+          message:
+            'El cliente inicio el pago o la formalizacion mientras editabas: no se guardo el cambio. Recarga la cotizacion.',
+        },
+        409,
+        origin
+      );
+    }
     const numbered = await ensureNumero(supabase, id);
     if (numbered.error) return internalError(numbered.error, origin);
     const detail = await selectQuoteRow(supabase, id);

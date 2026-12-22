@@ -37,10 +37,11 @@ interface PedidoPagado {
   moneda: string | null;
   proveedor_pago: string | null;
   metadata: Record<string, unknown> | null;
+  updated_at: string | null;
 }
 
 const COLUMNAS_PEDIDO =
-  'id, estado, solicitud_cotizacion_id, items, total, moneda, proveedor_pago, metadata';
+  'id, estado, solicitud_cotizacion_id, items, total, moneda, proveedor_pago, metadata, updated_at';
 
 type Liquidacion = { ok: true; conflictoCon: string | null } | { ok: false; error: string };
 
@@ -341,14 +342,45 @@ export async function confirmarPagoPedido(
     const claim = await claimPaidTransition(supabase as unknown as PaymentStateClient, pedidoId, {
       desde: pedido.estado,
       metadata: { ...(pedido.metadata ?? {}), pago_confirmacion: nueva },
+      version: pedido.updated_at,
     });
     if (claim.error) return fallo(claim.error);
     if (claim.claimed) {
       return await completar(supabase, { ...pedido, estado: 'pagado' }, nueva, 'confirmado');
     }
-    // Cambió entre la lectura y el reclamo (otro aviso, una cancelación): releer.
+    // Cambió entre la lectura y el reclamo (otro aviso, una cancelación,
+    // los datos de la factura): releer.
   }
   return fallo('el pedido cambio durante la confirmacion');
+}
+
+/** Cambia la marca sin pisar lo que otro guarde a la vez en `metadata`. */
+async function guardarMarca(
+  supabase: SupabaseClient,
+  pedidoId: string,
+  marca: PagoConfirmacion
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  for (let intento = 0; intento < 3; intento += 1) {
+    const { data, error } = await supabase
+      .from('pedidos')
+      .select('metadata, updated_at')
+      .eq('id', pedidoId)
+      .maybeSingle();
+    if (error || !data) return { ok: false, error: error?.message ?? 'pedido no encontrado' };
+    const leido = data as Pick<PedidoPagado, 'metadata' | 'updated_at'>;
+    const consulta = supabase
+      .from('pedidos')
+      .update({ metadata: { ...(leido.metadata ?? {}), pago_confirmacion: marca } })
+      .eq('id', pedidoId);
+    const { data: guardada, error: guardarError } = await (
+      leido.updated_at ? consulta.eq('updated_at', leido.updated_at) : consulta
+    )
+      .select('id')
+      .maybeSingle();
+    if (guardarError) return { ok: false, error: guardarError.message };
+    if (guardada) return { ok: true };
+  }
+  return { ok: false, error: 'el pedido cambio al marcar el doble pago' };
 }
 
 /**
@@ -380,11 +412,8 @@ async function detectarDobleTrasReclamar(
     revision: 'duplicado',
     pedido_vigente: otro.id,
   };
-  const { error: marcarError } = await supabase
-    .from('pedidos')
-    .update({ metadata: { ...(pedido.metadata ?? {}), pago_confirmacion: revisada } })
-    .eq('id', pedido.id);
-  return marcarError ? { ok: false, error: marcarError.message } : { ok: true, marca: revisada };
+  const guardada = await guardarMarca(supabase, pedido.id, revisada);
+  return guardada.ok ? { ok: true, marca: revisada } : guardada;
 }
 
 async function completar(

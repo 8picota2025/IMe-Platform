@@ -118,7 +118,8 @@ function fallo(code: string, message: string, status: number): ErrorPedidoCotiza
 
 function errorInterno(contexto: string, error: { message?: string }): ErrorPedidoCotizacion {
   console.error(`cotizacion-pedido: ${contexto}`, error.message);
-  return fallo('ERROR_TEMPORAL', 'No pudimos preparar el pago. Intenta de nuevo.', 503);
+  const { code, message, status } = RECLAMO_SIN_COMPROBAR;
+  return fallo(code, message, status);
 }
 
 export async function cargarIntentoPrevio(
@@ -295,16 +296,21 @@ async function otroPedidoPagado(
   supabase: SupabaseLike,
   cotizacionId: string,
   pedidoId: string
-): Promise<{ id: string | null; error: { message?: string } | null }> {
+): Promise<{
+  id: string | null;
+  estado: string;
+  error: { message?: string } | null;
+}> {
   const { data, error } = await supabase
     .from('pedidos')
-    .select('id')
+    .select('id, estado')
     .eq('solicitud_cotizacion_id', cotizacionId)
     .neq('id', pedidoId)
     .in('estado', ESTADOS_PAGADOS)
     .limit(1)
     .maybeSingle();
-  return { id: (data as { id: string } | null)?.id ?? null, error };
+  const pagado = data as { id: string; estado: string } | null;
+  return { id: pagado?.id ?? null, estado: pagado?.estado ?? '', error };
 }
 
 export const COTIZACION_YA_PAGADA = {
@@ -313,13 +319,32 @@ export const COTIZACION_YA_PAGADA = {
   status: 409,
 };
 
+export interface ReclamoCotizacion {
+  reclamada: boolean;
+  yaPagada: boolean;
+  /** No se pudo comprobar: quien llama pide reintentar. */
+  error: { message?: string } | null;
+  /** Qué hacer con el pedido nuevo si no se reclamó; `null`: dejarlo como está. */
+  retirar: 'borrar' | 'cancelar' | null;
+  /** Pedido pagado que se queda con la cotización. */
+  vigente?: { id: string; estado: string };
+}
+
+/** Fallo temporal al reservar la cotización: mismo texto en todos los caminos. */
+export const RECLAMO_SIN_COMPROBAR = {
+  code: 'ERROR_TEMPORAL',
+  message: 'No pudimos preparar el pago. Intenta de nuevo.',
+  status: 503,
+};
+
 /**
  * Enlaza la cotización con `pedidoId` solo si sigue como se leyó, incluido el
  * enlace enviado: editar la oferta lo anula. Es el árbitro entre intentos
  * simultáneos: gana uno y el resto recibe `false`.
  *
  * Tras ganar comprueba que ningún otro pedido se pagó entre tanto; si es así
- * devuelve la cotización a ese pedido (`yaPagada`). Quien llama borra el suyo.
+ * devuelve la cotización a ese pedido (`yaPagada`). Quien llama retira el suyo
+ * con `retirarPedido`.
  */
 export async function reclamarCotizacion(
   supabase: SupabaseLike,
@@ -327,7 +352,7 @@ export async function reclamarCotizacion(
   pedidoId: string,
   cambios: Record<string, unknown>,
   nota: string
-): Promise<{ reclamada: boolean; yaPagada: boolean; error: { message?: string } | null }> {
+): Promise<ReclamoCotizacion> {
   const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 16);
   const previas = String((row as { notas_internas?: string | null }).notas_internas ?? '').trim();
   const linea = `[${timestamp}] ${nota}`;
@@ -348,10 +373,17 @@ export async function reclamarCotizacion(
     ? consulta.eq('formalizacion_token_hash', row.formalizacion_token_hash)
     : consulta.is('formalizacion_token_hash', null);
   const { data, error } = await consulta.select('id').maybeSingle();
-  if (error || data === null) return { reclamada: false, yaPagada: false, error };
+  if (!error && data === null) {
+    return { reclamada: false, yaPagada: false, error: null, retirar: 'borrar' };
+  }
 
-  const pagado = await otroPedidoPagado(supabase, row.id, pedidoId);
-  if (!pagado.error && !pagado.id) return { reclamada: true, yaPagada: false, error: null };
+  // Con un error no se sabe si la escritura llegó: se trata como publicada.
+  const pagado = error
+    ? { id: null, estado: '', error }
+    : await otroPedidoPagado(supabase, row.id, pedidoId);
+  if (!pagado.error && !pagado.id) {
+    return { reclamada: true, yaPagada: false, error: null, retirar: null };
+  }
   const { error: devolverError } = await supabase
     .from('solicitudes_cotizacion')
     .update(
@@ -361,11 +393,34 @@ export async function reclamarCotizacion(
     )
     .eq('id', row.id)
     .eq('pedido_id', pedidoId);
+  if (devolverError) console.error('cotizacion-pedido: devolver reclamo', devolverError.message);
   return {
     reclamada: false,
     yaPagada: pagado.id !== null,
-    error: pagado.error ?? devolverError,
+    error: pagado.error,
+    // Si la cotización sigue apuntando a este pedido, cancelarlo dejaría el enlace
+    // inservible: queda abierto y el siguiente intento lo reutiliza. Con otro
+    // pagado da igual: al abrir el enlace se liquida con ese.
+    retirar: devolverError && !pagado.id ? null : 'cancelar',
+    ...(pagado.id ? { vigente: { id: pagado.id, estado: pagado.estado } } : {}),
   };
+}
+
+/**
+ * Retira el pedido de un reclamo que no prosperó. Solo se borra si nunca llegó a
+ * la cotización: si llegó, otra pestaña puede tener ya su checkout, y un pago
+ * tardío debe encontrar un pedido cancelado que avise al equipo.
+ */
+export async function retirarPedido(
+  supabase: SupabaseLike,
+  pedidoId: string,
+  reclamo: ReclamoCotizacion
+): Promise<void> {
+  if (reclamo.retirar === 'borrar') {
+    await supabase.from('pedidos').delete().eq('id', pedidoId);
+  } else if (reclamo.retirar === 'cancelar') {
+    await cerrarIntentoSustituido(supabase, pedidoId, 'cancelado', reclamo.vigente ?? null);
+  }
 }
 
 /** Cierra un intento sustituido. Su enlace firmado sigue vivo: ver pago-confirmado.ts. */
@@ -373,17 +428,18 @@ export async function cerrarIntentoSustituido(
   supabase: SupabaseLike,
   previoId: string,
   estado: 'rechazado' | 'cancelado',
-  vigente: { id: string; estado: string }
+  vigente: { id: string; estado: string } | null
 ): Promise<void> {
   const { error } = await supabase
     .from('pedidos')
     .update({ estado })
     .eq('id', previoId)
-    .in('estado', ESTADOS_ABIERTOS);
+    .in('estado', [...ESTADOS_ABIERTOS, 'pendiente_validacion']);
   if (error) {
     console.error('cotizacion-pedido: cerrar intento sustituido', error.message);
     return;
   }
+  if (!vigente) return;
   // El CRM toma la etapa del ultimo pedido cuyo `estado` se escribe: sin esto la
   // oportunidad quedaria "perdida" con un pago nuevo en marcha.
   await supabase
@@ -557,8 +613,7 @@ export async function prepararPedidoCotizacion(
     `Cliente inicio pago ${cobro.proveedor}. Pedido ${pedidoId.slice(0, 8)}.`
   );
   if (!claim.reclamada) {
-    // Nadie recibió este checkout todavía: se puede borrar sin riesgo.
-    await supabase.from('pedidos').delete().eq('id', pedidoId);
+    await retirarPedido(supabase, pedidoId, claim);
     if (claim.error) return errorInterno('reclamar cotizacion', claim.error);
     if (claim.yaPagada) return { ok: false, ...COTIZACION_YA_PAGADA };
     if (reintentos > 0) {

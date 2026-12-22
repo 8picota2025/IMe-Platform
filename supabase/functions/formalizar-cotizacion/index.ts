@@ -41,7 +41,9 @@ import {
   pagoPrevioDe,
   prepararPedidoCotizacion,
   publicarCheckout,
+  RECLAMO_SIN_COMPROBAR,
   reclamarCotizacion,
+  retirarPedido,
   verificarIntentoPrevio,
 } from '../_shared/cotizacion-pedido.ts';
 import { calcularCobroCotizacion } from '../../../src/lib/cotizacion-cobro.ts';
@@ -659,20 +661,17 @@ Deno.serve(async req => {
     return internalError(`error creando pedido: ${insertError.message}`, origin);
   }
 
-  const {
-    reclamada,
-    yaPagada,
-    error: claimError,
-  } = await reclamarCotizacion(supabase, row, pedidoId, { estado: 'convertida' }, nota);
+  const claim = await reclamarCotizacion(supabase, row, pedidoId, { estado: 'convertida' }, nota);
 
-  if (claimError || !reclamada) {
-    await supabase.from('pedidos').delete().eq('id', pedidoId);
-    await supabase.storage.from('comprobantes-pago').remove([storagePath]);
-    if (claimError) {
-      return internalError(`error reservando cotizacion: ${claimError.message}`, origin);
+  if (!claim.reclamada) {
+    await retirarPedido(supabase, pedidoId, claim);
+    // Mientras exista el pedido, su comprobante debe poder abrirse.
+    if (claim.retirar === 'borrar') {
+      await supabase.storage.from('comprobantes-pago').remove([storagePath]);
     }
-    if (yaPagada) {
-      const { code, message, status } = COTIZACION_YA_PAGADA;
+    if (claim.error || claim.yaPagada) {
+      if (claim.error) console.error('formalizar: reclamar cotizacion', claim.error.message);
+      const { code, message, status } = claim.error ? RECLAMO_SIN_COMPROBAR : COTIZACION_YA_PAGADA;
       return errorResponse({ code, message }, status, origin);
     }
     return errorResponse(

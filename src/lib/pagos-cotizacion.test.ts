@@ -258,6 +258,8 @@ beforeAll(async () => {
     'convertir-cotizacion-pedido',
     'comercial-cotizacion',
     'enviar-cotizacion',
+    'webhook-bold',
+    'validar-transferencia',
   ]) {
     vi.stubGlobal('Deno', {
       env: { get: variable },
@@ -379,9 +381,14 @@ const pagarCarrito = (extra: Fila = {}) =>
     ...extra,
   });
 
-async function webhook(referencia: unknown, status: string, tx = `tx-${referencia}`) {
+async function webhook(
+  referencia: unknown,
+  status: string,
+  tx = `tx-${referencia}`,
+  funcion = 'webhook-wompi'
+) {
   const transaction = { id: tx, reference: referencia, status };
-  return await llamar('webhook-wompi', {
+  return await llamar(funcion, {
     event: 'transaction.updated',
     data: { transaction },
     timestamp: 1,
@@ -990,9 +997,10 @@ it.each([
     };
     assertEquals((await abrir()).code, 'PAGO_YA_RECIBIDO');
     antes = null;
+    // El segundo llegó a publicarse en la cotización: se cancela, no se borra.
     assertEquals(
-      pedidos().map(p => p.id),
-      [uno]
+      pedidos().map(p => p.estado),
+      ['pagado', 'cancelado']
     );
     assertEquals([cot().estado, cot().pedido_id], ['convertida', uno]);
   }
@@ -1203,4 +1211,241 @@ it('vista previa: marca solo las líneas con precio pendiente y cobra las demás
     ]
   );
   assertEquals(cotizacion.total, 1190);
+});
+
+// ── Pedido publicado y retirado ──────────────────────────────
+/** Consulta que repite `reclamarCotizacion` cuando ya ha ganado la cotización. */
+const RECOMPROBACION = 'id=neq.';
+
+it.each([
+  ['el enlace', iniciar],
+  ['la conversión', convertir],
+  ['la transferencia', transferir],
+])(
+  '%s: si falla la comprobación tras reclamar, se cancela el pedido y se puede reintentar',
+  async (_, abrir) => {
+    await sembrar({}, [ficha({ tarifa_iva_pct: 19 })]);
+    fallarEn('GET', RECOMPROBACION);
+    const r = await abrir();
+    assertEquals(r.status, 503);
+    expect(mensaje(r)).toMatch(/intenta de nuevo/i);
+    assertEquals([pedidos().length, pedidos()[0]!.estado], [1, 'cancelado']);
+    assertEquals([cot().estado, cot().pedido_id], ['enviada', null]);
+    const otra = await abrir();
+    assertEquals(otra.status, 200, JSON.stringify(otra.datos));
+    assertEquals(cot().pedido_id, otra.datos.pedido_id);
+  }
+);
+
+it.each([
+  ['iniciar', true, iniciar],
+  ['iniciar', false, iniciar],
+  ['convertir', true, convertir],
+  ['convertir', false, convertir],
+])(
+  '%s: el pago tardío de un checkout que ya tenía otra pestaña avisa (otro pagado: %s)',
+  async (_, hayOtroPagado, abrir) => {
+    await sembrar({}, [ficha({ tarifa_iva_pct: 19 })]);
+    const uno = (await iniciar()).datos.pedido_id;
+    await pagar(uno, 'DECLINED');
+    // El CMS solo convierte cotizaciones sin pedido enlazado.
+    if (abrir === convertir) cot().pedido_id = null;
+    const enlazado = hayOtroPagado ? uno : cot().pedido_id;
+    const otraPestana: unknown[] = [];
+    antes = (metodo, ruta) => {
+      if (metodo !== 'GET' || !ruta.includes(RECOMPROBACION)) return;
+      otraPestana.push(cot().pedido_id);
+      if (hayOtroPagado) pagadoSinLiquidar(uno);
+    };
+    if (!hayOtroPagado) fallarEn('GET', RECOMPROBACION);
+    assertNotEquals((await abrir()).status, 200);
+    antes = null;
+    const dos = otraPestana[0];
+    assertNotEquals(dos, uno);
+    assertEquals([pedido(dos).estado, cot().pedido_id], ['cancelado', enlazado]);
+    assertEquals((await pagar(dos)).datos.pedido, undefined);
+    assertEquals([pedido(dos).estado, alertas().length, ventas().length], ['pagado', 1, 0]);
+  }
+);
+
+it.each([
+  ['el enlace', iniciar],
+  ['la conversión', convertir],
+])('%s: si tampoco se puede devolver la cotización, el enlace sigue cobrando', async (_, abrir) => {
+  await sembrar({}, [ficha({ tarifa_iva_pct: 19 })]);
+  falla = (metodo, ruta) =>
+    (metodo === 'GET' && ruta.includes(RECOMPROBACION)) ||
+    (metodo === 'PATCH' && /solicitudes_cotizacion.*pedido_id=eq/.test(ruta));
+  assertEquals((await abrir()).status, 503);
+  falla = null;
+  const r = await iniciar();
+  assertEquals(r.status, 200, JSON.stringify(r.datos));
+  assertEquals([pedidos().length, pedido(r.datos.pedido_id).estado], [1, 'pendiente']);
+});
+
+it('el cliente inicia el pago mientras el asesor guarda: 409 y la oferta no cambia', async () => {
+  await sembrar({ estado: 'respondida' });
+  antes = (metodo, ruta) => {
+    if (metodo === 'PATCH' && ruta.includes('/solicitudes_cotizacion')) cot().pedido_id = 'p-1';
+  };
+  const r = await guardar({ productos: [{ ...linea, precio_unitario: 2000 }] });
+  assertEquals([r.status, r.code], [409, 'COTIZACION_INMUTABLE']);
+  expect(mensaje(r)).toMatch(/pago/);
+  assertEquals((cot().productos as Fila[])[0]!.precio_unitario, 1000);
+});
+
+// ── Datos de factura guardados durante la confirmación ───────
+const guardarBorrador = (id: unknown) =>
+  Object.assign(pedido(id), {
+    metadata: { ...(pedido(id).metadata as Fila), dian_draft: { nuevo: true } },
+    updated_at: ahora(),
+  });
+/** Ejecuta la acción antes de la enésima escritura del pedido. */
+function alEscribir(id: unknown, n: number, accion: () => void) {
+  let vistas = 0;
+  antes = (metodo, ruta) => {
+    if (metodo === 'PATCH' && ruta.includes(`/pedidos?id=eq.${String(id)}`) && ++vistas === n) {
+      accion();
+    }
+  };
+}
+
+it('un dian_draft guardado entre la lectura y el reclamo no se pierde', async () => {
+  await sembrar();
+  const id = (await iniciar()).datos.pedido_id;
+  alEscribir(id, 1, () => guardarBorrador(id));
+  assertEquals((await pagar(id)).status, 200);
+  expect(pedido(id).metadata).toMatchObject({
+    dian_draft: { nuevo: true },
+    pago_confirmacion: { revision: null },
+  });
+  assertEquals([consumos, ventas().length], [1, 1]);
+});
+
+it('un dian_draft guardado al marcar el doble pago tampoco se pierde', async () => {
+  await sembrar();
+  const uno = (await iniciar()).datos.pedido_id;
+  await pagar(uno, 'DECLINED');
+  const dos = (await iniciar()).datos.pedido_id;
+  alEscribir(dos, 1, () => {
+    pagadoSinLiquidar(uno);
+    alEscribir(dos, 1, () => guardarBorrador(dos));
+  });
+  await pagar(dos);
+  expect(pedido(dos).metadata).toMatchObject({
+    dian_draft: { nuevo: true },
+    pago_confirmacion: { revision: 'duplicado', pedido_vigente: uno },
+  });
+});
+
+// ── Validación de transferencias ─────────────────────────────
+const validar = (id: unknown) => llamar('validar-transferencia', { pedido_id: id }, asesor);
+
+it.each([
+  ['la lectura del pedido', 'GET', 'pedidos?select=id,cliente_id,total'],
+  ['el inicio de los efectos', 'POST', 'pedido_eventos'],
+  ['el stock', 'POST', 'rpc/consumir_stock'],
+])(
+  'transferencia: si falla %s, validar otra vez completa solo lo que falta',
+  async (_, metodo, texto) => {
+    await sembrar();
+    const id = (await transferir()).datos.pedido_id;
+    correos = [];
+    fallarEn(metodo, texto);
+    const primera = await validar(id);
+    assertEquals([primera.status, primera.datos.efectos], [200, 'pendiente']);
+
+    const segunda = await validar(id);
+    assertEquals([segunda.status, segunda.datos.efectos], [200, 'completo']);
+    assertEquals(segunda.datos.ya_validada, true);
+    expect(segunda.datos.mensaje).toMatch(/completaron/);
+
+    const tercera = await validar(id);
+    assertEquals([tercera.status, tercera.datos.efectos], [200, 'completo']);
+    expect(tercera.datos.mensaje).toMatch(/nada pendiente/i);
+    assertEquals([consumos, eventos('transferencia_validada').length, ventas().length], [1, 1, 1]);
+    assertEquals(avisosCliente, ['pagado']);
+  }
+);
+
+it('transferencia validada antes de este cambio: no repite efectos', async () => {
+  await sembrar();
+  const id = (await transferir()).datos.pedido_id;
+  correos = [];
+  pedido(id).estado = 'pagado';
+  assertEquals((await validar(id)).code, 'ESTADO_INVALIDO');
+  assertEquals([consumos, correos.length, avisosCliente.length], [0, 0, 0]);
+});
+
+it('transferencia validada y luego cancelada: no reanuda efectos', async () => {
+  await sembrar();
+  const id = (await transferir()).datos.pedido_id;
+  fallarEn('POST', 'rpc/consumir_stock');
+  await validar(id);
+  pedido(id).estado = 'cancelado';
+  assertEquals((await validar(id)).code, 'ESTADO_INVALIDO');
+  assertEquals(consumos, 0);
+});
+
+it('un dian_draft guardado mientras se valida la transferencia no se pierde', async () => {
+  await sembrar();
+  const id = (await transferir()).datos.pedido_id;
+  alEscribir(id, 1, () => guardarBorrador(id));
+  assertEquals((await validar(id)).status, 200);
+  expect(pedido(id)).toMatchObject({ estado: 'pagado', metadata: { dian_draft: { nuevo: true } } });
+});
+
+// ── webhook-bold ─────────────────────────────────────────────
+async function pagarBold(referencia: unknown, status = 'APPROVED', tx = `tx-${referencia}`) {
+  wompi = { [String(referencia)]: [{ status }] };
+  return await webhook(referencia, status, tx, 'webhook-bold');
+}
+
+it('webhook-bold reconoce un evento guardado con el id antiguo', async () => {
+  await sembrar();
+  const id = (await iniciar()).datos.pedido_id;
+  bd.eventos_pago = [
+    {
+      proveedor_pago: 'wompi',
+      event_id: `transaction.updated:tx-${id}`,
+      procesado: true,
+      payload: { data: { transaction: { status: 'APPROVED' } } },
+    },
+  ];
+  pedido(id).estado = 'entregado';
+  assertEquals((await pagarBold(id)).datos.duplicate, true);
+  assertEquals([pedido(id).estado, bd.eventos_pago!.length], ['entregado', 1]);
+  assertEquals([consumos, correos.length, avisosCliente.length], [0, 0, 0]);
+});
+
+it.each(['pagado', 'procesando', 'preparando', 'enviado', 'entregado', 'retrasado', 'reembolsado'])(
+  'webhook-bold no mueve un pedido %s',
+  async estado => {
+    for (const status of ['APPROVED', 'DECLINED', 'VOIDED']) {
+      await sembrar();
+      const id = (await iniciar()).datos.pedido_id;
+      pedido(id).estado = estado;
+      assertEquals((await pagarBold(id, status, `nueva-${status}`)).status, 200);
+      assertEquals(pedido(id).estado, estado);
+      assertEquals([consumos, avisosCliente.length, ventas().length], [0, 0, 0]);
+    }
+  }
+);
+
+it('webhook-bold: aprueba una vez, reanuda lo que falte y guarda los rechazos', async () => {
+  await sembrar();
+  const id = (await iniciar()).datos.pedido_id;
+  fallarEn('POST', 'rpc/consumir_stock');
+  assertEquals((await pagarBold(id)).status, 503);
+  assertEquals((await pagarBold(id)).status, 200);
+  await pagarBold(id, 'APPROVED', 'otra');
+  await pagar(id);
+  assertEquals([pedido(id).estado, consumos, ventas().length], ['pagado', 1, 1]);
+  assertEquals(avisosCliente, ['pagado']);
+  assertEquals(cot().estado, 'convertida');
+
+  await sembrar();
+  const otro = (await iniciar()).datos.pedido_id;
+  await pagarBold(otro, 'DECLINED');
+  assertEquals([pedido(otro).estado, avisosCliente], ['rechazado', ['rechazado']]);
 });

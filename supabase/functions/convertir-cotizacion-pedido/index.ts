@@ -28,7 +28,9 @@ import { admitePreciosPendientes } from '../../../src/lib/politica-precios-pendi
 import {
   COTIZACION_YA_PAGADA,
   fichasDeLineas,
+  RECLAMO_SIN_COMPROBAR,
   reclamarCotizacion,
+  retirarPedido,
 } from '../_shared/cotizacion-pedido.ts';
 import { liquidarSiYaSePago } from '../_shared/pago-confirmado.ts';
 
@@ -337,7 +339,7 @@ Deno.serve(async req => {
     .eq('id', pedidoId);
 
   // Condicional: si el cliente inicio un pago o alguien la convirtio mientras
-  // tanto, este pedido (cuyo enlace nadie ha recibido) se descarta.
+  // tanto, este pedido se retira.
   const claim = await reclamarCotizacion(
     supabase,
     row,
@@ -346,10 +348,10 @@ Deno.serve(async req => {
     `Convertida a pedido ${pedidoId.slice(0, 8)}.`
   );
   if (!claim.reclamada) {
-    await supabase.from('pedidos').delete().eq('id', pedidoId);
-    if (claim.error) return internalError(claim.error.message ?? 'cotizacion', origin);
-    if (claim.yaPagada) {
-      const { code, message, status } = COTIZACION_YA_PAGADA;
+    await retirarPedido(supabase, pedidoId, claim);
+    if (claim.error || claim.yaPagada) {
+      if (claim.error) console.error('convertir: reclamar cotizacion', claim.error.message);
+      const { code, message, status } = claim.error ? RECLAMO_SIN_COMPROBAR : COTIZACION_YA_PAGADA;
       return errorResponse({ code, message }, status, origin);
     }
     return errorResponse(
