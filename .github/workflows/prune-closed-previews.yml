@@ -45,7 +45,7 @@ jobs:
           154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 172 175 178 182"
 
           lftp_run() {
-            lftp -u "$FTP_USER","$FTP_PASSWORD" "ftp://$FTP_HOST" -e "$1; bye"
+            lftp -u "$FTP_USER","$FTP_PASSWORD" "ftp://$FTP_HOST" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:check-hostname no; $1; bye"
           }
 
           total=0; deleted=0; absent=0; failed=()

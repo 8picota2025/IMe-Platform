@@ -6,20 +6,17 @@ on:
     paths:
       - 'supabase/functions/**'
       - 'supabase/config.toml'
-      - 'src/lib/mcp-comercio-*.ts'
-      - 'src/lib/mcp-cliente-*.ts'
-      - 'src/lib/comercio-operacion.ts'
-      - 'src/lib/commerce-policy.ts'
-      - 'src/lib/cotizacion-mcp.ts'
-      - 'src/lib/cotizacion-envio.ts'
-      - 'src/lib/cotizacion-oferta.ts'
-      - 'src/lib/cotizacion-asesor.ts'
+      # Las funciones importan decenas de módulos de src/lib (pagos, IVA, WhatsApp…). Una lista
+      # a mano se queda corta y el arreglo se fusiona sin llegar a producción.
+      - 'src/lib/**'
+      - '!src/lib/**/*.test.ts'
       - '.github/workflows/deploy-supabase-functions.yml'
   workflow_dispatch:
 
 concurrency:
   group: deploy-supabase-functions
-  cancel-in-progress: true
+  # No cancelar a medias: dejaría unas funciones con la versión nueva y otras con la vieja.
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -30,6 +27,20 @@ jobs:
       SUPABASE_PROJECT_REF: nnfbucwiasuggyfoyydo
     steps:
       - uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Tests antes de desplegar
+        run: npm ci && npm run test && npm run test:edge
 
       - uses: supabase/setup-cli@v1
         with:
