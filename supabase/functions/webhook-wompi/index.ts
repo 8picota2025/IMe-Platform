@@ -13,7 +13,7 @@
  */
 
 import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
-import { badRequest, internalError, unauthorized } from '../_shared/errors.ts';
+import { badRequest, internalError, serviceUnavailable, unauthorized } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { getGatewayByProvider } from '../_shared/payment-gateway.ts';
 import {
@@ -23,6 +23,7 @@ import {
 } from '../_shared/post-pago.ts';
 import { withTelemetry, trackEvent } from '../_shared/telemetry.ts';
 import { claimPaidTransition, type PaymentStateClient } from '../../../src/lib/payment-state.ts';
+import { decidirEventoPago, ESTADOS_ABIERTOS } from '../../../src/lib/verificacion-pago.ts';
 import { pareceNumeroCotizacion } from '../../../src/lib/pedido-referencia.ts';
 import {
   buscarCotizacionPorNumero,
@@ -36,6 +37,11 @@ interface PedidoRow {
   estado: string;
   items: Array<{ producto_id: string }>;
   metadata: Record<string, unknown> | null;
+}
+
+function estadoTransaccion(payload: Record<string, unknown>): string | null {
+  const data = payload['data'] as { transaction?: { status?: unknown } } | undefined;
+  return typeof data?.transaction?.status === 'string' ? data.transaction.status : null;
 }
 
 Deno.serve(
@@ -150,12 +156,41 @@ Deno.serve(
 
     // ── Verificación server-side del estado real (nunca confiar solo en el payload) ──
     const verificacion = await gateway.verificarPago(evento.referencia_pasarela);
-    const nuevoEstado = verificacion.estado;
-    const eraPagado = pedidoRow.estado === 'pagado';
+    const decision = decidirEventoPago(
+      pedidoRow.estado,
+      verificacion,
+      estadoTransaccion(evento.payload)
+    );
+
+    if (decision.accion === 'reintentar') {
+      // Ni estado ni evento cambian: Wompi reenvía ante un no-2xx y el evento,
+      // al seguir sin procesar, se vuelve a evaluar completo.
+      void trackEvent(
+        FN_NAME,
+        'verificacion_no_concluyente',
+        { pedido_id: pedidoRow.id, motivo: decision.motivo },
+        { nivel: 'warn' }
+      );
+      return serviceUnavailable(
+        'VERIFICACION_NO_DISPONIBLE',
+        'No se pudo verificar la transaccion; reintentar',
+        origin
+      );
+    }
+
+    if (decision.accion === 'esperar') {
+      // Wompi reutiliza el mismo event_id cuando la transacción cierra: si se
+      // marcara procesado aquí, la aprobación posterior se descartaría.
+      return new Response(JSON.stringify({ ok: true, estado: 'pendiente' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
+      });
+    }
+
     let pagoReclamado = false;
     let estadoActualizado = false;
 
-    if (!eraPagado && nuevoEstado === 'pagado') {
+    if (decision.accion === 'confirmar_pago') {
       const claim = await claimPaidTransition(
         supabase as unknown as PaymentStateClient,
         pedidoRow.id
@@ -164,18 +199,17 @@ Deno.serve(
         return internalError(`error reclamando pago confirmado: ${claim.error}`, origin);
       }
       pagoReclamado = claim.claimed;
-      estadoActualizado = claim.claimed;
-    } else if (!eraPagado && nuevoEstado !== pedidoRow.estado) {
+    } else if (decision.accion === 'guardar_estado') {
       // El predicado evita que una respuesta de verificacion obsoleta degrade
       // un pago confirmado en paralelo por el webhook o la reconciliacion.
       const { data: actualizado, error: actualizarError } = await supabase
         .from('pedidos')
         .update({
-          estado: nuevoEstado,
+          estado: decision.estado,
           metadata: { ...(pedidoRow.metadata ?? {}), ultimo_evento_wompi: evento.event_id },
         })
         .eq('id', pedidoRow.id)
-        .neq('estado', 'pagado')
+        .in('estado', ESTADOS_ABIERTOS)
         .select('id')
         .maybeSingle();
       if (actualizarError) {
@@ -197,8 +231,8 @@ Deno.serve(
         pedido_id: pedidoRow.id,
         proveedor_pago: 'wompi',
       });
-    } else if (estadoActualizado && nuevoEstado !== 'pagado') {
-      await notificarEstadoPedido(pedidoRow.id, nuevoEstado, pedidoRow.estado);
+    } else if (estadoActualizado && decision.accion === 'guardar_estado') {
+      await notificarEstadoPedido(pedidoRow.id, decision.estado, pedidoRow.estado);
     }
 
     return new Response(JSON.stringify({ ok: true }), {

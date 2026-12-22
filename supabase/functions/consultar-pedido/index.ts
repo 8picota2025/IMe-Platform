@@ -21,6 +21,7 @@ import {
 } from '../_shared/post-pago.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { checkRateLimit, clientIp } from '../_shared/rate-limit.ts';
+import { decidirEventoPago, ESTADOS_ABIERTOS } from '../../../src/lib/verificacion-pago.ts';
 import { claimPaidTransition, type PaymentStateClient } from '../../../src/lib/payment-state.ts';
 
 const REFERENCIA_REGEX = /^[a-zA-Z0-9-]{8,64}$/;
@@ -98,50 +99,60 @@ Deno.serve(async req => {
   const pedido = data as unknown as PedidoRow;
   let estado = pedido.estado;
 
-  if (pedido.proveedor_pago === 'wompi' && pedido.estado === 'pendiente') {
+  // 'error_verificacion' entra para rescatar pedidos que quedaron así por un
+  // fallo temporal antiguo: su pago puede estar aprobado en Wompi.
+  if (
+    pedido.proveedor_pago === 'wompi' &&
+    (ESTADOS_ABIERTOS as readonly string[]).includes(pedido.estado)
+  ) {
     const gateway = getGatewayByProvider('wompi');
     const verificacion = await gateway.verificarPago(referencia);
-    const nuevoEstado = verificacion.estado;
+    const decision = decidirEventoPago(pedido.estado, verificacion);
+    const syntheticEventId = `reconcile:${referencia}:${Date.now()}`;
 
-    if (nuevoEstado !== 'pendiente' && nuevoEstado !== pedido.estado) {
-      const syntheticEventId = `reconcile:${referencia}:${Date.now()}`;
-      if (nuevoEstado === 'pagado') {
-        const claim = await claimPaidTransition(
-          supabase as unknown as PaymentStateClient,
-          pedido.id
-        );
-        if (claim.error) {
-          return internalError(`error reclamando pago confirmado: ${claim.error}`, origin);
-        }
-        if (claim.claimed) {
-          await registrarPedidoPagado(supabase, pedido.id, 'wompi', syntheticEventId);
-          await notificarFulfillmentDropship(supabase, pedido.id, pedido.items ?? []);
-        }
-      } else {
-        const { data: actualizado, error: actualizarError } = await supabase
-          .from('pedidos')
-          .update({
-            estado: nuevoEstado,
-            metadata: {
-              ...(pedido.metadata ?? {}),
-              ultima_reconciliacion_wompi: syntheticEventId,
-            },
-          })
-          .eq('id', pedido.id)
-          .neq('estado', 'pagado')
-          .select('id')
-          .maybeSingle();
-        if (actualizarError) {
-          return internalError(`error actualizando pedido: ${actualizarError.message}`, origin);
-        }
-        if (actualizado) {
-          await notificarEstadoPedido(pedido.id, nuevoEstado, pedido.estado);
-        }
-        estado = actualizado ? nuevoEstado : 'pagado';
+    if (decision.accion === 'confirmar_pago') {
+      const claim = await claimPaidTransition(supabase as unknown as PaymentStateClient, pedido.id);
+      if (claim.error) {
+        return internalError(`error reclamando pago confirmado: ${claim.error}`, origin);
       }
-
-      if (nuevoEstado === 'pagado') estado = 'pagado';
+      if (claim.claimed) {
+        await registrarPedidoPagado(supabase, pedido.id, 'wompi', syntheticEventId);
+        await notificarFulfillmentDropship(supabase, pedido.id, pedido.items ?? []);
+      }
+      estado = 'pagado';
+    } else if (decision.accion === 'guardar_estado') {
+      const { data: actualizado, error: actualizarError } = await supabase
+        .from('pedidos')
+        .update({
+          estado: decision.estado,
+          metadata: {
+            ...(pedido.metadata ?? {}),
+            ultima_reconciliacion_wompi: syntheticEventId,
+          },
+        })
+        .eq('id', pedido.id)
+        .in('estado', ESTADOS_ABIERTOS)
+        .select('id')
+        .maybeSingle();
+      if (actualizarError) {
+        return internalError(`error actualizando pedido: ${actualizarError.message}`, origin);
+      }
+      if (actualizado) {
+        await notificarEstadoPedido(pedido.id, decision.estado, pedido.estado);
+        estado = decision.estado;
+      } else {
+        const { data: actual } = await supabase
+          .from('pedidos')
+          .select('estado')
+          .eq('id', pedido.id)
+          .maybeSingle();
+        estado = (actual as { estado?: string } | null)?.estado ?? pedido.estado;
+      }
+    } else if (decision.accion === 'esperar') {
+      estado = 'pendiente';
     }
+    // 'reintentar': no se pudo preguntar. Se responde el estado guardado y la
+    // siguiente consulta vuelve a verificar.
   }
 
   return new Response(

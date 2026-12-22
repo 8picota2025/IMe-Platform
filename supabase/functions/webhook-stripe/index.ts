@@ -13,7 +13,7 @@
  */
 
 import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
-import { badRequest, internalError, unauthorized } from '../_shared/errors.ts';
+import { badRequest, internalError, serviceUnavailable, unauthorized } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { getGatewayByProvider } from '../_shared/payment-gateway.ts';
 import {
@@ -21,6 +21,8 @@ import {
   notificarFulfillmentDropship,
   registrarPedidoPagado,
 } from '../_shared/post-pago.ts';
+import { claimPaidTransition, type PaymentStateClient } from '../../../src/lib/payment-state.ts';
+import { decidirEventoPago, ESTADOS_ABIERTOS } from '../../../src/lib/verificacion-pago.ts';
 import { withTelemetry, trackEvent } from '../_shared/telemetry.ts';
 
 const FN_NAME = 'webhook-stripe';
@@ -121,17 +123,50 @@ Deno.serve(
     const sessionId = dataObject?.id ?? evento.referencia_pasarela;
 
     const verificacion = await gateway.verificarPago(sessionId);
-    const nuevoEstado = verificacion.estado;
-    const eraPagado = pedidoRow.estado === 'pagado';
+    const decision = decidirEventoPago(pedidoRow.estado, verificacion);
 
-    if (!eraPagado && nuevoEstado !== pedidoRow.estado) {
-      await supabase
+    if (decision.accion === 'reintentar') {
+      // Ni estado ni evento cambian: Stripe reenvía ante un no-2xx.
+      void trackEvent(
+        FN_NAME,
+        'verificacion_no_concluyente',
+        { pedido_id: pedidoRow.id, motivo: decision.motivo },
+        { nivel: 'warn' }
+      );
+      return serviceUnavailable(
+        'VERIFICACION_NO_DISPONIBLE',
+        'No se pudo verificar la sesion; reintentar',
+        origin
+      );
+    }
+
+    let pagoReclamado = false;
+    let estadoActualizado = false;
+
+    if (decision.accion === 'confirmar_pago') {
+      const claim = await claimPaidTransition(
+        supabase as unknown as PaymentStateClient,
+        pedidoRow.id
+      );
+      if (claim.error) {
+        return internalError(`error reclamando pago confirmado: ${claim.error}`, origin);
+      }
+      pagoReclamado = claim.claimed;
+    } else if (decision.accion === 'guardar_estado') {
+      const { data: actualizado, error: actualizarError } = await supabase
         .from('pedidos')
         .update({
-          estado: nuevoEstado,
+          estado: decision.estado,
           metadata: { ...(pedidoRow.metadata ?? {}), ultimo_evento_stripe: evento.event_id },
         })
-        .eq('id', pedidoRow.id);
+        .eq('id', pedidoRow.id)
+        .in('estado', ESTADOS_ABIERTOS)
+        .select('id')
+        .maybeSingle();
+      if (actualizarError) {
+        return internalError(`error actualizando pedido: ${actualizarError.message}`, origin);
+      }
+      estadoActualizado = actualizado !== null;
     }
 
     await supabase
@@ -140,15 +175,15 @@ Deno.serve(
       .eq('proveedor_pago', 'stripe')
       .eq('event_id', evento.event_id);
 
-    if (!eraPagado && nuevoEstado === 'pagado') {
+    if (pagoReclamado) {
       await registrarPedidoPagado(supabase, pedidoRow.id, 'stripe', evento.event_id);
       await notificarFulfillmentDropship(supabase, pedidoRow.id, pedidoRow.items ?? []);
       void trackEvent(FN_NAME, 'pago_confirmado', {
         pedido_id: pedidoRow.id,
         proveedor_pago: 'stripe',
       });
-    } else if (!eraPagado && nuevoEstado !== pedidoRow.estado) {
-      await notificarEstadoPedido(pedidoRow.id, nuevoEstado, pedidoRow.estado);
+    } else if (estadoActualizado && decision.accion === 'guardar_estado') {
+      await notificarEstadoPedido(pedidoRow.id, decision.estado, pedidoRow.estado);
     }
 
     return new Response(JSON.stringify({ ok: true }), {

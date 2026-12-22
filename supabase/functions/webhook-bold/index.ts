@@ -10,7 +10,7 @@
  */
 
 import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
-import { badRequest, internalError, unauthorized } from '../_shared/errors.ts';
+import { badRequest, internalError, serviceUnavailable, unauthorized } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { getGatewayByProvider } from '../_shared/payment-gateway.ts';
 import {
@@ -99,6 +99,21 @@ Deno.serve(
 
     // ── Verificación server-side del estado real (nunca confiar solo en el payload) ──
     const verificacion = await gateway.verificarPago(evento.referencia_pasarela);
+    if (!verificacion.ok) {
+      // El evento se borra porque esta función descarta cualquier duplicado:
+      // sin borrarlo, el reenvío de la pasarela no volvería a evaluarse.
+      await supabase
+        .from('eventos_pago')
+        .delete()
+        .eq('proveedor_pago', 'wompi')
+        .eq('event_id', evento.event_id)
+        .eq('procesado', false);
+      return serviceUnavailable(
+        'VERIFICACION_NO_DISPONIBLE',
+        'No se pudo verificar la transaccion; reintentar',
+        origin
+      );
+    }
     const nuevoEstado = verificacion.estado;
     const eraPagado = pedidoRow.estado === 'pagado';
 

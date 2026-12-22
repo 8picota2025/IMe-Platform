@@ -45,3 +45,8 @@ export function internalError(detail: string, origin: string | null): Response {
 export function badRequest(message: string, origin: string | null): Response {
   return errorResponse({ code: 'BAD_REQUEST', message }, 400, origin);
 }
+
+/** Fallo temporal: no-2xx para que quien llama (p. ej. una pasarela) reenvíe. */
+export function serviceUnavailable(code: string, message: string, origin: string | null): Response {
+  return errorResponse({ code, message }, 503, origin);
+}
