@@ -45,17 +45,7 @@ jobs:
         # --no-check: hay errores de tipos preexistentes en el helper de
         # mocks de twenty-crm.test.ts (TwentyRecord | null), sin relación con
         # la lógica bajo prueba; arreglarlos es un follow-up aparte.
-        run: |
-          deno test --allow-env --no-check \
-            supabase/functions/registrar-cotizacion/filtro.test.ts \
-            supabase/functions/_shared/twenty-crm.test.ts \
-            supabase/functions/_shared/divipola.test.ts \
-            supabase/functions/_shared/siigo-client.test.ts \
-            supabase/functions/_shared/siigo-mapper.test.ts \
-            supabase/functions/_shared/pii-redact.test.ts \
-            supabase/functions/_shared/asesor-retention.test.ts \
-            supabase/functions/_shared/service-auth.test.ts \
-            supabase/functions/crear-pago/precio-b2b.test.ts
+        run: npm run test:edge
 
       - name: Security grep — no secrets in src/
         run: |

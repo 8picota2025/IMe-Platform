@@ -44,7 +44,7 @@ jobs:
           case "$root" in *..*) echo "HOSTINGER_PROD_PATH inseguro"; exit 1;; esac
           base="$root/assets/productos/importados"
           src=public/assets/productos/importados
-          cmds="set ftp:ssl-allow true; set ssl:verify-certificate no; set net:max-retries 3; set net:timeout 60;"
+          cmds="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:check-hostname no; set net:max-retries 3; set net:timeout 60;"
           cmds="$cmds cd \"$base\" || exit 1; cls -1 | head -n 5;"
           for d in unix-wanda-2-0-pro unix-panther-pro unix-pioneer-h; do
             test -d "$src/$d" || { echo "Falta $src/$d"; exit 1; }
