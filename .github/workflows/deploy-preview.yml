@@ -1,5 +1,9 @@
 name: Deploy Preview
 
+# Solo con la etiqueta "preview": cada copia sube la web casi entera (unos 45 min) a la misma
+# cuenta de Hostinger que producción. "closed" solo cancela la copia que esté en curso; las
+# carpetas las borra prune-closed-previews.yml de madrugada.
+
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled, closed]
@@ -18,17 +22,24 @@ permissions:
 jobs:
   deploy:
     name: Build · Deploy Preview
-    # La vista previa comparte dominio con producción y con /admin. Un PR de bot solo se publica
-    # al ponerle la etiqueta "preview", y solo ese commit: tras otro push hay que quitarla y
-    # volver a ponerla. Es un filtro contra publicaciones automáticas, no una barrera frente a
-    # quien pueda escribir ramas en el repo.
+    # Una sola tarea a la vez contra Hostinger. queue: max hace cola sin cancelar.
+    concurrency:
+      group: hostinger-ftp
+      queue: max
+      cancel-in-progress: false
+    # La vista previa comparte dominio con producción y con /admin. Con la etiqueta puesta, un PR
+    # de una persona se vuelve a publicar en cada push; uno de bot solo publica el commit que
+    # había al ponerla: tras otro push hay que quitarla y volver a ponerla. Es un filtro contra
+    # publicaciones automáticas, no una barrera frente a quien pueda escribir ramas en el repo.
     if: >-
       github.event.action != 'closed' &&
       github.event.pull_request.state == 'open' &&
       github.event.pull_request.draft == false &&
       ((github.event.action == 'labeled' && github.event.label.name == 'preview') ||
-      (github.event.action != 'labeled' && github.event.pull_request.user.type != 'Bot'))
+      (github.event.action != 'labeled' && github.event.pull_request.user.type != 'Bot' &&
+      contains(github.event.pull_request.labels.*.name, 'preview')))
     runs-on: ubuntu-latest
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
 
@@ -106,166 +117,3 @@ jobs:
               repo: context.repo.repo,
               body: `✅ Preview deployment ready: ${previewUrl}\n\nNo indexable (meta robots y cabecera X-Robots-Tag). Los enlaces internos de la copia apuntan a la raíz de producción.`
             })
-
-  cleanup:
-    # Al cerrar o fusionar el PR, su vista previa deja de tener sentido y ocupa cuota del hosting
-    # (el FTP de producción también comparte cuenta: "Disk quota exceeded" rompía los despliegues).
-    # Borra la carpeta de este PR y las de PRs ya cerrados que hubieran quedado; conserva las
-    # de PRs abiertos.
-    name: Limpiar vista previa del PR cerrado
-    if: github.event.action == 'closed'
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - name: Borrar carpetas de vista previa de PRs cerrados
-        env:
-          FTP_HOST: ${{ secrets.HOSTINGER_FTP_HOST }}
-          FTP_USER: ${{ secrets.HOSTINGER_FTP_USER }}
-          FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-          PREVIEW_PATH: ${{ secrets.HOSTINGER_PREVIEW_PATH }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          GH_TOKEN: ${{ github.token }}
-          GH_REPOSITORY: ${{ github.repository }}
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq lftp
-          python3 -u << 'PY'
-          import ftplib
-          import json
-          import os
-          import re
-          import ssl
-          import subprocess
-          import urllib.error
-          import urllib.request
-
-          host = os.environ["FTP_HOST"].strip()
-          host = re.sub(r"^ftp://", "", host).strip("/")
-          user = os.environ["FTP_USER"]
-          password = os.environ["FTP_PASSWORD"]
-          preview = os.environ.get("PREVIEW_PATH", "").strip()
-          current = os.environ["PR_NUMBER"].strip()
-          if not re.fullmatch(r"[0-9]+", current):
-              raise SystemExit(f"Número de PR no válido: {current}")
-          # El deploy usa server-dir "${HOSTINGER_PREVIEW_PATH}/${PR}/".
-          # Con el secreto vacío la carpeta queda en la raíz FTP: /<PR>/.
-          if preview == "":
-              root = "/"
-          else:
-              if not preview.startswith("/"):
-                  raise SystemExit("HOSTINGER_PREVIEW_PATH debe ser una ruta absoluta")
-              root = preview.rstrip("/") or "/"
-          if any(part in (".", "..") for part in root.split("/")):
-              raise SystemExit("Ruta de vista previa rechazada")
-
-          def connect():
-              # Sin alternativa en claro: si TLS falla, el paso falla. El nombre del
-              # certificado (*.hstgr.io) no coincide con el host configurado, así que se
-              # valida la cadena y después que el certificado sea de Hostinger.
-              context = ssl.create_default_context()
-              context.check_hostname = False
-              ftp = ftplib.FTP_TLS(host, timeout=120, context=context)
-              ftp.auth()
-              names = [v for k, v in ftp.sock.getpeercert().get("subjectAltName", ()) if k == "DNS"]
-              if host not in names and not any(n == "hstgr.io" or n.endswith(".hstgr.io") for n in names):
-                  raise SystemExit("Certificado FTP inesperado; no se envían credenciales")
-              ftp.login(user, password)
-              ftp.prot_p()
-              return ftp
-
-          def basenames(ftp):
-              names = []
-              ftp.retrlines("NLST", names.append)
-              found = []
-              for name in names:
-                  base = name.strip().rstrip("/").split("/")[-1]
-                  if base in ("", ".", ".."):
-                      continue
-                  found.append(base)
-              return found
-
-          def lftp_quote(value):
-              return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
-
-          def remove_with_lftp(base):
-              if not re.fullmatch(r"[0-9]+", base):
-                  raise RuntimeError(f"Destino rechazado: {base}")
-              script = "\n".join(
-                  [
-                      "set ftp:ssl-force true",
-                      "set ftp:ssl-protect-data true",
-                      "set ssl:check-hostname no",
-                      "set net:max-retries 2",
-                      "set net:connection-limit 8",
-                      "set cmd:fail-exit yes",
-                      f"open ftp://{host}",
-                      f"user {lftp_quote(user)} {lftp_quote(password)}",
-                      f"cd {lftp_quote(root)}",
-                      f"rm -r {lftp_quote(base)}",
-                      "bye",
-                  ]
-              )
-              completed = subprocess.run(
-                  ["lftp", "-f", "/dev/stdin"],
-                  input=script,
-                  text=True,
-                  check=False,
-              )
-              if completed.returncode != 0:
-                  raise RuntimeError(f"lftp rm {base} exited {completed.returncode}")
-
-          def pr_is_closed(number):
-              if number == current:
-                  return True
-              token = os.environ.get("GH_TOKEN", "")
-              repo = os.environ.get("GH_REPOSITORY", "")
-              if not token or not repo:
-                  return False
-              request = urllib.request.Request(
-                  f"https://api.github.com/repos/{repo}/pulls/{number}",
-                  headers={
-                      "Authorization": f"Bearer {token}",
-                      "Accept": "application/vnd.github+json",
-                      "User-Agent": "ime-preview-cleanup",
-                  },
-              )
-              try:
-                  with urllib.request.urlopen(request, timeout=30) as response:
-                      payload = json.load(response)
-              except urllib.error.HTTPError as exc:
-                  if exc.code == 404:
-                      return False
-                  print(f"No se pudo leer el PR {number}: HTTP {exc.code}")
-                  return False
-              return payload.get("state") == "closed"
-
-          ftp = connect()
-          ftp.cwd(root)
-          numeric = [base for base in basenames(ftp) if re.fullmatch(r"[0-9]+", base)]
-          ftp.quit()
-          # El PR que se cierra va primero: si el tiempo se agota, quedan los restos antiguos,
-          # que recoge la siguiente limpieza.
-          targets = [current]
-          for base in numeric:
-              if base == current:
-                  continue
-              if pr_is_closed(base):
-                  targets.append(base)
-              else:
-                  print(f"Se conserva /{base}/ (PR abierto o no es un PR)")
-          print("Carpetas a borrar:", ", ".join(targets))
-          for base in targets:
-              print(f"Removing preview folder {base}")
-              try:
-                  remove_with_lftp(base)
-              except Exception as exc:
-                  print(f"lftp {base}: {exc}")
-          ftp = connect()
-          ftp.cwd(root)
-          remaining = set(basenames(ftp))
-          ftp.quit()
-          still = [base for base in targets if base in remaining or f"{base}/" in remaining]
-          if still:
-              raise SystemExit("Siguen estas carpetas: " + ", ".join(still))
-          print("Vistas previas de PRs cerrados eliminadas (o inexistentes):", ", ".join(targets))
-          PY

@@ -21,10 +21,26 @@ concurrency:
 jobs:
   deploy:
     name: Build · Deploy Producción
+    # Una sola tarea a la vez contra Hostinger. queue: max hace cola sin cancelar.
+    concurrency:
+      group: hostinger-ftp
+      queue: max
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     # FTPS tarda alrededor del doble que FTP; un corte a media subida desincroniza el índice.
     timeout-minutes: 75
     steps:
+      # Hostinger corta las conexiones de los runners que GitHub aloja en AWS (todas las subidas
+      # desde ahí fallaron con ETIMEDOUT; ninguna desde Azure). Se para antes de migrar y de
+      # dejar la web a medias; reintentar-deploy-prod.yml lo relanza en otro runner.
+      - name: Comprobar que el runner llega a Hostinger
+        run: |
+          proveedor="$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null || echo desconocido)"
+          echo "Proveedor del runner: ${proveedor}"
+          case "$proveedor" in
+            *Amazon*) echo "::error::Runner en AWS: Hostinger corta la subida. Se relanza en otro."; exit 1 ;;
+          esac
+
       - uses: actions/checkout@v5
 
       - name: Setup Node
