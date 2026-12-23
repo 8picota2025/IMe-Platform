@@ -5,6 +5,7 @@ import {
   PARAMS_ENLACE_COTIZACION,
   PARAMS_PRIVADOS,
   RUTA_ENLACE_COTIZACION,
+  enlaceCotizacionExpuesto,
   leerEnlaceCotizacion,
   limpiarEventoSentry,
   limpiarSearchAnalitica,
@@ -64,16 +65,26 @@ function ejecutarGuionInicial(href: string, almacen: AlmacenFalso | null, referr
   const fuente = readFileSync('src/components/AnalyticsHead.astro', 'utf8');
   const guion = fuente.match(/<script\s+is:inline[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? '';
   const location = { href };
+  const estado = { index: 3, scrollX: 0, scrollY: 40 };
   const history = {
-    state: null,
-    replaceState: (_s: unknown, _t: string, url: string) => {
+    state: estado,
+    replaceState: (nuevo: unknown, _t: string, url: string) => {
+      expect(nuevo).toBe(estado); // Astro necesita su estado para Atrás
       location.href = new URL(url, location.href).href;
     },
   };
+  const metas: { name?: string; content?: string }[] = [];
+  const window: { __imeEnlaceExpuesto?: boolean } = {};
   const variables: Record<string, unknown> = {
     location,
     history,
-    document: { referrer, title: 'Título' },
+    window,
+    document: {
+      referrer,
+      title: 'Título',
+      createElement: () => ({}),
+      head: { append: (meta: object) => metas.push(meta) },
+    },
     params: PARAMS_PRIVADOS,
     ruta: RUTA_ENLACE_COTIZACION,
     paramsEnlace: PARAMS_ENLACE_COTIZACION,
@@ -88,42 +99,62 @@ function ejecutarGuionInicial(href: string, almacen: AlmacenFalso | null, referr
     },
   };
   new Function(...Object.keys(variables), guion)(...Object.values(variables));
-  return location.href;
+  return { href: location.href, expuesto: window.__imeEnlaceExpuesto === true, metas };
 }
+const leerDe = (href: string, almacen: AlmacenFalso) =>
+  leerEnlaceCotizacion(new URL(href).search, almacen);
 
 describe('script inicial de AnalyticsHead', () => {
   it('quita el secreto de la barra antes de los tags y la página lo sigue leyendo', () => {
     const almacen = new AlmacenFalso();
-    const href = ejecutarGuionInicial(`${ENLACE}&utm_source=correo`, almacen);
-    expect(href).toBe(`${ORIGEN}/es/cotizacion/formalizar?utm_source=correo`);
-    expect(leerEnlaceCotizacion(new URL(href).search, almacen)).toEqual({ id: ID, token: SECRETO });
+    const { href, expuesto } = ejecutarGuionInicial(`${ENLACE}&utm_source=correo`, almacen);
+    expect(href).toMatch(/\/es\/cotizacion\/formalizar\?utm_source=correo&e=[0-9a-f]{32}$/);
+    expect(expuesto).toBe(false);
+    expect(leerDe(href, almacen)).toEqual({ id: ID, token: SECRETO });
     expect(almacen.getItem('ime_analytics_landing')).not.toContain(SECRETO);
     expect(almacen.getItem('ime_analytics_landing')).toContain('utm_source=correo');
+    expect(almacen.getItem('ime_analytics_landing')).not.toContain('&e=');
   });
 
-  it('recargar sin parámetros conserva el enlace; uno nuevo lo reemplaza', () => {
+  it('dos cotizaciones en la misma pestaña: cada entrada del historial conserva la suya', () => {
+    const almacen = new AlmacenFalso();
+    const a = ejecutarGuionInicial(ENLACE, almacen).href;
+    const b = ejecutarGuionInicial(
+      `${ORIGEN}${formalizarPath('en', 'otro', 'nuevo')}`,
+      almacen
+    ).href;
+    expect(leerDe(b, almacen)).toEqual({ id: 'otro', token: 'nuevo' });
+    // Atrás o recargar: el script vuelve a ejecutarse con la URL de A.
+    expect(ejecutarGuionInicial(a, almacen).href).toBe(a);
+    expect(leerDe(a, almacen)).toEqual({ id: ID, token: SECRETO });
+  });
+
+  it('sin clave o con una desconocida no recurre a la última cotización', () => {
     const almacen = new AlmacenFalso();
     ejecutarGuionInicial(ENLACE, almacen);
-    ejecutarGuionInicial(`${ORIGEN}/es/cotizacion/formalizar/`, almacen);
-    expect(leerEnlaceCotizacion('', almacen).token).toBe(SECRETO);
-    ejecutarGuionInicial(`${ORIGEN}${formalizarPath('en', 'otro', 'nuevo')}`, almacen);
-    expect(leerEnlaceCotizacion('', almacen)).toEqual({ id: 'otro', token: 'nuevo' });
+    const vacio = { id: '', token: '' };
+    expect(leerEnlaceCotizacion('', almacen)).toEqual(vacio);
+    expect(leerEnlaceCotizacion('?e=desconocida', almacen)).toEqual(vacio);
   });
 
   it('acepta el enlace con &amp; copiado del correo', () => {
     const almacen = new AlmacenFalso();
-    ejecutarGuionInicial(ENLACE.replace('&t=', '&amp;t='), almacen);
-    expect(leerEnlaceCotizacion('', almacen)).toEqual({ id: ID, token: SECRETO });
+    const { href } = ejecutarGuionInicial(ENLACE.replace('&t=', '&amp;t='), almacen);
+    expect(leerDe(href, almacen)).toEqual({ id: ID, token: SECRETO });
   });
 
-  it('con el almacenamiento bloqueado deja la URL: la página debe seguir funcionando', () => {
-    expect(ejecutarGuionInicial(ENLACE, null)).toBe(ENLACE);
+  it('con el almacenamiento bloqueado deja la URL, la marca y corta el referrer', () => {
+    const { href, expuesto, metas } = ejecutarGuionInicial(ENLACE, null);
+    expect(href).toBe(ENLACE);
+    expect(expuesto).toBe(true);
+    expect(metas).toEqual([{ name: 'referrer', content: 'strict-origin' }]);
+    expect(leerEnlaceCotizacion(new URL(href).search, null)).toEqual({ id: ID, token: SECRETO });
   });
 
   it('no toca otras rutas, pero limpia la landing y el referrer guardados', () => {
     const almacen = new AlmacenFalso();
     const url = `${ORIGEN}/es/contacto/?email=a@b.co&utm_source=x#asesor_resumen=hola`;
-    expect(ejecutarGuionInicial(url, almacen, ENLACE)).toBe(url);
+    expect(ejecutarGuionInicial(url, almacen, ENLACE).href).toBe(url);
     const landing = JSON.parse(almacen.getItem('ime_analytics_landing') ?? '{}');
     expect(landing.page_location).toBe(`${ORIGEN}/es/contacto/?utm_source=x`);
     expect(landing.page_referrer).toBe(`${ORIGEN}/es/cotizacion/formalizar`);
@@ -136,7 +167,8 @@ describe('eventos enviados a los tags', () => {
 
   it('ningún dato de dataLayer, gtag ni config contiene el secreto', async () => {
     const almacen = new AlmacenFalso();
-    const url = new URL(`${ENLACE}&utm_source=correo`);
+    // En la ruta de pago los tags ni se cargan (prueba siguiente); en el resto se limpia.
+    const url = new URL(`${ORIGEN}/es/contacto/?id=${ID}&t=${SECRETO}&utm_source=correo`);
     // Landing guardada por la versión anterior del sitio en esta misma sesión.
     almacen.setItem(
       'ime_analytics_landing',
@@ -184,5 +216,55 @@ describe('eventos enviados a los tags', () => {
     expect(enviado).toContain('utm_source=correo');
     expect(enviado).not.toContain(SECRETO);
     expect(enviado).not.toContain(ID);
+  });
+
+  it('con el secreto aún en la URL no carga tags ni envía analítica propia', async () => {
+    vi.stubEnv('PUBLIC_SUPABASE_URL', 'https://ejemplo.supabase.co');
+    vi.stubEnv('PUBLIC_SUPABASE_ANON_KEY', 'clave-publica');
+    const insertar = vi.fn();
+    const fetch = vi.fn(() => Promise.resolve(new Response()));
+    const consentimiento = new AlmacenFalso();
+    const ventana = Object.assign(new EventTarget(), {
+      location: new URL(ENLACE) as unknown,
+      localStorage: consentimiento,
+      innerWidth: 1200,
+      fetch,
+    });
+    vi.stubGlobal('window', ventana);
+    vi.stubGlobal(
+      'document',
+      Object.assign(new EventTarget(), {
+        referrer: '',
+        title: 'Pagar',
+        documentElement: { lang: 'es' },
+        head: { appendChild: insertar },
+        createElement: () => ({}),
+        getElementsByTagName: () => [{ parentNode: { insertBefore: insertar } }],
+        querySelector: () => null,
+      })
+    );
+    const analytics = await import('./analytics');
+    const { loadAnalyticsScripts, writeStoredConsent } = await import('./consent');
+    writeStoredConsent(true, 'accept_all');
+    const ids = { gtmId: 'GTM-X', gaId: 'G-X', clarityId: 'c', analyticsDomain: 'auto' };
+    analytics.installAnalytics({
+      dataDomain: 'auto',
+      gaEnabled: true,
+      gtmEnabled: true,
+      clarityEnabled: true,
+    });
+    expect(enlaceCotizacionExpuesto()).toBe(true);
+    expect(loadAnalyticsScripts(ids)).toBe(false);
+    analytics.trackPageView();
+    expect(insertar).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+
+    // Control: la misma página con la URL limpia sí mide.
+    ventana.location = new URL(`${ORIGEN}/es/cotizacion/formalizar/?e=abc`);
+    expect(loadAnalyticsScripts(ids)).toBe(true);
+    analytics.trackPageView();
+    expect(insertar).toHaveBeenCalled();
+    expect(fetch).toHaveBeenCalled();
+    vi.unstubAllEnvs();
   });
 });

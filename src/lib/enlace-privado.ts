@@ -4,8 +4,9 @@
  *
  * Dos barreras:
  *  1. En las rutas de formalización, AnalyticsHead guarda `id` y `t` en
- *     sessionStorage y los quita de la barra de direcciones antes de cargar
- *     ningún tag. GTM, Clarity y el page_view automático leen `location` por
+ *     sessionStorage, bajo una clave aleatoria que queda en la URL (`?e=`), y
+ *     los quita de la barra de direcciones antes de cargar ningún tag. Si no se
+ *     puede guardar, ese documento no carga tags. GTM, Clarity y el page_view automático leen `location` por
  *     su cuenta, y la siguiente página lo recibe como referrer: limpiar solo
  *     nuestras llamadas no basta.
  *  2. `limpiarUrlAnalitica` limpia toda URL que enviamos nosotros.
@@ -13,6 +14,7 @@
 
 /** Parámetros que nunca se envían a analítica. En minúsculas. */
 export const PARAMS_PRIVADOS = [
+  'e', // clave local del enlace guardado: no es secreta, pero fragmentaría los informes
   't',
   'amp;t',
   'id',
@@ -38,7 +40,8 @@ export const PARAMS_PRIVADOS = [
 /** Rutas cuyo enlace lleva el secreto de la cotización. */
 export const RUTA_ENLACE_COTIZACION = '^/(es/cotizacion/formalizar|en/quote/formalize)/?$';
 export const PARAMS_ENLACE_COTIZACION = ['id', 't', 'amp;id', 'amp;t'];
-export const CLAVE_ENLACE_COTIZACION = 'ime_enlace_cotizacion';
+/** Prefijo en sessionStorage; le sigue el valor de `?e=`. */
+export const CLAVE_ENLACE_COTIZACION = 'ime_enlace_cotizacion:';
 
 const PRIVADOS = new Set(PARAMS_PRIVADOS);
 
@@ -71,18 +74,43 @@ function almacenSesion(): Storage | null {
   }
 }
 
-/** Lee `id` y `t` del enlace de cotización, de la URL o de lo guardado en esta pestaña. */
+/**
+ * Lee `id` y `t` del enlace de cotización: de la URL o de lo guardado con su
+ * clave `?e=`. Sin clave no se usa «la última»: podría ser otra cotización.
+ */
 export function leerEnlaceCotizacion(
   search: string = window.location.search,
   storage: Pick<Storage, 'getItem'> | null = almacenSesion()
 ): { id: string; token: string } {
   let params = new URLSearchParams(search);
   if (!PARAMS_ENLACE_COTIZACION.some(clave => params.has(clave))) {
-    params = new URLSearchParams(storage?.getItem(CLAVE_ENLACE_COTIZACION) ?? '');
+    const clave = params.get('e');
+    params = new URLSearchParams(
+      (clave && storage?.getItem(CLAVE_ENLACE_COTIZACION + clave)) || ''
+    );
   }
   // Al copiar el enlace desde el correo, `&` puede quedar como la entidad `&amp;`.
   const leer = (clave: string) => (params.get(clave) ?? params.get(`amp;${clave}`) ?? '').trim();
   return { id: leer('id'), token: leer('t') };
+}
+
+declare global {
+  interface Window {
+    __imeEnlaceExpuesto?: boolean;
+  }
+}
+
+/**
+ * El secreto sigue en la URL (almacenamiento bloqueado o lleno): ni tags de
+ * terceros ni analítica propia. La marca de AnalyticsHead vale para todo el
+ * documento: un tag cargado después vería el secreto al pulsar Atrás.
+ */
+export function enlaceCotizacionExpuesto(): boolean {
+  if (window.__imeEnlaceExpuesto) return true;
+  const { pathname = '', search = '' } = window.location;
+  if (!new RegExp(RUTA_ENLACE_COTIZACION).test(pathname)) return false;
+  const params = new URLSearchParams(search);
+  return PARAMS_ENLACE_COTIZACION.some(clave => params.has(clave));
 }
 
 interface MigaConUrls {

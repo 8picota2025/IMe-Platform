@@ -12,7 +12,7 @@
  */
 
 import { canonicalPublicUrl, readAnalyticsLanding } from './analytics-landing';
-import { limpiarUrlAnalitica } from './enlace-privado';
+import { enlaceCotizacionExpuesto, limpiarUrlAnalitica } from './enlace-privado';
 
 export const CONSENT_STORAGE_KEY = 'ime_consent';
 
@@ -150,6 +150,7 @@ let analyticsScriptsLoaded = false;
  */
 export function loadAnalyticsScripts(ids: AnalyticsIds): boolean {
   if (typeof window === 'undefined' || analyticsScriptsLoaded) return false;
+  if (enlaceCotizacionExpuesto()) return false;
   analyticsScriptsLoaded = true;
 
   if (ids.gtmId) {

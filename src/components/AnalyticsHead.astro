@@ -34,6 +34,7 @@ const analyticsDomain = resolveAnalyticsDomain();
 }
 <script
   is:inline
+  data-astro-rerun
   define:vars={{
     params: PARAMS_PRIVADOS,
     ruta: RUTA_ENLACE_COTIZACION,
@@ -49,10 +50,24 @@ const analyticsDomain = resolveAnalyticsDomain();
       if (valor !== null) enlace.set(clave, valor);
     }
     if (new RegExp(ruta).test(actual.pathname) && enlace.toString()) {
-      // Si no se puede guardar, lanza y la URL queda intacta: la página la necesita.
-      sessionStorage.setItem(claveEnlace, enlace.toString());
-      for (const clave of paramsEnlace) actual.searchParams.delete(clave);
-      history.replaceState(history.state, '', actual.pathname + actual.search + actual.hash);
+      try {
+        // Clave aleatoria, no secreta, en la URL de esta entrada del historial: con dos
+        // cotizaciones en la misma pestaña, Atrás y recargar muestran siempre la suya.
+        const aleatorio = crypto.getRandomValues(new Uint8Array(16));
+        const e = [...aleatorio].map(byte => byte.toString(16).padStart(2, '0')).join('');
+        sessionStorage.setItem(claveEnlace + e, enlace.toString());
+        for (const clave of paramsEnlace) actual.searchParams.delete(clave);
+        actual.searchParams.set('e', e);
+        history.replaceState(history.state, '', actual.pathname + actual.search + actual.hash);
+      } catch {
+        // No se puede guardar: la URL conserva el secreto porque la página lo necesita.
+        // Este documento se queda sin tags (enlaceCotizacionExpuesto) y sin referrer completo.
+        window.__imeEnlaceExpuesto = true;
+        const meta = document.createElement('meta');
+        meta.name = 'referrer';
+        meta.content = 'strict-origin';
+        document.head.append(meta);
+      }
     }
     const limpiar = href => {
       if (!href) return '';

@@ -4,7 +4,11 @@ import {
   rememberAnalyticsLanding,
 } from './analytics-landing';
 import { hasAnalyticsConsent } from './consent';
-import { limpiarSearchAnalitica, limpiarUrlAnalitica } from './enlace-privado';
+import {
+  enlaceCotizacionExpuesto,
+  limpiarSearchAnalitica,
+  limpiarUrlAnalitica,
+} from './enlace-privado';
 
 export type AnalyticsEventName =
   | 'page_view'
@@ -215,7 +219,7 @@ function sendFirstPartyEvent(name: AnalyticsEventName, params: AnalyticsParams):
   if (typeof window === 'undefined') return;
   // ADR-0012: la analítica propia también es no esencial. No se envía nada a
   // Supabase hasta que el visitante acepta la categoría de analítica.
-  if (!hasAnalyticsConsent()) return;
+  if (!hasAnalyticsConsent() || enlaceCotizacionExpuesto()) return;
   if (!FIRST_PARTY_ENDPOINT || !SUPABASE_ANON_KEY) return;
   const payload = firstPartyPayload(name, params);
   window
