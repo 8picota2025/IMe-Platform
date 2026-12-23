@@ -2,13 +2,13 @@ name: Deploy Preview
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, closed]
-    branches: [develop, preprod, main]
-  pull_request_review:
-    types: [submitted]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, closed]
+    branches: [develop, main]
 
 concurrency:
-  group: deploy-preview-${{ github.event.pull_request.number }}
+  # Una etiqueta distinta de "preview" no despliega nada: va a un grupo propio para no
+  # cancelar una vista previa en curso.
+  group: deploy-preview-${{ github.event.pull_request.number }}${{ github.event.action == 'labeled' && github.event.label.name != 'preview' && format('-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
 permissions:
@@ -18,7 +18,16 @@ permissions:
 jobs:
   deploy:
     name: Build · Deploy Preview
-    if: github.event.action != 'closed' && github.event.pull_request.draft == false
+    # La vista previa comparte dominio con producción y con /admin. Un PR de bot solo se publica
+    # al ponerle la etiqueta "preview", y solo ese commit: tras otro push hay que quitarla y
+    # volver a ponerla. Es un filtro contra publicaciones automáticas, no una barrera frente a
+    # quien pueda escribir ramas en el repo.
+    if: >-
+      github.event.action != 'closed' &&
+      github.event.pull_request.state == 'open' &&
+      github.event.pull_request.draft == false &&
+      ((github.event.action == 'labeled' && github.event.label.name == 'preview') ||
+      (github.event.action != 'labeled' && github.event.pull_request.user.type != 'Bot'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -57,11 +66,16 @@ jobs:
           printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
 
       - name: Deploy to Hostinger Preview (FTP)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
         with:
           server: ${{ secrets.HOSTINGER_FTP_HOST }}
           username: ${{ secrets.HOSTINGER_FTP_USER }}
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          # FTPS: usuario y contraseña no viajan en claro. El certificado de Hostinger es
+          # *.hstgr.io; "strict" exige que HOSTINGER_FTP_HOST sea ese nombre. Cuando lo sea,
+          # definir la variable de repositorio FTP_TLS_SECURITY=strict.
+          protocol: ftps
+          security: ${{ vars.FTP_TLS_SECURITY || 'loose' }}
           local-dir: ./dist/
           server-dir: ${{ secrets.HOSTINGER_PREVIEW_PATH }}/${{ github.event.pull_request.number }}/
           # Los PDF e imágenes de fabricantes ya viven en producción (la vista previa enlaza a la raíz).
@@ -96,13 +110,12 @@ jobs:
   cleanup:
     # Al cerrar o fusionar el PR, su vista previa deja de tener sentido y ocupa cuota del hosting
     # (el FTP de producción también comparte cuenta: "Disk quota exceeded" rompía los despliegues).
-    # deploy-prod.yml («Remove legacy PR preview folders») borra TODA carpeta numérica de la
-    # raíz en el siguiente despliegue de producción, con este mismo lftp. Aquí se borra antes
-    # la carpeta de este PR y las de PRs ya cerrados (309, 310, 311 y cualquier otra).
+    # Borra la carpeta de este PR y las de PRs ya cerrados que hubieran quedado; conserva las
+    # de PRs abiertos.
     name: Limpiar vista previa del PR cerrado
     if: github.event.action == 'closed'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Borrar carpetas de vista previa de PRs cerrados
         env:
@@ -116,7 +129,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq lftp
-          python3 << 'PY'
+          python3 -u << 'PY'
           import ftplib
           import json
           import os
@@ -146,16 +159,19 @@ jobs:
               raise SystemExit("Ruta de vista previa rechazada")
 
           def connect():
-              try:
-                  ftp = ftplib.FTP_TLS(host, timeout=120, context=ssl.create_default_context())
-                  ftp.login(user, password)
-                  ftp.prot_p()
-                  return ftp
-              except Exception as exc:
-                  print(f"FTP_TLS unavailable ({type(exc).__name__}); using plain FTP")
-                  ftp = ftplib.FTP(host, timeout=120)
-                  ftp.login(user, password)
-                  return ftp
+              # Sin alternativa en claro: si TLS falla, el paso falla. El nombre del
+              # certificado (*.hstgr.io) no coincide con el host configurado, así que se
+              # valida la cadena y después que el certificado sea de Hostinger.
+              context = ssl.create_default_context()
+              context.check_hostname = False
+              ftp = ftplib.FTP_TLS(host, timeout=120, context=context)
+              ftp.auth()
+              names = [v for k, v in ftp.sock.getpeercert().get("subjectAltName", ()) if k == "DNS"]
+              if host not in names and not any(n == "hstgr.io" or n.endswith(".hstgr.io") for n in names):
+                  raise SystemExit("Certificado FTP inesperado; no se envían credenciales")
+              ftp.login(user, password)
+              ftp.prot_p()
+              return ftp
 
           def basenames(ftp):
               names = []
@@ -174,11 +190,11 @@ jobs:
           def remove_with_lftp(base):
               if not re.fullmatch(r"[0-9]+", base):
                   raise RuntimeError(f"Destino rechazado: {base}")
-              # Mismos ajustes que «Remove legacy PR preview folders» en deploy-prod.yml.
               script = "\n".join(
                   [
-                      "set ftp:ssl-allow true",
-                      "set ssl:verify-certificate no",
+                      "set ftp:ssl-force true",
+                      "set ftp:ssl-protect-data true",
+                      "set ssl:check-hostname no",
                       "set net:max-retries 2",
                       "set net:connection-limit 8",
                       "set cmd:fail-exit yes",
@@ -227,14 +243,16 @@ jobs:
           ftp.cwd(root)
           numeric = [base for base in basenames(ftp) if re.fullmatch(r"[0-9]+", base)]
           ftp.quit()
-          targets = []
+          # El PR que se cierra va primero: si el tiempo se agota, quedan los restos antiguos,
+          # que recoge la siguiente limpieza.
+          targets = [current]
           for base in numeric:
+              if base == current:
+                  continue
               if pr_is_closed(base):
                   targets.append(base)
               else:
                   print(f"Se conserva /{base}/ (PR abierto o no es un PR)")
-          if current not in targets:
-              targets.append(current)
           print("Carpetas a borrar:", ", ".join(targets))
           for base in targets:
               print(f"Removing preview folder {base}")
