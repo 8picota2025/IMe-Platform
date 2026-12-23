@@ -260,7 +260,6 @@ beforeAll(async () => {
     'convertir-cotizacion-pedido',
     'comercial-cotizacion',
     'enviar-cotizacion',
-    'webhook-bold',
     'validar-transferencia',
   ]) {
     vi.stubGlobal('Deno', {
@@ -384,14 +383,9 @@ const pagarCarrito = (extra: Fila = {}) =>
     ...extra,
   });
 
-async function webhook(
-  referencia: unknown,
-  status: string,
-  tx = `tx-${referencia}`,
-  funcion = 'webhook-wompi'
-) {
+async function webhook(referencia: unknown, status: string, tx = `tx-${referencia}`) {
   const transaction = { id: tx, reference: referencia, status };
-  return await llamar(funcion, {
+  return await llamar('webhook-wompi', {
     event: 'transaction.updated',
     data: { transaction },
     timestamp: 1,
@@ -1502,67 +1496,4 @@ it('un dian_draft guardado mientras se valida la transferencia no se pierde', as
   alEscribir(id, 1, () => guardarBorrador(id));
   assertEquals((await validar(id)).status, 200);
   expect(pedido(id)).toMatchObject({ estado: 'pagado', metadata: { dian_draft: { nuevo: true } } });
-});
-
-// ── webhook-bold ─────────────────────────────────────────────
-async function pagarBold(referencia: unknown, status = 'APPROVED', tx = `tx-${referencia}`) {
-  wompi = { [String(referencia)]: [{ status }] };
-  return await webhook(referencia, status, tx, 'webhook-bold');
-}
-
-it('webhook-bold reconoce un evento guardado con el id antiguo', async () => {
-  await sembrar();
-  const id = (await iniciar()).datos.pedido_id;
-  bd.eventos_pago = [
-    {
-      proveedor_pago: 'wompi',
-      event_id: `transaction.updated:tx-${id}`,
-      procesado: true,
-      payload: { data: { transaction: { status: 'APPROVED' } } },
-    },
-  ];
-  pedido(id).estado = 'entregado';
-  assertEquals((await pagarBold(id)).datos.duplicate, true);
-  assertEquals([pedido(id).estado, bd.eventos_pago!.length], ['entregado', 1]);
-  assertEquals([consumos, correos.length, avisosCliente.length], [0, 0, 0]);
-});
-
-it.each(['pagado', 'procesando', 'preparando', 'enviado', 'entregado', 'retrasado', 'reembolsado'])(
-  'webhook-bold no mueve un pedido %s',
-  async estado => {
-    for (const status of ['APPROVED', 'DECLINED', 'VOIDED']) {
-      await sembrar();
-      const id = (await iniciar()).datos.pedido_id;
-      pedido(id).estado = estado;
-      assertEquals((await pagarBold(id, status, `nueva-${status}`)).status, 200);
-      assertEquals(pedido(id).estado, estado);
-      assertEquals([consumos, avisosCliente.length, ventas().length], [0, 0, 0]);
-    }
-  }
-);
-
-it('webhook-bold: aprueba una vez, reanuda lo que falte y guarda los rechazos', async () => {
-  await sembrar();
-  const id = (await iniciar()).datos.pedido_id;
-  fallarEn('POST', 'rpc/consumir_stock');
-  assertEquals((await pagarBold(id)).status, 503);
-  assertEquals((await pagarBold(id)).status, 200);
-  await pagarBold(id, 'APPROVED', 'otra');
-  await pagar(id);
-  assertEquals([pedido(id).estado, consumos, ventas().length], ['pagado', 1, 1]);
-  assertEquals(avisosCliente, ['pagado']);
-  assertEquals(cot().estado, 'convertida');
-
-  await sembrar();
-  const otro = (await iniciar()).datos.pedido_id;
-  await pagarBold(otro, 'DECLINED');
-  assertEquals([pedido(otro).estado, avisosCliente], ['rechazado', ['rechazado']]);
-});
-
-it('webhook-bold sin pedido: deja el evento abierto para que Wompi avise', async () => {
-  await sembrar();
-  assertEquals((await pagarBold('IME-Q-2026-9999')).datos.pedido, 'no encontrado');
-  assertEquals(bd.eventos_pago![0]!.procesado, false);
-  await pagar('IME-Q-2026-9999');
-  assertEquals(alertas().length, 1);
 });
