@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
+import { totalPagarCotizacion } from './cotizacion-iva';
+import { parseLineasOferta } from './cotizacion-oferta';
 import { formatMoneda, resolvePrecioPublico } from './format';
 import {
   avisosPreciosEquipo,
-  avisoPreciosCliente,
+  avisosPreciosCliente,
   formatTotalCotizacion,
   normalizarMonedaCotizacion,
+  regimenImpuestos,
   valorarLineas,
   type ListaPrecioB2b,
   type ProductoPrecio,
+  type RegimenImpuestos,
 } from './precios-cotizacion';
 
 const producto = (cambios: Partial<ProductoPrecio> = {}): ProductoPrecio => ({
@@ -19,17 +23,42 @@ const producto = (cambios: Partial<ProductoPrecio> = {}): ProductoPrecio => ({
   oferta_fin: null,
   ...cambios,
 });
-const catalogo = (cambios: Partial<ProductoPrecio> = {}) => new Map([['a', producto(cambios)]]);
-const linea = { slug: 'a', nombre: 'Cama', cantidad: 2, precio_unitario: 1, subtotal: 2 };
+const linea = { slug: 'a', nombre: 'Cama', cantidad: 2, precio_unitario: 1 as unknown };
 const lista = (descuentoPct: number, precios: Array<[string, number]> = []): ListaPrecioB2b => ({
   descuentoPct,
   precios: new Map(precios),
 });
+function valorar(
+  cambios: Partial<ProductoPrecio> = {},
+  opciones: {
+    lista?: ListaPrecioB2b;
+    regimen?: RegimenImpuestos;
+    segundo?: Partial<ProductoPrecio>;
+    cantidad?: number;
+  } = {}
+) {
+  const pedido = { ...linea, cantidad: opciones.cantidad ?? 2 };
+  const catalogo = new Map([['a', producto(cambios)]]);
+  if (opciones.segundo) catalogo.set('b', producto({ id: 'p2', ...opciones.segundo }));
+  return valorarLineas(opciones.segundo ? [pedido, { ...pedido, slug: 'b' }] : [pedido], {
+    catalogo,
+    lista: opciones.lista ?? null,
+    moneda: 'COP',
+    regimen: opciones.regimen ?? 'colombia',
+  });
+}
+const sinTabla = (moneda = 'COP') =>
+  valorarLineas([linea], { catalogo: null, lista: null, moneda, regimen: 'colombia' });
 
 describe('valorarLineas', () => {
-  it('ignora los importes recibidos y usa el precio de catálogo con IVA', () => {
-    const r = valorarLineas([linea], catalogo(), null, 'COP');
-    expect(r.lineas[0]).toMatchObject({ precio_unitario: 119_000, subtotal: 238_000 });
+  it('guarda el neto con su tratamiento y muestra el importe con IVA', () => {
+    const r = valorar();
+    expect(r.lineas[0]).toMatchObject({
+      precio_unitario: 100_000,
+      subtotal: 200_000,
+      tratamiento_iva: '19',
+    });
+    expect(r.lineasCorreo[0]).toMatchObject({ precio_unitario: 119_000, subtotal: 238_000 });
     expect(r).toMatchObject({ total: 238_000, moneda: 'COP', pendientes: 0 });
   });
 
@@ -41,56 +70,92 @@ describe('valorarLineas', () => {
       { precio_oferta: 80_000, oferta_inicio: '2999-01-01T00:00:00Z' },
       { precio_oferta: 0 },
     ]) {
-      const r = valorarLineas([linea], catalogo(fila), null, 'COP');
-      expect(r.lineas[0]?.precio_unitario).toBe(resolvePrecioPublico(producto(fila)));
+      const unitario = valorar(fila).lineasCorreo[0]?.precio_unitario ?? 0;
+      expect(Math.round(unitario)).toBe(resolvePrecioPublico(producto(fila)));
+    }
+  });
+
+  it('IVA según el producto y sin IVA fuera de Colombia', () => {
+    const casos: Array<[Partial<ProductoPrecio>, RegimenImpuestos, string, number]> = [
+      [{ excluido_iva: true }, 'colombia', 'excluido', 200_000],
+      [{ tarifa_iva_pct: 0 }, 'colombia', 'excluido', 200_000],
+      [{ tarifa_iva_pct: '5' }, 'referencia', '5', 210_000],
+      [{ tarifa_iva_pct: null }, 'referencia', '19', 238_000],
+      [{ tarifa_iva_pct: 19 }, 'sin_impuestos', 'excluido', 200_000],
+    ];
+    for (const [fila, regimen, tratamiento_iva, total] of casos) {
+      const r = valorar(fila, { regimen });
+      expect(r.lineas[0]?.tratamiento_iva).toBe(tratamiento_iva);
+      expect(r.total).toBe(total);
+    }
+  });
+
+  it('un producto en otra moneda no lleva IVA colombiano, como en el checkout', () => {
+    expect(valorar({ moneda: 'USD', precio_regular: 10.55 })).toMatchObject({
+      total: 21.1,
+      moneda: 'USD',
+      sinImpuestos: true,
+    });
+  });
+
+  it('/comercial suma lo mismo que el correo', () => {
+    for (const regimen of ['colombia', 'referencia', 'sin_impuestos'] as const) {
+      const r = valorar(
+        { precio_regular: 99_999 },
+        { regimen, segundo: { tarifa_iva_pct: 5 }, lista: lista(7), cantidad: 7 }
+      );
+      const oferta = parseLineasOferta(JSON.parse(JSON.stringify(r.lineas)));
+      expect(totalPagarCotizacion(oferta, { impuestosIncluidos: false, moneda: r.moneda })).toBe(
+        r.total
+      );
     }
   });
 
   it('lista B2B: descuento sobre la base y precio propio con prioridad', () => {
-    expect(valorarLineas([linea], catalogo(), lista(20), 'COP').total).toBe(190_400);
-    expect(valorarLineas([linea], catalogo(), lista(20, [['p1', 50_000]]), 'COP').total).toBe(
-      119_000
-    );
-    const sinPublico = catalogo({ precio_regular: 0 });
-    expect(valorarLineas([linea], sinPublico, lista(0, [['p1', 50_000]]), 'COP').total).toBe(
-      119_000
-    );
-    expect(valorarLineas([linea], sinPublico, lista(20), 'COP').total).toBeNull();
+    expect(valorar({}, { lista: lista(20) }).total).toBe(190_400);
+    expect(valorar({}, { lista: lista(20, [['p1', 50_000]]) }).total).toBe(119_000);
+    const sinPublico = { precio_regular: 0 };
+    expect(valorar(sinPublico, { lista: lista(0, [['p1', 50_000]]) }).total).toBe(119_000);
+    expect(valorar(sinPublico, { lista: lista(20) }).total).toBeNull();
+  });
+
+  it('pesos enteros en la solicitud: el editor no admite decimales en COP', () => {
+    expect(valorar({ precio_regular: 99_999 }, { lista: lista(7) }).lineas[0]).toMatchObject({
+      precio_unitario: 92_999,
+    });
   });
 
   it('sin precio queda pendiente y fuera del total', () => {
     for (const precio_regular of [null, 0, 'x', -5]) {
-      const r = valorarLineas(
-        [linea, { ...linea, slug: 'b' }],
-        new Map([
-          ['a', producto()],
-          ['b', producto({ id: 'p2', precio_regular })],
-        ]),
-        null,
-        'COP'
-      );
+      const r = valorar({}, { segundo: { precio_regular } });
       expect(r.lineas[1]).toMatchObject({ precio_unitario: null, subtotal: null });
+      expect(r.lineasCorreo[1]).toMatchObject({ precio_unitario: null, por_validar: true });
       expect(r).toMatchObject({ total: 238_000, pendientes: 1 });
     }
   });
 
   it('sin tabla de precios todo queda por validar', () => {
-    const r = valorarLineas([linea], null, null, 'USD');
-    expect(r).toMatchObject({ total: null, moneda: 'USD', pendientes: 1 });
+    expect(sinTabla('USD')).toMatchObject({ total: null, moneda: 'USD', pendientes: 1 });
   });
 
   it('no suma monedas distintas', () => {
-    const r = valorarLineas(
-      [linea, { ...linea, slug: 'b' }],
-      new Map([
-        ['a', producto()],
-        ['b', producto({ id: 'p2', moneda: 'USD' })],
-      ]),
-      null,
-      'COP'
-    );
-    expect(r.total).toBeNull();
+    expect(valorar({}, { segundo: { moneda: 'USD' } }).total).toBeNull();
   });
+});
+
+it('régimen de impuestos según mercado, país y moneda', () => {
+  const casos: Array<[Parameters<typeof regimenImpuestos>[0], RegimenImpuestos]> = [
+    [{ mercado: 'CO' }, 'colombia'],
+    [{ mercado: 'co', pais: '1' }, 'colombia'],
+    [{ mercado: 'INTL', pais: '57' }, 'sin_impuestos'],
+    [{}, 'referencia'],
+    [{ mercado: '', pais: '+57' }, 'referencia'],
+    [{ pais: 'CO' }, 'referencia'],
+    [{ pais: '52' }, 'sin_impuestos'],
+    [{ mercado: 'CO', moneda: 'usd' }, 'sin_impuestos'],
+    [{ mercado: 5, pais: null, moneda: {} }, 'referencia'],
+  ];
+  for (const [entrada, esperado] of casos) expect(regimenImpuestos(entrada)).toBe(esperado);
 });
 
 it('normaliza la moneda recibida', () => {
@@ -105,31 +170,39 @@ it('normaliza la moneda recibida', () => {
 });
 
 it('formatea el total por idioma', () => {
-  expect(formatTotalCotizacion(null, 'es')).toBe('Por validar');
-  expect(formatTotalCotizacion(null, 'en')).toBe('To be validated');
-  expect(formatTotalCotizacion(238_000, 'es')).toBe('238.000');
-  expect(formatTotalCotizacion(238_000, 'en')).toBe('238,000');
+  expect(formatTotalCotizacion(null, 'COP', 'es')).toBe('Por validar');
+  expect(formatTotalCotizacion(null, 'COP', 'en')).toBe('To be validated');
+  expect(formatTotalCotizacion(238_000, 'COP', 'es')).toBe('238.000');
+  expect(formatTotalCotizacion(238_000, 'COP', 'en')).toBe('238,000');
+  expect(formatTotalCotizacion(21.1, 'USD', 'en')).toBe('21.1');
 });
 
 describe('avisos', () => {
-  const mixto = valorarLineas([linea, { ...linea, slug: 'b' }], catalogo(), null, 'COP');
+  const mixto = valorar({}, { segundo: { precio_regular: null } });
 
-  it('al cliente: total sin los productos por validar', () => {
-    expect(avisoPreciosCliente(mixto, 'es')).toBe(
-      `Total orientativo sin los productos por validar: ${formatMoneda(238_000)}`
-    );
-    expect(avisoPreciosCliente(mixto, 'en')).toContain('excluding products to be validated');
-    expect(avisoPreciosCliente(valorarLineas([linea], catalogo(), null, 'COP'), 'es')).toBeNull();
-    expect(avisoPreciosCliente(valorarLineas([linea], null, null, 'COP'), 'es')).toBeNull();
+  it('al cliente: total sin lo pendiente y base de los impuestos', () => {
+    const total = formatMoneda(238_000);
+    expect(avisosPreciosCliente(mixto, 'es', false)).toEqual([
+      `Total orientativo sin los productos por validar: ${total}`,
+    ]);
+    expect(avisosPreciosCliente(mixto, 'en', false)[0]).toContain('excluding products');
+    expect(avisosPreciosCliente(valorar(), 'es', false)).toEqual([]);
+    expect(avisosPreciosCliente(valorar(), 'es', true)).toEqual([`Total orientativo: ${total}`]);
+    expect(avisosPreciosCliente(valorar({}, { regimen: 'referencia' }), 'es', false)).toEqual([
+      'Precio de referencia para Colombia; los impuestos dependen del producto y del destino.',
+    ]);
+    expect(avisosPreciosCliente(valorar({}, { regimen: 'sin_impuestos' }), 'en', false)).toEqual([
+      'Prices exclude taxes: VAT and other taxes are not included.',
+    ]);
+    expect(avisosPreciosCliente(sinTabla(), 'es', true)).toEqual([]);
   });
 
   it('al equipo: diferencias con la web, sin confundirlas con el acuerdo B2B', () => {
-    const avisos = (precio_unitario: unknown, l: ListaPrecioB2b | null = null) =>
-      avisosPreciosEquipo(
-        [{ ...linea, precio_unitario }],
-        valorarLineas([linea], catalogo(), l, 'COP'),
-        { b2b: l ? 'aplicado' : 'ninguno', fallo: false }
-      );
+    const avisos = (precio_unitario: unknown, l?: ListaPrecioB2b) =>
+      avisosPreciosEquipo([{ precio_unitario }], valorar({}, l ? { lista: l } : {}), {
+        b2b: l ? 'aplicado' : 'ninguno',
+        fallo: false,
+      });
     expect(avisos(119_000)).toEqual([]);
     expect(avisos(undefined)).toEqual([]);
     expect(avisos(1)[0]).toContain('Cama');

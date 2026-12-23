@@ -17,6 +17,8 @@ export interface PreciosConsultados {
 
 const USUARIOS_POR_PAGINA = 1000;
 const MAX_PAGINAS = 10;
+/** La solicitud se guarda después: una consulta lenta no puede retenerla. */
+const LIMITE_MS = 3000;
 
 /**
  * ¿`email` pertenece a una cuenta con el correo confirmado? Vale la sesión de esa persona
@@ -93,15 +95,22 @@ export async function consultarPrecios(
   email: string
 ): Promise<PreciosConsultados> {
   if (slugs.length === 0) return { catalogo: new Map(), lista: null, b2b: 'ninguno' };
+  let temporizador: ReturnType<typeof setTimeout> | undefined;
+  const limite = new Promise<never>((_, rechazar) => {
+    temporizador = setTimeout(() => rechazar(new Error('sin respuesta a tiempo')), LIMITE_MS);
+  });
   try {
-    const [productos, acuerdo] = await Promise.all([
+    const consultas = Promise.all([
       supabase
         .from('productos')
-        .select('id, slug, moneda, precio_regular, precio_oferta, oferta_inicio, oferta_fin')
+        .select(
+          'id, slug, moneda, precio_regular, precio_oferta, oferta_inicio, oferta_fin, tarifa_iva_pct, excluido_iva'
+        )
         .in('slug', slugs)
         .eq('activo', true),
       consultarLista(supabase, authHeader, email),
     ]);
+    const [productos, acuerdo] = await Promise.race([consultas, limite]);
     if (productos.error) throw new Error(productos.error.message);
     const filas = (productos.data ?? []) as Array<ProductoPrecio & { slug: string }>;
     return { catalogo: new Map(filas.map(p => [p.slug, p])), ...acuerdo };
@@ -111,5 +120,7 @@ export async function consultarPrecios(
       err instanceof Error ? err.message : err
     );
     return { catalogo: null, lista: null, b2b: 'ninguno' };
+  } finally {
+    clearTimeout(temporizador);
   }
 }

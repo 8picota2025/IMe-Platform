@@ -3,6 +3,8 @@
  * solicitud, ni CRM, ni correos; lo legítimo sigue entrando.
  */
 import { assertEquals, assertStringIncludes } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { totalPagarCotizacion } from '../../../src/lib/cotizacion-iva.ts';
+import { parseLineasOferta } from '../../../src/lib/cotizacion-oferta.ts';
 
 const URL_BASE = 'https://proyecto.supabase.test';
 Deno.env.set('SUPABASE_URL', URL_BASE);
@@ -26,6 +28,28 @@ const CATALOGO = [
     oferta_fin: null,
   },
   {
+    slug: 'excluido',
+    nombre_es: 'Equipo excluido',
+    nombre_en: 'Excluded equipment',
+    activo: true,
+    id: 'p3',
+    moneda: 'COP',
+    precio_regular: 100_000,
+    precio_oferta: null,
+    excluido_iva: true,
+  },
+  {
+    slug: 'al-cinco',
+    nombre_es: 'Equipo al 5',
+    nombre_en: '5% equipment',
+    activo: true,
+    id: 'p4',
+    moneda: 'COP',
+    precio_regular: 100_000,
+    precio_oferta: null,
+    tarifa_iva_pct: 5,
+  },
+  {
     slug: 'sin-precio',
     nombre_es: 'Equipo a consultar',
     nombre_en: 'Equipment on request',
@@ -45,6 +69,7 @@ let escrituras: string[];
 let catalogoCaido: boolean;
 /** Tablas de precios que fallan en el caso en curso. */
 let preciosCaidos: string[];
+let preciosColgados: boolean;
 /** Usuarios de Auth con acuerdo B2B; `confirmado` es su correo verificado. */
 let b2b: { email: string; confirmado: boolean } | null;
 let sesiones: Record<string, string>;
@@ -88,6 +113,7 @@ globalThis.fetch = (async (entrada: RequestInfo | URL, init?: RequestInit) => {
   }
   const tabla = url.pathname.replace('/rest/v1/', '');
   const pidePrecio = tabla !== 'productos' || url.searchParams.get('select')?.includes('precio');
+  if (tabla === 'productos' && pidePrecio && preciosColgados) return new Promise(() => {});
   if (pidePrecio && preciosCaidos.includes(tabla)) return json({ message: 'caido' }, 500);
   if (tabla === 'clientes' && req.method === 'GET') {
     const propio = b2b && url.searchParams.get('email') === `eq.${b2b.email}`;
@@ -151,6 +177,7 @@ function caso(nombre: string, prueba: () => Promise<void>) {
     fn: async () => {
       catalogoCaido = false;
       preciosCaidos = [];
+      preciosColgados = false;
       b2b = null;
       sesiones = {};
       await prueba();
@@ -327,7 +354,7 @@ for (const tipo_solicitud of ['cotizacion', 'compra_a_valorar']) {
       const { cliente, interno } = await correosDe({
         tipo_solicitud,
         locale,
-        moneda: 'USD',
+        moneda: 'EUR',
         total_estimado: 14,
         productos: [FALSA],
       });
@@ -337,13 +364,13 @@ for (const tipo_solicitud of ['cotizacion', 'compra_a_valorar']) {
         assertStringIncludes(plano(html), unidad);
         assertStringIncludes(plano(html), total);
       }
-      assertEquals(/USD/.test(cliente), false);
+      assertEquals(/USD|EUR/.test(cliente), false);
       assertStringIncludes(interno, 'Precio mostrado en la web');
       assertEquals(cliente.includes('Precio mostrado en la web'), false);
       const [linea] = solicitud?.productos as Array<Record<string, unknown>>;
       assertEquals(
         [linea?.precio_unitario, linea?.subtotal, linea?.moneda],
-        [119_000, 238_000, 'COP']
+        [100_000, 200_000, 'COP']
       );
       assertEquals([solicitud?.total_estimado, solicitud?.moneda], [238_000, 'COP']);
     });
@@ -419,4 +446,84 @@ caso('B2B: la sesión de otra persona no traslada su precio', async () => {
     { Authorization: 'Bearer sesion-b2b' }
   );
   assertStringIncludes(plano(cliente), PUBLICO);
+});
+
+/** Total al abrir la solicitud en /comercial, sin tocar nada. */
+const totalComercial = () =>
+  totalPagarCotizacion(parseLineasOferta(solicitud?.productos), {
+    impuestosIncluidos: false,
+    moneda: String(solicitud?.moneda),
+  });
+
+const IVA_VARIADO = ['cama-x1', 'excluido', 'al-cinco'].map(slug => ({
+  slug,
+  nombre: slug,
+  cantidad: 2,
+}));
+const REFERENCIA =
+  'Precio de referencia para Colombia; los impuestos dependen del producto y del destino.';
+
+for (const [nombre, cambios, total, nota] of [
+  ['mercado CO', { mercado: 'CO' }, 648_000, null],
+  ['sin mercado', { telefono_pais: '57' }, 648_000, REFERENCIA],
+  ['mercado INTL', { mercado: 'INTL' }, 600_000, 'Precios sin impuestos'],
+  ['otro país', { telefono_pais: '52' }, 600_000, 'Precios sin impuestos'],
+  ['moneda USD', { moneda: 'USD' }, 600_000, 'Precios sin impuestos'],
+  ['CO con teléfono extranjero', { mercado: 'CO', telefono_pais: '1' }, 648_000, null],
+] as const) {
+  caso(`IVA ${nombre}: por producto y destino, igual en /comercial`, async () => {
+    const { cliente, interno } = await correosDe({ ...cambios, productos: IVA_VARIADO });
+    const lineas = solicitud?.productos as Array<{ precio_unitario: number }>;
+    assertEquals(
+      lineas.map(l => l.precio_unitario),
+      [100_000, 100_000, 100_000]
+    );
+    assertEquals([solicitud?.total_estimado, totalComercial()], [total, total]);
+    for (const html of [cliente, interno]) {
+      assertStringIncludes(plano(html), `Total orientativo: $ ${total.toLocaleString('es-CO')}`);
+      if (nota) assertStringIncludes(html, nota);
+      else assertEquals(/Precio de referencia|sin impuestos/.test(html), false);
+    }
+  });
+}
+
+caso('IVA en inglés: referencia para Colombia y precios sin impuestos', async () => {
+  const productos = [CAMA];
+  assertStringIncludes(
+    (await correosDe({ locale: 'en', productos })).cliente,
+    'Reference price for Colombia; taxes depend on the product and destination.'
+  );
+  const { cliente } = await correosDe({ locale: 'en', productos, mercado: 'INTL' });
+  assertStringIncludes(cliente, 'Prices exclude taxes');
+  assertStringIncludes(plano(cliente), 'COP 100,000');
+});
+
+caso('B2B: /comercial abre con el mismo total que el correo', async () => {
+  b2b = { email: 'ana@hospital.test', confirmado: true };
+  await correosDe({ productos: [CAMA, { ...CAMA, slug: 'excluido' }] });
+  assertEquals([solicitud?.total_estimado, totalComercial()], [350_400, 350_400]);
+});
+
+caso('precios: si la consulta no responde en 3 s, guarda y envía por validar', async () => {
+  preciosColgados = true;
+  const inicio = Date.now();
+  const espera = new Promise<null>(r => setTimeout(() => r(null), 6000));
+  const r = await Promise.race([correosDe({ productos: [CAMA] }), espera]);
+  assertEquals(r === null, false, 'sin límite de tiempo');
+  assertEquals(Date.now() - inicio < 4500, true);
+  assertStringIncludes(r?.cliente ?? '', 'por validar');
+  assertEquals(solicitud?.total_estimado, null);
+});
+
+caso('cantidades enteras, mínimo una', async () => {
+  for (const [cantidad, esperada] of [
+    [2.9, 2],
+    [0.5, 1],
+    [-3, 1],
+    ['x', 1],
+  ]) {
+    await correosDe({ productos: [{ ...CAMA, cantidad }] });
+    const [linea] = solicitud?.productos as Array<{ cantidad: number }>;
+    assertEquals(linea?.cantidad, esperada);
+  }
 });

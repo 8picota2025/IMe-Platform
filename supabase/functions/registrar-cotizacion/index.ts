@@ -35,10 +35,11 @@ import {
   type ProductoCatalogoAcuse,
 } from '../../../src/lib/lead-acuse.ts';
 import {
-  avisoPreciosCliente,
+  avisosPreciosCliente,
   avisosPreciosEquipo,
   formatTotalCotizacion,
   normalizarMonedaCotizacion,
+  regimenImpuestos,
   valorarLineas,
 } from '../../../src/lib/precios-cotizacion.ts';
 import { formatPhoneForEmail, resolveSubmittedPhone } from '../../../src/lib/visitor-phone.ts';
@@ -205,7 +206,7 @@ Deno.serve(
       return {
         slug,
         nombre: String(p.nombre ?? '').slice(0, 300),
-        cantidad: Math.max(1, Math.min(9999, Number(p.cantidad) || 1)),
+        cantidad: Math.max(1, Math.min(9999, Math.floor(Number(p.cantidad)) || 1)),
         ...(modelo ? { modelo } : {}),
         ...(url ? { url } : {}),
         precio_unitario: p.precio_unitario,
@@ -340,11 +341,19 @@ Deno.serve(
           nombre: (locale === 'en' && fila?.nombre_en) || fila?.nombre_es || p.nombre,
         };
       }),
-      precios.catalogo,
-      precios.lista,
-      normalizarMonedaCotizacion(body.moneda)
+      {
+        catalogo: precios.catalogo,
+        lista: precios.lista,
+        moneda: normalizarMonedaCotizacion(body.moneda),
+        regimen: regimenImpuestos({
+          mercado: body.mercado,
+          pais: body.telefono_pais,
+          moneda: body.moneda,
+        }),
+      }
     );
-    const { lineas: productos, total: totalEstimado, moneda } = valoracion;
+    // `productos` lleva precios netos (los lee /comercial); los correos usan `lineasCorreo`.
+    const { lineas: productos, lineasCorreo, total: totalEstimado, moneda } = valoracion;
 
     const solicitudBase = {
       nombre,
@@ -420,10 +429,14 @@ Deno.serve(
       tipo_solicitud: tipoSolicitud,
     });
 
-    const lineasCorreo = productos.map(p => ({ ...p, por_validar: p.precio_unitario === null }));
-    const avisoTotal = avisoPreciosCliente(valoracion, locale);
-    const notasHtml = (notas: Array<string | null>) =>
-      notas.map(nota => (nota ? `<li>${escapeHtml(nota)}</li>` : '')).join('');
+    // Las plantillas de compra a valorar ya traen el total.
+    const avisosPrecio = avisosPreciosCliente(
+      valoracion,
+      locale,
+      tipoSolicitud !== 'compra_a_valorar'
+    );
+    const notasHtml = (notas: string[]) =>
+      notas.map(nota => `<li>${escapeHtml(nota)}</li>`).join('');
     const vars = {
       referencia: escapeHtml(referencia),
       cliente_nombre: escapeHtml(nombre),
@@ -435,7 +448,7 @@ Deno.serve(
       items_html: productos.length
         ? itemsToHtml(lineasCorreo, locale) +
           notasHtml([
-            avisoTotal,
+            ...avisosPrecio,
             ...avisosPreciosEquipo(pedidos, valoracion, {
               b2b: precios.b2b,
               fallo: precios.catalogo === null,
@@ -444,7 +457,7 @@ Deno.serve(
         : locale === 'en'
           ? '<li>(no specific products)</li>'
           : '<li>(sin productos especificos)</li>',
-      total: escapeHtml(formatTotalCotizacion(totalEstimado, locale)),
+      total: escapeHtml(formatTotalCotizacion(totalEstimado, moneda, locale)),
       moneda: escapeHtml(moneda),
       fecha: new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' }),
     };
@@ -457,7 +470,7 @@ Deno.serve(
       locale,
       itemsHtml: productos.length
         ? itemsToHtml(productosParaAcuse(lineasCorreo, activos, locale), locale) +
-          notasHtml([avisoTotal])
+          notasHtml(avisosPrecio)
         : vars.items_html,
       total: vars.total,
       moneda,

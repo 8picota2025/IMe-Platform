@@ -26,7 +26,7 @@ function ofertaVigente(row: Record<string, unknown>): number | null {
   return inicioOk && finOk ? precioOferta : null;
 }
 
-export function precioConIvaColombia(precioBase: number): number | null {
+function precioConIvaColombia(precioBase: number): number | null {
   if (!tienePrecioPublico(precioBase)) return null;
   const baseEnPesos = Math.round(precioBase);
   return baseEnPesos + Math.round((baseEnPesos * IVA_COLOMBIA_PCT) / 100);
