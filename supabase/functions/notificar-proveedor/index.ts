@@ -6,7 +6,7 @@
  * Nunca expone precio_costo ni precios de venta al proveedor.
  *
  * Dos formas de invocación:
- * - { pedido_id, producto_ids } — llamada automática desde webhook-bold/webhook-stripe
+ * - { pedido_id, producto_ids } — llamada automática desde webhook-wompi/webhook-stripe
  *   tras marcar un pedido como pagado. Agrupa producto_ids por proveedor (vía
  *   get_proveedor_para_producto) y crea un fulfillment por (pedido_id, proveedor_id).
  *   Idempotente: si ya existe un fulfillment no-error para ese par, no duplica.
