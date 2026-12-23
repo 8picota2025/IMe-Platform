@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { enCadaPagina } from './ciclo-pagina';
+import { enCadaPagina, vigilarSalida } from './ciclo-pagina';
 
 /** Elemento mínimo: eventos + atributos. Basta para comprobar el enlace sin jsdom. */
 class ElementoFalso extends EventTarget {
@@ -83,5 +83,22 @@ describe('enCadaPagina', () => {
     doc.navegar({ '#f': [new ElementoFalso()] });
     ventana.dispatchEvent(new Event('scroll'));
     expect(alDesplazar).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('vigilarSalida', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('una respuesta tardía no debe redirigir desde que empieza la salida', () => {
+    for (const evento of ['astro:before-preparation', 'astro:before-swap']) {
+      const doc = new DocumentoFalso();
+      vi.stubGlobal('document', doc);
+      doc.dom = { '#f': [new ElementoFalso()] };
+      let haSalido = () => false;
+      enCadaPagina('f', '#f', (_el, signal) => (haSalido = vigilarSalida(signal)));
+      expect(haSalido()).toBe(false);
+      doc.dispatchEvent(new Event(evento));
+      expect(haSalido()).toBe(true);
+    }
   });
 });

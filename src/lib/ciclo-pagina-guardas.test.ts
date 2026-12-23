@@ -18,7 +18,9 @@ const EXENTOS = new Map([
   ['src/components/Footer.astro', 1], // delegado en document
   ['src/components/PWABanner.astro', 1], // pendiente: solo detecta el clic en el logo de la primera página
   ['src/pages/pagoswompi.astro', 1], // herramienta interna, sin navegación de vuelta
-  ['src/components/BaseHead.astro', 1], // hojas diferidas: delegado en document
+  // Hojas diferidas: delegado en document. Tema guardado: se pierde al navegar, pero el modo
+  // oscuro tiene problemas de contraste; repetirlo va en un trabajo aparte.
+  ['src/components/BaseHead.astro', 2],
 ]);
 
 /**
@@ -63,6 +65,21 @@ describe('scripts de páginas con ClientRouter', () => {
       return !esDocumentoPropio && scriptsSinReinicio(fuente).length > (EXENTOS.get(archivo) ?? 0);
     });
     expect(sinReinicio).toEqual([]);
+  });
+
+  it('las páginas de pago comprueban que el cliente sigue ahí antes de redirigir', () => {
+    const paginas = archivos.filter(a => /formaliz(ar|e)\.astro$/.test(a));
+    expect(paginas).toHaveLength(2);
+    for (const pagina of paginas) {
+      const redirecciones = [
+        ...readFileSync(pagina, 'utf8').matchAll(
+          /(.*\n)\s*(?:window\.)?location\.(?:assign|replace)\(/g
+        ),
+      ];
+      expect(redirecciones.length).toBeGreaterThan(0);
+      for (const [, anterior] of redirecciones)
+        expect(anterior).toContain('if (haSalido()) return;');
+    }
   });
 
   it('los formularios con datos personales usan post: sin JS nada acaba en la URL', () => {

@@ -217,8 +217,8 @@ const currentPath = '/es/cotizacion/formalizar';
   import { getSupabaseClient } from '../../../lib/supabase';
   import { verificarNitCampo } from '../../../lib/nit-dian';
   import { htmlResumenFormalizar, saludoFormalizar } from '../../../lib/formalizar-resumen';
-  import { enCadaPagina } from '../../../lib/ciclo-pagina';
-  import { leerEnlaceCotizacion } from '../../../lib/enlace-privado';
+  import { enCadaPagina, vigilarSalida } from '../../../lib/ciclo-pagina';
+  import { hrefConClaveEnlace, leerEnlaceCotizacion } from '../../../lib/enlace-privado';
 
   type Linea = {
     slug: string;
@@ -256,9 +256,16 @@ const currentPath = '/es/cotizacion/formalizar';
     lineas: Linea[];
   };
 
-  enCadaPagina('formalizar', '[data-formalizar-root][data-locale="es"]', () => {
+  enCadaPagina('formalizar', '[data-formalizar-root][data-locale="es"]', (_raiz, signal) => {
+    const haSalido = vigilarSalida(signal);
     // AnalyticsHead ya quitó id y t de la barra de direcciones.
     const { id, token } = leerEnlaceCotizacion();
+    document
+      .querySelectorAll<HTMLAnchorElement>('.navbar__lang-btn, .navbar__mobile-link[lang]')
+      .forEach(enlace => {
+        const href = enlace.getAttribute('href') ?? '';
+        enlace.setAttribute('href', hrefConClaveEnlace(href, location.search));
+      });
     const statusEl = document.querySelector<HTMLElement>('[data-formalizar-status]');
     const contentEl = document.querySelector<HTMLElement>('[data-formalizar-content]');
     const form = document.querySelector<HTMLFormElement>('[data-formalizar-form]');
@@ -364,6 +371,7 @@ const currentPath = '/es/cotizacion/formalizar';
       const { data, error } = await supabase.functions.invoke('formalizar-cotizacion', {
         body: { action: 'preview', cotizacion_id: id, token },
       });
+      if (haSalido()) return;
       if (error) {
         showError(await messageFromInvokeError(error, 'No se pudo validar la cotización.'));
         return;
@@ -420,6 +428,7 @@ const currentPath = '/es/cotizacion/formalizar';
             if (!pagoJson?.ok || !checkout.startsWith('https://checkout.wompi.co/')) {
               throw new Error(pagoJson?.error?.message || 'Wompi no disponible.');
             }
+            if (haSalido()) return;
             location.assign(checkout);
           } catch (err) {
             wompiBtn.disabled = false;

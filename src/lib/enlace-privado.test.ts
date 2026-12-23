@@ -6,6 +6,7 @@ import {
   PARAMS_PRIVADOS,
   RUTA_ENLACE_COTIZACION,
   enlaceCotizacionExpuesto,
+  hrefConClaveEnlace,
   leerEnlaceCotizacion,
   limpiarEventoSentry,
   limpiarSearchAnalitica,
@@ -46,6 +47,17 @@ describe('limpiarUrlAnalitica', () => {
     const url = `${ORIGEN}/es/catalogo/?q=cama%20uci&familia=camas`;
     expect(limpiarUrlAnalitica(url)).toBe(url);
     expect(limpiarSearchAnalitica('')).toBe('');
+  });
+});
+
+describe('hrefConClaveEnlace', () => {
+  const EN = '/en/quote/formalize/';
+  it('el cambio de idioma lleva solo la clave de esta cotización', () => {
+    expect(hrefConClaveEnlace(EN, '?utm_source=correo&e=abc123')).toBe(`${EN}?e=abc123`);
+  });
+  it('nunca copia el secreto ni inventa una clave', () => {
+    expect(hrefConClaveEnlace(EN, `?id=${ID}&t=${SECRETO}`)).toBe(EN);
+    expect(hrefConClaveEnlace(EN, '')).toBe(EN);
   });
 });
 

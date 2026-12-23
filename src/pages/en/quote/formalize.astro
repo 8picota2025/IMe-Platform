@@ -215,8 +215,8 @@ const currentPath = '/en/quote/formalize';
   import { getSupabaseClient } from '../../../lib/supabase';
   import { verificarNitCampo, type TipoDocumentoFiscal } from '../../../lib/nit-dian';
   import { htmlResumenFormalizar, saludoFormalizar } from '../../../lib/formalizar-resumen';
-  import { enCadaPagina } from '../../../lib/ciclo-pagina';
-  import { leerEnlaceCotizacion } from '../../../lib/enlace-privado';
+  import { enCadaPagina, vigilarSalida } from '../../../lib/ciclo-pagina';
+  import { hrefConClaveEnlace, leerEnlaceCotizacion } from '../../../lib/enlace-privado';
 
   type Linea = {
     slug: string;
@@ -254,9 +254,16 @@ const currentPath = '/en/quote/formalize';
     lineas: Linea[];
   };
 
-  enCadaPagina('formalizar', '[data-formalizar-root][data-locale="en"]', () => {
+  enCadaPagina('formalizar', '[data-formalizar-root][data-locale="en"]', (_raiz, signal) => {
+    const haSalido = vigilarSalida(signal);
     // AnalyticsHead ya quitó id y t de la barra de direcciones.
     const { id, token } = leerEnlaceCotizacion();
+    document
+      .querySelectorAll<HTMLAnchorElement>('.navbar__lang-btn, .navbar__mobile-link[lang]')
+      .forEach(enlace => {
+        const href = enlace.getAttribute('href') ?? '';
+        enlace.setAttribute('href', hrefConClaveEnlace(href, location.search));
+      });
     const statusEl = document.querySelector<HTMLElement>('[data-formalizar-status]');
     const contentEl = document.querySelector<HTMLElement>('[data-formalizar-content]');
     const form = document.querySelector<HTMLFormElement>('[data-formalizar-form]');
@@ -359,6 +366,7 @@ const currentPath = '/en/quote/formalize';
       const { data, error } = await supabase.functions.invoke('formalizar-cotizacion', {
         body: { action: 'preview', cotizacion_id: id, token },
       });
+      if (haSalido()) return;
       if (error) {
         showError(await messageFromInvokeError(error, 'Could not validate the quote.'));
         return;
@@ -420,6 +428,7 @@ const currentPath = '/en/quote/formalize';
             if (!pagoJson?.ok || !checkout.startsWith('https://checkout.wompi.co/')) {
               throw new Error(pagoJson?.error?.message || 'Wompi unavailable.');
             }
+            if (haSalido()) return;
             location.assign(checkout);
           } catch (err) {
             wompiBtn.disabled = false;

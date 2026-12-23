@@ -94,6 +94,12 @@ export function leerEnlaceCotizacion(
   return { id: leer('id'), token: leer('t') };
 }
 
+/** Enlace a la misma cotización en el otro idioma: lleva la clave `?e=`, nunca `id` ni `t`. */
+export function hrefConClaveEnlace(href: string, search: string): string {
+  const clave = new URLSearchParams(search).get('e');
+  return clave ? `${href.split('?', 1)[0]}?${new URLSearchParams({ e: clave })}` : href;
+}
+
 declare global {
   interface Window {
     __imeEnlaceExpuesto?: boolean;

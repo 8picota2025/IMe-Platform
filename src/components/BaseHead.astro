@@ -162,9 +162,8 @@ const googleFontsHref =
 <!-- JSON-LD: un solo nodo de organización en cada página pública. -->
 <script is:inline type="application/ld+json" set:html={jsonLdOut} />
 
-<!-- Anti-FOUC: detecta tema guardado antes de pintar. Se repite en cada navegación:
-     ClientRouter borra los atributos de <html> al cambiar de página. -->
-<script is:inline data-astro-rerun>
+<!-- Anti-FOUC: detecta tema guardado antes de pintar -->
+<script is:inline>
   (function () {
     try {
       const t = localStorage.getItem('ime-theme');

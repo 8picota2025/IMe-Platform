@@ -34,3 +34,13 @@ export function enCadaPagina<T extends HTMLElement = HTMLElement>(
   document.addEventListener('astro:page-load', ejecutar);
   ejecutar();
 }
+
+/**
+ * Para respuestas que llegan tarde: indica si el visitante ya va hacia otra
+ * página. `signal` se aborta en el cambio de DOM; la salida empieza antes.
+ */
+export function vigilarSalida(signal: AbortSignal): () => boolean {
+  let saliendo = false;
+  document.addEventListener('astro:before-preparation', () => (saliendo = true), { signal });
+  return () => saliendo || signal.aborted;
+}
