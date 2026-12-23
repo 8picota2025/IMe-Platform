@@ -39,6 +39,7 @@ import {
   avisosPreciosEquipo,
   formatTotalCotizacion,
   normalizarMonedaCotizacion,
+  prefijoSinIva,
   regimenImpuestos,
   valorarLineas,
 } from '../../../src/lib/precios-cotizacion.ts';
@@ -333,6 +334,11 @@ Deno.serve(
       req.headers.get('authorization'),
       email
     );
+    const destino = {
+      mercado: body.mercado,
+      pais: body.telefono_pais,
+      moneda: body.moneda,
+    };
     const valoracion = valorarLineas(
       pedidos.map(p => {
         const fila = activos.get(p.slug);
@@ -345,11 +351,7 @@ Deno.serve(
         catalogo: precios.catalogo,
         lista: precios.lista,
         moneda: normalizarMonedaCotizacion(body.moneda),
-        regimen: regimenImpuestos({
-          mercado: body.mercado,
-          pais: body.telefono_pais,
-          moneda: body.moneda,
-        }),
+        regimen: regimenImpuestos(destino),
       }
     );
     // `productos` lleva precios netos (los lee /comercial); los correos usan `lineasCorreo`.
@@ -452,6 +454,7 @@ Deno.serve(
             ...avisosPreciosEquipo(pedidos, valoracion, {
               b2b: precios.b2b,
               fallo: precios.catalogo === null,
+              prefijo: prefijoSinIva(destino),
             }),
           ])
         : locale === 'en'

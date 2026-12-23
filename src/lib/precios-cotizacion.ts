@@ -84,21 +84,33 @@ function baseConLista(
   return Math.round(base * (1 - lista.descuentoPct / 100) * 100) / 100;
 }
 
+export interface DestinoSolicitud {
+  mercado?: unknown;
+  /** Indicativo del teléfono. */
+  pais?: unknown;
+  moneda?: unknown;
+}
+
+const texto = (v: unknown) => (typeof v === 'string' ? v.trim().toUpperCase() : '');
+
 /**
  * El mercado elegido manda, igual que en crear-pago. Sin mercado (lista de cotización y
  * formulario de contacto) sólo se conoce el indicativo del teléfono.
  */
-export function regimenImpuestos(solicitud: {
-  mercado?: unknown;
-  pais?: unknown;
-  moneda?: unknown;
-}): RegimenImpuestos {
-  const texto = (v: unknown) => (typeof v === 'string' ? v.trim().toUpperCase() : '');
+export function regimenImpuestos(solicitud: DestinoSolicitud): RegimenImpuestos {
   if (texto(solicitud.moneda) === 'USD') return 'sin_impuestos';
   const mercado = texto(solicitud.mercado);
   if (mercado) return mercado === 'CO' ? 'colombia' : 'sin_impuestos';
   const pais = texto(solicitud.pais).replace(/^\+/, '');
   return !pais || pais === '57' || pais === 'CO' ? 'referencia' : 'sin_impuestos';
+}
+
+/** Prefijo del teléfono si es lo único por lo que la solicitud va sin IVA; si no, null. */
+export function prefijoSinIva(solicitud: DestinoSolicitud): string | null {
+  const { pais, ...resto } = solicitud;
+  return regimenImpuestos(solicitud) === 'sin_impuestos' && regimenImpuestos(resto) === 'referencia'
+    ? `+${texto(pais).replace(/^\+/, '').slice(0, 8)}`
+    : null;
 }
 
 /** Pesos enteros, como la web y el editor de ofertas; otras monedas, dos decimales. */
@@ -232,12 +244,17 @@ export type EstadoB2b = 'ninguno' | 'aplicado' | 'sin_acreditar';
 export function avisosPreciosEquipo(
   pedidos: ReadonlyArray<{ precio_unitario?: unknown }>,
   valoracion: Valoracion<{ nombre: string }>,
-  contexto: { b2b: EstadoB2b; fallo: boolean }
+  contexto: { b2b: EstadoB2b; fallo: boolean; prefijo: string | null }
 ): string[] {
   if (contexto.fallo) {
     return ['No se pudieron consultar los precios del catálogo: revisar antes de ofertar.'];
   }
   const avisos: string[] = [];
+  if (contexto.prefijo) {
+    avisos.push(
+      `Sin IVA por el prefijo del teléfono (${contexto.prefijo}); confirma el destino antes de enviar la oferta.`
+    );
+  }
   if (contexto.b2b === 'aplicado') avisos.push('Precios del acuerdo B2B del cliente.');
   if (contexto.b2b === 'sin_acreditar') {
     avisos.push(

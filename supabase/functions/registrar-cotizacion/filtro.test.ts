@@ -487,6 +487,23 @@ for (const [nombre, cambios, total, nota] of [
   });
 }
 
+caso('IVA omitido por el prefijo: aviso sólo al equipo', async () => {
+  const aviso =
+    'Sin IVA por el prefijo del teléfono (+52); confirma el destino antes de enviar la oferta.';
+  const productos = [CAMA];
+  const { cliente, interno } = await correosDe({ telefono_pais: '52', productos });
+  assertStringIncludes(interno, aviso);
+  assertEquals(cliente.includes('prefijo'), false);
+  for (const cambios of [
+    { telefono_pais: '52', mercado: 'INTL', productos },
+    { telefono_pais: '52', moneda: 'USD', productos },
+    { telefono_pais: '57', productos },
+    { telefono_pais: '52' },
+  ]) {
+    assertEquals((await correosDe(cambios)).interno.includes('prefijo'), false);
+  }
+});
+
 caso('IVA en inglés: referencia para Colombia y precios sin impuestos', async () => {
   const productos = [CAMA];
   assertStringIncludes(

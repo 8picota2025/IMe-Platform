@@ -50,6 +50,21 @@ describe('mapQuoteRow', () => {
     expect(quote).not.toHaveProperty('notas_internas');
   });
 
+  it('sin total guardado muestra el total con IVA, no el neto', () => {
+    const fila = {
+      id: '55555555-5555-4555-8555-555555555555',
+      moneda: 'COP',
+      productos: [
+        { slug: 'a', nombre: 'A', cantidad: 2, precio_unitario: 100_000, tratamiento_iva: '19' },
+        { slug: 'b', nombre: 'B', cantidad: 1, precio_unitario: 100_000, tratamiento_iva: '5' },
+        { slug: 'c', nombre: 'C', cantidad: 1, precio_unitario: null },
+      ],
+    };
+    expect(mapQuoteRow(fila).precio_total_ofertado).toBe(343_000);
+    expect(mapQuoteRow({ ...fila, impuestos_incluidos: true }).precio_total_ofertado).toBe(300_000);
+    expect(mapQuoteRow({ ...fila, precio_total_ofertado: 5 }).precio_total_ofertado).toBe(5);
+  });
+
   it('recupera numero, PDF y error desde metadata en esquema legado', () => {
     const quote = mapQuoteRow({
       id: '22222222-2222-4222-8222-222222222222',

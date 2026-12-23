@@ -7,6 +7,7 @@ import {
   avisosPreciosCliente,
   formatTotalCotizacion,
   normalizarMonedaCotizacion,
+  prefijoSinIva,
   regimenImpuestos,
   valorarLineas,
   type ListaPrecioB2b,
@@ -158,6 +159,20 @@ it('régimen de impuestos según mercado, país y moneda', () => {
   for (const [entrada, esperado] of casos) expect(regimenImpuestos(entrada)).toBe(esperado);
 });
 
+it('prefijo que deja la solicitud sin IVA, sólo si nada más lo decide', () => {
+  expect(prefijoSinIva({ pais: '52' })).toBe('+52');
+  expect(prefijoSinIva({ pais: '+1', moneda: 'COP' })).toBe('+1');
+  for (const entrada of [
+    {},
+    { pais: '57' },
+    { pais: '52', mercado: 'INTL' },
+    { pais: '52', mercado: 'CO' },
+    { pais: '52', moneda: 'USD' },
+  ]) {
+    expect(prefijoSinIva(entrada)).toBeNull();
+  }
+});
+
 it('normaliza la moneda recibida', () => {
   expect(['usd', ' COP ', 'a.test', '', 5, null].map(normalizarMonedaCotizacion)).toEqual([
     'USD',
@@ -202,6 +217,7 @@ describe('avisos', () => {
       avisosPreciosEquipo([{ precio_unitario }], valorar({}, l ? { lista: l } : {}), {
         b2b: l ? 'aplicado' : 'ninguno',
         fallo: false,
+        prefijo: null,
       });
     expect(avisos(119_000)).toEqual([]);
     expect(avisos(undefined)).toEqual([]);
