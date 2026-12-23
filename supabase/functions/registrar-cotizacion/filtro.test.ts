@@ -11,12 +11,20 @@ Deno.env.set('RESEND_API_KEY', 'clave-de-correo-de-prueba');
 Deno.env.delete('SENTRY_DSN');
 
 const CATALOGO = [
-  { slug: 'cama-x1', nombre_es: 'Cama X1', nombre_en: 'X1 Bed', activo: true },
+  {
+    slug: 'cama-x1',
+    nombre_es: 'Cama X1',
+    nombre_en: 'X1 Bed',
+    sku: 'SKU-X1',
+    especificaciones: [{ clave: 'Modelo', valor: 'MOD-X1' }],
+    activo: true,
+  },
   { slug: 'retirado', nombre_es: 'Equipo retirado', nombre_en: null, activo: false },
 ];
 
 let solicitud: Record<string, unknown> | null;
 let externas: string[];
+let correos: Array<{ to: string; html: string }>;
 let escrituras: string[];
 let catalogoCaido: boolean;
 
@@ -31,6 +39,10 @@ globalThis.fetch = (async (entrada: RequestInfo | URL, init?: RequestInit) => {
   const url = new URL(req.url);
   if (url.origin !== URL_BASE) {
     externas.push(url.hostname);
+    if (url.hostname === 'api.resend.com') {
+      const { to, html } = (await req.json()) as { to: string | string[]; html: string };
+      correos.push({ to: [to].flat().join(), html });
+    }
     return json({ id: 'correo' });
   }
   const tabla = url.pathname.replace('/rest/v1/', '');
@@ -57,14 +69,15 @@ Deno.serve = ((h: typeof handler) => {
 }) as unknown as typeof Deno.serve;
 await import('./index.ts');
 
-async function enviar(cambios: Record<string, unknown>) {
+async function enviar(cambios: Record<string, unknown>, cabeceras: Record<string, string> = {}) {
   solicitud = null;
   externas = [];
+  correos = [];
   escrituras = [];
   const res = await handler(
     new Request(`${URL_BASE}/functions/v1/registrar-cotizacion`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...cabeceras },
       body: JSON.stringify({
         origen: 'formulario_contacto',
         locale: 'es',
@@ -155,4 +168,93 @@ caso('registra un producto del catálogo con el nombre de la base', async () => 
 caso('registra una consulta legítima sin productos', async () => {
   assertEquals((await enviar({})).status, 200);
   assertEquals(solicitud?.productos, []);
+});
+
+const LIBRE = 'TEXTO-LIBRE https://ajeno.test';
+
+async function correosDe(cambios: Record<string, unknown>) {
+  assertEquals((await enviar(cambios)).status, 200);
+  const cliente = correos.filter(c => c.to === 'ana@hospital.test');
+  const interno = correos.find(c => c.to !== 'ana@hospital.test');
+  assertEquals(cliente.length, 1);
+  return { cliente: cliente[0]?.html ?? '', interno: interno?.html ?? '' };
+}
+
+for (const locale of ['es', 'en']) {
+  for (const tipo_solicitud of ['cotizacion', 'compra_a_valorar']) {
+    caso(`acuse ${tipo_solicitud} ${locale}: datos del catálogo, sin texto libre`, async () => {
+      const { cliente, interno } = await correosDe({
+        locale,
+        tipo_solicitud,
+        nombre: 'Ana ajeno.test',
+        empresa: LIBRE,
+        mensaje: LIBRE,
+        productos: [
+          {
+            slug: 'cama-x1',
+            nombre: LIBRE,
+            cantidad: 2,
+            modelo: LIBRE,
+            url: 'https://i-me.com.co/?q=TEXTO-LIBRE',
+          },
+        ],
+      });
+      for (const ajeno of ['TEXTO-LIBRE', 'ajeno.test']) {
+        assertEquals(cliente.includes(ajeno), false, `el acuse contiene ${ajeno}`);
+      }
+      assertStringIncludes(cliente, locale === 'en' ? '2 x X1 Bed' : '2 x Cama X1');
+      assertStringIncludes(
+        cliente,
+        `https://i-me.com.co/${locale === 'en' ? 'en/products' : 'es/productos'}/cama-x1/`
+      );
+      assertEquals(/[0-9a-f]{8}-[0-9a-f]{4}-4/.test(cliente), true, 'falta la referencia');
+      assertEquals(cliente.includes('<pre></pre>'), false);
+      assertStringIncludes(interno, 'TEXTO-LIBRE https://ajeno.test');
+      assertStringIncludes(interno, 'Ana ajeno.test');
+    });
+  }
+}
+
+caso('acuse: conserva el nombre corriente y la referencia que figura en el catálogo', async () => {
+  for (const modelo of ['mod-x1', 'SKU-X1']) {
+    const { cliente } = await correosDe({
+      productos: [{ slug: 'cama-x1', nombre: 'Cama X1', cantidad: 1, modelo }],
+    });
+    assertStringIncludes(cliente, 'Hola Ana Prueba');
+    assertStringIncludes(cliente, `(Ref. ${modelo.toUpperCase()})`);
+  }
+});
+
+caso('acuse: también se envía sin productos', async () => {
+  const { cliente } = await correosDe({
+    mensaje: LIBRE,
+    moneda: 'a.test',
+    tipo_solicitud: 'compra_a_valorar',
+  });
+  assertStringIncludes(cliente, '(sin productos especificos)');
+  assertEquals(/TEXTO-LIBRE|a\.test/.test(cliente), false);
+});
+
+caso('el canary autenticado sigue sin guardar ni enviar nada', async () => {
+  Deno.env.set('CANARY_SMOKE_SECRET', 'secreto-de-prueba');
+  const r = await enviar({ origen: 'canary_ci' }, { 'x-ime-canary-secret': 'secreto-de-prueba' });
+  Deno.env.delete('CANARY_SMOKE_SECRET');
+  assertEquals(r.status, 200);
+  assertEquals(
+    { solicitud, externas, escrituras },
+    { solicitud: null, externas: [], escrituras: [] }
+  );
+});
+
+caso('acuse: saludo corto al cliente y nombre completo al equipo', async () => {
+  for (const [nombre, saludo] of [
+    ['José María de la Cruz y Gómez', 'Hola José María</h2>'],
+    ['Dra.María Ñúñez (Compras)', 'Hola Dra. María Ñúñez</h2>'],
+    ['Su cuenta vence hoy llame ya', 'Hola Su cuenta</h2>'],
+    ['Ana Pérez ajeno.test', 'Hola </h2>'],
+  ] as const) {
+    const { cliente, interno } = await correosDe({ nombre });
+    assertStringIncludes(cliente, saludo);
+    assertStringIncludes(interno, nombre);
+  }
 });

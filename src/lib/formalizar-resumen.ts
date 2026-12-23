@@ -15,6 +15,8 @@ export interface LineaFormalizar {
   precio_unitario: number;
   subtotal: number;
   moneda: string;
+  /** Lo decide el servidor; si falta (función anterior), la línea se muestra con su precio. */
+  precio_pendiente?: boolean;
 }
 
 export interface CotizacionFormalizarVista {
@@ -58,6 +60,15 @@ export function htmlResumenFormalizar(
   const et = (es: string, en: string) =>
     cotizacion.idioma === 'en' ? en : bilingue ? `${es} / ${en}` : es;
   const condicionesEn = String(cotizacion.condiciones_en ?? '').trim();
+  const hayPendientes = cotizacion.lineas.some(linea => linea.precio_pendiente === true);
+  const avisoPendiente = et(
+    'Precio por validar, no incluido en este pago. Lo recibirás en otro presupuesto.',
+    'Price to be confirmed, not included in this payment. You will receive it in a separate quote.'
+  );
+  const avisoTotal = et(
+    'El total incluye solo los productos con precio.',
+    'The total covers only the priced products.'
+  );
   const lineas = cotizacion.lineas
     .map(linea => {
       const nombreEn = String(linea.nombre_en ?? '').trim();
@@ -70,11 +81,15 @@ export function htmlResumenFormalizar(
       const notasHtml = notas ? `<br><small>${escapeHtml(notas)}</small>` : '';
       const notasEnHtml =
         bilingue && notasEn && notasEn !== notas ? `<br><small>${escapeHtml(notasEn)}</small>` : '';
+      const precios =
+        linea.precio_pendiente === true
+          ? `<td colspan="2">${escapeHtml(avisoPendiente)}</td>`
+          : `<td>${money(linea.precio_unitario, linea.moneda)}</td>
+        <td>${money(linea.subtotal, linea.moneda)}</td>`;
       return `<tr>
         <td>${escapeHtml(linea.nombre)}${extra}${notasHtml}${notasEnHtml}</td>
         <td>${linea.cantidad}</td>
-        <td>${money(linea.precio_unitario, linea.moneda)}</td>
-        <td>${money(linea.subtotal, linea.moneda)}</td>
+        ${precios}
       </tr>`;
     })
     .join('');
@@ -98,6 +113,7 @@ export function htmlResumenFormalizar(
       <tbody>${lineas}</tbody>
     </table>
     <p class="formalizar__total">${et('Total a pagar', 'Amount due')}: ${money(cotizacion.total, cotizacion.moneda)}</p>
+    ${hayPendientes ? `<p>${escapeHtml(avisoTotal)}</p>` : ''}
     ${cotizacion.iva_resumen ? `<p>${escapeHtml(cotizacion.iva_resumen)}</p>` : ''}
     <h2>${et('Condiciones', 'Terms')}</h2>
     <pre class="formalizar__condiciones">${escapeHtml(cotizacion.condiciones ?? '')}</pre>

@@ -22,9 +22,25 @@ jobs:
   deploy:
     name: Build · Deploy Producción
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # FTPS tarda alrededor del doble que FTP; un corte a media subida desincroniza el índice.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Antes de migrar: un push directo a main no pasa por el CI de PR, y una migración
+      # aplicada con código roto deja la base nueva con la web vieja. El build va después
+      # porque lee la base de producción (REQUIRE_LIVE_DATA).
+      - name: Lint y tests (antes de tocar la base)
+        run: npm run lint && npm run test
 
       - uses: supabase/setup-cli@v1
         with:
@@ -80,15 +96,6 @@ jobs:
           echo "::error::No se pudo autenticar con el Session Pooler. No se aplicaron migraciones."
           exit 1
 
-      - name: Setup Node
-        uses: actions/setup-node@v5
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
       - name: Build
         timeout-minutes: 5
         run: npm run check && npm run build && npm run audit:seo-build && npm run audit:performance-build
@@ -110,11 +117,16 @@ jobs:
           PUBLIC_ASESOR_TURNSTILE: ${{ secrets.PUBLIC_ASESOR_TURNSTILE }}
 
       - name: Deploy to Hostinger Producción (FTP)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
         with:
           server: ${{ secrets.HOSTINGER_FTP_HOST }}
           username: ${{ secrets.HOSTINGER_FTP_USER }}
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          # FTPS: usuario y contraseña no viajan en claro. El certificado de Hostinger es
+          # *.hstgr.io; "strict" exige que HOSTINGER_FTP_HOST sea ese nombre. Cuando lo sea,
+          # definir la variable de repositorio FTP_TLS_SECURITY=strict.
+          protocol: ftps
+          security: ${{ vars.FTP_TLS_SECURITY || 'loose' }}
           local-dir: ./dist/
           server-dir: ${{ secrets.HOSTINGER_PROD_PATH }}
           timeout: 300000
@@ -133,115 +145,6 @@ jobs:
           # eliminar carpetas que Hostinger ya no conserva. v3 reconstruye
           # índice remoto limpio tras migración global de URLs.
           state-name: .ftp-deploy-sync-state-v3.json
-
-      - name: Remove legacy PR preview folders
-        env:
-          FTP_HOST: ${{ secrets.HOSTINGER_FTP_HOST }}
-          FTP_USER: ${{ secrets.HOSTINGER_FTP_USER }}
-          FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-          PROD_PATH: ${{ secrets.HOSTINGER_PROD_PATH }}
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq lftp
-          set +e
-          # 18 minutos: el job completo es de 45 y el FTP ya consumió buena parte.
-          # Si queda alguna carpeta, el siguiente deploy sigue; el smoke no se salta.
-          timeout 18m python3 << 'PY'
-          import ftplib
-          import os
-          import re
-          import ssl
-          import subprocess
-
-          host = os.environ["FTP_HOST"].strip()
-          host = re.sub(r"^ftp://", "", host).strip("/")
-          user = os.environ["FTP_USER"]
-          password = os.environ["FTP_PASSWORD"]
-          root = os.environ["PROD_PATH"].strip()
-          # El FTP de producción está enjaulado: "/" es la raíz del sitio, no el disco.
-          if root == "":
-              raise SystemExit("HOSTINGER_PROD_PATH is empty")
-          if root != "/":
-              root = root.rstrip("/")
-          parts = [part for part in root.split("/") if part]
-          if any(part in (".", "..") for part in parts):
-              raise SystemExit("HOSTINGER_PROD_PATH is unsafe")
-
-          def connect():
-              try:
-                  ftp = ftplib.FTP_TLS(host, timeout=120, context=ssl.create_default_context())
-                  ftp.login(user, password)
-                  ftp.prot_p()
-                  return ftp
-              except Exception as exc:
-                  print(f"FTP_TLS unavailable ({type(exc).__name__}); using plain FTP")
-                  ftp = ftplib.FTP(host, timeout=120)
-                  ftp.login(user, password)
-                  return ftp
-
-          def basenames(ftp):
-              names = []
-              ftp.retrlines("NLST", names.append)
-              found = []
-              for name in names:
-                  base = name.strip().rstrip("/").split("/")[-1]
-                  if base in ("", ".", ".."):
-                      continue
-                  found.append(base)
-              return found
-
-          def lftp_quote(value):
-              return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
-
-          def remove_with_lftp(base):
-              script = "\n".join(
-                  [
-                      "set ftp:ssl-allow true",
-                      "set ssl:verify-certificate no",
-                      "set net:max-retries 2",
-                      "set net:connection-limit 8",
-                      "set cmd:fail-exit yes",
-                      f"open ftp://{host}",
-                      f"user {lftp_quote(user)} {lftp_quote(password)}",
-                      f"cd {lftp_quote(root)}",
-                      f"rm -r {lftp_quote(base)}",
-                      "bye",
-                  ]
-              )
-              completed = subprocess.run(
-                  ["lftp", "-f", "/dev/stdin"],
-                  input=script,
-                  text=True,
-                  check=False,
-              )
-              if completed.returncode != 0:
-                  raise RuntimeError(f"lftp rm {base} exited {completed.returncode}")
-
-          ftp = connect()
-          ftp.cwd(root)
-          targets = [base for base in basenames(ftp) if re.fullmatch(r"[0-9]+", base)]
-          ftp.quit()
-          print("Preview folders:", ", ".join(targets) if targets else "(none)")
-          removed = []
-          for base in targets:
-              print(f"Removing preview folder {base}")
-              try:
-                  remove_with_lftp(base)
-                  removed.append(base)
-              except Exception as exc:
-                  print(f"Skip {base}: {exc}")
-          print("Removed preview folders:", ", ".join(removed) if removed else "(none)")
-          PY
-          code=$?
-          set -e
-          if [ "$code" -eq 124 ]; then
-            echo "Preview cleanup paused after 18 minutes. The next deploy continues with the remaining numeric folders."
-            exit 0
-          fi
-          if [ "$code" -ne 0 ]; then
-            echo "Preview cleanup failed with exit ${code}."
-            exit "$code"
-          fi
 
       - name: Smoke test producción
         env:

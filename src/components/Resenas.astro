@@ -38,7 +38,7 @@ const copy = {
   <h2 id="resenas-heading" class="section-subtitle">{copy.titulo}</h2>
   <div data-resenas-lista><p class="resenas__vacio">{copy.vacio}</p></div>
 
-  <form data-resenas-form class="resenas__form">
+  <form method="post" data-resenas-form class="resenas__form">
     <div class="resenas__grid">
       <label>
         <span>{copy.nombre}</span>
@@ -70,8 +70,8 @@ const copy = {
 
 <script>
   import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabase';
+  import { enCadaPagina } from '../lib/ciclo-pagina';
 
-  const root = document.querySelector<HTMLElement>('[data-resenas]');
   const supabase = isSupabaseConfigured() ? getSupabaseClient() : null;
 
   const esc = (v: unknown) =>
@@ -80,8 +80,8 @@ const copy = {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
 
-  async function cargar() {
-    if (!root || !supabase) return;
+  async function cargar(root: HTMLElement) {
+    if (!supabase) return;
     const { data } = await supabase
       .from('resenas')
       .select('nombre, rating, comentario, created_at')
@@ -105,8 +105,7 @@ const copy = {
       .join('');
   }
 
-  function bindForm() {
-    if (!root) return;
+  function bindForm(root: HTMLElement) {
     const form = root.querySelector<HTMLFormElement>('[data-resenas-form]');
     const status = root.querySelector<HTMLElement>('[data-resenas-status]');
     form?.addEventListener('submit', async event => {
@@ -138,8 +137,10 @@ const copy = {
     });
   }
 
-  void cargar();
-  bindForm();
+  enCadaPagina('resenas', '[data-resenas]', root => {
+    void cargar(root);
+    bindForm(root);
+  });
 </script>
 
 <style>

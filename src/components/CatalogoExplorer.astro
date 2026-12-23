@@ -78,8 +78,9 @@ const pagePath = (targetPage: number) =>
   </div>
 
   <!-- El cliente fuerza la vista de listado en la página estática (catalogo-cliente.ts, `staticPage`);
-       se anticipa antes del primer pintado para que la sección de categorías no salte al hidratar. -->
-  <script is:inline>
+       se anticipa antes del primer pintado para que la sección de categorías no salte al hidratar.
+       `data-astro-rerun`: ClientRouter no repite un script ya ejecutado al volver al catálogo. -->
+  <script is:inline data-astro-rerun>
     document.documentElement.setAttribute('data-catalogo-grid', '');
   </script>
 
@@ -1225,11 +1226,11 @@ const pagePath = (targetPage: number) =>
 
 <script>
   import { initCatalogo } from '../lib/catalogo-cliente';
+  import { enCadaPagina } from '../lib/ciclo-pagina';
 
-  const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
-  const catalogoWindow = window as Window & { __imeCatalogoCleanup?: (() => void) | null };
-
-  catalogoWindow.__imeCatalogoCleanup?.();
   // initCatalogo lee familia/tipo desde ?familia=&tipo= (también acepta ?cat=).
-  catalogoWindow.__imeCatalogoCleanup = initCatalogo(locale);
+  enCadaPagina('catalogo', '#catalogo-root', (_root, signal) => {
+    const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
+    signal.addEventListener('abort', initCatalogo(locale));
+  });
 </script>

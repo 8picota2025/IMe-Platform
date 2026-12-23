@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/astro';
+import { limpiarEventoSentry, limpiarMigaSentry } from './src/lib/enlace-privado';
 
 const dsn = import.meta.env.PUBLIC_SENTRY_DSN;
 
@@ -10,5 +11,7 @@ if (dsn) {
     tracesSampleRate: 0,
     replaysSessionSampleRate: 0,
     replaysOnErrorSampleRate: 0,
+    beforeBreadcrumb: limpiarMigaSentry,
+    beforeSend: limpiarEventoSentry,
   });
 }

@@ -31,6 +31,7 @@ const turnstileSiteKey = (
 <form
   id={formId}
   class="lqf iff"
+  method="post"
   novalidate
   data-locale={locale}
   data-campaign={INVIMA_FABRICANTES_CAMPAIGN}
@@ -366,6 +367,7 @@ const turnstileSiteKey = (
   import { interpretarErrorEdgeFunction } from '../lib/cotizacion-submit';
   import { collectVisitorPhone } from '../lib/visitor-phone-field';
   import { emitAnalyticsEvent } from '../lib/analytics';
+  import { enCadaPagina } from '../lib/ciclo-pagina';
 
   interface TurnstileApi {
     render: (container: HTMLElement, options: Record<string, unknown>) => string;
@@ -406,7 +408,8 @@ const turnstileSiteKey = (
     if (!container) return undefined;
     await loadTurnstile();
     const api = (window as Window & { turnstile?: TurnstileApi }).turnstile;
-    if (!api) return undefined;
+    // La carga puede terminar cuando el visitante ya cambió de página.
+    if (!api || !form.isConnected) return undefined;
     if (!turnstileWidgets.has(form)) {
       const widget = api.render(container, {
         sitekey,
@@ -426,9 +429,6 @@ const turnstileSiteKey = (
   }
 
   function initForm(form: HTMLFormElement) {
-    if (form.dataset.bound === '1') return;
-    form.dataset.bound = '1';
-
     const locale = (form.dataset.locale === 'en' ? 'en' : 'es') as 'es' | 'en';
     const status = form.querySelector<HTMLElement>('[data-status]');
     const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit]');
@@ -628,5 +628,5 @@ const turnstileSiteKey = (
     });
   }
 
-  document.querySelectorAll<HTMLFormElement>('form.iff').forEach(initForm);
+  enCadaPagina<HTMLFormElement>('invima-fabricante', 'form.iff', initForm);
 </script>

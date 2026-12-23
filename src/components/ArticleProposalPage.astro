@@ -142,6 +142,7 @@ const clientConfig = JSON.stringify({
       <div class="proposal-panel">
         <form
           id="article-proposal-form"
+          method="post"
           class="proposal-form"
           novalidate
           data-proposal-config={clientConfig}
@@ -255,6 +256,7 @@ const clientConfig = JSON.stringify({
   </section>
 
   <script>
+    import { enCadaPagina } from '../lib/ciclo-pagina';
     import { renderMarkdown } from '../lib/markdown';
 
     interface ProposalCopy {
@@ -312,7 +314,7 @@ const clientConfig = JSON.stringify({
 
       await loadTurnstile(turnstileSiteKey);
       const turnstile = (window as Window & { turnstile?: TurnstileApi }).turnstile;
-      if (!turnstile) return undefined;
+      if (!turnstile || !container.isConnected) return undefined;
 
       if (!turnstileWidgetId) {
         turnstileWidgetId = turnstile.render(container, {
@@ -341,6 +343,9 @@ const clientConfig = JSON.stringify({
       const submit = document.getElementById('proposal-submit') as HTMLButtonElement | null;
 
       if (!form || !body || !preview || !status || !submit) return;
+      // El widget de la visita anterior desapareció con su DOM: este formulario necesita otro.
+      turnstileWidgetId = null;
+      turnstileToken = undefined;
       const config = getConfig(form);
 
       const renderPreview = () => {
@@ -428,8 +433,7 @@ const clientConfig = JSON.stringify({
       });
     }
 
-    document.addEventListener('astro:page-load', initArticleProposalPage);
-    initArticleProposalPage();
+    enCadaPagina('propuesta-articulo', '#article-proposal-form', initArticleProposalPage);
   </script>
 </Layout>
 
