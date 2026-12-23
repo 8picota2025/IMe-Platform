@@ -53,12 +53,37 @@ describe('workflows de despliegue', () => {
     );
   });
 
-  it('las vistas previas de bots exigen la etiqueta "preview"', () => {
-    const preview = get('deploy-preview.yml');
+  it('las vistas previas exigen la etiqueta "preview", y en bots solo al ponerla', () => {
+    const preview = get('deploy-preview.yml').replace(/\s+/g, ' ');
     expect(preview).toContain(
-      "(github.event.action != 'labeled' && github.event.pull_request.user.type != 'Bot')"
+      "(github.event.action == 'labeled' && github.event.label.name == 'preview') || (github.event.action != 'labeled' && github.event.pull_request.user.type != 'Bot' && contains(github.event.pull_request.labels.*.name, 'preview'))"
     );
     expect(preview).toContain("github.event.pull_request.state == 'open'");
     expect(preview).not.toContain('pull_request_review');
+  });
+
+  it('todo lo que escribe en Hostinger comparte una cola que no cancela', () => {
+    const conFtp = workflows.filter(w => w.text.includes('secrets.HOSTINGER_FTP_PASSWORD'));
+    expect(conFtp.length).toBeGreaterThanOrEqual(4);
+    for (const { name, text } of conFtp) {
+      expect(text, name).toMatch(
+        /group: hostinger-ftp\n\s+queue: max\n\s+cancel-in-progress: false\n/
+      );
+    }
+  });
+
+  it('producción repite la subida una vez y falla si vuelve a cortarse', () => {
+    const [, primera, segunda, ...mas] = get('deploy-prod.yml').split(
+      'SamKirkland/FTP-Deploy-Action@'
+    );
+    expect(mas).toHaveLength(0);
+    const opciones = uso =>
+      uso
+        .split(/\n\s*\n/)[0]
+        .split('\n')
+        .filter(linea => !linea.trim().startsWith('#'));
+    expect(opciones(segunda)).toEqual(opciones(primera));
+    expect(get('deploy-prod.yml').match(/continue-on-error: true/g)).toHaveLength(2); // subida e IndexNow
+    expect(primera).toContain("if: steps.subida.outcome == 'failure'");
   });
 });

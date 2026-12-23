@@ -7,8 +7,10 @@ name: Subir assets UniX (FTP dirigido)
 on:
   workflow_dispatch:
 
+# Misma cola que producción y vistas previas: ver deploy-prod.yml.
 concurrency:
-  group: upload-unix-assets
+  group: hostinger-ftp
+  queue: max
   cancel-in-progress: false
 
 permissions:
