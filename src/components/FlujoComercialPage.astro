@@ -79,20 +79,16 @@ const openTarget = flow === 'quote' ? 'quote' : 'cart';
   <script>
     import { abrirCarrito } from '../lib/carrito';
     import { abrirCotizacion } from '../lib/cotizacion-equipos';
+    import { enCadaPagina } from '../lib/ciclo-pagina';
 
-    function initCommerceRoute() {
-      const btn = document.getElementById('commerce-flow-open');
-      if (!btn) return;
+    enCadaPagina('flujo-comercial', '#commerce-flow-open', btn => {
       const open = () => {
         if (btn.dataset['flow'] === 'quote') abrirCotizacion();
         else abrirCarrito();
       };
-      btn.addEventListener('click', open, { once: false });
+      btn.addEventListener('click', open);
       window.requestAnimationFrame(open);
-    }
-
-    document.addEventListener('astro:page-load', initCommerceRoute);
-    initCommerceRoute();
+    });
   </script>
 </Layout>
 

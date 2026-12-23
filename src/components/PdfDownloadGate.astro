@@ -55,7 +55,7 @@ const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-da
   data-necesidad={Astro.props.necesidad ?? ''}
   aria-labelledby={`${modalId}-title`}
 >
-  <form class="pdf-gate__form" data-pdf-gate-form novalidate>
+  <form class="pdf-gate__form" method="post" data-pdf-gate-form novalidate>
     <button
       type="button"
       class="pdf-gate__close"
