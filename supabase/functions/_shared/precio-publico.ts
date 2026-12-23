@@ -26,16 +26,19 @@ function ofertaVigente(row: Record<string, unknown>): number | null {
   return inicioOk && finOk ? precioOferta : null;
 }
 
-function precioConIvaColombia(precioBase: number): number | null {
+export function precioConIvaColombia(precioBase: number): number | null {
   if (!tienePrecioPublico(precioBase)) return null;
   const baseEnPesos = Math.round(precioBase);
   return baseEnPesos + Math.round((baseEnPesos * IVA_COLOMBIA_PCT) / 100);
 }
 
-export function resolvePrecioPublico(row: unknown): number | null {
+/** Precio neto vigente, sin IVA: oferta si aplica, si no el regular. */
+export function resolvePrecioBase(row: unknown): number | null {
   if (!row || typeof row !== 'object') return null;
   const valores = row as Record<string, unknown>;
-  return precioConIvaColombia(
-    ofertaVigente(valores) ?? numeroPublicable(valores['precio_regular']) ?? 0
-  );
+  return ofertaVigente(valores) ?? numeroPublicable(valores['precio_regular']);
+}
+
+export function resolvePrecioPublico(row: unknown): number | null {
+  return precioConIvaColombia(resolvePrecioBase(row) ?? 0);
 }

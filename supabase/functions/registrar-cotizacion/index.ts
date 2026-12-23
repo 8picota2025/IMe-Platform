@@ -8,6 +8,9 @@
  * Solo admite productos activos del catálogo y descarta ofertas no solicitadas
  * (`src/lib/filtro-solicitudes.ts`): lo rechazado no genera fila, CRM ni correos.
  *
+ * Los importes salen del catálogo (y del acuerdo B2B si el correo está acreditado), nunca
+ * del navegador; la respuesta HTTP no incluye precios. Sin precio se dice «por validar».
+ *
  * El canary autenticado (origen `canary_ci` + secreto) solo comprueba
  * validación, CORS y rate-limit: no persiste, ni genera CRM, correo o métricas.
  */
@@ -31,6 +34,13 @@ import {
   variablesAcuseCotizacion,
   type ProductoCatalogoAcuse,
 } from '../../../src/lib/lead-acuse.ts';
+import {
+  avisoPreciosCliente,
+  avisosPreciosEquipo,
+  formatTotalCotizacion,
+  normalizarMonedaCotizacion,
+  valorarLineas,
+} from '../../../src/lib/precios-cotizacion.ts';
 import { formatPhoneForEmail, resolveSubmittedPhone } from '../../../src/lib/visitor-phone.ts';
 import {
   SLUG_CATALOGO_RE,
@@ -38,6 +48,7 @@ import {
   mensajeRechazo,
   productosNoListados,
 } from '../../../src/lib/filtro-solicitudes.ts';
+import { consultarPrecios } from './precios.ts';
 
 const FN_NAME = 'registrar-cotizacion';
 
@@ -61,13 +72,11 @@ interface CotizacionBody {
     cantidad?: number;
     url?: string;
     modelo?: string;
+    /** Lo que mostró la web: sólo para avisar al equipo si difiere del catálogo. */
     precio_unitario?: number;
-    subtotal?: number;
-    moneda?: string;
   }>;
   mercado?: string;
   moneda?: string;
-  total_estimado?: number;
   cupon_codigo?: string;
   fiscal?: unknown;
   lead_id?: string;
@@ -90,16 +99,6 @@ interface DbErrorLike {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 type EmailLocale = 'es' | 'en';
-
-function cleanNumber(value: unknown): number | null {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
-}
-
-function formatTotal(value: number | null): string {
-  if (value === null) return 'Por validar';
-  return new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 }).format(value);
-}
 
 function normalizeLocale(locale: unknown): EmailLocale {
   return locale === 'en' ? 'en' : 'es';
@@ -166,14 +165,12 @@ Deno.serve(
     const telefonoRaw = phone.raw.slice(0, 80);
     const empresa = (body.empresa ?? '').trim().slice(0, 160);
     let mensaje = (body.mensaje ?? '').trim().slice(0, 2000);
-    const moneda = (body.moneda ?? 'COP').trim().slice(0, 8) || 'COP';
     const mercado = (body.mercado ?? 'CO').trim().slice(0, 8) || 'CO';
     const origen = (body.origen ?? 'web').trim().slice(0, 80) || 'web';
     // Marcador explícito, reservado al canary del flujo crítico. No inferir QA
     // por email, nombre o texto: esos datos también pueden ser comerciales.
     const esQaFlujo = origen === 'canary_ci' && isCanaryRequest(req);
     const cuponCodigo = body.cupon_codigo?.trim().slice(0, 80) || null;
-    const totalEstimado = cleanNumber(body.total_estimado);
     let leadComercialId: string | null = null;
     const requestedLeadId = cleanText(body.lead_id, 80);
     if (requestedLeadId && UUID_RE.test(requestedLeadId)) {
@@ -211,9 +208,7 @@ Deno.serve(
         cantidad: Math.max(1, Math.min(9999, Number(p.cantidad) || 1)),
         ...(modelo ? { modelo } : {}),
         ...(url ? { url } : {}),
-        precio_unitario: cleanNumber(p.precio_unitario),
-        subtotal: cleanNumber(p.subtotal),
-        moneda: String(p.moneda ?? moneda).slice(0, 8),
+        precio_unitario: p.precio_unitario,
       };
     });
 
@@ -331,10 +326,25 @@ Deno.serve(
         origin
       );
     }
-    const productos = pedidos.map(p => {
-      const fila = activos.get(p.slug);
-      return { ...p, nombre: (locale === 'en' && fila?.nombre_en) || fila?.nombre_es || p.nombre };
-    });
+    const precios = await consultarPrecios(
+      supabase,
+      slugs,
+      req.headers.get('authorization'),
+      email
+    );
+    const valoracion = valorarLineas(
+      pedidos.map(p => {
+        const fila = activos.get(p.slug);
+        return {
+          ...p,
+          nombre: (locale === 'en' && fila?.nombre_en) || fila?.nombre_es || p.nombre,
+        };
+      }),
+      precios.catalogo,
+      precios.lista,
+      normalizarMonedaCotizacion(body.moneda)
+    );
+    const { lineas: productos, total: totalEstimado, moneda } = valoracion;
 
     const solicitudBase = {
       nombre,
@@ -410,6 +420,10 @@ Deno.serve(
       tipo_solicitud: tipoSolicitud,
     });
 
+    const lineasCorreo = productos.map(p => ({ ...p, por_validar: p.precio_unitario === null }));
+    const avisoTotal = avisoPreciosCliente(valoracion, locale);
+    const notasHtml = (notas: Array<string | null>) =>
+      notas.map(nota => (nota ? `<li>${escapeHtml(nota)}</li>` : '')).join('');
     const vars = {
       referencia: escapeHtml(referencia),
       cliente_nombre: escapeHtml(nombre),
@@ -419,11 +433,18 @@ Deno.serve(
       // <br>: las plantillas usan <p>{{mensaje}}</p> y el resumen es multilínea.
       mensaje: escapeHtml(mensaje).replace(/\n/g, '<br>'),
       items_html: productos.length
-        ? itemsToHtml(productos, locale)
+        ? itemsToHtml(lineasCorreo, locale) +
+          notasHtml([
+            avisoTotal,
+            ...avisosPreciosEquipo(pedidos, valoracion, {
+              b2b: precios.b2b,
+              fallo: precios.catalogo === null,
+            }),
+          ])
         : locale === 'en'
           ? '<li>(no specific products)</li>'
           : '<li>(sin productos especificos)</li>',
-      total: escapeHtml(formatTotal(totalEstimado)),
+      total: escapeHtml(formatTotalCotizacion(totalEstimado, locale)),
       moneda: escapeHtml(moneda),
       fecha: new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' }),
     };
@@ -435,7 +456,8 @@ Deno.serve(
       nombre,
       locale,
       itemsHtml: productos.length
-        ? itemsToHtml(productosParaAcuse(productos, activos, locale), locale)
+        ? itemsToHtml(productosParaAcuse(lineasCorreo, activos, locale), locale) +
+          notasHtml([avisoTotal])
         : vars.items_html,
       total: vars.total,
       moneda,

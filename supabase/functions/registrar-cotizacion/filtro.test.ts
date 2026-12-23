@@ -18,6 +18,22 @@ const CATALOGO = [
     sku: 'SKU-X1',
     especificaciones: [{ clave: 'Modelo', valor: 'MOD-X1' }],
     activo: true,
+    id: 'p1',
+    moneda: 'COP',
+    precio_regular: 200_000,
+    precio_oferta: 100_000,
+    oferta_inicio: null,
+    oferta_fin: null,
+  },
+  {
+    slug: 'sin-precio',
+    nombre_es: 'Equipo a consultar',
+    nombre_en: 'Equipment on request',
+    activo: true,
+    id: 'p2',
+    moneda: 'COP',
+    precio_regular: null,
+    precio_oferta: null,
   },
   { slug: 'retirado', nombre_es: 'Equipo retirado', nombre_en: null, activo: false },
 ];
@@ -27,6 +43,11 @@ let externas: string[];
 let correos: Array<{ to: string; html: string }>;
 let escrituras: string[];
 let catalogoCaido: boolean;
+/** Tablas de precios que fallan en el caso en curso. */
+let preciosCaidos: string[];
+/** Usuarios de Auth con acuerdo B2B; `confirmado` es su correo verificado. */
+let b2b: { email: string; confirmado: boolean } | null;
+let sesiones: Record<string, string>;
 
 const json = (cuerpo: unknown, status = 200) =>
   new Response(JSON.stringify(cuerpo), {
@@ -45,7 +66,34 @@ globalThis.fetch = (async (entrada: RequestInfo | URL, init?: RequestInit) => {
     }
     return json({ id: 'correo' });
   }
+  if (url.pathname === '/auth/v1/user') {
+    const email = sesiones[(req.headers.get('authorization') ?? '').replace(/^Bearer /, '')];
+    return email
+      ? json({ id: 'u1', aud: 'authenticated', email, email_confirmed_at: '2026-01-01T00:00:00Z' })
+      : json({ code: 'bad_jwt', message: 'invalid JWT' }, 401);
+  }
+  if (url.pathname === '/auth/v1/admin/users') {
+    if (preciosCaidos.includes('auth')) return json({ message: 'caido' }, 500);
+    return json({
+      users: b2b
+        ? [
+            {
+              id: 'u1',
+              email: b2b.email,
+              email_confirmed_at: b2b.confirmado ? '2026-01-01T00:00:00Z' : null,
+            },
+          ]
+        : [],
+    });
+  }
   const tabla = url.pathname.replace('/rest/v1/', '');
+  const pidePrecio = tabla !== 'productos' || url.searchParams.get('select')?.includes('precio');
+  if (pidePrecio && preciosCaidos.includes(tabla)) return json({ message: 'caido' }, 500);
+  if (tabla === 'clientes' && req.method === 'GET') {
+    const propio = b2b && url.searchParams.get('email') === `eq.${b2b.email}`;
+    return json(propio ? [{ lista_precio_id: 'l1' }] : []);
+  }
+  if (tabla === 'listas_precio') return json([{ descuento_pct: 20, activo: true }]);
   // El límite por IP y la telemetría sí escriben siempre.
   if (req.method !== 'GET' && tabla !== 'asesor_rate_limit' && tabla !== 'eventos_sistema') {
     escrituras.push(tabla);
@@ -102,6 +150,9 @@ function caso(nombre: string, prueba: () => Promise<void>) {
     sanitizeResources: false,
     fn: async () => {
       catalogoCaido = false;
+      preciosCaidos = [];
+      b2b = null;
+      sesiones = {};
       await prueba();
     },
   });
@@ -172,8 +223,14 @@ caso('registra una consulta legítima sin productos', async () => {
 
 const LIBRE = 'TEXTO-LIBRE https://ajeno.test';
 
-async function correosDe(cambios: Record<string, unknown>) {
-  assertEquals((await enviar(cambios)).status, 200);
+async function correosDe(cambios: Record<string, unknown>, cabeceras: Record<string, string> = {}) {
+  const { status, cuerpo } = await enviar(cambios, cabeceras);
+  assertEquals(status, 200);
+  assertEquals(
+    Object.keys(cuerpo).sort(),
+    ['emails', 'ok', 'twenty'],
+    'sin precios en la respuesta'
+  );
   const cliente = correos.filter(c => c.to === 'ana@hospital.test');
   const interno = correos.find(c => c.to !== 'ana@hospital.test');
   assertEquals(cliente.length, 1);
@@ -257,4 +314,109 @@ caso('acuse: saludo corto al cliente y nombre completo al equipo', async () => {
     assertStringIncludes(cliente, saludo);
     assertStringIncludes(interno, nombre);
   }
+});
+
+const CAMA = { slug: 'cama-x1', nombre: 'Cama X1', cantidad: 2 };
+const FALSA = { ...CAMA, precio_unitario: 7, subtotal: 14, moneda: 'USD' };
+/** Intl separa el símbolo con un espacio duro. */
+const plano = (html: string) => html.replace(/\u00a0/g, ' ');
+
+for (const tipo_solicitud of ['cotizacion', 'compra_a_valorar']) {
+  for (const locale of ['es', 'en']) {
+    caso(`precios ${tipo_solicitud} ${locale}: del catálogo, no del navegador`, async () => {
+      const { cliente, interno } = await correosDe({
+        tipo_solicitud,
+        locale,
+        moneda: 'USD',
+        total_estimado: 14,
+        productos: [FALSA],
+      });
+      const [unidad, total] =
+        locale === 'en' ? ['COP 119,000', 'COP 238,000'] : ['$ 119.000', '$ 238.000'];
+      for (const html of [cliente, interno]) {
+        assertStringIncludes(plano(html), unidad);
+        assertStringIncludes(plano(html), total);
+      }
+      assertEquals(/USD/.test(cliente), false);
+      assertStringIncludes(interno, 'Precio mostrado en la web');
+      assertEquals(cliente.includes('Precio mostrado en la web'), false);
+      const [linea] = solicitud?.productos as Array<Record<string, unknown>>;
+      assertEquals(
+        [linea?.precio_unitario, linea?.subtotal, linea?.moneda],
+        [119_000, 238_000, 'COP']
+      );
+      assertEquals([solicitud?.total_estimado, solicitud?.moneda], [238_000, 'COP']);
+    });
+  }
+}
+
+caso('precios: sin precio dice por validar y queda fuera del total', async () => {
+  const productos = [CAMA, { slug: 'sin-precio', nombre: 'x', cantidad: 1, precio_unitario: 5 }];
+  for (const [locale, pendiente, nota] of [
+    ['es', 'Unitario: por validar', 'Total orientativo sin los productos por validar: $ 238.000'],
+    ['en', 'Unit: to be validated', 'excluding products to be validated: COP 238,000'],
+  ] as const) {
+    const { cliente } = await correosDe({ locale, productos, tipo_solicitud: 'compra_a_valorar' });
+    assertStringIncludes(cliente, pendiente);
+    assertStringIncludes(plano(cliente), nota);
+    assertEquals(/(\$|COP) 0\b/.test(plano(cliente)), false);
+    assertEquals(solicitud?.total_estimado, 238_000);
+  }
+});
+
+caso('precios: moneda no válida no rompe el envío', async () => {
+  for (const moneda of ['a.test', 'XX', 5]) {
+    const { cliente } = await correosDe({ moneda, productos: [{ ...CAMA, moneda }] });
+    assertStringIncludes(plano(cliente), '$ 119.000');
+    assertEquals(solicitud?.moneda, 'COP');
+  }
+});
+
+caso('precios: si falla la consulta, guarda y envía por validar', async () => {
+  b2b = { email: 'ana@hospital.test', confirmado: true };
+  for (const tabla of ['productos', 'clientes', 'listas_precio', 'lista_precio_items']) {
+    preciosCaidos = [tabla];
+    const { cliente, interno } = await correosDe({ productos: [FALSA] });
+    assertStringIncludes(cliente, 'por validar', tabla);
+    assertStringIncludes(interno, 'No se pudieron consultar los precios', tabla);
+    assertEquals(solicitud?.total_estimado, null);
+  }
+});
+
+const PUBLICO = '$ 119.000';
+const PRECIO_B2B = '$ 95.200';
+
+caso('B2B: sesión verificada del mismo correo', async () => {
+  // Aunque no se pueda consultar el directorio de usuarios, la sesión basta.
+  preciosCaidos = ['auth'];
+  b2b = { email: 'ana@hospital.test', confirmado: true };
+  sesiones = { 'sesion-ana': 'ana@hospital.test' };
+  const { cliente, interno } = await correosDe(
+    { productos: [CAMA] },
+    { Authorization: 'Bearer sesion-ana' }
+  );
+  assertStringIncludes(plano(cliente), PRECIO_B2B);
+  assertStringIncludes(interno, 'Precios del acuerdo B2B');
+  assertEquals(solicitud?.total_estimado, 190_400);
+});
+
+caso('B2B: sin sesión, solo si el destinatario es el correo confirmado', async () => {
+  b2b = { email: 'ana@hospital.test', confirmado: true };
+  assertStringIncludes(plano((await correosDe({ productos: [CAMA] })).cliente), PRECIO_B2B);
+
+  b2b = { email: 'ana@hospital.test', confirmado: false };
+  const { cliente, interno } = await correosDe({ productos: [CAMA] });
+  assertStringIncludes(plano(cliente), PUBLICO);
+  assertEquals(cliente.includes('B2B'), false);
+  assertStringIncludes(interno, 'acuerdo B2B sin aplicar');
+});
+
+caso('B2B: la sesión de otra persona no traslada su precio', async () => {
+  b2b = { email: 'compras@hospital.test', confirmado: true };
+  sesiones = { 'sesion-b2b': 'compras@hospital.test' };
+  const { cliente } = await correosDe(
+    { productos: [CAMA] },
+    { Authorization: 'Bearer sesion-b2b' }
+  );
+  assertStringIncludes(plano(cliente), PUBLICO);
 });

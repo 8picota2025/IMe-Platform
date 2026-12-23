@@ -53,6 +53,8 @@ export function itemsToHtml(
     precio_unitario?: number | null;
     subtotal?: number | null;
     moneda?: string;
+    /** Sin precio: se dice «por validar» en vez de un importe. */
+    por_validar?: boolean;
     notas?: string;
     notas_en?: string | null;
   }>,
@@ -83,10 +85,10 @@ export function itemsToHtml(
             .toLowerCase()
           ? `${nombreEs}<br><span style="color:#3d5a63">${escapeHtml(nombreEn)}</span>`
           : nombreEs;
-      const precio = formatMoney(i.precio_unitario, i.moneda, locale);
-      const subtotal = formatMoney(i.subtotal, i.moneda, locale);
+      const precio = i.por_validar ? '' : formatMoney(i.precio_unitario, i.moneda, locale);
+      const subtotal = i.por_validar ? '' : formatMoney(i.subtotal, i.moneda, locale);
       const valores =
-        precio || subtotal
+        precio || subtotal || i.por_validar
           ? ` - ${unitLabel}: ${precio || pendingLabel} · ${totalLabel}: ${subtotal || pendingLabel}`
           : '';
       const modelo = i.modelo
