@@ -49,7 +49,7 @@ function escapeHtml(value: string): string {
 function fila(etiqueta: string, valor: string | null | undefined): string {
   const texto = String(valor ?? '').trim();
   if (!texto || texto === '—') return '';
-  return `<p><strong>${escapeHtml(etiqueta)}:</strong> ${escapeHtml(texto)}</p>`;
+  return `<div><dt>${escapeHtml(etiqueta)}:</dt><dd>${escapeHtml(texto)}</dd></div>`;
 }
 
 export function htmlResumenFormalizar(
@@ -94,6 +94,7 @@ export function htmlResumenFormalizar(
     })
     .join('');
   return `
+    <dl class="formalizar__tarjeta formalizar__datos">
     ${fila(et('Razón social', 'Company'), cotizacion.empresa)}
     ${fila(et('NIT', 'Tax ID'), cotizacion.nit)}
     ${fila(et('Contacto', 'Contact'), cotizacion.nombre)}
@@ -102,8 +103,9 @@ export function htmlResumenFormalizar(
     ${fila(et('Dirección', 'Address'), cotizacion.direccion)}
     ${fila(et('Ciudad', 'City'), cotizacion.ciudad)}
     ${fila(et('País', 'Country'), cotizacion.pais)}
-    ${cotizacion.validez_hasta ? `<p><strong>${et('Validez', 'Valid until')}:</strong> ${escapeHtml(cotizacion.validez_hasta)}</p>` : ''}
-    <table class="formalizar__table">
+    ${fila(et('Validez', 'Valid until'), cotizacion.validez_hasta)}
+    </dl>
+    <div class="formalizar__tarjeta formalizar__tarjeta--tabla"><table class="formalizar__table">
       <thead><tr>
         <th>${et('Producto', 'Product')}</th>
         <th>${et('Cant.', 'Qty')}</th>
@@ -111,19 +113,38 @@ export function htmlResumenFormalizar(
         <th>${et('Subtotal', 'Subtotal')}</th>
       </tr></thead>
       <tbody>${lineas}</tbody>
-    </table>
-    <p class="formalizar__total">${et('Total a pagar', 'Amount due')}: ${money(cotizacion.total, cotizacion.moneda)}</p>
+    </table></div>
+    <div class="formalizar__importe">
+    <p class="formalizar__total">${et('Total a pagar', 'Amount due')}: <strong>${money(cotizacion.total, cotizacion.moneda)}</strong></p>
     ${hayPendientes ? `<p>${escapeHtml(avisoTotal)}</p>` : ''}
     ${cotizacion.iva_resumen ? `<p>${escapeHtml(cotizacion.iva_resumen)}</p>` : ''}
-    <h2>${et('Condiciones', 'Terms')}</h2>
-    <pre class="formalizar__condiciones">${escapeHtml(cotizacion.condiciones ?? '')}</pre>
+    </div>
+    <section class="formalizar__tarjeta"><h2>${et('Condiciones', 'Terms')}</h2>
+    <pre class="formalizar__condiciones">${escapeHtml(cotizacion.condiciones ?? '')}</pre></section>
     ${
       bilingue && condicionesEn
-        ? `<h2>Terms</h2><pre class="formalizar__condiciones">${escapeHtml(condicionesEn)}</pre>`
+        ? `<section class="formalizar__tarjeta"><h2>Terms</h2><pre class="formalizar__condiciones">${escapeHtml(condicionesEn)}</pre></section>`
         : ''
     }
     ${htmlNotaCondiciones(cotizacion.idioma === 'en' ? 'en' : bilingue ? 'es-en' : 'es')}
   `;
+}
+
+/** «Etiqueta: valor» va en filas; el resto (instrucciones) se muestra debajo como texto. */
+export function htmlDatosBancarios(texto: string): string {
+  const lineas = texto
+    .split('\n')
+    .map(linea => linea.trim())
+    .filter(Boolean);
+  const esDato = (linea: string) => /^[^:]{1,30}: \S/.test(linea);
+  const datos = lineas.filter(esDato).map(linea => {
+    const corte = linea.indexOf(': ');
+    return fila(linea.slice(0, corte), linea.slice(corte + 2));
+  });
+  const notas = lineas
+    .filter(linea => !esDato(linea))
+    .map(linea => `<p class="formalizar__bank-nota">${escapeHtml(linea)}</p>`);
+  return `${datos.length ? `<dl class="formalizar__bank">${datos.join('')}</dl>` : ''}${notas.join('')}`;
 }
 
 export function saludoFormalizar(

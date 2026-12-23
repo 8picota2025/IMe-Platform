@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { htmlResumenFormalizar, saludoFormalizar } from './formalizar-resumen';
+import { htmlDatosBancarios, htmlResumenFormalizar, saludoFormalizar } from './formalizar-resumen';
 
 const money = (valor: number, moneda: string) => `${moneda} ${valor}`;
 
@@ -106,5 +106,24 @@ describe('líneas con el precio por validar', () => {
     expect(sinCampo).toContain('USD 0');
     expect(sinCampo).not.toContain(TEXTOS[idioma].linea);
     expect(sinCampo).not.toContain(TEXTOS[idioma].total);
+  });
+});
+
+describe('datos bancarios', () => {
+  it('separa etiqueta y valor, y deja las instrucciones como texto', () => {
+    const html = htmlDatosBancarios(
+      'Banco: Banco Ejemplo\nNumero de cuenta: 000 000\nEnvía el comprobante: es obligatorio para validar el pago.\nGracias'
+    );
+    expect(html).toContain('<dt>Banco:</dt><dd>Banco Ejemplo</dd>');
+    expect(html).toContain('<dt>Numero de cuenta:</dt><dd>000 000</dd>');
+    expect(html).toContain('<p class="formalizar__bank-nota">Gracias</p>');
+  });
+
+  it('no pierde líneas sin etiqueta y escapa el HTML', () => {
+    expect(htmlDatosBancarios('Titular: <b>X</b>')).toContain('&lt;b&gt;X&lt;/b&gt;');
+    expect(htmlDatosBancarios('Solo texto')).toBe(
+      '<p class="formalizar__bank-nota">Solo texto</p>'
+    );
+    expect(htmlDatosBancarios('')).toBe('');
   });
 });

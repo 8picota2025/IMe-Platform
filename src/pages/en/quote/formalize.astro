@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { buildCanonical, buildPageTitle } from '../../../lib/seo';
+import '../../../styles/formalizar.css';
 
 const currentPath = '/en/quote/formalize';
 ---
@@ -13,208 +14,142 @@ const currentPath = '/en/quote/formalize';
   currentPath={currentPath}
   noindex={true}
 >
-  <main class="formalizar container">
+  <div class="formalizar container">
     <section class="formalizar__panel" data-formalizar-root data-locale="en">
       <h1>Pay this quote</h1>
       <p class="formalizar__status" data-formalizar-status>Validating link…</p>
-      <div data-formalizar-content hidden></div>
-      <form class="formalizar__form" data-formalizar-form method="post" hidden>
-        <h2>Bank details</h2>
-        <pre class="formalizar__bank" data-formalizar-bank></pre>
-        <p data-formalizar-wompi hidden></p>
-        <label class="formalizar__field">
-          <span>Transfer reference / concept (optional)</span>
-          <input name="referencia_transferencia" type="text" maxlength="120" autocomplete="off" />
-        </label>
-        <label class="formalizar__field">
-          <span>Payment receipt (PDF, JPG, PNG — max 5 MB)</span>
-          <input
-            name="comprobante"
-            type="file"
-            accept=".pdf,image/jpeg,image/png,image/webp"
-            required
-          />
-        </label>
-        <fieldset class="formalizar__fiscal" data-formalizar-fiscal hidden>
-          <legend>Electronic invoice (DIAN)</legend>
-          <p class="formalizar__help">
-            Optional. Colombia (COP) only. Transfer total does not change.
-          </p>
-          <label class="formalizar__check">
-            <input name="solicitar_factura_electronica" type="checkbox" data-fiscal-toggle />
-            <span>I request an electronic invoice</span>
-          </label>
-          <div data-fiscal-fields hidden>
-            <label class="formalizar__field">
-              <span>Document type</span>
-              <select name="tipo_documento" data-fiscal-required>
-                <option value="">—</option>
-                <option value="NIT">NIT</option>
-                <option value="CC">CC</option>
-                <option value="CE">CE</option>
-                <option value="PP">Pasaporte</option>
-              </select>
-            </label>
-            <label class="formalizar__field">
-              <span>Document number</span>
-              <input
-                name="numero_documento"
-                type="text"
-                maxlength="32"
-                data-fiscal-required
-                data-nit-input
-                placeholder="e.g. 901441908-2"
-              />
-              <small class="formalizar__help" data-nit-hint></small>
-            </label>
-            <label class="formalizar__field">
-              <span>Person type</span>
-              <select name="tipo_persona" data-fiscal-required>
-                <option value="">—</option>
-                <option value="natural">Natural person</option>
-                <option value="juridica">Legal entity</option>
-              </select>
-            </label>
-            <label class="formalizar__field">
-              <span>Legal / fiscal name</span>
-              <input name="razon_social" type="text" maxlength="180" data-fiscal-required />
-            </label>
-            <label class="formalizar__field">
-              <span>Billing email</span>
-              <input name="email_facturacion" type="email" data-fiscal-required />
-            </label>
-            <label class="formalizar__field">
-              <span>Address</span>
-              <input
-                name="direccion_facturacion"
-                type="text"
-                maxlength="200"
-                data-fiscal-required
-              />
-            </label>
-            <label class="formalizar__field">
-              <span>City</span>
-              <input name="ciudad_facturacion" type="text" maxlength="80" data-fiscal-required />
-            </label>
-            <label class="formalizar__field">
-              <span>Department (optional)</span>
-              <input name="departamento_facturacion" type="text" maxlength="80" />
-            </label>
-            <label class="formalizar__check">
-              <input name="responsable_iva" type="checkbox" />
-              <span>VAT responsible</span>
-            </label>
+      <div class="formalizar__rejilla">
+        <div class="formalizar__resumen" data-formalizar-content hidden></div>
+        <div class="formalizar__pago" data-formalizar-pago hidden>
+          <div class="formalizar__tarjeta formalizar__tarjeta--importe" data-formalizar-importe>
+            <p data-formalizar-wompi hidden></p>
           </div>
-        </fieldset>
-        <label class="formalizar__check">
-          <input name="consentimiento" type="checkbox" required />
-          <span>I authorize processing of my data to validate payment and manage the order.</span>
-        </label>
-        <button type="submit" class="btn btn-primary" data-formalizar-submit>
-          Submit receipt and formalize order
-        </button>
-        <p class="formalizar__help" data-formalizar-form-status></p>
-      </form>
+          <form class="formalizar__form" data-formalizar-form method="post" hidden>
+            <div class="formalizar__tarjeta">
+              <h2>Bank details</h2>
+              <div data-formalizar-bank></div>
+            </div>
+            <div class="formalizar__tarjeta formalizar__campos">
+              <label class="formalizar__field">
+                <span>Transfer reference / concept (optional)</span>
+                <input
+                  name="referencia_transferencia"
+                  type="text"
+                  maxlength="120"
+                  autocomplete="off"
+                />
+              </label>
+              <label class="formalizar__field">
+                <span>Payment receipt (PDF, JPG, PNG — max 5 MB)</span>
+                <input
+                  name="comprobante"
+                  type="file"
+                  accept=".pdf,image/jpeg,image/png,image/webp"
+                  required
+                />
+              </label>
+              <fieldset class="formalizar__fiscal" data-formalizar-fiscal hidden>
+                <legend>Electronic invoice (DIAN)</legend>
+                <p class="formalizar__help">
+                  Optional. Colombia (COP) only. Transfer total does not change.
+                </p>
+                <label class="formalizar__check">
+                  <input name="solicitar_factura_electronica" type="checkbox" data-fiscal-toggle />
+                  <span>I request an electronic invoice</span>
+                </label>
+                <div data-fiscal-fields hidden>
+                  <label class="formalizar__field">
+                    <span>Document type</span>
+                    <select name="tipo_documento" data-fiscal-required>
+                      <option value="">—</option>
+                      <option value="NIT">NIT</option>
+                      <option value="CC">CC</option>
+                      <option value="CE">CE</option>
+                      <option value="PP">Pasaporte</option>
+                    </select>
+                  </label>
+                  <label class="formalizar__field">
+                    <span>Document number</span>
+                    <input
+                      name="numero_documento"
+                      type="text"
+                      maxlength="32"
+                      data-fiscal-required
+                      data-nit-input
+                      placeholder="e.g. 901441908-2"
+                    />
+                    <small class="formalizar__help" data-nit-hint></small>
+                  </label>
+                  <label class="formalizar__field">
+                    <span>Person type</span>
+                    <select name="tipo_persona" data-fiscal-required>
+                      <option value="">—</option>
+                      <option value="natural">Natural person</option>
+                      <option value="juridica">Legal entity</option>
+                    </select>
+                  </label>
+                  <label class="formalizar__field">
+                    <span>Legal / fiscal name</span>
+                    <input name="razon_social" type="text" maxlength="180" data-fiscal-required />
+                  </label>
+                  <label class="formalizar__field">
+                    <span>Billing email</span>
+                    <input name="email_facturacion" type="email" data-fiscal-required />
+                  </label>
+                  <label class="formalizar__field">
+                    <span>Address</span>
+                    <input
+                      name="direccion_facturacion"
+                      type="text"
+                      maxlength="200"
+                      data-fiscal-required
+                    />
+                  </label>
+                  <label class="formalizar__field">
+                    <span>City</span>
+                    <input
+                      name="ciudad_facturacion"
+                      type="text"
+                      maxlength="80"
+                      data-fiscal-required
+                    />
+                  </label>
+                  <label class="formalizar__field">
+                    <span>Department (optional)</span>
+                    <input name="departamento_facturacion" type="text" maxlength="80" />
+                  </label>
+                  <label class="formalizar__check">
+                    <input name="responsable_iva" type="checkbox" />
+                    <span>VAT responsible</span>
+                  </label>
+                </div>
+              </fieldset>
+              <label class="formalizar__check">
+                <input name="consentimiento" type="checkbox" required />
+                <span
+                  >I authorize processing of my data to validate payment and manage the order.</span
+                >
+              </label>
+              <button type="submit" class="btn btn-primary" data-formalizar-submit>
+                Submit receipt and formalize order
+              </button>
+              <p class="formalizar__help" data-formalizar-form-status></p>
+            </div>
+          </form>
+        </div>
+      </div>
     </section>
-  </main>
+  </div>
 </Layout>
-
-<style>
-  .formalizar {
-    min-height: 60vh;
-    padding: 3rem 0 4rem;
-  }
-  .formalizar__panel h1 {
-    margin: 0 0 0.75rem;
-  }
-  .formalizar__status {
-    margin: 0 0 1.5rem;
-  }
-  .formalizar__error {
-    color: #8b1e1e;
-  }
-  .formalizar__ok {
-    color: #0b5c3b;
-  }
-  .formalizar__table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1rem 0 1.25rem;
-  }
-  .formalizar__table th,
-  .formalizar__table td {
-    text-align: left;
-    padding: 0.65rem 0.5rem;
-    border-bottom: 1px solid var(--border-color, #c9d6db);
-  }
-  .formalizar__condiciones,
-  .formalizar__bank {
-    white-space: pre-wrap;
-    padding: 1rem;
-    margin: 0 0 1.5rem;
-    border: 1px solid var(--border-color, #c9d6db);
-    background: rgba(255, 255, 255, 0.65);
-  }
-  .formalizar__total {
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin: 0 0 1rem;
-  }
-  .formalizar__pay {
-    display: inline-block;
-    margin: 0 0 1.25rem;
-    padding: 0.75rem 1.25rem;
-    background: #005e60;
-    color: #fff;
-    font: inherit;
-    font-weight: 700;
-    text-decoration: none;
-    border: 0;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .formalizar__pay:disabled {
-    opacity: 0.7;
-    cursor: wait;
-  }
-  .formalizar__pay:focus-visible {
-    outline: 2px solid #005e60;
-    outline-offset: 3px;
-  }
-  .formalizar__form {
-    display: grid;
-    gap: 1rem;
-    max-width: 560px;
-  }
-  .formalizar__field {
-    display: grid;
-    gap: 0.35rem;
-  }
-  .formalizar__check {
-    display: flex;
-    gap: 0.5rem;
-    align-items: flex-start;
-  }
-  .formalizar__fiscal {
-    display: grid;
-    gap: 0.75rem;
-    padding: 1rem;
-    border: 1px solid var(--border-color, #c9d6db);
-  }
-  .formalizar__fiscal legend {
-    padding: 0 0.35rem;
-    font-weight: 600;
-  }
-  .formalizar__help {
-    margin: 0;
-    color: #3d5a63;
-  }
-</style>
 
 <script>
   import { getSupabaseClient } from '../../../lib/supabase';
   import { verificarNitCampo, type TipoDocumentoFiscal } from '../../../lib/nit-dian';
-  import { htmlResumenFormalizar, saludoFormalizar } from '../../../lib/formalizar-resumen';
+  import {
+    htmlDatosBancarios,
+    htmlResumenFormalizar,
+    saludoFormalizar,
+  } from '../../../lib/formalizar-resumen';
   import { enCadaPagina, vigilarSalida } from '../../../lib/ciclo-pagina';
   import { hrefConClaveEnlace, leerEnlaceCotizacion } from '../../../lib/enlace-privado';
 
@@ -267,6 +202,8 @@ const currentPath = '/en/quote/formalize';
     const statusEl = document.querySelector<HTMLElement>('[data-formalizar-status]');
     const contentEl = document.querySelector<HTMLElement>('[data-formalizar-content]');
     const form = document.querySelector<HTMLFormElement>('[data-formalizar-form]');
+    const pagoEl = document.querySelector<HTMLElement>('[data-formalizar-pago]');
+    const importeEl = document.querySelector<HTMLElement>('[data-formalizar-importe]');
     const bankEl = document.querySelector<HTMLElement>('[data-formalizar-bank]');
     const formStatus = document.querySelector<HTMLElement>('[data-formalizar-form-status]');
     const submitBtn = document.querySelector<HTMLButtonElement>('[data-formalizar-submit]');
@@ -325,10 +262,10 @@ const currentPath = '/en/quote/formalize';
         nitInput.value = r.numero;
         nitHint.textContent =
           tipo === 'NIT' ? `Valid NIT: ${r.numero_formateado}` : 'Valid document format';
-        nitHint.style.color = '#0b5c3b';
+        nitHint.className = 'formalizar__help formalizar__ok';
       } else {
         nitHint.textContent = r.errores[0] ?? 'Invalid document';
-        nitHint.style.color = '#8b1e1e';
+        nitHint.className = 'formalizar__help formalizar__error';
       }
     }
     nitInput?.addEventListener('blur', syncNitHint);
@@ -393,11 +330,15 @@ const currentPath = '/en/quote/formalize';
         cotizacion.idioma === 'es-en' ? cotizacion : { ...cotizacion, idioma: 'en' },
         money
       );
-      bankEl.textContent = json.transferencia?.texto ?? '';
+      const totalEl = contentEl.querySelector('.formalizar__importe');
+      if (totalEl) importeEl?.replaceChildren(totalEl, ...importeEl.children);
+      if (pagoEl) pagoEl.hidden = false;
+      bankEl.innerHTML = htmlDatosBancarios(json.transferencia?.texto ?? '');
       const wompiEl = document.querySelector<HTMLElement>('[data-formalizar-wompi]');
       if (wompiEl && cotizacion.permite_pago_wompi !== false && cotizacion.moneda === 'COP') {
         wompiEl.hidden = false;
-        wompiEl.innerHTML = `<button type="button" class="formalizar__pay" data-formalizar-wompi-btn>Pay ${money(cotizacion.total, cotizacion.moneda)} with Wompi</button>`;
+        submitBtn?.classList.replace('btn-primary', 'btn-secondary');
+        wompiEl.innerHTML = `<button type="button" class="btn btn-primary" data-formalizar-wompi-btn>Pay ${money(cotizacion.total, cotizacion.moneda)} with Wompi</button>`;
         const wompiBtn = wompiEl.querySelector<HTMLButtonElement>('[data-formalizar-wompi-btn]');
         wompiBtn?.addEventListener('click', async () => {
           wompiBtn.disabled = true;
@@ -530,6 +471,7 @@ const currentPath = '/en/quote/formalize';
             return;
           }
           form.hidden = true;
+          if (wompiEl) wompiEl.hidden = true;
           statusEl.classList.remove('formalizar__error');
           statusEl.classList.add('formalizar__ok');
           statusEl.textContent = `Receipt received. Order ${jsonResult.referencia ?? ''} pending validation. We will confirm by email.`;
