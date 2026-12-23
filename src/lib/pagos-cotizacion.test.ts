@@ -1558,3 +1558,11 @@ it('webhook-bold: aprueba una vez, reanuda lo que falte y guarda los rechazos', 
   await pagarBold(otro, 'DECLINED');
   assertEquals([pedido(otro).estado, avisosCliente], ['rechazado', ['rechazado']]);
 });
+
+it('webhook-bold sin pedido: deja el evento abierto para que Wompi avise', async () => {
+  await sembrar();
+  assertEquals((await pagarBold('IME-Q-2026-9999')).datos.pedido, 'no encontrado');
+  assertEquals(bd.eventos_pago![0]!.procesado, false);
+  await pagar('IME-Q-2026-9999');
+  assertEquals(alertas().length, 1);
+});

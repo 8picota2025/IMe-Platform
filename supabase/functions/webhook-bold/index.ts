@@ -105,12 +105,7 @@ Deno.serve(
       return internalError(`error consultando pedido: ${pedidoError.message}`, origin);
 
     if (!pedido) {
-      await supabase
-        .from('eventos_pago')
-        .update({ procesado: true })
-        .eq('proveedor_pago', 'wompi')
-        .eq('event_id', evento.event_id);
-
+      // Sin marcar procesado: webhook-wompi comparte la tabla y sabe recuperarlo o avisar.
       return new Response(JSON.stringify({ ok: true, pedido: 'no encontrado' }), {
         status: 200,
         headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },

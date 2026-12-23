@@ -117,6 +117,12 @@ import {
   prepareCompetenciaForOcr,
 } from '../comercial/quote-ocr';
 import { ensureAuthSession, state as comercialState } from '../comercial/shared';
+import {
+  actualizarPedidoSinPisar,
+  avisoTransferenciaValidada,
+  conDatosFiscales,
+  transferenciaPorCompletar,
+} from '../lib/pedido-panel';
 import { getAccionComercial } from '../lib/comercial';
 import { isPurchasable, resolveAvailability } from '../lib/commerce-policy';
 import { resolvePrecioPublico } from '../lib/format';
@@ -5249,6 +5255,8 @@ async function pedidoDetailView(): Promise<string> {
   const notas = (notasResult.data ?? []) as Row[];
   const timeline = (timelineResult.data ?? []) as Row[];
   const factura = (facturaResult.data ?? null) as Row | null;
+  // Sin poder leer los eventos no se sabe si falta algo: no se ofrece.
+  const porCompletar = !timelineResult.error && transferenciaPorCompletar(row, timeline);
   const actuaciones = await actuacionesHtml('pedidos', text(row.id));
   const tieneGuia = fulfillments.some(
     item => text(item.tracking_number) || text(item.tracking_url)
@@ -5377,6 +5385,11 @@ async function pedidoDetailView(): Promise<string> {
             <span class="admin-badge ${row.leida ? 'admin-badge--ok' : 'admin-badge--warn'}">${
               row.leida ? 'Leida' : 'Sin leer'
             }</span>
+            ${
+              porCompletar
+                ? '<span class="admin-badge admin-badge--warn">Transferencia validada con pasos sin completar</span>'
+                : ''
+            }
           </div>
           <div class="admin-toolbar pedido-workflow__actions">
             ${
@@ -5384,7 +5397,9 @@ async function pedidoDetailView(): Promise<string> {
               text(row.estado) === 'pendiente_validacion'
                 ? `<button class="admin-button" type="button" data-pedido-validar-transferencia="${escapeHtml(text(row.id))}">Validar transferencia</button>
                    <button class="admin-button admin-button--danger" type="button" data-pedido-rechazar-transferencia="${escapeHtml(text(row.id))}">Rechazar comprobante</button>`
-                : ''
+                : porCompletar
+                  ? `<button class="admin-button" type="button" data-pedido-validar-transferencia="${escapeHtml(text(row.id))}" data-completar>Completar pasos pendientes</button>`
+                  : ''
             }
             <button class="admin-button admin-button--ghost" type="button" data-pedido-quick-estado="procesando">Procesar</button>
             <button class="admin-button admin-button--ghost" type="button" data-pedido-quick-estado="preparando">Preparar</button>
@@ -10556,7 +10571,11 @@ function bindPedidoOperaciones() {
     button.addEventListener('click', async () => {
       const id = button.dataset['pedidoValidarTransferencia'] ?? state.recordId ?? '';
       if (!id) return;
-      if (!confirm('Confirmar que el comprobante es valido y marcar el pedido como pagado?')) {
+      const pregunta =
+        'completar' in button.dataset
+          ? 'La transferencia ya esta validada. Completar los pasos que faltan (stock, avisos o factura)?'
+          : 'Confirmar que el comprobante es valido y marcar el pedido como pagado?';
+      if (!confirm(pregunta)) {
         return;
       }
       button.disabled = true;
@@ -10582,16 +10601,13 @@ function bindPedidoOperaciones() {
         ok?: boolean;
         error?: { message?: string };
         facturacion_solicitada?: boolean;
+        mensaje?: string;
       };
       if (!json.ok) {
         toast(json.error?.message || 'No se pudo validar la transferencia.');
         return;
       }
-      toast(
-        json.facturacion_solicitada
-          ? 'Transferencia validada. Pedido pagado y factura DIAN en proceso.'
-          : 'Transferencia validada. Pedido marcado como pagado. Cliente notificado.'
-      );
+      toast(avisoTransferenciaValidada(json));
       await render();
     });
   });
@@ -10829,77 +10845,18 @@ function bindPedidoOperaciones() {
       return;
     }
 
-    const { data: pedidoRow, error: loadError } = await supabase!
-      .from('pedidos')
-      .select('id,cliente_id,metadata,facturacion_electronica_solicitada')
-      .eq('id', pedidoId)
-      .maybeSingle();
-    if (loadError || !pedidoRow) {
-      toast(loadError?.message || 'Pedido no encontrado');
-      return;
-    }
-
-    const existingMeta =
-      pedidoRow.metadata &&
-      typeof pedidoRow.metadata === 'object' &&
-      !Array.isArray(pedidoRow.metadata)
-        ? { ...(pedidoRow.metadata as Row) }
-        : {};
-    const existingDraft =
-      existingMeta.dian_draft && typeof existingMeta.dian_draft === 'object'
-        ? { ...(existingMeta.dian_draft as Row) }
-        : {};
-    const existingDraftCliente =
-      existingDraft.cliente && typeof existingDraft.cliente === 'object'
-        ? { ...(existingDraft.cliente as Row) }
-        : {};
-
-    existingMeta.fiscal = {
-      ...((existingMeta.fiscal as Row) ?? {}),
-      solicitar_factura_electronica: solicitar,
-      tipo_documento: profile.tipo_documento,
-      numero_documento: profile.numero_documento,
-      tipo_persona: profile.tipo_persona,
-      razon_social: profile.razon_social,
-      email_facturacion: profile.email_facturacion,
-      responsable_iva: profile.responsable_iva === true,
+    const guardado = await actualizarPedidoSinPisar(supabase!, pedidoId, metadata => ({
+      metadata: conDatosFiscales(metadata, profile),
+      facturacion_electronica_solicitada: solicitar,
+      facturacion_electronica_estado: solicitar ? 'pendiente_envio' : 'no_solicitada',
       direccion_facturacion: profile.direccion_facturacion,
-    };
-
-    if (solicitar) {
-      existingDraft.cliente = {
-        ...existingDraftCliente,
-        tipo_documento: profile.tipo_documento,
-        numero_documento: profile.numero_documento,
-        tipo_persona: profile.tipo_persona,
-        razon_social: profile.razon_social,
-        email: profile.email_facturacion,
-        responsable_iva: profile.responsable_iva === true,
-        direccion: {
-          direccion: profile.direccion_facturacion?.direccion ?? '',
-          ciudad: profile.direccion_facturacion?.ciudad ?? '',
-          departamento: profile.direccion_facturacion?.departamento ?? null,
-          pais: 'CO',
-        },
-      };
-      existingMeta.dian_draft = existingDraft;
-    }
-
-    const { error: updateError } = await supabase!
-      .from('pedidos')
-      .update({
-        metadata: existingMeta,
-        facturacion_electronica_solicitada: solicitar,
-        facturacion_electronica_estado: solicitar ? 'pendiente_envio' : 'no_solicitada',
-        direccion_facturacion: profile.direccion_facturacion,
-      })
-      .eq('id', pedidoId);
-    if (updateError) {
-      toast(updateError.message);
+    }));
+    if (!guardado.ok) {
+      toast(guardado.error);
       return;
     }
 
-    const clienteId = text((pedidoRow as Row).cliente_id);
+    const { clienteId } = guardado;
     if (clienteId) {
       await supabase!
         .from('clientes')
