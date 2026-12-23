@@ -322,7 +322,7 @@ const altHref = getLocalizedPath(currentPath, altLocale);
     transition: box-shadow 260ms var(--ease);
     view-transition-name: navbar;
   }
-  [data-theme='dark'] .navbar {
+  :global([data-theme='dark']) .navbar {
     background: rgba(11, 27, 34, 0.95);
   }
   .navbar.scrolled {
@@ -454,10 +454,10 @@ const altHref = getLocalizedPath(currentPath, altLocale);
   .icon-moon {
     display: none;
   }
-  [data-theme='dark'] .icon-sun {
+  :global([data-theme='dark']) .icon-sun {
     display: none;
   }
-  [data-theme='dark'] .icon-moon {
+  :global([data-theme='dark']) .icon-moon {
     display: block;
   }
 
