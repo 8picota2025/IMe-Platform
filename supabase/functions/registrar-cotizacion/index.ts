@@ -26,6 +26,11 @@ import {
 } from '../_shared/email.ts';
 import { withTelemetry, trackEvent } from '../_shared/telemetry.ts';
 import { syncCotizacionWithTwenty } from '../_shared/twenty-crm.ts';
+import {
+  productosParaAcuse,
+  variablesAcuseCotizacion,
+  type ProductoCatalogoAcuse,
+} from '../../../src/lib/lead-acuse.ts';
 import { formatPhoneForEmail, resolveSubmittedPhone } from '../../../src/lib/visitor-phone.ts';
 import {
   SLUG_CATALOGO_RE,
@@ -288,12 +293,15 @@ Deno.serve(
     }
 
     // Solo productos activos del catálogo. El nombre sale de la base, no del cliente.
-    const activos = new Map<string, { nombre_es: string; nombre_en: string | null }>();
+    const activos = new Map<
+      string,
+      { nombre_es: string; nombre_en: string | null } & ProductoCatalogoAcuse
+    >();
     const slugs = [...new Set(pedidos.map(p => p.slug).filter(s => SLUG_CATALOGO_RE.test(s)))];
     if (slugs.length > 0) {
       const { data, error } = await supabase
         .from('productos')
-        .select('slug, nombre_es, nombre_en')
+        .select('slug, nombre_es, nombre_en, sku, especificaciones')
         .in('slug', slugs)
         .eq('activo', true);
       if (error) {
@@ -420,6 +428,20 @@ Deno.serve(
       fecha: new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' }),
     };
 
+    // El acuse va a una dirección sin comprobar: referencia y productos del catálogo,
+    // sin el texto libre del formulario, que sólo recibe el equipo.
+    const varsCliente = variablesAcuseCotizacion({
+      referencia: vars.referencia,
+      nombre,
+      locale,
+      itemsHtml: productos.length
+        ? itemsToHtml(productosParaAcuse(productos, activos, locale), locale)
+        : vars.items_html,
+      total: vars.total,
+      moneda,
+      fecha: vars.fecha,
+    });
+
     const plantillaInterna =
       tipoSolicitud === 'compra_a_valorar' ? 'compra_valorar_interna' : 'cotizacion_interna';
     const plantillaCliente =
@@ -433,7 +455,7 @@ Deno.serve(
     try {
       const [interno, cliente] = await Promise.all([
         enviarEmailPlantilla(supabase, plantillaInterna, destinatariosInternos, vars, referencia),
-        enviarEmailPlantilla(supabase, plantillaCliente, [email], vars, referencia),
+        enviarEmailPlantilla(supabase, plantillaCliente, [email], varsCliente, referencia),
       ]);
       emails.interno = interno.ok;
       emails.cliente = cliente.ok;

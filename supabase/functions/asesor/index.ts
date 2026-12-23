@@ -37,10 +37,8 @@ import {
   esConsultaContacto,
   esConsultaSitioOLegal,
 } from '../../../src/lib/asesor-knowledge.ts';
-import {
-  aplicarGuardrailInvima,
-  detectarAccionHandoff,
-} from '../../../src/lib/asesor-guardrails.ts';
+import { detectarAccionHandoff } from '../../../src/lib/asesor-guardrails.ts';
+import { prepararTextoWeb } from '../../../src/lib/asesor-salida.ts';
 import { IME_WHATSAPP_DISPLAY } from '../../../src/lib/contacto-oficial.ts';
 
 type Locale = 'es' | 'en';
@@ -253,8 +251,11 @@ Deno.serve(async req => {
       );
     }
 
-    const texto =
-      typeof data.reply_texto === 'string' ? aplicarGuardrailInvima(data.reply_texto.trim()) : '';
+    // Muro de canal: tarjetas y handoff se derivan del texto ya filtrado.
+    const { texto, bloqueado } = prepararTextoWeb(data.reply_texto, locale);
+    if (bloqueado) {
+      logger.warn('muro-canal: contenido interno interceptado en turno web', { turnId });
+    }
     if (status === 'timeout' || (status === 'failed' && !texto)) {
       const isTimeout = status === 'timeout';
       return errorResponse(
