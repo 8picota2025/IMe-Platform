@@ -22,8 +22,7 @@ permissions:
 jobs:
   deploy:
     name: Build · Deploy Preview
-    # Una sola tarea a la vez contra Hostinger: varias subidas o borrados simultáneos agotan
-    # las conexiones FTP y cortan el despliegue (ETIMEDOUT). queue: max hace cola sin cancelar.
+    # Una sola tarea a la vez contra Hostinger. queue: max hace cola sin cancelar.
     concurrency:
       group: hostinger-ftp
       queue: max

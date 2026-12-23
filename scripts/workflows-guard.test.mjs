@@ -72,18 +72,20 @@ describe('workflows de despliegue', () => {
     }
   });
 
-  it('producción repite la subida una vez y falla si vuelve a cortarse', () => {
-    const [, primera, segunda, ...mas] = get('deploy-prod.yml').split(
-      'SamKirkland/FTP-Deploy-Action@'
-    );
-    expect(mas).toHaveLength(0);
-    const opciones = uso =>
-      uso
-        .split(/\n\s*\n/)[0]
-        .split('\n')
-        .filter(linea => !linea.trim().startsWith('#'));
-    expect(opciones(segunda)).toEqual(opciones(primera));
-    expect(get('deploy-prod.yml').match(/continue-on-error: true/g)).toHaveLength(2); // subida e IndexNow
-    expect(primera).toContain("if: steps.subida.outcome == 'failure'");
+  it('si Hostinger corta la subida, se relanza en otro runner solo el último commit', () => {
+    const prod = get('deploy-prod.yml');
+    const re = get('reintentar-deploy-prod.yml');
+    const pasos = [
+      'Comprobar que el runner llega a Hostinger',
+      'Deploy to Hostinger Producción (FTP)',
+    ];
+    for (const paso of pasos) {
+      expect(prod).toContain(`- name: ${paso}\n`);
+      expect(re).toContain(`'${paso}'`);
+    }
+    expect(prod.indexOf(pasos[0])).toBeLessThan(prod.indexOf('supabase db push'));
+    expect(re).toContain('run_attempt < 4');
+    expect(re.indexOf('"$ultimo" != "$SHA"')).toBeGreaterThan(0);
+    expect(re.indexOf('"$ultimo" != "$SHA"')).toBeLessThan(re.indexOf('gh run rerun'));
   });
 });

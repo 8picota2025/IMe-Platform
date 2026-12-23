@@ -1,0 +1,47 @@
+name: Reintentar Deploy Producción
+
+# Relanza el despliegue, en otro runner, si falló al conectar o al subir a Hostinger. Máximo
+# tres relanzamientos. No toca otros fallos (tests, migraciones, build) ni un commit que ya no
+# es el último de main: volvería a publicar una versión antigua.
+on:
+  workflow_run:
+    workflows: [Deploy Producción]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  relanzar:
+    name: Relanzar en otro runner
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.run_attempt < 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Relanzar si el fallo fue de Hostinger
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          INTENTO: ${{ github.event.workflow_run.run_attempt }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          paso="$(gh api "repos/${REPO}/actions/runs/${RUN_ID}/attempts/${INTENTO}/jobs" \
+            --jq '[.jobs[].steps[] | select(.conclusion == "failure") | .name][0] // ""')"
+          echo "Paso que falló: ${paso:-ninguno}"
+          case "$paso" in
+            'Comprobar que el runner llega a Hostinger' | 'Deploy to Hostinger Producción (FTP)') ;;
+            *) echo "No es un fallo de Hostinger: no se relanza."; exit 0 ;;
+          esac
+          ultimo="$(gh api "repos/${REPO}/commits/main" --jq .sha)"
+          if [ "$ultimo" != "$SHA" ]; then
+            echo "main ya va por ${ultimo}: lo publica su propio despliegue."
+            exit 0
+          fi
+          gh run rerun "$RUN_ID" --repo "$REPO" --failed
+          echo "Relanzado (intento $((INTENTO + 1)))."

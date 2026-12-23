@@ -21,17 +21,26 @@ concurrency:
 jobs:
   deploy:
     name: Build · Deploy Producción
-    # Una sola tarea a la vez contra Hostinger: varias subidas o borrados simultáneos agotan
-    # las conexiones FTP y cortan el despliegue (ETIMEDOUT). queue: max hace cola sin cancelar.
+    # Una sola tarea a la vez contra Hostinger. queue: max hace cola sin cancelar.
     concurrency:
       group: hostinger-ftp
       queue: max
       cancel-in-progress: false
     runs-on: ubuntu-latest
     # FTPS tarda alrededor del doble que FTP; un corte a media subida desincroniza el índice.
-    # Con margen para el segundo intento de subida.
-    timeout-minutes: 120
+    timeout-minutes: 75
     steps:
+      # Hostinger corta las conexiones de los runners que GitHub aloja en AWS (todas las subidas
+      # desde ahí fallaron con ETIMEDOUT; ninguna desde Azure). Se para antes de migrar y de
+      # dejar la web a medias; reintentar-deploy-prod.yml lo relanza en otro runner.
+      - name: Comprobar que el runner llega a Hostinger
+        run: |
+          proveedor="$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null || echo desconocido)"
+          echo "Proveedor del runner: ${proveedor}"
+          case "$proveedor" in
+            *Amazon*) echo "::error::Runner en AWS: Hostinger corta la subida. Se relanza en otro."; exit 1 ;;
+          esac
+
       - uses: actions/checkout@v5
 
       - name: Setup Node
@@ -124,9 +133,6 @@ jobs:
           PUBLIC_ASESOR_TURNSTILE: ${{ secrets.PUBLIC_ASESOR_TURNSTILE }}
 
       - name: Deploy to Hostinger Producción (FTP)
-        id: subida
-        # Si Hostinger corta la conexión, el paso siguiente repite la subida.
-        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
         with:
           server: ${{ secrets.HOSTINGER_FTP_HOST }}
@@ -154,27 +160,6 @@ jobs:
           # v2 quedó contaminado con rutas antiguas y provoca 550 al intentar
           # eliminar carpetas que Hostinger ya no conserva. v3 reconstruye
           # índice remoto limpio tras migración global de URLs.
-          state-name: .ftp-deploy-sync-state-v3.json
-
-      - name: Esperar antes de repetir
-        if: steps.subida.outcome == 'failure'
-        run: sleep 90
-
-      - name: Repetir la subida si se cortó
-        if: steps.subida.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
-        with:
-          server: ${{ secrets.HOSTINGER_FTP_HOST }}
-          username: ${{ secrets.HOSTINGER_FTP_USER }}
-          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-          protocol: ftps
-          security: ${{ vars.FTP_TLS_SECURITY || 'loose' }}
-          local-dir: ./dist/
-          server-dir: ${{ secrets.HOSTINGER_PROD_PATH }}
-          timeout: 300000
-          exclude: |
-            **/assets/productos/importados/**
-            assets/productos/importados/**
           state-name: .ftp-deploy-sync-state-v3.json
 
       - name: Smoke test producción
