@@ -14,14 +14,11 @@
 import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
 import { badRequest, internalError } from '../_shared/errors.ts';
 import { getGatewayByProvider } from '../_shared/payment-gateway.ts';
-import {
-  notificarEstadoPedido,
-  notificarFulfillmentDropship,
-  registrarPedidoPagado,
-} from '../_shared/post-pago.ts';
+import { notificarEstadoPedido } from '../_shared/post-pago.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { checkRateLimit, clientIp } from '../_shared/rate-limit.ts';
-import { claimPaidTransition, type PaymentStateClient } from '../../../src/lib/payment-state.ts';
+import { decidirEventoPago, ESTADOS_ABIERTOS } from '../../../src/lib/verificacion-pago.ts';
+import { confirmarPagoPedido, liquidarSiYaSePago } from '../_shared/pago-confirmado.ts';
 
 const REFERENCIA_REGEX = /^[a-zA-Z0-9-]{8,64}$/;
 
@@ -37,6 +34,7 @@ interface PedidoRow {
   proveedor_pago?: string | null;
   items?: Array<{ producto_id: string }>;
   metadata?: Record<string, unknown> | null;
+  solicitud_cotizacion_id?: string | null;
 }
 
 function obtenerIp(req: Request): string {
@@ -80,7 +78,7 @@ Deno.serve(async req => {
 
   const { data, error } = await supabase
     .from('pedidos')
-    .select('id, estado, moneda, total, proveedor_pago, items, metadata')
+    .select('id, estado, moneda, total, proveedor_pago, items, metadata, solicitud_cotizacion_id')
     .eq('referencia_pasarela', referencia)
     .maybeSingle();
 
@@ -98,50 +96,80 @@ Deno.serve(async req => {
   const pedido = data as unknown as PedidoRow;
   let estado = pedido.estado;
 
-  if (pedido.proveedor_pago === 'wompi' && pedido.estado === 'pendiente') {
+  // 'error_verificacion' entra para rescatar pedidos que quedaron así por un
+  // fallo temporal antiguo: su pago puede estar aprobado en Wompi.
+  if (
+    pedido.proveedor_pago === 'wompi' &&
+    (ESTADOS_ABIERTOS as readonly string[]).includes(pedido.estado)
+  ) {
     const gateway = getGatewayByProvider('wompi');
     const verificacion = await gateway.verificarPago(referencia);
-    const nuevoEstado = verificacion.estado;
+    const decision = decidirEventoPago(pedido.estado, verificacion);
+    const syntheticEventId = `reconcile:${referencia}:${Date.now()}`;
 
-    if (nuevoEstado !== 'pendiente' && nuevoEstado !== pedido.estado) {
-      const syntheticEventId = `reconcile:${referencia}:${Date.now()}`;
-      if (nuevoEstado === 'pagado') {
-        const claim = await claimPaidTransition(
-          supabase as unknown as PaymentStateClient,
-          pedido.id
-        );
-        if (claim.error) {
-          return internalError(`error reclamando pago confirmado: ${claim.error}`, origin);
-        }
-        if (claim.claimed) {
-          await registrarPedidoPagado(supabase, pedido.id, 'wompi', syntheticEventId);
-          await notificarFulfillmentDropship(supabase, pedido.id, pedido.items ?? []);
-        }
-      } else {
-        const { data: actualizado, error: actualizarError } = await supabase
-          .from('pedidos')
-          .update({
-            estado: nuevoEstado,
-            metadata: {
-              ...(pedido.metadata ?? {}),
-              ultima_reconciliacion_wompi: syntheticEventId,
-            },
-          })
-          .eq('id', pedido.id)
-          .neq('estado', 'pagado')
-          .select('id')
-          .maybeSingle();
-        if (actualizarError) {
-          return internalError(`error actualizando pedido: ${actualizarError.message}`, origin);
-        }
-        if (actualizado) {
-          await notificarEstadoPedido(pedido.id, nuevoEstado, pedido.estado);
-        }
-        estado = actualizado ? nuevoEstado : 'pagado';
+    if (decision.accion === 'confirmar_pago') {
+      const pago = await confirmarPagoPedido(supabase, {
+        pedidoId: pedido.id,
+        provider: 'wompi',
+        eventId: syntheticEventId,
+        referencia,
+        cobro: verificacion.ok ? verificacion.raw : null,
+      });
+      if (!pago.ok && !pago.pagado) {
+        return internalError(`error confirmando pago: ${pago.error}`, origin);
       }
-
-      if (nuevoEstado === 'pagado') estado = 'pagado';
+      // Retenido: el cobro no coincide y lo revisa el equipo. No se invita a pagar otra vez.
+      estado = pago.ok && pago.resultado === 'retenido' ? 'pendiente' : 'pagado';
+    } else if (decision.accion === 'guardar_estado') {
+      const { data: actualizado, error: actualizarError } = await supabase
+        .from('pedidos')
+        .update({
+          estado: decision.estado,
+          metadata: {
+            ...(pedido.metadata ?? {}),
+            ultima_reconciliacion_wompi: syntheticEventId,
+          },
+        })
+        .eq('id', pedido.id)
+        .in('estado', ESTADOS_ABIERTOS)
+        .select('id')
+        .maybeSingle();
+      if (actualizarError) {
+        return internalError(`error actualizando pedido: ${actualizarError.message}`, origin);
+      }
+      if (actualizado) {
+        await notificarEstadoPedido(pedido.id, decision.estado, pedido.estado);
+        estado = decision.estado;
+      } else {
+        const { data: actual } = await supabase
+          .from('pedidos')
+          .select('estado')
+          .eq('id', pedido.id)
+          .maybeSingle();
+        estado = (actual as { estado?: string } | null)?.estado ?? pedido.estado;
+      }
+    } else if (decision.accion === 'esperar') {
+      estado = 'pendiente';
     }
+    // 'reintentar': no se pudo preguntar. Se responde el estado guardado y la
+    // siguiente consulta vuelve a verificar.
+  }
+
+  // Pago guardado cuyos efectos quedaron a medias: la consulta los completa.
+  if (pedido.metadata?.pago_confirmacion && pedido.proveedor_pago !== 'transferencia') {
+    const pago = await confirmarPagoPedido(supabase, {
+      pedidoId: pedido.id,
+      provider: pedido.proveedor_pago === 'stripe' ? 'stripe' : 'wompi',
+      eventId: `reconcile:${referencia}`,
+      referencia,
+      cobro: null,
+    });
+    if (!pago.ok) console.error('consultar-pedido: efectos pendientes', pago.error);
+  }
+
+  if (pedido.solicitud_cotizacion_id) {
+    const pagada = await liquidarSiYaSePago(supabase, pedido.solicitud_cotizacion_id);
+    if (!pagada.ok) console.error('consultar-pedido: liquidar cotizacion', pagada.error);
   }
 
   return new Response(

@@ -17,6 +17,8 @@ interface NotificarClienteBody {
   de_estado?: string;
   tracking_number?: string;
   tracking_url?: string;
+  /** Evita repetir el correo si quien llama reintenta. */
+  idempotencia?: string;
 }
 
 const ROLES_PERMITIDOS = new Set(['owner', 'admin', 'ventas', 'operaciones']);
@@ -311,10 +313,13 @@ Deno.serve(async req => {
       .maybeSingle();
     const g = verificarNoEnviar(cotOrigen as Record<string, unknown> | null);
     if (!g.ok) {
-      return new Response(JSON.stringify({ ok: false, error: { code: g.code, message: g.message } }), {
-        status: 409,
-        headers: { ...getCorsHeaders(origin), 'Content-Type': 'application/json' },
-      });
+      return new Response(
+        JSON.stringify({ ok: false, error: { code: g.code, message: g.message } }),
+        {
+          status: 409,
+          headers: { ...getCorsHeaders(origin), 'Content-Type': 'application/json' },
+        }
+      );
     }
   }
   const resultado = await enviarEmailPlantilla(
@@ -336,7 +341,14 @@ Deno.serve(async req => {
     referencia,
     [],
     // Pedidos que vienen de una cotización responden al asesor de esa cotización.
-    cotizacionOrigen ? { replyTo: await replyToDeCotizacion(supabase, cotizacionOrigen) } : {}
+    {
+      ...(cotizacionOrigen
+        ? { replyTo: await replyToDeCotizacion(supabase, cotizacionOrigen) }
+        : {}),
+      ...(typeof body.idempotencia === 'string' && body.idempotencia
+        ? { idempotencyKey: body.idempotencia.slice(0, 200) }
+        : {}),
+    }
   );
 
   return new Response(JSON.stringify({ ok: resultado.ok, detalle: resultado.detalle }), {

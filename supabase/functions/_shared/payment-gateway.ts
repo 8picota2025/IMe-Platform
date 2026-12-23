@@ -16,21 +16,19 @@
  */
 
 import { buildWompiCheckoutUrl } from '../../../src/lib/wompi-checkout.ts';
+import {
+  interpretarSesionStripe,
+  interpretarTransaccionesWompi,
+  type VerificacionPago,
+} from '../../../src/lib/verificacion-pago.ts';
+
+export type { VerificacionPago };
+
+/** Sin límite, una pasarela colgada agota la función en vez de pedir reintento. */
+const VERIFICACION_TIMEOUT_MS = 10_000;
 
 export type PaymentProvider = 'wompi' | 'stripe';
 export type Mercado = 'CO' | 'INTL';
-
-/**
- * Estados internos de pedido (sección 2 del prompt F4).
- */
-export type PedidoEstado =
-  | 'pendiente'
-  | 'pagado'
-  | 'rechazado'
-  | 'expirado'
-  | 'cancelado'
-  | 'reembolsado'
-  | 'error_verificacion';
 
 export interface CheckoutItem {
   producto_id: string;
@@ -68,13 +66,10 @@ export interface CheckoutResult {
   error?: string;
 }
 
-export interface VerificacionPago {
-  estado: PedidoEstado;
-  raw?: unknown;
-}
-
 export interface WebhookEvento {
   event_id: string;
+  /** Formato con el que se guardó hasta diciembre de 2026, sin el estado. */
+  event_id_anterior?: string;
   referencia_pasarela: string;
   payload: Record<string, unknown>;
 }
@@ -86,7 +81,10 @@ export interface PaymentGateway {
   readonly provider: PaymentProvider;
   /** Crea una sesión de pago hospedada y devuelve la URL de checkout. */
   crearCheckout(request: CheckoutRequest): Promise<CheckoutResult>;
-  /** Consulta el estado real del pago contra el proveedor (server-side). */
+  /**
+   * Consulta el estado real del pago contra el proveedor (server-side).
+   * `ok: false` = no se pudo comprobar; nunca se guarda como estado del pedido.
+   */
   verificarPago(referenciaPasarela: string): Promise<VerificacionPago>;
   /**
    * Valida firma/integridad de un webhook entrante y extrae event_id + referencia.
@@ -130,27 +128,6 @@ interface WompiTransaction {
   payment_method_type?: string;
   created_at?: string;
   updated_at?: string;
-}
-
-interface WompiApiResponse {
-  data?: WompiTransaction | WompiTransaction[];
-  meta?: Record<string, unknown>;
-  error?: { type?: string; messages?: Record<string, unknown> };
-}
-
-function mapWompiEstado(status: string): PedidoEstado {
-  switch (status?.toUpperCase()) {
-    case 'APPROVED':
-      return 'pagado';
-    case 'DECLINED':
-    case 'ERROR':
-      return 'rechazado';
-    case 'VOIDED':
-      return 'cancelado';
-    case 'PENDING':
-    default:
-      return 'pendiente';
-  }
 }
 
 /**
@@ -230,34 +207,23 @@ export class WompiGateway implements PaymentGateway {
   /**
    * Verifica el estado real de una transacción contra la API de Wompi (server-side).
    * Busca por referencia — Wompi puede tener múltiples intentos para la misma referencia;
-   * se toma el más reciente con estado APPROVED si existe.
+   * APPROVED manda, después PENDING y, si todos cerraron, el más reciente.
    */
   async verificarPago(referenciaPasarela: string): Promise<VerificacionPago> {
     const privateKey = Deno.env.get('WOMPI_PRIVATE_KEY');
-    if (!privateKey) return { estado: 'error_verificacion' };
+    if (!privateKey) return { ok: false, motivo: 'sin_credenciales' };
 
     try {
       const res = await fetch(
         `${WOMPI_API_BASE}/transactions?reference=${encodeURIComponent(referenciaPasarela)}`,
         {
           headers: { Authorization: `Bearer ${privateKey}` },
+          signal: AbortSignal.timeout(VERIFICACION_TIMEOUT_MS),
         }
       );
-
-      if (!res.ok) return { estado: 'error_verificacion' };
-
-      const json = (await res.json()) as WompiApiResponse;
-      const transactions = Array.isArray(json.data) ? json.data : json.data ? [json.data] : [];
-
-      if (transactions.length === 0) return { estado: 'pendiente' };
-
-      // Prioridad: APPROVED > cualquier otro
-      const approved = transactions.find(t => t.status?.toUpperCase() === 'APPROVED');
-      const latest = approved ?? transactions[transactions.length - 1];
-
-      return { estado: mapWompiEstado(latest!.status), raw: latest };
+      return interpretarTransaccionesWompi(res.status, await res.json().catch(() => null));
     } catch {
-      return { estado: 'error_verificacion' };
+      return { ok: false, motivo: 'red' };
     }
   }
 
@@ -290,7 +256,9 @@ export class WompiGateway implements PaymentGateway {
     if (!eventId || !transaction?.reference) return null;
 
     return {
-      event_id: `${eventId}:${transaction.id ?? transaction.reference}`,
+      // Con el estado: una misma transacción avisa al aprobarse y al anularse.
+      event_id: `${eventId}:${transaction.id ?? transaction.reference}:${transaction.status}`,
+      event_id_anterior: `${eventId}:${transaction.id ?? transaction.reference}`,
       referencia_pasarela: String(transaction.reference),
       payload,
     };
@@ -309,18 +277,6 @@ interface StripeCheckoutSession {
   status?: string;
   payment_status?: string;
   client_reference_id?: string | null;
-}
-
-function mapStripeEstado(session: StripeCheckoutSession): PedidoEstado {
-  if (session.status === 'expired') return 'expirado';
-  switch (session.payment_status) {
-    case 'paid':
-    case 'no_payment_required':
-      return 'pagado';
-    case 'unpaid':
-    default:
-      return 'pendiente';
-  }
 }
 
 export class StripeGateway implements PaymentGateway {
@@ -376,18 +332,19 @@ export class StripeGateway implements PaymentGateway {
 
   async verificarPago(referenciaPasarela: string): Promise<VerificacionPago> {
     const secretKey = Deno.env.get('STRIPE_SECRET_KEY');
-    if (!secretKey) return { estado: 'error_verificacion' };
+    if (!secretKey) return { ok: false, motivo: 'sin_credenciales' };
 
     try {
       const res = await fetch(
         `${STRIPE_API_BASE}/checkout/sessions/${encodeURIComponent(referenciaPasarela)}`,
-        { headers: { Authorization: `Bearer ${secretKey}` } }
+        {
+          headers: { Authorization: `Bearer ${secretKey}` },
+          signal: AbortSignal.timeout(VERIFICACION_TIMEOUT_MS),
+        }
       );
-      if (!res.ok) return { estado: 'error_verificacion' };
-      const json = (await res.json()) as StripeCheckoutSession;
-      return { estado: mapStripeEstado(json), raw: json };
+      return interpretarSesionStripe(res.status, await res.json().catch(() => null));
     } catch {
-      return { estado: 'error_verificacion' };
+      return { ok: false, motivo: 'red' };
     }
   }
 

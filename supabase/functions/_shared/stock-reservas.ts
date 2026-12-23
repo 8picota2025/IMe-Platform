@@ -56,16 +56,17 @@ export async function reservarStockProducto(
   return parseReservaRow(data);
 }
 
+/** Reservas consumidas, o `null` si falló y hay que repetirlo (solo toca las activas). */
 export async function consumirReservasPedido(
   supabase: RpcClient,
   pedidoId: string
-): Promise<number> {
+): Promise<number | null> {
   const { data, error } = await supabase.rpc('consumir_stock_reservas_pedido', {
     p_pedido_id: pedidoId,
   });
   if (error) {
     console.error('consumir_stock_reservas_pedido:', error.message);
-    return 0;
+    return null;
   }
   return typeof data === 'number' ? data : Number(data) || 0;
 }
