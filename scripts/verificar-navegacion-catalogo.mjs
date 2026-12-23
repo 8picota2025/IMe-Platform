@@ -240,6 +240,23 @@ for (const [idioma, rutas] of Object.entries(PAGINAS)) {
       { total, deCero }
     );
 
+    // Lo mismo tras llegar con ?familia= (el catálogo la quita de la URL), con el enlace del menú.
+    const profunda = await abrir(viewport, `${rutas.catalogo}?familia=${familia.chip}`);
+    const conFamilia = await estado(profunda);
+    await navegar(profunda, () =>
+      profunda.evaluate(
+        href => document.querySelector(`header a[href="${href}"], nav a[href="${href}"]`).click(),
+        rutas.catalogo
+      )
+    );
+    const trasMenu = await estado(profunda);
+    await profunda.context().close();
+    comprobar(
+      'llegar con ?familia= y pulsar el menú muestra todo',
+      conFamilia.chip === familia.chip && !trasMenu.chip && trasMenu.visibles === total,
+      { conFamilia, trasMenu }
+    );
+
     // Salir con una búsqueda a medias: no debe tocar la URL de la otra página.
     await pagina.locator('#catalogo-buscar').fill('cama');
     await irPorEnlace(pagina, rutas.otra);
