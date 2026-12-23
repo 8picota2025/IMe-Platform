@@ -102,6 +102,7 @@ import {
   bindQuoteProductIngest,
   fetchResumenCatalogo,
 } from '../lib/quote-line-tools';
+import { leerActivoExcel } from '../lib/productos-import';
 import {
   archivarQuote,
   desarchivarQuote,
@@ -13600,7 +13601,8 @@ type ProductosExcelImportRow = Row & {
   backorder_policy: 'no' | 'notify' | 'yes';
   disponible: boolean;
   excluido_iva: boolean;
-  activo: boolean;
+  activo: boolean | null;
+  activo_reconocido: boolean;
   destacado: boolean;
   nuevo: boolean;
   ficha_pdf: string | null;
@@ -14336,11 +14338,12 @@ function bindProductExcelTools() {
       const buffer = pendingImportBuffer ?? (await readFileArrayBuffer(file));
       pendingImportBuffer = buffer;
       const result = await importProductosExcel(buffer, { createMissingTaxonomy });
-      if (status) {
-        status.textContent = `Importados ${result.upserted} productos. ${result.createdFamilies} familias y ${result.createdTypes} tipos creados. ${result.warnings.length} advertencias.`;
-      }
+      const resumen = `Importados ${result.upserted} productos. ${result.createdFamilies} familias y ${result.createdTypes} tipos creados. ${result.warnings.length} advertencias. ${result.warnings.slice(0, 5).join(' ')}`;
       toast(`Importación completada: ${result.upserted} productos`);
       await render();
+      // render() rehace el formulario: el resumen se escribe en el nuevo.
+      const estado = app.querySelector<HTMLElement>('[data-products-import-status]');
+      if (estado) estado.textContent = resumen.trim();
     } catch (error) {
       const message = formatImportError(error);
       if (status) {
@@ -14444,7 +14447,7 @@ function buildProductosTemplateWorkbook(): XLSX.WorkBook {
         fulfillment_mode: 'cotizacion',
         moneda: 'COP',
         disponible: true,
-        activo: true,
+        activo: false,
         especificaciones: '[]',
         aplicaciones_es: '[]',
         aplicaciones_en: '[]',
@@ -14460,6 +14463,9 @@ function buildProductosTemplateWorkbook(): XLSX.WorkBook {
     ['Columnas clave: slug, nombre_es, familia/tipo o familia_slug/tipo_slug.'],
     ['Las listas pueden ir separadas por salto de linea.'],
     ['Los JSON aceptan texto JSON valido.'],
+    [
+      'activo: TRUE publica, FALSE borrador. Vacio: borrador si es nuevo, sin cambios si ya existe.',
+    ],
   ]);
   XLSX.utils.book_append_sheet(workbook, readme, 'instrucciones');
   return workbook;
@@ -14584,6 +14590,12 @@ async function importProductosExcel(
       continue;
     }
 
+    if (!normalized.activo_reconocido) {
+      warnings.push(
+        `Fila ${index + 2}: valor de "activo" no reconocido; si es nuevo queda en borrador y si ya existe conserva su estado.`
+      );
+    }
+
     const familyResult = await resolveExcelFamilia(
       normalized,
       familiasMap,
@@ -14668,6 +14680,7 @@ function normalizeExcelImportRow(row: Row): ProductosExcelImportRow {
   const textValue = (key: string) => text(get(key)).trim();
   const boolValue = (key: string, fallback = false) => parseExcelBoolean(get(key), fallback);
   const numValue = (key: string) => parseExcelNumber(get(key));
+  const activo = leerActivoExcel(get('activo'));
   return {
     slug: textValue('slug'),
     sku: emptyStringToNull(textValue('sku')),
@@ -14709,7 +14722,8 @@ function normalizeExcelImportRow(row: Row): ProductosExcelImportRow {
         : 'no',
     disponible: boolValue('disponible', true),
     excluido_iva: boolValue('excluido_iva', false),
-    activo: boolValue('activo', true),
+    activo: activo.activo,
+    activo_reconocido: activo.reconocido,
     destacado: boolValue('destacado'),
     nuevo: boolValue('nuevo'),
     ficha_pdf: emptyStringToNull(textValue('ficha_pdf')),
