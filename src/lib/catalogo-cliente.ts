@@ -17,7 +17,7 @@ import {
   COMPARADOR_EVENT,
 } from './comparador';
 import { bindBuscadorGuiado } from './buscador-guiado-ui';
-import { reemplazarUrl } from './historial';
+import { olvidarSiReabre, reemplazarUrl } from './historial';
 
 const PAGE_SIZE = 48;
 const SEARCH_SYNONYMS: Record<string, string[]> = {
@@ -349,7 +349,14 @@ export function initCatalogo(locale: Locale): () => void {
   const control = new AbortController();
   const { signal } = control;
   let saliendo = false;
-  document.addEventListener('astro:before-preparation', () => (saliendo = true), { signal });
+  document.addEventListener(
+    'astro:before-preparation',
+    evento => {
+      saliendo = true;
+      olvidarSiReabre(evento, 'imeFamilia');
+    },
+    { signal }
+  );
 
   const productImageObserver =
     'IntersectionObserver' in window
@@ -455,7 +462,7 @@ export function initCatalogo(locale: Locale): () => void {
   ) as HTMLAnchorElement | null;
 
   const state = parseStateFromUrl();
-  // La familia no va en la URL (ver serializeState): al volver con Atrás sale del historial.
+  // La familia no va en la URL (ver serializeState): solo al volver con Atrás o recargar sale del historial.
   const familiaGuardada = (history.state as { imeFamilia?: unknown } | null)?.imeFamilia;
   if (!state.familia && typeof familiaGuardada === 'string') state.familia = familiaGuardada;
   const staticPage = root.dataset['staticPage'] === 'true';

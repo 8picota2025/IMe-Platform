@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { reemplazarUrl } from './historial';
+import { olvidarSiReabre, reemplazarUrl } from './historial';
 
 function historialFalso(estado: unknown) {
   const h = {
@@ -28,5 +28,29 @@ describe('reemplazarUrl', () => {
     const h = historialFalso(null);
     reemplazarUrl('/es/catalogo/', { imeFamilia: 'monitores' });
     expect(h.state).toBeNull();
+  });
+});
+
+describe('olvidarSiReabre', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const URL_CATALOGO = 'https://i-me.com.co/es/catalogo/';
+  const estado = { index: 3, scrollX: 0, scrollY: 840, imeFamilia: 'monitores' };
+  const evento = (navigationType: string, to = URL_CATALOGO) =>
+    Object.assign(new Event('astro:before-preparation'), { navigationType, to: new URL(to) });
+
+  it('un enlace a la misma URL empieza de cero: Astro reutiliza la entrada con su estado', () => {
+    const h = historialFalso(estado);
+    vi.stubGlobal('location', new URL(URL_CATALOGO));
+    olvidarSiReabre(evento('push'), 'imeFamilia');
+    expect(h.state).toEqual({ index: 3, scrollX: 0, scrollY: 840 });
+    expect(h.url).toBe(URL_CATALOGO);
+  });
+
+  it('Atrás/Adelante y los enlaces a otra página conservan lo guardado', () => {
+    const h = historialFalso(estado);
+    vi.stubGlobal('location', new URL(URL_CATALOGO));
+    olvidarSiReabre(evento('traverse'), 'imeFamilia');
+    olvidarSiReabre(evento('push', 'https://i-me.com.co/es/nosotros/'), 'imeFamilia');
+    expect(h.state).toBe(estado);
   });
 });

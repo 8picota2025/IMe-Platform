@@ -132,6 +132,7 @@ for (const [idioma, rutas] of Object.entries(PAGINAS)) {
       console.log(`${ok ? 'OK   ' : 'FALLO'} ${idioma} ${pantalla} · ${nombre}`, ok ? '' : detalle);
     };
     const pagina = await abrir(viewport, rutas.catalogo);
+    const directoAlCatalogo = await abrir(viewport, rutas.catalogo);
     const errores = [];
     pagina.on('pageerror', e => errores.push(e.message));
 
@@ -229,6 +230,16 @@ for (const [idioma, rutas] of Object.entries(PAGINAS)) {
       { familia, familiaAtras }
     );
 
+    // Enlace «Catálogo» del menú, estando ya en el catálogo con una familia.
+    const total = (await estado(directoAlCatalogo)).visibles;
+    await irPorEnlace(pagina, rutas.catalogo);
+    const deCero = await estado(pagina);
+    comprobar(
+      'el enlace al catálogo quita la familia y muestra todo',
+      familiaAtras.chip !== null && !deCero.chip && deCero.visibles === total,
+      { total, deCero }
+    );
+
     // Salir con una búsqueda a medias: no debe tocar la URL de la otra página.
     await pagina.locator('#catalogo-buscar').fill('cama');
     await irPorEnlace(pagina, rutas.otra);
@@ -236,6 +247,7 @@ for (const [idioma, rutas] of Object.entries(PAGINAS)) {
     comprobar('una búsqueda a medias no cambia la URL de destino', otra.url === rutas.otra, otra);
 
     comprobar('sin errores de página', errores.length === 0, errores);
+    await directoAlCatalogo.context().close();
     await pagina.context().close();
   }
 }

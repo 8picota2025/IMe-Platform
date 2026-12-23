@@ -7,3 +7,16 @@ export function reemplazarUrl(url: string, extra: Record<string, unknown> = {}):
   const actual = history.state as Record<string, unknown> | null;
   history.replaceState(actual ? { ...actual, ...extra } : null, '', url);
 }
+
+/**
+ * Al pulsar un enlace a la URL en la que ya se está, Astro no crea otra entrada:
+ * la página nueva heredaría lo guardado con `extra`. Un enlace empieza de cero;
+ * solo Atrás/Adelante (y recargar) restauran. Para `astro:before-preparation`.
+ */
+export function olvidarSiReabre(evento: Event, clave: string): void {
+  const { navigationType, to } = evento as Event & { navigationType?: string; to?: URL };
+  const actual = history.state as Record<string, unknown> | null;
+  if (!actual || navigationType === 'traverse' || to?.href !== location.href) return;
+  const { [clave]: _olvidado, ...resto } = actual;
+  history.replaceState(resto, '', location.href);
+}
