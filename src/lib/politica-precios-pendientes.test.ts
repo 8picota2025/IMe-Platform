@@ -5,15 +5,13 @@ import {
 } from './politica-precios-pendientes';
 
 it.each([
-  ['solo_enlace', true, false],
-  ['nunca', false, false],
-] as const)('política %s', (politica, enlace, carrito) => {
-  expect(admitePreciosPendientes('enlace', politica)).toBe(enlace);
-  expect(admitePreciosPendientes('carrito', politica)).toBe(carrito);
+  ['permitir', true],
+  ['nunca', false],
+] as const)('política %s', (politica, admite) => {
+  expect(admitePreciosPendientes(politica)).toBe(admite);
 });
 
-it('sin argumento aplica la política vigente', () => {
-  expect(admitePreciosPendientes('enlace')).toBe(
-    admitePreciosPendientes('enlace', POLITICA_PRECIOS_PENDIENTES)
-  );
+it('la política vigente no bloquea el pago (decisión del propietario, 2026-12-22)', () => {
+  expect(POLITICA_PRECIOS_PENDIENTES).toBe('permitir');
+  expect(admitePreciosPendientes()).toBe(true);
 });

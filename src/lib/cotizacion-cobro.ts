@@ -21,7 +21,10 @@ export type ProveedorCobro = 'wompi' | 'stripe';
 
 export interface CobroCotizacion {
   ok: true;
+  /** Solo las que se cobran; `desglose.lineas` va en el mismo orden. */
   lineas: CotizacionLineaOferta[];
+  /** Con precio pendiente: no se cobran, despachan ni facturan con este pago. */
+  noIncluidas: CotizacionLineaOferta[];
   desglose: DesgloseCotizacion;
   total: number;
   moneda: MonedaCobro;
@@ -56,19 +59,39 @@ function monedaUnica(row: CotizacionOfertaRow, lineas: CotizacionLineaOferta[]) 
   return codigos.size === 1 && (codigo === 'COP' || codigo === 'USD') ? codigo : null;
 }
 
+export function separarLineasPendientes(lineas: CotizacionLineaOferta[]) {
+  return {
+    conPrecio: lineas.filter(l => !l.precio_pendiente_validar),
+    noIncluidas: lineas.filter(l => l.precio_pendiente_validar),
+  };
+}
+
+/** Para `pedidos.metadata`: lo ofertado que este pago no cubre. */
+export function registroNoIncluidas(noIncluidas: CotizacionLineaOferta[]) {
+  if (noIncluidas.length === 0) return {};
+  return {
+    lineas_no_incluidas: noIncluidas.map(({ slug, nombre, cantidad }) => ({
+      slug,
+      nombre,
+      cantidad,
+    })),
+  };
+}
+
 export function calcularCobroCotizacion(
   row: CotizacionOfertaRow,
   productos: Map<string, ProductoIva>,
   opts: { permitirPreciosPendientes?: boolean } = {}
 ): CobroCotizacion | CobroRechazado {
-  const lineas = parseLineasOferta(row.productos);
-  const completa = ofertaCompleta(lineas, row.condiciones);
+  const todas = parseLineasOferta(row.productos);
+  const completa = ofertaCompleta(todas, row.condiciones);
   if (!completa.ok && completa.error !== 'OFERTA_MONEDA_MIXTA') {
     return rechazo(completa.error, 'La oferta esta incompleta.');
   }
-  const moneda = monedaUnica(row, lineas);
+  const moneda = monedaUnica(row, todas);
   if (!moneda) return rechazo('OFERTA_MONEDA_AMBIGUA', 'La moneda de la oferta no es clara.');
-  if (!opts.permitirPreciosPendientes && lineas.some(l => l.precio_pendiente_validar)) {
+  const { conPrecio: lineas, noIncluidas } = separarLineasPendientes(todas);
+  if (!opts.permitirPreciosPendientes && noIncluidas.length > 0) {
     return rechazo('OFERTA_CON_PRECIOS_PENDIENTES', 'La oferta tiene precios por validar.');
   }
 
@@ -94,6 +117,7 @@ export function calcularCobroCotizacion(
   return {
     ok: true,
     lineas,
+    noIncluidas,
     desglose,
     total: desglose.total,
     moneda,

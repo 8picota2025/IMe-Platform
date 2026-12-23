@@ -9,6 +9,8 @@
 import {
   calcularCobroCotizacion,
   type CobroCotizacion,
+  registroNoIncluidas,
+  separarLineasPendientes,
 } from '../../../src/lib/cotizacion-cobro.ts';
 import {
   cotizacionAdmitePago,
@@ -217,7 +219,7 @@ async function upsertClienteCotizacion(
 
 type CobroPedido = Pick<
   CobroCotizacion,
-  'lineas' | 'desglose' | 'total' | 'moneda' | 'mercado' | 'proveedor'
+  'lineas' | 'noIncluidas' | 'desglose' | 'total' | 'moneda' | 'mercado' | 'proveedor'
 >;
 
 function construirPedido(args: {
@@ -275,6 +277,7 @@ function construirPedido(args: {
       iva_ofertado: { base, iva, impuestos_incluidos: impuestosIncluidos },
       numero_cotizacion: String(row.numero ?? '').trim() || null,
       condiciones: row.condiciones,
+      ...registroNoIncluidas(cobro.noIncluidas),
       attribution: {
         campaign: row.campaign ?? null,
         landing_path: row.landing_path ?? null,
@@ -675,8 +678,9 @@ export async function recuperarPedidoDeCotizacion(
     console.error('cotizacion-pedido: recuperar cobro', error.message);
     return { ok: false as const, code: 'ERROR_TEMPORAL', temporal: true };
   };
-  const lineas = parseLineasOferta(row.productos);
-  if (lineas.length === 0) return negar('OFERTA_INCOMPLETA');
+  const todas = parseLineasOferta(row.productos);
+  if (todas.length === 0) return negar('OFERTA_INCOMPLETA');
+  const { conPrecio: lineas, noIncluidas } = separarLineasPendientes(todas);
   const { fichas, error: fichasError } = await fichasDeLineas(supabase, row);
   if (fichasError) return fallar(fichasError);
   const desglose: DesgloseCotizacion = await desgloseDeLineas(supabase, lineas, {
@@ -699,6 +703,7 @@ export async function recuperarPedidoDeCotizacion(
       row,
       cobro: {
         lineas,
+        noIncluidas,
         desglose,
         total: roundMoney(total),
         moneda: 'COP',

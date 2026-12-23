@@ -34,13 +34,13 @@ vi.mock('../../supabase/functions/_shared/supabase-server.ts', () => ({
 vi.mock('../../supabase/functions/_shared/render-quote-pdf.ts', () => ({
   renderQuotePdf: async () => new Uint8Array([1]),
 }));
-const politica = vi.hoisted(() => ({ valor: 'solo_enlace' }));
+const politica = vi.hoisted(() => ({ valor: 'permitir' }));
 vi.mock('./politica-precios-pendientes.ts', async importar => {
   const real = await importar<typeof Politica>();
   return {
     ...real,
-    admitePreciosPendientes: (via: 'enlace' | 'carrito') =>
-      real.admitePreciosPendientes(via, politica.valor as 'solo_enlace' | 'nunca'),
+    admitePreciosPendientes: () =>
+      real.admitePreciosPendientes(politica.valor as Politica.PoliticaPreciosPendientes),
   };
 });
 
@@ -137,7 +137,7 @@ async function postgrest(tabla: string, req: Request, url: URL): Promise<Respons
 let wompi: Record<string, Array<Fila & { status: string }>> | 'caida';
 let sesiones: Record<
   string,
-  { status: string; payment_status: string; importe: number; pedido: string }
+  { status: string; payment_status: string; importe: number; pedido: string; articulos: number[] }
 >;
 let facturasSiigo: number;
 let siigoFalla: boolean;
@@ -206,22 +206,24 @@ async function redSimulada(entrada: RequestInfo | URL, init?: RequestInit): Prom
       const datos = new URLSearchParams(await req.text());
       const id = `cs_test_${Object.keys(sesiones).length + 1}`;
       let importe = 0;
+      const articulos: number[] = [];
       for (let i = 0; datos.has(`line_items[${i}][quantity]`); i += 1) {
-        importe +=
-          Number(datos.get(`line_items[${i}][quantity]`)) *
-          Number(datos.get(`line_items[${i}][price_data][unit_amount]`));
+        const unidad = Number(datos.get(`line_items[${i}][price_data][unit_amount]`));
+        articulos.push(unidad);
+        importe += Number(datos.get(`line_items[${i}][quantity]`)) * unidad;
       }
       const pedido = datos.get('client_reference_id') ?? '';
-      sesiones[id] = { status: 'open', payment_status: 'unpaid', importe, pedido };
+      sesiones[id] = { status: 'open', payment_status: 'unpaid', importe, pedido, articulos };
       return json({ id, url: `https://checkout.stripe.com/c/pay/${id}` });
     }
     const id = url.pathname.split('/').pop() ?? '';
     const sesion = sesiones[id];
     if (!sesion) return json({}, 404);
-    const { importe, pedido, ...estado } = sesion;
+    const { importe, pedido, status, payment_status } = sesion;
     return json({
       id,
-      ...estado,
+      status,
+      payment_status,
       amount_total: importe,
       currency: 'usd',
       client_reference_id: pedido,
@@ -317,7 +319,7 @@ async function sembrar(cotizacion: Fila = {}, productos: Fila[] = []) {
   consumos = 0;
   falla = null;
   antes = null;
-  politica.valor = 'solo_enlace';
+  politica.valor = 'permitir';
   bd = {
     admin_profiles: [
       { user_id: ASESOR, email: 'asesor@ime.test', rol: 'ventas', activo: true, nombre: 'Asesor' },
@@ -358,13 +360,14 @@ const iniciar = () =>
     action: 'iniciar_pago_wompi',
     consentimiento_datos: true,
   });
-const transferir = () =>
+const transferir = (extra: Fila = {}) =>
   llamar('formalizar-cotizacion', {
     ...acceso,
     action: 'registrar_transferencia',
     consentimiento_datos: true,
     comprobante_base64: btoa('pdf'),
     comprobante_mime: 'application/pdf',
+    ...extra,
   });
 const pagarCarrito = (extra: Fila = {}) =>
   llamar('crear-pago', {
@@ -1162,24 +1165,130 @@ it('la oferta se edita mientras el cliente inicia el pago: no se cobra el precio
 });
 
 // ── Precios pendientes: una sola política ────────────────────
-it.each([
-  ['solo_enlace', 200],
-  ['nunca', 422],
-])('precios pendientes con política %s', async (valor, status) => {
-  const productos = [
-    linea,
-    { ...linea, slug: 'b', nombre: 'B', precio_unitario: 0, precio_pendiente_validar: true },
-  ];
-  for (const camino of [vistaPrevia, iniciar, transferir, convertir]) {
-    await sembrar({ productos }, [ficha({}), ficha({ id: 'p2', slug: 'b' })]);
-    politica.valor = valor;
-    const r = await camino();
-    assertEquals(r.status, status, JSON.stringify(r.datos));
-    if (status === 422) assertEquals(r.code, 'OFERTA_CON_PRECIOS_PENDIENTES');
+const pendiente = {
+  ...linea,
+  slug: 'b',
+  nombre: 'B',
+  cantidad: 2,
+  precio_unitario: 0,
+  precio_pendiente_validar: true,
+};
+const NO_INCLUIDAS = [{ slug: 'b', nombre: 'B', cantidad: 2 }];
+const caminosDeCobro: Array<[string, typeof iniciar]> = [
+  ['el enlace', iniciar],
+  ['la transferencia', transferir],
+  ['el CMS', convertir],
+  ['crear-pago', pagarCarrito],
+];
+
+it.each(caminosDeCobro)(
+  'oferta COP con una línea pendiente por %s: cobra lo que tiene precio y anota el resto',
+  async (_, cobrar) => {
+    // La ficha de la línea pendiente está agotada: no se vende ahora, no bloquea.
+    await sembrar({ productos: [pendiente, linea] }, [
+      ficha({ tarifa_iva_pct: 19 }),
+      ficha({ id: 'p2', slug: 'b', disponible: false }),
+    ]);
+    const r = await cobrar();
+    assertEquals(r.status, 200, JSON.stringify(r.datos));
+    const p = pedidos()[0]!;
+    assertEquals([p.total, p.moneda], [1190, 'COP']);
+    assertEquals(
+      (p.items as Fila[]).map(i => [i.slug, i.precio_unitario]),
+      [['cama', 1000]]
+    );
+    assertEquals((p.metadata as Fila).lineas_no_incluidas, NO_INCLUIDAS);
   }
-  await sembrar({ productos });
-  politica.valor = valor;
-  assertEquals((await pagarCarrito()).code, 'OFERTA_CON_PRECIOS_PENDIENTES');
+);
+
+it.each(['transferencia', 'crear-pago'])(
+  'oferta con línea pendiente sin ficha por %s: la factura lleva solo lo cobrado',
+  async via => {
+    await sembrar(
+      { impuestos_incluidos: true, precio_total_ofertado: 1000, productos: [linea, pendiente] },
+      [ficha({ tarifa_iva_pct: 19 })]
+    );
+    const r =
+      via === 'crear-pago'
+        ? await pagarCarrito({ fiscal: FISCAL })
+        : await transferir({ fiscal: FISCAL });
+    assertEquals(r.status, 200, JSON.stringify(r.datos));
+    const draft = (pedidos()[0]!.metadata as Fila).dian_draft as { lineas: Fila[]; totales: Fila };
+    assertEquals([draft.lineas.length, draft.totales.total], [1, 1000]);
+  }
+);
+
+it('oferta USD con una línea pendiente: Stripe recibe solo las líneas con precio', async () => {
+  await sembrar({
+    mercado: 'INTL',
+    moneda: 'USD',
+    precio_total_ofertado: 250.5,
+    productos: [
+      { ...linea, moneda: 'USD', precio_unitario: 200.5, tratamiento_iva: 'exento' },
+      { ...pendiente, moneda: 'USD' },
+      {
+        ...linea,
+        slug: 'c',
+        nombre: 'C',
+        moneda: 'USD',
+        precio_unitario: 50,
+        tratamiento_iva: 'exento',
+      },
+    ],
+  });
+  const r = await pagarCarrito();
+  assertEquals(r.status, 200, JSON.stringify(r.datos));
+  assertEquals(
+    [sesiones['cs_test_1']!.articulos, sesiones['cs_test_1']!.importe],
+    [[20050, 5000], 25050]
+  );
+  const p = pedidos()[0]!;
+  assertEquals([p.total, p.moneda, p.proveedor_pago], [250.5, 'USD', 'stripe']);
+  assertEquals(
+    (p.items as Fila[]).map(i => i.slug),
+    ['cama', 'c']
+  );
+  assertEquals((p.metadata as Fila).lineas_no_incluidas, NO_INCLUIDAS);
+
+  Object.assign(sesiones['cs_test_1']!, { status: 'complete', payment_status: 'paid' });
+  assertEquals((await webhookStripe('cs_test_1', p.id)).status, 200);
+  assertEquals([pedido(p.id).estado, alertas().length], ['pagado', 0]);
+});
+
+it.each(['COP', 'USD'])('todas las líneas pendientes en %s: ningún camino cobra', async moneda => {
+  for (const total of [0, 1190]) {
+    await sembrar(
+      {
+        moneda,
+        mercado: moneda === 'USD' ? 'INTL' : 'CO',
+        precio_total_ofertado: total,
+        productos: [{ ...pendiente, moneda }],
+      },
+      [ficha({ slug: 'b' })]
+    );
+    for (const camino of [vistaPrevia, iniciar, transferir, convertir, pagarCarrito]) {
+      assertEquals((await camino()).status, 422);
+    }
+    assertEquals([pedidos().length, Object.keys(sesiones).length], [0, 0]);
+  }
+});
+
+it('política «nunca»: ningún camino cobra una oferta con líneas pendientes', async () => {
+  await sembrar({ productos: [linea, pendiente] }, [ficha({}), ficha({ id: 'p2', slug: 'b' })]);
+  politica.valor = 'nunca';
+  for (const camino of [vistaPrevia, iniciar, transferir, convertir, pagarCarrito]) {
+    const r = await camino();
+    assertEquals([r.status, r.code], [422, 'OFERTA_CON_PRECIOS_PENDIENTES']);
+  }
+  assertEquals(pedidos().length, 0);
+});
+
+it('IME-Q pagado con una línea pendiente: el pedido recuperado no la incluye', async () => {
+  await sembrar({ productos: [linea, pendiente] });
+  await pagar('IME-Q-2026-0001');
+  const p = pedidos()[0]!;
+  assertEquals([p.estado, p.total, (p.items as Fila[]).length], ['pagado', 1190, 1]);
+  assertEquals((p.metadata as Fila).lineas_no_incluidas, NO_INCLUIDAS);
 });
 
 it('pedido cancelado: remite al asesor, no dice que ya fue formalizada', async () => {

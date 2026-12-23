@@ -22,6 +22,7 @@ import {
   calcularCobroCotizacion,
   itemsCheckoutExactos,
   mensajeRechazoParaAsesor,
+  registroNoIncluidas,
 } from '../../../src/lib/cotizacion-cobro.ts';
 import { ofertaCambioTrasEnvio } from '../../../src/lib/oferta-huella.ts';
 import { admitePreciosPendientes } from '../../../src/lib/politica-precios-pendientes.ts';
@@ -165,7 +166,7 @@ Deno.serve(async req => {
   const { fichas, error: fichasError } = await fichasDeLineas(supabase, row);
   if (fichasError) return internalError(fichasError.message ?? 'productos', origin);
   const cobro = calcularCobroCotizacion(row, fichas, {
-    permitirPreciosPendientes: admitePreciosPendientes('enlace'),
+    permitirPreciosPendientes: admitePreciosPendientes(),
   });
   if (!cobro.ok) {
     return errorResponse(
@@ -278,6 +279,7 @@ Deno.serve(async req => {
       origen: 'cotizacion_convertida',
       precios_locked: true,
       condiciones: row.condiciones,
+      ...registroNoIncluidas(cobro.noIncluidas),
       attribution: {
         campaign: row.campaign ?? null,
         landing_path: row.landing_path ?? null,

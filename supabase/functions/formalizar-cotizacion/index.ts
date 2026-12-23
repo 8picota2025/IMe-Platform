@@ -46,7 +46,7 @@ import {
   retirarPedido,
   verificarIntentoPrevio,
 } from '../_shared/cotizacion-pedido.ts';
-import { calcularCobroCotizacion } from '../../../src/lib/cotizacion-cobro.ts';
+import { calcularCobroCotizacion, registroNoIncluidas } from '../../../src/lib/cotizacion-cobro.ts';
 import { admitePreciosPendientes } from '../../../src/lib/politica-precios-pendientes.ts';
 import { registrarFacturaPendiente } from '../_shared/factura-pendiente.ts';
 import { responderPagoRechazado } from '../_shared/pago-confirmado.ts';
@@ -183,7 +183,7 @@ Deno.serve(async req => {
       );
     }
     const creado = await prepararPedidoCotizacion(supabase, row, {
-      permitirPreciosPendientes: admitePreciosPendientes('enlace'),
+      permitirPreciosPendientes: admitePreciosPendientes(),
     });
     if (!creado.ok) return await responderPagoRechazado(supabase, creado, origin);
     const redirectUrl = `${siteUrl}${locale === 'en' ? '/en/payment/result' : '/es/pago/resultado'}?ref=${encodeURIComponent(creado.pedidoId)}`;
@@ -227,14 +227,14 @@ Deno.serve(async req => {
   const { fichas, error: fichasError } = await fichasDeLineas(supabase, row);
   if (fichasError) return internalError(fichasError.message ?? 'productos', origin);
   const cobro = calcularCobroCotizacion(row, fichas, {
-    permitirPreciosPendientes: admitePreciosPendientes('enlace'),
+    permitirPreciosPendientes: admitePreciosPendientes(),
   });
   if (!cobro.ok) {
     return errorResponse({ code: cobro.code, message: cobro.message }, 422, origin);
   }
-  const { desglose, total } = cobro;
+  const { desglose, total, lineas: lineasCobradas } = cobro;
   const { impuestosIncluidos } = desglose;
-  const agotados = lineasNoDisponibles(lineas, fichas);
+  const agotados = lineasNoDisponibles(lineasCobradas, fichas);
   if (agotados.length > 0) {
     const { code, message, status } = errorNoDisponible(agotados);
     return errorResponse({ code, message }, status, origin);
@@ -439,7 +439,7 @@ Deno.serve(async req => {
       )
       .in(
         'slug',
-        lineas.map(linea => linea.slug)
+        lineasCobradas.map(linea => linea.slug)
       );
     if (productosError)
       return internalError(
@@ -457,7 +457,7 @@ Deno.serve(async req => {
   const pedidoId = crypto.randomUUID();
   let fiscalSummary;
   try {
-    const lineasFiscales = lineas.map(l => {
+    const lineasFiscales = lineasCobradas.map(l => {
       const producto = productosFiscales.get(l.slug);
       if (!fiscalCliente.solicitar_factura_electronica) {
         return {
@@ -538,7 +538,7 @@ Deno.serve(async req => {
     return internalError(`error subiendo comprobante: ${uploadError.message}`, origin);
   }
 
-  const slugs = lineas.map(l => l.slug);
+  const slugs = lineasCobradas.map(l => l.slug);
   const { data: productos } = await supabase
     .from('productos')
     .select('id, slug, nombre_es, familia_id')
@@ -547,7 +547,7 @@ Deno.serve(async req => {
     ((productos ?? []) as Array<Record<string, unknown>>).map(p => [String(p.slug), p])
   );
 
-  const itemsSnapshot = lineas.map(linea => {
+  const itemsSnapshot = lineasCobradas.map(linea => {
     const producto = porSlug.get(linea.slug);
     return {
       producto_id: producto?.id ?? null,
@@ -627,6 +627,7 @@ Deno.serve(async req => {
       precios_locked: true,
       metodo_pago: 'transferencia',
       condiciones: row.condiciones,
+      ...registroNoIncluidas(cobro.noIncluidas),
       attribution: {
         campaign: row.campaign ?? null,
         landing_path: row.landing_path ?? null,

@@ -596,7 +596,7 @@ async function pagarCotizacion(args: {
   let dianDraft: ReturnType<typeof buildDianInvoiceDraft> = null;
   const pedido = await prepararPedidoCotizacion(supabase, row, {
     cliente: contacto,
-    permitirPreciosPendientes: admitePreciosPendientes('carrito'),
+    permitirPreciosPendientes: admitePreciosPendientes(),
     guardarCliente: async () => {
       const clienteId = await upsertCliente(supabase, cliente, fiscalCliente);
       if (clienteId) void pushClienteToTwenty(supabase, clienteId);
