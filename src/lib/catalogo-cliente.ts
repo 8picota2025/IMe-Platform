@@ -17,6 +17,7 @@ import {
   COMPARADOR_EVENT,
 } from './comparador';
 import { bindBuscadorGuiado } from './buscador-guiado-ui';
+import { olvidarSiReabre, reemplazarUrl } from './historial';
 
 const PAGE_SIZE = 48;
 const SEARCH_SYNONYMS: Record<string, string[]> = {
@@ -344,6 +345,19 @@ export function initCatalogo(locale: Locale): () => void {
   const root = document.getElementById('catalogo-root');
   if (!root) return () => undefined;
 
+  // Todos los listeners llevan esta señal: limpiar y volver a iniciar no duplica ninguno.
+  const control = new AbortController();
+  const { signal } = control;
+  let saliendo = false;
+  document.addEventListener(
+    'astro:before-preparation',
+    evento => {
+      saliendo = true;
+      olvidarSiReabre(evento, 'imeFamilia');
+    },
+    { signal }
+  );
+
   const productImageObserver =
     'IntersectionObserver' in window
       ? new IntersectionObserver(
@@ -446,9 +460,11 @@ export function initCatalogo(locale: Locale): () => void {
   const quickviewWhatsapp = document.getElementById(
     'quickview-whatsapp'
   ) as HTMLAnchorElement | null;
-  let cleanupComparadorWindow: (() => void) | null = null;
 
   const state = parseStateFromUrl();
+  // La familia no va en la URL (ver serializeState): solo al volver con Atrás o recargar sale del historial.
+  const familiaGuardada = (history.state as { imeFamilia?: unknown } | null)?.imeFamilia;
+  if (!state.familia && typeof familiaGuardada === 'string') state.familia = familiaGuardada;
   const staticPage = root.dataset['staticPage'] === 'true';
   let fullCatalogRequested = state.todos;
   let catalogoIndex: CatalogoIndexItem[] | null = null;
@@ -668,13 +684,17 @@ export function initCatalogo(locale: Locale): () => void {
 
   function bindTipoFilterButtons(container: HTMLElement | null): void {
     container?.querySelectorAll<HTMLButtonElement>('[data-tipo-filter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const valor = btn.dataset['tipoFilter'] ?? '';
-        state.tipo = state.tipo === valor ? '' : valor;
-        state.pagina = 1;
-        syncFiltrosUI();
-        applyFiltros();
-      });
+      btn.addEventListener(
+        'click',
+        () => {
+          const valor = btn.dataset['tipoFilter'] ?? '';
+          state.tipo = state.tipo === valor ? '' : valor;
+          state.pagina = 1;
+          syncFiltrosUI();
+          applyFiltros();
+        },
+        { signal }
+      );
     });
   }
 
@@ -765,17 +785,21 @@ export function initCatalogo(locale: Locale): () => void {
         input.type = 'checkbox';
         input.id = id;
         input.checked = state.facetas.get(clave)?.has(valor) ?? false;
-        input.addEventListener('change', () => {
-          if (input.checked) {
-            if (!state.facetas.has(clave)) state.facetas.set(clave, new Set());
-            state.facetas.get(clave)?.add(valor);
-          } else {
-            state.facetas.get(clave)?.delete(valor);
-            if (state.facetas.get(clave)?.size === 0) state.facetas.delete(clave);
-          }
-          state.pagina = 1;
-          applyFiltros();
-        });
+        input.addEventListener(
+          'change',
+          () => {
+            if (input.checked) {
+              if (!state.facetas.has(clave)) state.facetas.set(clave, new Set());
+              state.facetas.get(clave)?.add(valor);
+            } else {
+              state.facetas.get(clave)?.delete(valor);
+              if (state.facetas.get(clave)?.size === 0) state.facetas.delete(clave);
+            }
+            state.pagina = 1;
+            applyFiltros();
+          },
+          { signal }
+        );
         label.appendChild(input);
         label.append(` ${valor}`);
         grupo.appendChild(label);
@@ -799,11 +823,15 @@ export function initCatalogo(locale: Locale): () => void {
     anterior.className = 'btn btn-secondary';
     anterior.textContent = t(locale, 'comun.anterior');
     anterior.disabled = actual <= 1;
-    anterior.addEventListener('click', () => {
-      state.pagina = Math.max(1, state.pagina - 1);
-      applyFiltros();
-      scrollToResultados();
-    });
+    anterior.addEventListener(
+      'click',
+      () => {
+        state.pagina = Math.max(1, state.pagina - 1);
+        applyFiltros();
+        scrollToResultados();
+      },
+      { signal }
+    );
 
     const info = document.createElement('p');
     info.className = 'catalogo-paginacion__info';
@@ -814,11 +842,15 @@ export function initCatalogo(locale: Locale): () => void {
     siguiente.className = 'btn btn-secondary';
     siguiente.textContent = t(locale, 'comun.siguiente');
     siguiente.disabled = actual >= totalPaginas;
-    siguiente.addEventListener('click', () => {
-      state.pagina = Math.min(totalPaginas, state.pagina + 1);
-      applyFiltros();
-      scrollToResultados();
-    });
+    siguiente.addEventListener(
+      'click',
+      () => {
+        state.pagina = Math.min(totalPaginas, state.pagina + 1);
+        applyFiltros();
+        scrollToResultados();
+      },
+      { signal }
+    );
 
     paginacion.append(anterior, info, siguiente);
   }
@@ -902,6 +934,7 @@ export function initCatalogo(locale: Locale): () => void {
   async function applyFiltros(): Promise<void> {
     if (staticPage && (fullCatalogRequested || hasActiveFilters())) {
       await materializeMatchingRemoteCards();
+      if (signal.aborted) return;
     }
     const mostrarGrid = shouldShowGrid(state);
 
@@ -940,7 +973,7 @@ export function initCatalogo(locale: Locale): () => void {
         contador.textContent = `${visibles.length} ${etiqueta}`;
       }
       renderPaginacion(totalPaginas, state.pagina);
-      history.replaceState(null, '', buildUrl());
+      escribirUrl();
       return;
     }
 
@@ -1026,7 +1059,13 @@ export function initCatalogo(locale: Locale): () => void {
 
     renderPaginacion(totalPaginas, state.pagina);
     updateFamiliaActual();
-    history.replaceState(null, '', buildUrl());
+    escribirUrl();
+  }
+
+  function escribirUrl(): void {
+    // Con una navegación en curso, la entrada actual ya puede ser la de otra página.
+    if (saliendo) return;
+    reemplazarUrl(buildUrl(), { imeFamilia: state.familia });
   }
 
   function buildUrl(): string {
@@ -1083,7 +1122,7 @@ export function initCatalogo(locale: Locale): () => void {
       aplicarTexto(buscarInput?.value.trim() ?? '');
     }, 220);
   };
-  buscarInput?.addEventListener('input', onBuscarInput);
+  buscarInput?.addEventListener('input', onBuscarInput, { signal });
 
   const buscadorGuiado = bindBuscadorGuiado(locale, {
     onCommitQuery: query => {
@@ -1120,14 +1159,14 @@ export function initCatalogo(locale: Locale): () => void {
     void applyFiltros();
     if (state.familia) scrollToResultados();
   };
-  document.addEventListener('click', onChipClick);
+  document.addEventListener('click', onChipClick, { signal });
 
   const onOrdenChange = () => {
     state.orden = ordenSelect?.value || 'relevancia';
     state.pagina = 1;
     applyFiltros();
   };
-  ordenSelect?.addEventListener('change', onOrdenChange);
+  ordenSelect?.addEventListener('change', onOrdenChange, { signal });
 
   // Navegación por familia (overview)
   familiasView?.querySelectorAll<HTMLAnchorElement>('[data-familia-link]').forEach(enlace => {
@@ -1143,7 +1182,7 @@ export function initCatalogo(locale: Locale): () => void {
       applyFiltros();
       scrollToResultados();
     };
-    enlace.addEventListener('click', onClick);
+    enlace.addEventListener('click', onClick, { signal });
   });
 
   // Filtro por familia (sidebar)
@@ -1161,7 +1200,7 @@ export function initCatalogo(locale: Locale): () => void {
       syncFiltrosUI();
       applyFiltros();
     };
-    btn.addEventListener('click', onClick);
+    btn.addEventListener('click', onClick, { signal });
   });
 
   const onFamiliaActualQuitar = () => {
@@ -1171,7 +1210,7 @@ export function initCatalogo(locale: Locale): () => void {
     syncFiltrosUI();
     applyFiltros();
   };
-  familiaActualQuitar?.addEventListener('click', onFamiliaActualQuitar);
+  familiaActualQuitar?.addEventListener('click', onFamiliaActualQuitar, { signal });
 
   // Filtro tipo comercial
   comercialContenedor
@@ -1184,7 +1223,7 @@ export function initCatalogo(locale: Locale): () => void {
         state.pagina = 1;
         applyFiltros();
       };
-      input.addEventListener('change', onChange);
+      input.addEventListener('change', onChange, { signal });
     });
 
   // Filtros destacado / nuevo
@@ -1193,37 +1232,45 @@ export function initCatalogo(locale: Locale): () => void {
     state.pagina = 1;
     applyFiltros();
   };
-  destacadoInput?.addEventListener('change', onDestacadoChange);
+  destacadoInput?.addEventListener('change', onDestacadoChange, { signal });
   const onNuevoChange = () => {
     state.nuevo = nuevoInput?.checked ?? false;
     state.pagina = 1;
     applyFiltros();
   };
-  nuevoInput?.addEventListener('change', onNuevoChange);
+  nuevoInput?.addEventListener('change', onNuevoChange, { signal });
 
   disponibilidadInputs.forEach(input => {
-    input.addEventListener('change', () => {
-      if (input.checked) {
-        state.disponible = input.value;
-        disponibilidadInputs.forEach(other => {
-          if (other !== input) other.checked = false;
-        });
-      } else if (!disponibilidadInputs.some(other => other.checked)) {
-        state.disponible = '';
-      }
-      state.pagina = 1;
-      applyFiltros();
-    });
+    input.addEventListener(
+      'change',
+      () => {
+        if (input.checked) {
+          state.disponible = input.value;
+          disponibilidadInputs.forEach(other => {
+            if (other !== input) other.checked = false;
+          });
+        } else if (!disponibilidadInputs.some(other => other.checked)) {
+          state.disponible = '';
+        }
+        state.pagina = 1;
+        applyFiltros();
+      },
+      { signal }
+    );
   });
 
   modalidadInputs.forEach(input => {
-    input.addEventListener('change', () => {
-      const valor = input.dataset['filtroModalidad'] ?? '';
-      if (input.checked) state.modalidades.add(valor);
-      else state.modalidades.delete(valor);
-      state.pagina = 1;
-      applyFiltros();
-    });
+    input.addEventListener(
+      'change',
+      () => {
+        const valor = input.dataset['filtroModalidad'] ?? '';
+        if (input.checked) state.modalidades.add(valor);
+        else state.modalidades.delete(valor);
+        state.pagina = 1;
+        applyFiltros();
+      },
+      { signal }
+    );
   });
 
   // Mostrar todos
@@ -1240,11 +1287,11 @@ export function initCatalogo(locale: Locale): () => void {
       setFiltrosPanelOpen(false);
       scrollToResultados();
     };
-    btn.addEventListener('click', onClick);
+    btn.addEventListener('click', onClick, { signal });
   });
 
   // Reset de filtros
-  resetBtns.forEach(btn => btn.addEventListener('click', resetFiltros));
+  resetBtns.forEach(btn => btn.addEventListener('click', resetFiltros, { signal }));
 
   // Drawer de filtros (mobile)
   const onFiltrosToggle = () => {
@@ -1252,23 +1299,27 @@ export function initCatalogo(locale: Locale): () => void {
     setFiltrosPanelOpen(abierto);
     if (abierto) filtrosPanel?.querySelector<HTMLElement>('input, button, a')?.focus();
   };
-  filtrosToggle?.addEventListener('click', onFiltrosToggle);
+  filtrosToggle?.addEventListener('click', onFiltrosToggle, { signal });
   const onFiltrosCerrar = () => {
     setFiltrosPanelOpen(false);
     filtrosToggle?.focus();
   };
-  filtrosCerrar?.addEventListener('click', onFiltrosCerrar);
+  filtrosCerrar?.addEventListener('click', onFiltrosCerrar, { signal });
   const onFiltrosKeydown = (evento: KeyboardEvent) => {
     if (evento.key === 'Escape' && filtrosPanel?.classList.contains('catalogo-filtros--abierto')) {
       setFiltrosPanelOpen(false);
       filtrosToggle?.focus();
     }
   };
-  filtrosPanel?.addEventListener('keydown', onFiltrosKeydown);
-  filtrosBackdrop?.addEventListener('click', () => {
-    setFiltrosPanelOpen(false);
-    filtrosToggle?.focus();
-  });
+  filtrosPanel?.addEventListener('keydown', onFiltrosKeydown, { signal });
+  filtrosBackdrop?.addEventListener(
+    'click',
+    () => {
+      setFiltrosPanelOpen(false);
+      filtrosToggle?.focus();
+    },
+    { signal }
+  );
 
   function modalidadTexto(valor?: string): string {
     if (valor === 'dropship') return t(locale, 'catalogo.modalidad_dropship');
@@ -1547,37 +1598,33 @@ export function initCatalogo(locale: Locale): () => void {
       syncCheckboxes(resultado.slugs);
       syncBar(resultado.slugs);
     };
-    document.addEventListener('change', onCompareChange);
+    document.addEventListener('change', onCompareChange, { signal });
 
     const onComparadorChange = ((evento: CustomEvent<string[]>) => {
       syncCheckboxes(evento.detail);
       syncBar(evento.detail);
     }) as EventListener;
-    window.addEventListener(COMPARADOR_EVENT, onComparadorChange);
-    cleanupComparadorWindow = () => {
-      document.removeEventListener('change', onCompareChange);
-      window.removeEventListener(COMPARADOR_EVENT, onComparadorChange);
-    };
+    window.addEventListener(COMPARADOR_EVENT, onComparadorChange, { signal });
 
     const onVaciar = () => {
       clearComparador();
       if (dialog?.open) renderTabla([]);
     };
-    vaciarBtn?.addEventListener('click', onVaciar);
+    vaciarBtn?.addEventListener('click', onVaciar, { signal });
 
     const onVer = () => {
       renderTabla(getComparador());
       resetTransientUiState();
       dialog?.showModal();
     };
-    verBtn?.addEventListener('click', onVer);
+    verBtn?.addEventListener('click', onVer, { signal });
 
     const onCerrar = () => dialog?.close();
-    cerrarBtn?.addEventListener('click', onCerrar);
+    cerrarBtn?.addEventListener('click', onCerrar, { signal });
     const onDialogClick = (evento: MouseEvent) => {
       if (dialog && evento.target === dialog) dialog.close();
     };
-    dialog?.addEventListener('click', onDialogClick);
+    dialog?.addEventListener('click', onDialogClick, { signal });
   }
 
   const onQuickViewClick = (event: MouseEvent) => {
@@ -1588,17 +1635,25 @@ export function initCatalogo(locale: Locale): () => void {
     if (!card) return;
     renderQuickView(card);
   };
-  document.addEventListener('click', onQuickViewClick);
+  document.addEventListener('click', onQuickViewClick, { signal });
 
   const quickviewClose = quickviewDialog?.querySelector('[data-quickview-close]');
   const closeQuickView = () => quickviewDialog?.close();
-  quickviewClose?.addEventListener('click', closeQuickView);
-  quickviewDialog?.addEventListener('click', event => {
-    if (event.target === quickviewDialog) quickviewDialog.close();
-  });
-  quickviewDialog?.addEventListener('close', () => {
-    if (quickviewCta) quickviewCta.onclick = null;
-  });
+  quickviewClose?.addEventListener('click', closeQuickView, { signal });
+  quickviewDialog?.addEventListener(
+    'click',
+    event => {
+      if (event.target === quickviewDialog) quickviewDialog.close();
+    },
+    { signal }
+  );
+  quickviewDialog?.addEventListener(
+    'close',
+    () => {
+      if (quickviewCta) quickviewCta.onclick = null;
+    },
+    { signal }
+  );
 
   updateFiltrosToggle(false);
   syncFiltrosUI();
@@ -1606,13 +1661,10 @@ export function initCatalogo(locale: Locale): () => void {
   initComparador();
 
   return () => {
+    control.abort();
     productImageObserver?.disconnect();
     if (debounceTimer) clearTimeout(debounceTimer);
-    buscarInput?.removeEventListener('input', onBuscarInput);
-    document.removeEventListener('click', onChipClick);
     buscadorGuiado.cleanup();
-    cleanupComparadorWindow?.();
-    document.removeEventListener('click', onQuickViewClick);
     setFiltrosPanelOpen(false);
   };
 }

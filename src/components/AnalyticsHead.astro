@@ -4,6 +4,12 @@
 // src/lib/consent.ts) — la política de cookies (src/lib/legal.ts, kind
 // 'cookies') exige consentimiento previo para "Analítica no esencial".
 import { resolveAnalyticsDomain, resolveGaId } from '../lib/analytics-config';
+import {
+  CLAVE_ENLACE_COTIZACION,
+  PARAMS_ENLACE_COTIZACION,
+  PARAMS_PRIVADOS,
+  RUTA_ENLACE_COTIZACION,
+} from '../lib/enlace-privado';
 
 const gaId = resolveGaId();
 const gtmId = (import.meta.env['PUBLIC_GTM_ID'] as string | undefined)?.trim() ?? '';
@@ -23,11 +29,58 @@ const analyticsDomain = resolveAnalyticsDomain();
   data-clarity={clarityId}
 />
 
-<script is:inline>
+{
+  /* Antes de cualquier tag: ver src/lib/enlace-privado.ts (mismas reglas, con test). */
+}
+<script
+  is:inline
+  data-astro-rerun
+  define:vars={{
+    params: PARAMS_PRIVADOS,
+    ruta: RUTA_ENLACE_COTIZACION,
+    paramsEnlace: PARAMS_ENLACE_COTIZACION,
+    claveEnlace: CLAVE_ENLACE_COTIZACION,
+  }}
+>
   try {
+    const actual = new URL(location.href);
+    const enlace = new URLSearchParams();
+    for (const clave of paramsEnlace) {
+      const valor = actual.searchParams.get(clave);
+      if (valor !== null) enlace.set(clave, valor);
+    }
+    if (new RegExp(ruta).test(actual.pathname) && enlace.toString()) {
+      try {
+        // Clave aleatoria, no secreta, en la URL de esta entrada del historial: con dos
+        // cotizaciones en la misma pestaña, Atrás y recargar muestran siempre la suya.
+        const aleatorio = crypto.getRandomValues(new Uint8Array(16));
+        const e = [...aleatorio].map(byte => byte.toString(16).padStart(2, '0')).join('');
+        sessionStorage.setItem(claveEnlace + e, enlace.toString());
+        for (const clave of paramsEnlace) actual.searchParams.delete(clave);
+        actual.searchParams.set('e', e);
+        history.replaceState(history.state, '', actual.pathname + actual.search + actual.hash);
+      } catch {
+        // No se puede guardar: la URL conserva el secreto porque la página lo necesita.
+        // Este documento se queda sin tags (enlaceCotizacionExpuesto) y sin referrer completo.
+        window.__imeEnlaceExpuesto = true;
+        const meta = document.createElement('meta');
+        meta.name = 'referrer';
+        meta.content = 'strict-origin';
+        document.head.append(meta);
+      }
+    }
+    const limpiar = href => {
+      if (!href) return '';
+      const url = new URL(href);
+      for (const clave of [...url.searchParams.keys()]) {
+        if (params.includes(clave.toLowerCase())) url.searchParams.delete(clave);
+      }
+      url.hash = '';
+      return url.toString();
+    };
     const imeLandingKey = 'ime_analytics_landing';
     if (!sessionStorage.getItem(imeLandingKey)) {
-      const url = new URL(location.href);
+      const url = new URL(limpiar(location.href));
       if (!/\.[a-z0-9]{1,8}$/i.test(url.pathname) && !url.pathname.endsWith('/')) {
         url.pathname = `${url.pathname}/`;
       }
@@ -35,7 +88,7 @@ const analyticsDomain = resolveAnalyticsDomain();
         imeLandingKey,
         JSON.stringify({
           page_location: url.toString(),
-          page_referrer: document.referrer || '',
+          page_referrer: limpiar(document.referrer),
           page_title: document.title,
         })
       );

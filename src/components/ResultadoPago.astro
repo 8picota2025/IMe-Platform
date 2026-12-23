@@ -156,6 +156,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(t(loc
   import { emitAnalyticsEvent } from '../lib/analytics';
   import { consultarPedido, leerReferenciaDeUrl } from '../lib/pedido';
   import { formatMoneda } from '../lib/format';
+  import { enCadaPagina } from '../lib/ciclo-pagina';
 
   const ESTADO_KEYS: Record<string, string> = {
     pendiente: 'pago.estado_pendiente',
@@ -167,7 +168,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(t(loc
     error_verificacion: 'pago.estado_error_verificacion',
   };
 
-  void (async () => {
+  async function mostrarPedido() {
     const referencia = leerReferenciaDeUrl();
     if (!referencia) return;
 
@@ -226,5 +227,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(t(loc
         detalle.querySelector('dl')?.append(totalFila);
       }
     }
-  })();
+  }
+
+  enCadaPagina('resultado-pago', '#pedido-detalle', () => void mostrarPedido());
 </script>
