@@ -17,28 +17,48 @@ concurrency:
   group: cotizacion-canary
   cancel-in-progress: true
 
+# Cada intento usa un runner nuevo. Solo se pasa al siguiente si el anterior cayó en AWS y no
+# comprobó nada; un fallo real corta la cadena y deja la ejecución en rojo.
 jobs:
-  canary:
-    name: Contacto · Modal · Edge
+  intento-1:
+    name: Intento 1
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    uses: ./.github/workflows/cotizacion-canary-intento.yml
+    secrets:
+      CANARY_SMOKE_SECRET: ${{ secrets.CANARY_SMOKE_SECRET }}
+
+  intento-2:
+    name: Intento 2
+    needs: intento-1
+    if: needs.intento-1.outputs.otro_runner == 'true'
+    uses: ./.github/workflows/cotizacion-canary-intento.yml
+    secrets:
+      CANARY_SMOKE_SECRET: ${{ secrets.CANARY_SMOKE_SECRET }}
+
+  intento-3:
+    name: Intento 3
+    needs: intento-2
+    if: needs.intento-2.outputs.otro_runner == 'true'
+    uses: ./.github/workflows/cotizacion-canary-intento.yml
+    secrets:
+      CANARY_SMOKE_SECRET: ${{ secrets.CANARY_SMOKE_SECRET }}
+
+  intento-4:
+    name: Intento 4
+    needs: intento-3
+    if: needs.intento-3.outputs.otro_runner == 'true'
+    uses: ./.github/workflows/cotizacion-canary-intento.yml
+    secrets:
+      CANARY_SMOKE_SECRET: ${{ secrets.CANARY_SMOKE_SECRET }}
+
+  sin-comprobar:
+    name: Sin comprobar
+    needs: intento-4
+    if: needs.intento-4.outputs.otro_runner == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
-
-      - name: Setup Node
-        uses: actions/setup-node@v5
-        with:
-          node-version-file: .nvmrc
-
-      - name: Wait for CDN / FTP settle
-        if: github.event_name == 'workflow_run'
-        run: sleep 45
-
-      - name: Run cotización canary
-        env:
-          CANARY_BASE_URL: https://i-me.com.co
-          PUBLIC_SUPABASE_URL: https://nnfbucwiasuggyfoyydo.supabase.co
-          PUBLIC_SUPABASE_ANON_KEY: sb_publishable_5nGmPS2W7yzG3B1NC7piCQ_Imt5f9b2
-          CANARY_SMOKE_SECRET: ${{ secrets.CANARY_SMOKE_SECRET }}
-        run: node scripts/canary-cotizacion.mjs
+      - name: Avisar de que no se pudo comprobar
+        run: |
+          echo "::error::Cuatro runners seguidos en AWS: la canary no se ejecutó. Relánzala a mano."
+          exit 1

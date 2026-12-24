@@ -88,4 +88,21 @@ describe('workflows de despliegue', () => {
     expect(re.indexOf('"$ultimo" != "$SHA"')).toBeGreaterThan(0);
     expect(re.indexOf('"$ultimo" != "$SHA"')).toBeLessThan(re.indexOf('gh run rerun'));
   });
+
+  it('la canary solo cambia de runner si cayó en AWS, y nunca da por bueno no comprobar', () => {
+    const canary = get('cotizacion-canary.yml');
+    const intento = get('cotizacion-canary-intento.yml');
+    for (const n of [2, 3, 4]) {
+      expect(canary).toContain(
+        `needs: intento-${n - 1}\n    if: needs.intento-${n - 1}.outputs.otro_runner == 'true'\n`
+      );
+    }
+    const final = canary.slice(canary.indexOf('sin-comprobar:'));
+    expect(final).toContain("if: needs.intento-4.outputs.otro_runner == 'true'");
+    expect(final).toContain('exit 1');
+    expect(canary + intento).not.toMatch(/continue-on-error|always\(\)/);
+    expect(intento).toMatch(
+      /- name: Run cotización canary\n\s+if: steps\.runner\.outputs\.aws != 'true'\n/
+    );
+  });
 });

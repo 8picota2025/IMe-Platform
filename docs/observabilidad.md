@@ -107,9 +107,13 @@ confirmación cliente.
 | Pieza                                     | Qué hace                                                      |
 | ----------------------------------------- | ------------------------------------------------------------- |
 | `scripts/canary-cotizacion.mjs`           | Smoke HTML + API + `email_log`                                |
-| `.github/workflows/cotizacion-canary.yml` | Tras Deploy Producción / Deploy Functions + cada ~30 min      |
+| `.github/workflows/cotizacion-canary.yml` | Tras Deploy Producción / Deploy Functions + cada 6 h          |
 | `npm run canary:cotizacion`               | Misma verificación en local (usa `.env`)                      |
 | `CANARY_SMOKE_SECRET`                     | Opcional; aísla rate-limit del canary (`x-ime-canary-secret`) |
+
+Hostinger corta a menudo las conexiones desde los runners de GitHub en AWS. Si toca uno,
+el canary no comprueba nada ahí y pasa a otro runner (hasta 4). Rojo en «Sin comprobar»
+significa que los cuatro cayeron en AWS: relanzar a mano. Cualquier otro rojo es un fallo real.
 
 Si el canary falla: no asumir “llegó al CRM”. Revisar Functions logs,
 `email_log`, Turnstile solo en landings consultivas (no modal `proyectos`),
