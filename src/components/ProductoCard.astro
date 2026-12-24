@@ -70,7 +70,7 @@ const imagenFallback =
     </svg>`
   );
 const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
-  `${sinVenta ? t(locale, 'producto.sin_venta_cta') : t(locale, 'producto.cta_consultar_disponibilidad')}: ${producto.nombre}`
+  `${sinVenta ? t(locale, 'producto.catalogo_consulta') : t(locale, 'producto.cta_consultar_disponibilidad')}: ${producto.nombre}`
 )}`;
 ---
 
@@ -160,7 +160,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
             {noDisponible && (
               <span class="badge badge-gris">
                 {sinVenta
-                  ? t(locale, 'producto.sin_venta_cta')
+                  ? t(locale, 'producto.catalogo_consulta')
                   : t(locale, 'producto.badge_no_disponible')}
               </span>
             )}
@@ -184,7 +184,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
           <strong class="producto-card__meta-value">
             {
               sinVenta
-                ? t(locale, 'producto.sin_venta_cta')
+                ? t(locale, 'producto.catalogo_consulta_precio')
                 : (precioFormateado ?? t(locale, 'producto.precio_solicitud_corto'))
             }
           </strong>
@@ -205,7 +205,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
           <strong class="producto-card__meta-value">
             {
               sinVenta
-                ? t(locale, 'producto.sin_venta_cta')
+                ? t(locale, 'producto.catalogo_consulta_disponibilidad')
                 : valorCortoDisponibilidad(producto, locale, stock =>
                     t(locale, 'carrito.stock_limitado').replace('{stock}', String(stock))
                   )
@@ -239,7 +239,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
         target="_blank"
         rel="noopener noreferrer"
       >
-        {accionComercial.label}
+        {sinVenta ? t(locale, 'producto.catalogo_consulta') : accionComercial.label}
       </a>
     ) : accionComercial.tipo === 'carrito' ? (
       <button

@@ -119,7 +119,7 @@ const jsonLd = combineJsonLd(
         productos.map(producto => {
           const sinVenta = fichaZuoweiSinVenta(producto);
           const consulta = `https://wa.me/573137247353?text=${encodeURIComponent(
-            `${t(locale, 'producto.sin_venta_cta')}: ${producto.nombre}`
+            `${t(locale, 'producto.catalogo_consulta')}: ${producto.nombre}`
           )}`;
           return (
             <li
@@ -130,7 +130,7 @@ const jsonLd = combineJsonLd(
                 <strong>{producto.nombre}</strong>
                 <span>
                   {sinVenta
-                    ? t(locale, 'producto.sin_venta_cta')
+                    ? t(locale, 'producto.catalogo_consulta_precio')
                     : tienePrecioPublico(producto.precio)
                       ? formatMoneda(producto.precio, producto.moneda, locale)
                       : isEn
@@ -140,7 +140,7 @@ const jsonLd = combineJsonLd(
               </a>
               {sinVenta ? (
                 <a href={consulta} target="_blank" rel="noopener noreferrer">
-                  {t(locale, 'producto.sin_venta_cta')}
+                  {t(locale, 'producto.catalogo_consulta')}
                 </a>
               ) : (
                 <a href={`${quoteBase}${producto.slug}`}>{isEn ? 'Request a quote' : 'Cotizar'}</a>
