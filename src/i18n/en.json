@@ -441,6 +441,8 @@
     "relacionados_titulo": "Related products",
     "cotizar_cta": "Request quote",
     "asesor_cta": "Talk to an advisor",
+    "quote_configuracion_titulo": "Configuration for your operating room",
+    "quote_configuracion_desc": "Tell us the room height and ceiling type. We reply at +57 313 724 7353.",
     "quote_precio_titulo": "Price on request",
     "quote_precio_desc": "Price on request. We reply at +57 313 724 7353.",
     "quote_referencia": "Ref: {ref}",

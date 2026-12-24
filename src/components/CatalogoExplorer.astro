@@ -1116,6 +1116,8 @@ const pagePath = (targetPage: number) =>
     border: none;
     border-radius: var(--radius-xl);
     padding: 0;
+    /* El reset global quita el margin:auto del navegador y pegaba el diálogo a la esquina. */
+    margin: auto;
     width: min(980px, calc(100vw - 2rem));
     background: var(--white);
     box-shadow: var(--shadow-lg);

@@ -10688,50 +10688,110 @@
     "tipo_id": "9bbecfdc-4514-48cf-9cf7-1bd566b7b0b1",
     "nombre_es": "Lámpara Cielítica LED-X18 100K",
     "nombre_en": "Ceiling Surgical Light LED-X18 100K",
-    "descripcion_corta_es": "Lámpara cielítica de 18 LEDs para cirugía",
-    "descripcion_corta_en": "Ceiling-mounted 18-LED surgical light",
-    "descripcion_larga_es": "La Lámpara Cielítica LED-X18 100K de Ilumitec forma parte del catálogo IME para instituciones de salud en Colombia.\n\nReferencia LED-X18-100K. Ficha técnica PDF del fabricante (archivo IME/FTP por modelo exacto) disponible para descarga en esta landing.",
-    "descripcion_larga_en": "The Lámpara Cielítica LED-X18 100K from Ilumitec is listed in the IME catalog for healthcare institutions in Colombia.\n\nReference LED-X18-100K. Manufacturer PDF datasheet (IME/FTP exact-model file) is available for download on this page.",
+    "descripcion_corta_es": "Lámpara cielítica LED compacta de techo: 18 LED, hasta 100.000 lux y cabeza de 40 cm. Para cirugía y salas de procedimientos. Marca Ilumitec.",
+    "descripcion_corta_en": "Compact ceiling-mounted LED surgical light: 18 LEDs, up to 100,000 lux and a 40 cm head. For surgery and procedure rooms. Ilumitec brand.",
+    "descripcion_larga_es": "La LED-X18 100K es la lámpara cielítica (cialítica) compacta de Ilumitec. Su cabeza de 40 cm y sus 35 kg aproximados la hacen más ligera que la LED-X36, de 62 cm y 50 kg, algo que conviene valorar en salas pequeñas.\n\nLleva 18 LED en tres módulos que se orientan desde el mango central para concentrar la luz y reducir sombras. La intensidad se elige en tres niveles, de 40.000 a 100.000 lux, con una temperatura de color fija de 4.500 K y un índice de reproducción cromática Ra de 95.\n\nA un metro, el campo de foco mide entre 17 y 25 cm, con una penetración de 45 a 90 cm. La distancia de trabajo va de 60 a 150 cm.\n\nEl mango de acero inoxidable se retira para esterilizarlo. El brazo usa resorte de gas, gira 360° en el anclaje y tiene freno en los tres planos. Consume 15 W y se conecta a 120 V.\n\nLos LED se pueden cambiar uno a uno y el fabricante indica una vida útil mínima de 50.000 horas.",
+    "descripcion_larga_en": "The LED-X18 100K is Ilumitec's compact ceiling surgical light. Its 40 cm head and approximate 35 kg make it lighter than the LED-X36, which has a 62 cm head and weighs 50 kg. That is worth considering for small rooms.\n\nIt has 18 LEDs in three modules, aimed from the central handle to concentrate light and reduce shadows. Intensity is selected in three levels, from 40,000 to 100,000 lux, with a fixed 4,500 K color temperature and a color rendering index of Ra 95.\n\nAt one meter the light field measures 17 to 25 cm, with a penetration of 45 to 90 cm. The working distance runs from 60 to 150 cm.\n\nThe stainless steel handle comes off for sterilization. The arm uses a gas spring, turns 360° at the mount and brakes in all three planes. It draws 15 W and runs on 120 V.\n\nLEDs can be replaced one by one, and the manufacturer states a minimum service life of 50,000 hours.",
     "especificaciones": [
       {
-        "clave": "Fabricante",
         "grupo": "Identificación",
-        "valor": "Ilumitec"
+        "clave": "Fabricante",
+        "valor": "Ilumitec S.A.S. (Colombia)"
       },
       {
-        "clave": "Modelo / SKU",
         "grupo": "Identificación",
+        "clave": "Modelo / SKU",
         "valor": "LED-X18-100K"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "18 LEDs (3 módulos de 6)"
+        "grupo": "Iluminación",
+        "clave": "LED",
+        "valor": "18 LED en 3 módulos"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Estructura techo acero inoxidable"
+        "grupo": "Iluminación",
+        "clave": "Intensidad",
+        "valor": "40.000 a 100.000 lux, 3 niveles"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Cabeza aluminio 40 cm"
+        "grupo": "Iluminación",
+        "clave": "Temperatura de color",
+        "valor": "4.500 K"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Campo foco 1m: 17-25 cm"
+        "grupo": "Iluminación",
+        "clave": "Índice de reproducción cromática",
+        "valor": "Ra 95"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Penetración 1m: 45-90 cm"
+        "grupo": "Iluminación",
+        "clave": "Campo de foco a 1 m",
+        "valor": "17 a 25 cm"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Distancia trabajo: 60-150 cm"
+        "grupo": "Iluminación",
+        "clave": "Penetración a 1 m",
+        "valor": "45 a 90 cm"
+      },
+      {
+        "grupo": "Iluminación",
+        "clave": "Distancia de trabajo",
+        "valor": "60 a 150 cm"
+      },
+      {
+        "grupo": "Iluminación",
+        "clave": "Vida útil de los LED",
+        "valor": "50.000 horas como mínimo"
+      },
+      {
+        "grupo": "Alimentación eléctrica",
+        "clave": "Alimentación",
+        "valor": "120 V AC, 60 Hz"
+      },
+      {
+        "grupo": "Alimentación eléctrica",
+        "clave": "Fuente",
+        "valor": "9 V, 4,5 A"
+      },
+      {
+        "grupo": "Alimentación eléctrica",
+        "clave": "Consumo",
+        "valor": "15 W"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Cabeza",
+        "valor": "Aluminio, 40 cm de diámetro"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Montaje",
+        "valor": "Anclaje a techo, cuerpo en acero inoxidable"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Mango",
+        "valor": "Acero inoxidable, removible para esterilización"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Articulaciones",
+        "valor": "Sobre rodamientos, con freno en los tres planos"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Giro del anclaje",
+        "valor": "360° sin tope"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Acabado",
+        "valor": "Pintura epóxica electrostática horneada"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Peso",
+        "valor": "35 kg aprox."
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/618fa16e-e51d-435b-8586-5e92a0ee7e0a/1783018574542-1000012038-jpg",
@@ -10770,84 +10830,235 @@
         "tipo": "sin_ficha_pdf",
         "fecha": "2026-10-18",
         "nota": "Landing ligera sin inventar specs; PDF pendiente de fabricante"
-      }
+      },
+      "beneficios_es": [
+        "Cabeza compacta de 40 cm",
+        "40.000 a 100.000 lux en 3 niveles",
+        "Mango removible y esterilizable",
+        "Consumo de 15 W"
+      ],
+      "valor_es": "Una lámpara de techo compacta de 18 LED, con unos 35 kg de peso sobre el anclaje.",
+      "seo_keywords_es": [
+        "lámpara cialítica compacta",
+        "lámpara cielítica LED",
+        "lámpara de quirófano",
+        "luces para quirófano",
+        "LED-X18 Ilumitec"
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿En qué se diferencia de la LED-X36?",
+          "a": "La LED-X18 100K tiene 18 LED, cabeza de 40 cm y llega a 100.000 lux. La LED-X36 tiene 36 LED, cabeza de 62 cm y llega a 160.000 lux."
+        },
+        {
+          "q": "¿Qué temperatura de color tiene?",
+          "a": "4.500 K, fija."
+        },
+        {
+          "q": "¿Cuánto pesa?",
+          "a": "Unos 35 kg. El techo debe estar preparado para ese anclaje."
+        },
+        {
+          "q": "¿Se cambian los LED por separado?",
+          "a": "Sí. Cada LED se puede reemplazar de forma individual."
+        }
+      ],
+      "beneficios_en": [
+        "Compact 40 cm head",
+        "40,000 to 100,000 lux in 3 levels",
+        "Removable, sterilizable handle",
+        "15 W consumption"
+      ],
+      "valor_en": "A compact 18-LED ceiling light that puts about 35 kg on the mount.",
+      "seo_keywords_en": [
+        "compact ceiling surgical light",
+        "LED operating room light",
+        "procedure room light",
+        "LED-X18 Ilumitec"
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "How does it differ from the LED-X36?",
+          "a": "The LED-X18 100K has 18 LEDs, a 40 cm head and reaches 100,000 lux. The LED-X36 has 36 LEDs, a 62 cm head and reaches 160,000 lux."
+        },
+        {
+          "q": "What is its color temperature?",
+          "a": "4,500 K, fixed."
+        },
+        {
+          "q": "How much does it weigh?",
+          "a": "About 35 kg. The ceiling must be prepared for that anchor."
+        },
+        {
+          "q": "Can LEDs be replaced separately?",
+          "a": "Yes. Each LED can be replaced individually."
+        }
+      ],
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Ilumitec S.A.S. (Colombia)"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Model / SKU",
+          "valor": "LED-X18-100K"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "LEDs",
+          "valor": "18 LEDs in 3 modules"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Intensity",
+          "valor": "40,000 to 100,000 lux, 3 levels"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Color temperature",
+          "valor": "4,500 K"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Color rendering index",
+          "valor": "Ra 95"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Light field at 1 m",
+          "valor": "17 to 25 cm"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Penetration at 1 m",
+          "valor": "45 to 90 cm"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Working distance",
+          "valor": "60 to 150 cm"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "LED service life",
+          "valor": "50,000 hours minimum"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Supply",
+          "valor": "120 V AC, 60 Hz"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Power source",
+          "valor": "9 V, 4.5 A"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Consumption",
+          "valor": "15 W"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Light head",
+          "valor": "Aluminum, 40 cm diameter"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Mounting",
+          "valor": "Ceiling anchor, stainless steel body"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Handle",
+          "valor": "Stainless steel, removable for sterilization"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Joints",
+          "valor": "On bearings, with brake in all three planes"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Mount rotation",
+          "valor": "360°, continuous"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Finish",
+          "valor": "Oven-baked electrostatic epoxy paint"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Weight",
+          "valor": "Approx. 35 kg"
+        }
+      ]
     },
     "beneficios_es": [
-      "Referencia LED-X18-100K",
-      "Lámpara quirúrgica Ilumitec",
-      "Ficha técnica PDF"
+      "Cabeza compacta de 40 cm",
+      "40.000 a 100.000 lux en 3 niveles",
+      "Mango removible y esterilizable",
+      "Consumo de 15 W"
     ],
     "beneficios_en": [
-      "Reference LED-X18-100K",
-      "Ilumitec surgical light",
-      "PDF datasheet"
+      "Compact 40 cm head",
+      "40,000 to 100,000 lux in 3 levels",
+      "Removable, sterilizable handle",
+      "15 W consumption"
     ],
-    "valor_es": "Lámpara Cielítica LED-X18 100K (LED-X18-100K) Ilumitec con ficha PDF en catálogo IME.",
-    "valor_en": "Lámpara Cielítica LED-X18 100K (LED-X18-100K) Ilumitec with PDF datasheet in the IME catalog.",
+    "valor_es": "Una lámpara de techo compacta de 18 LED, con unos 35 kg de peso sobre el anclaje.",
+    "valor_en": "A compact 18-LED ceiling light that puts about 35 kg on the mount.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Qué lámpara es la LED-X18-100K?",
-        "a": "Lámpara Ilumitec del catálogo IME, referencia LED-X18-100K."
+        "q": "¿En qué se diferencia de la LED-X36?",
+        "a": "La LED-X18 100K tiene 18 LED, cabeza de 40 cm y llega a 100.000 lux. La LED-X36 tiene 36 LED, cabeza de 62 cm y llega a 160.000 lux."
       },
       {
-        "q": "¿Hay ficha técnica?",
-        "a": "Sí: descargue el PDF en esta página (archivo por modelo exacto)."
+        "q": "¿Qué temperatura de color tiene?",
+        "a": "4.500 K, fija."
       },
       {
-        "q": "¿Fabricante?",
-        "a": "Ilumitec S.A.S. (Colombia), distribuida vía IME."
+        "q": "¿Cuánto pesa?",
+        "a": "Unos 35 kg. El techo debe estar preparado para ese anclaje."
       },
       {
-        "q": "¿Aplicaciones?",
-        "a": "Iluminación quirúrgica / clínica según evaluación hospitalaria."
-      },
-      {
-        "q": "¿Cómo cotizo?",
-        "a": "Indique el modelo exacto LED-X18-100K y el área clínica a IME."
-      },
-      {
-        "q": "¿Dónde descargo la ficha técnica de Lámpara Cielítica LED-X18 100K?",
-        "a": "En esta página, con el botón «Descargar ficha técnica»: es el PDF oficial de Ilumitec (en español)."
+        "q": "¿Se cambian los LED por separado?",
+        "a": "Sí. Cada LED se puede reemplazar de forma individual."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "What is the LED-X18-100K?",
-        "a": "Ilumitec light in the IME catalog, reference LED-X18-100K."
+        "q": "How does it differ from the LED-X36?",
+        "a": "The LED-X18 100K has 18 LEDs, a 40 cm head and reaches 100,000 lux. The LED-X36 has 36 LEDs, a 62 cm head and reaches 160,000 lux."
       },
       {
-        "q": "Datasheet available?",
-        "a": "Yes: download the PDF on this page (exact-model file)."
+        "q": "What is its color temperature?",
+        "a": "4,500 K, fixed."
       },
       {
-        "q": "Manufacturer?",
-        "a": "Ilumitec S.A.S. (Colombia), via IME."
+        "q": "How much does it weigh?",
+        "a": "About 35 kg. The ceiling must be prepared for that anchor."
       },
       {
-        "q": "Applications?",
-        "a": "Surgical/clinical lighting per hospital evaluation."
-      },
-      {
-        "q": "How to quote?",
-        "a": "Provide exact model LED-X18-100K and clinical area to IME."
-      },
-      {
-        "q": "Where can I download the Ceiling Surgical Light LED-X18 100K datasheet?",
-        "a": "On this page, with the “Download datasheet” button: it is the official Ilumitec PDF (in Spanish)."
+        "q": "Can LEDs be replaced separately?",
+        "a": "Yes. Each LED can be replaced individually."
       }
     ],
     "seo_keywords_es": [
-      "Lámpara Cielítica LED-X18 100K",
-      "LED-X18-100K Ilumitec",
-      "ficha técnica LED-X18-100K",
-      "lámpara quirúrgica Colombia",
-      "IME"
+      "lámpara cialítica compacta",
+      "lámpara cielítica LED",
+      "lámpara de quirófano",
+      "luces para quirófano",
+      "LED-X18 Ilumitec"
     ],
     "seo_keywords_en": [
-      "Lámpara Cielítica LED-X18 100K",
-      "LED-X18-100K Ilumitec",
-      "surgical light datasheet",
-      "IME Colombia"
+      "compact ceiling surgical light",
+      "LED operating room light",
+      "procedure room light",
+      "LED-X18 Ilumitec"
     ],
     "marca": "Ilumitec"
   },
@@ -10859,70 +11070,115 @@
     "tipo_id": "9bbecfdc-4514-48cf-9cf7-1bd566b7b0b1",
     "nombre_es": "Lámpara Cielítica LED-X36",
     "nombre_en": "Ceiling Surgical Light LED-X36",
-    "descripcion_corta_es": "Lámpara cielítica de 36 LEDs, 50 kg",
-    "descripcion_corta_en": "Ceiling-mounted 36-LED surgical light, 50 kg",
-    "descripcion_larga_es": "La Lámpara Cielítica LED-X36 de Ilumitec forma parte del catálogo IME para instituciones de salud en Colombia.\n\nReferencia LED-X36. Ficha técnica PDF del fabricante (archivo IME/FTP por modelo exacto) disponible para descarga en esta landing.",
-    "descripcion_larga_en": "The Lámpara Cielítica LED-X36 from Ilumitec is listed in the IME catalog for healthcare institutions in Colombia.\n\nReference LED-X36. Manufacturer PDF datasheet (IME/FTP exact-model file) is available for download on this page.",
+    "descripcion_corta_es": "Lámpara cielítica LED de techo para quirófano: 36 LED, hasta 160.000 lux en 11 niveles y cabeza de 62 cm. Fabricada en Colombia por Ilumitec.",
+    "descripcion_corta_en": "Ceiling-mounted LED surgical light for the operating room: 36 LEDs, up to 160,000 lux in 11 levels and a 62 cm head. Made in Colombia by Ilumitec.",
+    "descripcion_larga_es": "La LED-X36 es una lámpara cielítica (también llamada lámpara cialítica) de un solo brazo para quirófano. Reúne 36 LED en seis módulos que se orientan girando el mango central: así el equipo concentra la luz sobre el campo quirúrgico y reduce las sombras.\n\nLa intensidad se gradúa desde un teclado táctil, de 25.000 a 160.000 lux en once niveles. A un metro, el campo de foco va de 17 a 30 cm de diámetro, y la distancia de trabajo cubre de 60 a 150 cm. El índice de reproducción cromática es de 95 en Ra y R9, útil para distinguir los tonos de tejido y sangre.\n\nLa temperatura de color puede pedirse con ajuste entre 3.800, 4.500 y 5.000 K. La luz LED es blanca y, según el fabricante, no irradia calor sobre el campo.\n\nEl mango de acero inoxidable se retira para esterilizarlo. La cabeza de aluminio mide 62 cm, el brazo se apoya en un resorte de gas y las articulaciones tienen freno en los tres planos.\n\nSe ancla al techo y pesa unos 50 kg. Antes de instalarla hay que revisar la altura de la sala, la resistencia de la placa y la toma eléctrica de 120 V.",
+    "descripcion_larga_en": "The LED-X36 is a single-arm ceiling surgical light for the operating room, known in Colombia as lámpara cielítica or cialítica. It groups 36 LEDs into six modules that are aimed by turning the central handle, so the team can concentrate light on the surgical field and reduce shadows.\n\nIntensity is set on a touch keypad, from 25,000 to 160,000 lux in eleven levels. At one meter the light field ranges from 17 to 30 cm in diameter, and the working distance covers 60 to 150 cm. The color rendering index is 95 for both Ra and R9, which helps tell tissue and blood tones apart.\n\nColor temperature can be ordered with adjustment between 3,800, 4,500 and 5,000 K. The LED light is white and, according to the manufacturer, does not radiate heat onto the field.\n\nThe stainless steel handle comes off for sterilization. The aluminum head measures 62 cm, the arm rests on a gas spring and the joints brake in all three planes.\n\nIt is anchored to the ceiling and weighs about 50 kg. Before installation, check the room height, the strength of the slab and the 120 V supply.",
     "especificaciones": [
       {
-        "clave": "Fabricante",
         "grupo": "Identificación",
-        "valor": "Ilumitec"
+        "clave": "Fabricante",
+        "valor": "Ilumitec S.A.S. (Colombia)"
       },
       {
-        "clave": "Modelo / SKU",
         "grupo": "Identificación",
+        "clave": "Modelo / SKU",
         "valor": "LED-X36"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "36 LEDs (6 módulos de 6)"
+        "grupo": "Iluminación",
+        "clave": "LED",
+        "valor": "36 LED en 6 módulos"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Estructura techo acero inoxidable"
+        "grupo": "Iluminación",
+        "clave": "Intensidad",
+        "valor": "25.000 a 160.000 lux, 11 niveles"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Cabeza aluminio 62 cm"
+        "grupo": "Iluminación",
+        "clave": "Temperatura de color",
+        "valor": "3.800, 4.500 y 5.000 K (ajuste opcional)"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Campo foco 1m: 17-30 cm"
+        "grupo": "Iluminación",
+        "clave": "Índice de reproducción cromática",
+        "valor": "Ra y R9: 95"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Profundidad iluminación 120 cm"
+        "grupo": "Iluminación",
+        "clave": "Campo de foco a 1 m",
+        "valor": "17 a 30 cm"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Distancia trabajo: 60-150 cm"
+        "grupo": "Iluminación",
+        "clave": "Profundidad de iluminación",
+        "valor": "120 cm (20 % EC), 70 cm (60 % EC)"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "12V DC, 8.5A"
+        "grupo": "Iluminación",
+        "clave": "Distancia de trabajo",
+        "valor": "60 a 150 cm"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "120V AC 60Hz"
+        "grupo": "Iluminación",
+        "clave": "Energía total irradiada",
+        "valor": "395 W/m²"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Peso: 50 kg"
+        "grupo": "Iluminación",
+        "clave": "Vida útil de los LED",
+        "valor": "50.000 a 80.000 horas"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Energía irradiada: 395 W/m²"
+        "grupo": "Alimentación eléctrica",
+        "clave": "Alimentación",
+        "valor": "120 V AC, 60 Hz"
+      },
+      {
+        "grupo": "Alimentación eléctrica",
+        "clave": "Fuente",
+        "valor": "12 V, 8,5 A"
+      },
+      {
+        "grupo": "Alimentación eléctrica",
+        "clave": "Consumo",
+        "valor": "40 W"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Cabeza",
+        "valor": "Aluminio, 62 cm de diámetro"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Montaje",
+        "valor": "Anclaje a techo, cuerpo en acero inoxidable"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Mango",
+        "valor": "Acero inoxidable, removible para esterilización"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Articulaciones",
+        "valor": "Sobre rodamientos, con freno en los tres planos"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Giro del anclaje",
+        "valor": "360° sin tope"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Acabado",
+        "valor": "Pintura epóxica electrostática horneada"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Peso",
+        "valor": "50 kg aprox."
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/12990f99-15f0-4383-b7e4-25dca6e4123e/1783018661558-1000012040-jpg",
@@ -10960,84 +11216,240 @@
         "tipo": "sin_ficha_pdf",
         "fecha": "2026-10-18",
         "nota": "Landing ligera sin inventar specs; PDF pendiente de fabricante"
-      }
+      },
+      "beneficios_es": [
+        "Hasta 160.000 lux en 11 niveles",
+        "Ra y R9 de 95",
+        "Mango removible y esterilizable",
+        "Campo de foco de 17 a 30 cm a 1 m"
+      ],
+      "valor_es": "Una lámpara de techo de 36 LED para el campo quirúrgico principal, fabricada en Bogotá por Ilumitec.",
+      "seo_keywords_es": [
+        "lámpara cialítica",
+        "lámpara cielítica LED",
+        "lámpara de quirófano",
+        "luces para quirófano",
+        "LED-X36 Ilumitec"
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Es lo mismo una lámpara cielítica que una cialítica?",
+          "a": "Sí. En Colombia se usan las dos palabras para la lámpara de techo que ilumina el campo quirúrgico. La ficha de Ilumitec usa ambas para la LED-X36."
+        },
+        {
+          "q": "¿Cuántos lux tiene la LED-X36?",
+          "a": "De 25.000 a 160.000 lux, en once niveles de intensidad."
+        },
+        {
+          "q": "¿Qué se revisa antes de instalarla?",
+          "a": "La altura de la sala, la resistencia del techo para unos 50 kg y la alimentación de 120 V a 60 Hz."
+        },
+        {
+          "q": "¿Se puede esterilizar el mango?",
+          "a": "Sí. Es de acero inoxidable y se retira para esterilizarlo."
+        }
+      ],
+      "beneficios_en": [
+        "Up to 160,000 lux in 11 levels",
+        "Ra and R9 of 95",
+        "Removable, sterilizable handle",
+        "17 to 30 cm light field at 1 m"
+      ],
+      "valor_en": "A 36-LED ceiling light for the main surgical field, made in Bogotá by Ilumitec.",
+      "seo_keywords_en": [
+        "ceiling surgical light",
+        "LED operating room light",
+        "surgical light Colombia",
+        "LED-X36 Ilumitec"
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "What is a lámpara cielítica?",
+          "a": "It is the Colombian term for the ceiling light that illuminates the surgical field. It is also spelled cialítica."
+        },
+        {
+          "q": "How many lux does the LED-X36 deliver?",
+          "a": "From 25,000 to 160,000 lux, in eleven intensity levels."
+        },
+        {
+          "q": "What should be checked before installation?",
+          "a": "Room height, ceiling strength for about 50 kg and a 120 V, 60 Hz supply."
+        },
+        {
+          "q": "Can the handle be sterilized?",
+          "a": "Yes. It is stainless steel and comes off for sterilization."
+        }
+      ],
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Ilumitec S.A.S. (Colombia)"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Model / SKU",
+          "valor": "LED-X36"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "LEDs",
+          "valor": "36 LEDs in 6 modules"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Intensity",
+          "valor": "25,000 to 160,000 lux, 11 levels"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Color temperature",
+          "valor": "3,800, 4,500 and 5,000 K (optional adjustment)"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Color rendering index",
+          "valor": "Ra and R9: 95"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Light field at 1 m",
+          "valor": "17 to 30 cm"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Depth of illumination",
+          "valor": "120 cm (20% EC), 70 cm (60% EC)"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Working distance",
+          "valor": "60 to 150 cm"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Total irradiance",
+          "valor": "395 W/m²"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "LED service life",
+          "valor": "50,000 to 80,000 hours"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Supply",
+          "valor": "120 V AC, 60 Hz"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Power source",
+          "valor": "12 V, 8.5 A"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Consumption",
+          "valor": "40 W"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Light head",
+          "valor": "Aluminum, 62 cm diameter"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Mounting",
+          "valor": "Ceiling anchor, stainless steel body"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Handle",
+          "valor": "Stainless steel, removable for sterilization"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Joints",
+          "valor": "On bearings, with brake in all three planes"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Mount rotation",
+          "valor": "360°, continuous"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Finish",
+          "valor": "Oven-baked electrostatic epoxy paint"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Weight",
+          "valor": "Approx. 50 kg"
+        }
+      ]
     },
     "beneficios_es": [
-      "Referencia LED-X36",
-      "Lámpara quirúrgica Ilumitec",
-      "Ficha técnica PDF"
+      "Hasta 160.000 lux en 11 niveles",
+      "Ra y R9 de 95",
+      "Mango removible y esterilizable",
+      "Campo de foco de 17 a 30 cm a 1 m"
     ],
     "beneficios_en": [
-      "Reference LED-X36",
-      "Ilumitec surgical light",
-      "PDF datasheet"
+      "Up to 160,000 lux in 11 levels",
+      "Ra and R9 of 95",
+      "Removable, sterilizable handle",
+      "17 to 30 cm light field at 1 m"
     ],
-    "valor_es": "Lámpara Cielítica LED-X36 (LED-X36) Ilumitec con ficha PDF en catálogo IME.",
-    "valor_en": "Lámpara Cielítica LED-X36 (LED-X36) Ilumitec with PDF datasheet in the IME catalog.",
+    "valor_es": "Una lámpara de techo de 36 LED para el campo quirúrgico principal, fabricada en Bogotá por Ilumitec.",
+    "valor_en": "A 36-LED ceiling light for the main surgical field, made in Bogotá by Ilumitec.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Qué lámpara es la LED-X36?",
-        "a": "Lámpara Ilumitec del catálogo IME, referencia LED-X36."
+        "q": "¿Es lo mismo una lámpara cielítica que una cialítica?",
+        "a": "Sí. En Colombia se usan las dos palabras para la lámpara de techo que ilumina el campo quirúrgico. La ficha de Ilumitec usa ambas para la LED-X36."
       },
       {
-        "q": "¿Hay ficha técnica?",
-        "a": "Sí: descargue el PDF en esta página (archivo por modelo exacto)."
+        "q": "¿Cuántos lux tiene la LED-X36?",
+        "a": "De 25.000 a 160.000 lux, en once niveles de intensidad."
       },
       {
-        "q": "¿Fabricante?",
-        "a": "Ilumitec S.A.S. (Colombia), distribuida vía IME."
+        "q": "¿Qué se revisa antes de instalarla?",
+        "a": "La altura de la sala, la resistencia del techo para unos 50 kg y la alimentación de 120 V a 60 Hz."
       },
       {
-        "q": "¿Aplicaciones?",
-        "a": "Iluminación quirúrgica / clínica según evaluación hospitalaria."
-      },
-      {
-        "q": "¿Cómo cotizo?",
-        "a": "Indique el modelo exacto LED-X36 y el área clínica a IME."
-      },
-      {
-        "q": "¿Dónde descargo la ficha técnica de Lámpara Cielítica LED-X36?",
-        "a": "En esta página, con el botón «Descargar ficha técnica»: es el PDF oficial de Ilumitec (en español)."
+        "q": "¿Se puede esterilizar el mango?",
+        "a": "Sí. Es de acero inoxidable y se retira para esterilizarlo."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "What is the LED-X36?",
-        "a": "Ilumitec light in the IME catalog, reference LED-X36."
+        "q": "What is a lámpara cielítica?",
+        "a": "It is the Colombian term for the ceiling light that illuminates the surgical field. It is also spelled cialítica."
       },
       {
-        "q": "Datasheet available?",
-        "a": "Yes: download the PDF on this page (exact-model file)."
+        "q": "How many lux does the LED-X36 deliver?",
+        "a": "From 25,000 to 160,000 lux, in eleven intensity levels."
       },
       {
-        "q": "Manufacturer?",
-        "a": "Ilumitec S.A.S. (Colombia), via IME."
+        "q": "What should be checked before installation?",
+        "a": "Room height, ceiling strength for about 50 kg and a 120 V, 60 Hz supply."
       },
       {
-        "q": "Applications?",
-        "a": "Surgical/clinical lighting per hospital evaluation."
-      },
-      {
-        "q": "How to quote?",
-        "a": "Provide exact model LED-X36 and clinical area to IME."
-      },
-      {
-        "q": "Where can I download the Ceiling Surgical Light LED-X36 datasheet?",
-        "a": "On this page, with the “Download datasheet” button: it is the official Ilumitec PDF (in Spanish)."
+        "q": "Can the handle be sterilized?",
+        "a": "Yes. It is stainless steel and comes off for sterilization."
       }
     ],
     "seo_keywords_es": [
-      "Lámpara Cielítica LED-X36",
-      "LED-X36 Ilumitec",
-      "ficha técnica LED-X36",
-      "lámpara quirúrgica Colombia",
-      "IME"
+      "lámpara cialítica",
+      "lámpara cielítica LED",
+      "lámpara de quirófano",
+      "luces para quirófano",
+      "LED-X36 Ilumitec"
     ],
     "seo_keywords_en": [
-      "Lámpara Cielítica LED-X36",
-      "LED-X36 Ilumitec",
-      "surgical light datasheet",
-      "IME Colombia"
+      "ceiling surgical light",
+      "LED operating room light",
+      "surgical light Colombia",
+      "LED-X36 Ilumitec"
     ],
     "marca": "Ilumitec"
   },
@@ -11049,85 +11461,140 @@
     "tipo_id": "9bbecfdc-4514-48cf-9cf7-1bd566b7b0b1",
     "nombre_es": "Lámpara Cielítica LED-X3618 con Satélite",
     "nombre_en": "Ceiling Surgical Light LED-X3618 with Satellite",
-    "descripcion_corta_es": "Lámpara cielítica de 36+18 LEDs con satélite",
-    "descripcion_corta_en": "Ceiling-mounted 36+18 LED surgical light with satellite",
-    "descripcion_larga_es": "La Lámpara Cielítica LED-X3618 con Satélite de Ilumitec forma parte del catálogo IME para instituciones de salud en Colombia.\n\nReferencia LED-X3618. Ficha técnica PDF del fabricante (archivo IME/FTP por modelo exacto) disponible para descarga en esta landing.",
-    "descripcion_larga_en": "The Lámpara Cielítica LED-X3618 con Satélite from Ilumitec is listed in the IME catalog for healthcare institutions in Colombia.\n\nReference LED-X3618. Manufacturer PDF datasheet (IME/FTP exact-model file) is available for download on this page.",
+    "descripcion_corta_es": "Lámpara cielítica LED con satélite para quirófano: principal de 36 LED y 160.000 lux, y auxiliar de 18 LED y 80.000 lux en un solo anclaje de techo.",
+    "descripcion_corta_en": "LED ceiling surgical light with satellite: a 36-LED, 160,000 lux main light and an 18-LED, 80,000 lux auxiliary on a single ceiling mount.",
+    "descripcion_larga_es": "La LED-X3618 es una lámpara cielítica (cialítica) doble con dos cabezas de distinto tamaño. La principal es una LED-X36 de 36 LED y 62 cm. La auxiliar, o satélite, es una LED-X18 de 18 LED y 40 cm. Las dos giran sobre el mismo eje y comparten un solo anclaje de techo.\n\nLa cabeza principal ilumina el campo quirúrgico con 25.000 a 160.000 lux en once niveles. El satélite aporta de 40.000 a 80.000 lux en tres niveles y sirve para iluminar desde otro ángulo o cubrir un segundo punto de trabajo.\n\nLos módulos se orientan girando el mango central para concentrar la luz y reducir sombras. A un metro, el campo de foco va de 17 a 30 cm en la principal y de 17 a 25 cm en el satélite. El índice de reproducción cromática es Ra 95.\n\nLa lámpara principal admite ajuste opcional de temperatura de color entre 3.800, 4.500 y 6.000 K. El satélite trabaja a 4.500 K. Los mangos de acero inoxidable se retiran para esterilizarlos.\n\nEl fabricante pide una altura mínima de sala de 2,80 m. El conjunto pesa unos 85 kg, por lo que el anclaje debe revisarse antes de la instalación.",
+    "descripcion_larga_en": "The LED-X3618 is a dual ceiling surgical light with two heads of different sizes. The main one is a LED-X36 with 36 LEDs and a 62 cm head. The auxiliary, or satellite, is a LED-X18 with 18 LEDs and a 40 cm head. Both turn on the same axis and share a single ceiling mount.\n\nThe main head lights the surgical field with 25,000 to 160,000 lux in eleven levels. The satellite adds 40,000 to 80,000 lux in three levels and serves to light from another angle or cover a second working point.\n\nThe modules are aimed by turning the central handle to concentrate light and reduce shadows. At one meter the light field ranges from 17 to 30 cm on the main light and from 17 to 25 cm on the satellite. The color rendering index is Ra 95.\n\nThe main light accepts optional color temperature adjustment between 3,800, 4,500 and 6,000 K. The satellite works at 4,500 K. The stainless steel handles come off for sterilization.\n\nThe manufacturer requires a minimum room height of 2.80 m. The set weighs about 85 kg, so the anchor must be checked before installation.",
     "especificaciones": [
       {
-        "clave": "Fabricante",
         "grupo": "Identificación",
-        "valor": "Ilumitec"
+        "clave": "Fabricante",
+        "valor": "Ilumitec S.A.S. (Colombia)"
       },
       {
-        "clave": "Modelo / SKU",
         "grupo": "Identificación",
+        "clave": "Modelo / SKU",
         "valor": "LED-X3618"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "36+18 LEDs"
+        "grupo": "Iluminación",
+        "clave": "Lámpara principal",
+        "valor": "LED-X36: 36 LED en 6 módulos"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Cabeza aluminio 62 cm"
+        "grupo": "Iluminación",
+        "clave": "Satélite",
+        "valor": "LED-X18: 18 LED en 3 módulos"
       },
       {
-        "clave": "Campo foco 1m",
-        "grupo": "Catálogo IME",
-        "valor": "17-30 cm"
+        "grupo": "Iluminación",
+        "clave": "Intensidad, principal",
+        "valor": "25.000 a 160.000 lux, 11 niveles"
       },
       {
-        "clave": "Penetración 1m",
-        "grupo": "Catálogo IME",
-        "valor": "45-90 cm"
+        "grupo": "Iluminación",
+        "clave": "Intensidad, satélite",
+        "valor": "40.000 a 80.000 lux, 3 niveles"
       },
       {
-        "clave": "Distancia trabajo",
-        "grupo": "Catálogo IME",
-        "valor": "60-150 cm"
+        "grupo": "Iluminación",
+        "clave": "Temperatura de color, principal",
+        "valor": "3.800, 4.500 y 6.000 K (ajuste opcional)"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "36+18 LEDs"
+        "grupo": "Iluminación",
+        "clave": "Temperatura de color, satélite",
+        "valor": "4.500 K"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Cabeza aluminio 62 cm"
+        "grupo": "Iluminación",
+        "clave": "Índice de reproducción cromática",
+        "valor": "Ra 95"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Campo foco 1m: 17-30 cm"
+        "grupo": "Iluminación",
+        "clave": "Campo de foco a 1 m, principal",
+        "valor": "17 a 30 cm"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Penetración 1m: 45-90 cm"
+        "grupo": "Iluminación",
+        "clave": "Campo de foco a 1 m, satélite",
+        "valor": "17 a 25 cm"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Distancia trabajo: 60-150 cm"
+        "grupo": "Iluminación",
+        "clave": "Penetración a 1 m",
+        "valor": "45 a 90 cm"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Intensidad: 60,000-160,000 Lux"
+        "grupo": "Iluminación",
+        "clave": "Distancia de trabajo",
+        "valor": "60 a 150 cm"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "12V, 8.5A"
+        "grupo": "Iluminación",
+        "clave": "Vida útil de los LED",
+        "valor": "50.000 horas como mínimo"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Consumo: 40W"
+        "grupo": "Alimentación eléctrica",
+        "clave": "Alimentación",
+        "valor": "120 V AC, 60 Hz"
+      },
+      {
+        "grupo": "Alimentación eléctrica",
+        "clave": "Fuente, principal",
+        "valor": "12 V, 8,5 A"
+      },
+      {
+        "grupo": "Alimentación eléctrica",
+        "clave": "Fuente, satélite",
+        "valor": "9 V, 11,2 A"
+      },
+      {
+        "grupo": "Alimentación eléctrica",
+        "clave": "Consumo",
+        "valor": "55 W en total (40 W + 15 W)"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Cabezas",
+        "valor": "Aluminio, 62 cm y 40 cm de diámetro"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Montaje",
+        "valor": "Un anclaje a techo, cuerpos en acero inoxidable"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Altura mínima de sala",
+        "valor": "2,80 m"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Mango",
+        "valor": "Acero inoxidable, removible para esterilización"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Articulaciones",
+        "valor": "Sobre rodamientos, con freno en los tres planos"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Giro del anclaje",
+        "valor": "360° sin tope"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Acabado",
+        "valor": "Pintura epóxica electrostática horneada"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Peso total",
+        "valor": "85 kg aprox."
       }
     ],
     "imagen_principal": "/assets/productos/importados/led-x3618/imagen-principal-led-x3618.png",
@@ -11137,8 +11604,8 @@
     ],
     "ficha_pdf": "/assets/productos/fichas/ilumitec/lampara-cielitica-led-x3618-con-satelite-ref-led-x3618-ilumitec.pdf",
     "tipo_comercial": "equipo",
-    "fulfillment_mode": "dropship",
-    "precio": 49000000,
+    "fulfillment_mode": "cotizacion",
+    "precio": null,
     "moneda": "COP",
     "stock": null,
     "disponible": true,
@@ -11166,84 +11633,265 @@
         "tipo": "sin_ficha_pdf",
         "fecha": "2026-10-18",
         "nota": "Landing ligera sin inventar specs; PDF pendiente de fabricante"
-      }
+      },
+      "beneficios_es": [
+        "Dos cabezas en un solo anclaje",
+        "160.000 lux en la principal y 80.000 en el satélite",
+        "Mangos removibles y esterilizables",
+        "Para salas desde 2,80 m de altura"
+      ],
+      "valor_es": "Una lámpara principal y una auxiliar de quirófano que comparten el mismo anclaje de techo.",
+      "seo_keywords_es": [
+        "lámpara cialítica con satélite",
+        "lámpara auxiliar de quirófano",
+        "lámpara cielítica doble",
+        "luces para quirófano",
+        "LED-X3618 Ilumitec"
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Para qué sirve el satélite?",
+          "a": "Es una segunda cabeza, más pequeña, que se mueve por separado. Permite iluminar desde otro ángulo o un segundo punto de trabajo."
+        },
+        {
+          "q": "¿Qué altura necesita la sala?",
+          "a": "2,80 m como mínimo, según la ficha de Ilumitec."
+        },
+        {
+          "q": "¿Cuánto pesa el conjunto?",
+          "a": "Unos 85 kg. Hay que revisar el techo y el anclaje antes de instalarlo."
+        },
+        {
+          "q": "¿En qué se diferencia de la LED-X3636?",
+          "a": "La LED-X3636 lleva dos cabezas iguales de 36 LED. La LED-X3618 combina una de 36 con un satélite de 18."
+        }
+      ],
+      "beneficios_en": [
+        "Two heads on a single mount",
+        "160,000 lux main and 80,000 lux satellite",
+        "Removable, sterilizable handles",
+        "For rooms from 2.80 m high"
+      ],
+      "valor_en": "A main and an auxiliary operating light that share the same ceiling mount.",
+      "seo_keywords_en": [
+        "surgical light with satellite",
+        "dual ceiling surgical light",
+        "auxiliary operating light",
+        "LED-X3618 Ilumitec"
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "What is the satellite for?",
+          "a": "It is a second, smaller head that moves separately. It lights from another angle or a second working point."
+        },
+        {
+          "q": "What room height does it need?",
+          "a": "2.80 m minimum, according to the Ilumitec datasheet."
+        },
+        {
+          "q": "How much does the set weigh?",
+          "a": "About 85 kg. The ceiling and anchor must be checked before installation."
+        },
+        {
+          "q": "How does it differ from the LED-X3636?",
+          "a": "The LED-X3636 has two identical 36-LED heads. The LED-X3618 combines a 36-LED head with an 18-LED satellite."
+        }
+      ],
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Ilumitec S.A.S. (Colombia)"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Model / SKU",
+          "valor": "LED-X3618"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Main light",
+          "valor": "LED-X36: 36 LEDs in 6 modules"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Satellite",
+          "valor": "LED-X18: 18 LEDs in 3 modules"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Intensity, main",
+          "valor": "25,000 to 160,000 lux, 11 levels"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Intensity, satellite",
+          "valor": "40,000 to 80,000 lux, 3 levels"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Color temperature, main",
+          "valor": "3,800, 4,500 and 6,000 K (optional adjustment)"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Color temperature, satellite",
+          "valor": "4,500 K"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Color rendering index",
+          "valor": "Ra 95"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Light field at 1 m, main",
+          "valor": "17 to 30 cm"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Light field at 1 m, satellite",
+          "valor": "17 to 25 cm"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Penetration at 1 m",
+          "valor": "45 to 90 cm"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Working distance",
+          "valor": "60 to 150 cm"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "LED service life",
+          "valor": "50,000 hours minimum"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Supply",
+          "valor": "120 V AC, 60 Hz"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Power source, main",
+          "valor": "12 V, 8.5 A"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Power source, satellite",
+          "valor": "9 V, 11.2 A"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Consumption",
+          "valor": "55 W in total (40 W + 15 W)"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Light heads",
+          "valor": "Aluminum, 62 cm and 40 cm diameter"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Mounting",
+          "valor": "Single ceiling anchor, stainless steel bodies"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Minimum room height",
+          "valor": "2.80 m"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Handle",
+          "valor": "Stainless steel, removable for sterilization"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Joints",
+          "valor": "On bearings, with brake in all three planes"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Mount rotation",
+          "valor": "360°, continuous"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Finish",
+          "valor": "Oven-baked electrostatic epoxy paint"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Total weight",
+          "valor": "Approx. 85 kg"
+        }
+      ]
     },
     "beneficios_es": [
-      "Referencia LED-X3618",
-      "Lámpara quirúrgica Ilumitec",
-      "Ficha técnica PDF"
+      "Dos cabezas en un solo anclaje",
+      "160.000 lux en la principal y 80.000 en el satélite",
+      "Mangos removibles y esterilizables",
+      "Para salas desde 2,80 m de altura"
     ],
     "beneficios_en": [
-      "Reference LED-X3618",
-      "Ilumitec surgical light",
-      "PDF datasheet"
+      "Two heads on a single mount",
+      "160,000 lux main and 80,000 lux satellite",
+      "Removable, sterilizable handles",
+      "For rooms from 2.80 m high"
     ],
-    "valor_es": "Lámpara Cielítica LED-X3618 con Satélite (LED-X3618) Ilumitec con ficha PDF en catálogo IME.",
-    "valor_en": "Lámpara Cielítica LED-X3618 con Satélite (LED-X3618) Ilumitec with PDF datasheet in the IME catalog.",
+    "valor_es": "Una lámpara principal y una auxiliar de quirófano que comparten el mismo anclaje de techo.",
+    "valor_en": "A main and an auxiliary operating light that share the same ceiling mount.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Qué lámpara es la LED-X3618?",
-        "a": "Lámpara Ilumitec del catálogo IME, referencia LED-X3618."
+        "q": "¿Para qué sirve el satélite?",
+        "a": "Es una segunda cabeza, más pequeña, que se mueve por separado. Permite iluminar desde otro ángulo o un segundo punto de trabajo."
       },
       {
-        "q": "¿Hay ficha técnica?",
-        "a": "Sí: descargue el PDF en esta página (archivo por modelo exacto)."
+        "q": "¿Qué altura necesita la sala?",
+        "a": "2,80 m como mínimo, según la ficha de Ilumitec."
       },
       {
-        "q": "¿Fabricante?",
-        "a": "Ilumitec S.A.S. (Colombia), distribuida vía IME."
+        "q": "¿Cuánto pesa el conjunto?",
+        "a": "Unos 85 kg. Hay que revisar el techo y el anclaje antes de instalarlo."
       },
       {
-        "q": "¿Aplicaciones?",
-        "a": "Iluminación quirúrgica / clínica según evaluación hospitalaria."
-      },
-      {
-        "q": "¿Cómo cotizo?",
-        "a": "Indique el modelo exacto LED-X3618 y el área clínica a IME."
-      },
-      {
-        "q": "¿Dónde descargo la ficha técnica de Lámpara Cielítica LED-X3618 con Satélite?",
-        "a": "En esta página, con el botón «Descargar ficha técnica»: es el PDF oficial de Ilumitec (en español)."
+        "q": "¿En qué se diferencia de la LED-X3636?",
+        "a": "La LED-X3636 lleva dos cabezas iguales de 36 LED. La LED-X3618 combina una de 36 con un satélite de 18."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "What is the LED-X3618?",
-        "a": "Ilumitec light in the IME catalog, reference LED-X3618."
+        "q": "What is the satellite for?",
+        "a": "It is a second, smaller head that moves separately. It lights from another angle or a second working point."
       },
       {
-        "q": "Datasheet available?",
-        "a": "Yes: download the PDF on this page (exact-model file)."
+        "q": "What room height does it need?",
+        "a": "2.80 m minimum, according to the Ilumitec datasheet."
       },
       {
-        "q": "Manufacturer?",
-        "a": "Ilumitec S.A.S. (Colombia), via IME."
+        "q": "How much does the set weigh?",
+        "a": "About 85 kg. The ceiling and anchor must be checked before installation."
       },
       {
-        "q": "Applications?",
-        "a": "Surgical/clinical lighting per hospital evaluation."
-      },
-      {
-        "q": "How to quote?",
-        "a": "Provide exact model LED-X3618 and clinical area to IME."
-      },
-      {
-        "q": "Where can I download the Ceiling Surgical Light LED-X3618 with Satellite datasheet?",
-        "a": "On this page, with the “Download datasheet” button: it is the official Ilumitec PDF (in Spanish)."
+        "q": "How does it differ from the LED-X3636?",
+        "a": "The LED-X3636 has two identical 36-LED heads. The LED-X3618 combines a 36-LED head with an 18-LED satellite."
       }
     ],
     "seo_keywords_es": [
-      "Lámpara Cielítica LED-X3618 con Satélite",
-      "LED-X3618 Ilumitec",
-      "ficha técnica LED-X3618",
-      "lámpara quirúrgica Colombia",
-      "IME"
+      "lámpara cialítica con satélite",
+      "lámpara auxiliar de quirófano",
+      "lámpara cielítica doble",
+      "luces para quirófano",
+      "LED-X3618 Ilumitec"
     ],
     "seo_keywords_en": [
-      "Lámpara Cielítica LED-X3618 con Satélite",
-      "LED-X3618 Ilumitec",
-      "surgical light datasheet",
-      "IME Colombia"
+      "surgical light with satellite",
+      "dual ceiling surgical light",
+      "auxiliary operating light",
+      "LED-X3618 Ilumitec"
     ],
     "marca": "Ilumitec"
   },
@@ -11255,70 +11903,115 @@
     "tipo_id": "9bbecfdc-4514-48cf-9cf7-1bd566b7b0b1",
     "nombre_es": "Lámpara Cielítica LED-X3636 con Satélite",
     "nombre_en": "Ceiling Surgical Light LED-X3636 with Satellite",
-    "descripcion_corta_es": "Lámpara cielítica de 36+36 LEDs con satélite doble",
-    "descripcion_corta_en": "Ceiling-mounted 36+36 LED surgical light with dual satellite",
-    "descripcion_larga_es": "La Lámpara Cielítica LED-X3636 con Satélite de Ilumitec forma parte del catálogo IME para instituciones de salud en Colombia.\n\nReferencia LED-X3636. Ficha técnica PDF del fabricante (archivo IME/FTP por modelo exacto) disponible para descarga en esta landing.",
-    "descripcion_larga_en": "The Lámpara Cielítica LED-X3636 con Satélite from Ilumitec is listed in the IME catalog for healthcare institutions in Colombia.\n\nReference LED-X3636. Manufacturer PDF datasheet (IME/FTP exact-model file) is available for download on this page.",
+    "descripcion_corta_es": "Lámpara cielítica LED doble para quirófano: dos cabezas de 36 LED, hasta 160.000 lux y distancia de trabajo de 60 a 200 cm en un solo anclaje.",
+    "descripcion_corta_en": "Dual LED ceiling surgical light: two 36-LED heads, up to 160,000 lux and a 60 to 200 cm working distance on a single mount.",
+    "descripcion_larga_es": "La LED-X3636 es una lámpara cielítica (cialítica) doble formada por dos lámparas LED-X36 iguales. Cada cabeza tiene 36 LED y 62 cm de diámetro, y las dos giran sobre un eje central con un solo anclaje de techo. Se elige cuando la segunda cabeza debe rendir lo mismo que la principal.\n\nLa intensidad se gradúa desde un teclado táctil, de 60.000 a 160.000 lux en once niveles. La temperatura de color se puede fijar en 3.800, 4.500 o 6.000 K, con un índice de reproducción cromática Ra de 95.\n\nLa distancia de trabajo va de 60 a 200 cm, la más amplia de las lámparas cielíticas Ilumitec de este catálogo. A un metro, el campo de foco mide entre 17 y 30 cm. La profundidad de iluminación llega a 120 cm.\n\nCon dos cabezas orientables, el equipo puede cruzar la luz sobre el campo quirúrgico y reducir las sombras de manos y cabezas. Los mangos de acero inoxidable se retiran para esterilizarlos.\n\nEl conjunto pesa unos 92 kg y se conecta a 120 V. La altura de montaje se ajusta a la sala, y el techo debe revisarse antes de la instalación.",
+    "descripcion_larga_en": "The LED-X3636 is a dual ceiling surgical light made of two identical LED-X36 lights. Each head has 36 LEDs and a 62 cm diameter, and both turn on a central axis with a single ceiling mount. It is the choice when the second head must perform the same as the main one.\n\nIntensity is set on a touch keypad, from 60,000 to 160,000 lux in eleven levels. Color temperature can be set at 3,800, 4,500 or 6,000 K, with a color rendering index of Ra 95.\n\nThe working distance runs from 60 to 200 cm, the widest among the Ilumitec ceiling lights in this catalog. At one meter the light field measures 17 to 30 cm. Depth of illumination reaches 120 cm.\n\nWith two aimable heads, the team can cross the beams over the surgical field and reduce shadows from hands and heads. The stainless steel handles come off for sterilization.\n\nThe set weighs about 92 kg and runs on 120 V. Mounting height is adapted to the room, and the ceiling must be checked before installation.",
     "especificaciones": [
       {
-        "clave": "Fabricante",
         "grupo": "Identificación",
-        "valor": "Ilumitec"
+        "clave": "Fabricante",
+        "valor": "Ilumitec S.A.S. (Colombia)"
       },
       {
-        "clave": "Modelo / SKU",
         "grupo": "Identificación",
+        "clave": "Modelo / SKU",
         "valor": "LED-X3636"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "2 lámparas LED-X36"
+        "grupo": "Iluminación",
+        "clave": "Lámparas",
+        "valor": "Dos LED-X36 de 36 LED, 6 módulos cada una"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Estructura techo acero inoxidable"
+        "grupo": "Iluminación",
+        "clave": "Intensidad",
+        "valor": "60.000 a 160.000 lux, 11 niveles"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Cabeza aluminio 62 cm"
+        "grupo": "Iluminación",
+        "clave": "Temperatura de color",
+        "valor": "3.800, 4.500 y 6.000 K"
       },
       {
-        "clave": "Campo foco 1m",
-        "grupo": "Catálogo IME",
-        "valor": "17-30 cm"
+        "grupo": "Iluminación",
+        "clave": "Índice de reproducción cromática",
+        "valor": "Ra 95"
       },
       {
-        "clave": "Distancia trabajo",
-        "grupo": "Catálogo IME",
-        "valor": "60-200 cm"
+        "grupo": "Iluminación",
+        "clave": "Campo de foco a 1 m",
+        "valor": "17 a 30 cm"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "2 lámparas LED-X36"
+        "grupo": "Iluminación",
+        "clave": "Profundidad de iluminación",
+        "valor": "120 cm (20 % EC), 70 cm (60 % EC)"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Estructura techo acero inoxidable"
+        "grupo": "Iluminación",
+        "clave": "Distancia de trabajo",
+        "valor": "60 a 200 cm"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Cabeza aluminio 62 cm"
+        "grupo": "Iluminación",
+        "clave": "Energía total irradiada",
+        "valor": "392 W/m²"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Campo foco 1m: 17-30 cm"
+        "grupo": "Iluminación",
+        "clave": "Vida útil de los LED",
+        "valor": "50.000 horas como mínimo"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Distancia trabajo: 60-200 cm"
+        "grupo": "Alimentación eléctrica",
+        "clave": "Alimentación",
+        "valor": "120 V AC, 60 Hz"
+      },
+      {
+        "grupo": "Alimentación eléctrica",
+        "clave": "Fuente",
+        "valor": "12 V, 8,5 A"
+      },
+      {
+        "grupo": "Alimentación eléctrica",
+        "clave": "Consumo",
+        "valor": "40 W por lámpara"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Cabezas",
+        "valor": "Aluminio, 62 cm de diámetro"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Montaje",
+        "valor": "Un anclaje a techo, cuerpos en acero inoxidable"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Mango",
+        "valor": "Acero inoxidable, removible para esterilización"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Articulaciones",
+        "valor": "Sobre rodamientos, con freno en los tres planos"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Giro del anclaje",
+        "valor": "360° sin tope"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Acabado",
+        "valor": "Pintura epóxica electrostática horneada"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Peso",
+        "valor": "92 kg aprox."
       }
     ],
     "imagen_principal": "/assets/productos/importados/led-x3636/imagen-principal-led-x3636.jpeg",
@@ -11329,8 +12022,8 @@
     ],
     "ficha_pdf": "/assets/productos/fichas/ilumitec/lampara-cielitica-led-x3636-con-satelite-ref-led-x3636-ilumitec.pdf",
     "tipo_comercial": "equipo",
-    "fulfillment_mode": "dropship",
-    "precio": 54760000,
+    "fulfillment_mode": "cotizacion",
+    "precio": null,
     "moneda": "COP",
     "stock": null,
     "disponible": true,
@@ -11358,84 +12051,240 @@
         "tipo": "sin_ficha_pdf",
         "fecha": "2026-10-18",
         "nota": "Landing ligera sin inventar specs; PDF pendiente de fabricante"
-      }
+      },
+      "beneficios_es": [
+        "Dos cabezas iguales de 36 LED",
+        "Hasta 160.000 lux en 11 niveles",
+        "Distancia de trabajo de 60 a 200 cm",
+        "Mangos removibles y esterilizables"
+      ],
+      "valor_es": "Dos lámparas de quirófano de la misma potencia, orientables por separado desde un solo anclaje.",
+      "seo_keywords_es": [
+        "lámpara cialítica doble",
+        "lámpara cielítica con satélite",
+        "lámpara de quirófano",
+        "luces para quirófano",
+        "LED-X3636 Ilumitec"
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Las dos cabezas son iguales?",
+          "a": "Sí. Son dos lámparas LED-X36, cada una con 36 LED y 62 cm de diámetro."
+        },
+        {
+          "q": "¿A qué distancia trabaja?",
+          "a": "De 60 a 200 cm. A un metro, el campo de foco va de 17 a 30 cm."
+        },
+        {
+          "q": "¿Se puede cambiar el tono de la luz?",
+          "a": "Sí. La ficha indica tres temperaturas de color: 3.800, 4.500 y 6.000 K."
+        },
+        {
+          "q": "¿Cuánto pesa?",
+          "a": "Unos 92 kg. Hay que revisar el techo y el anclaje antes de instalarla."
+        }
+      ],
+      "beneficios_en": [
+        "Two identical 36-LED heads",
+        "Up to 160,000 lux in 11 levels",
+        "60 to 200 cm working distance",
+        "Removable, sterilizable handles"
+      ],
+      "valor_en": "Two operating lights with the same output, aimed separately from a single mount.",
+      "seo_keywords_en": [
+        "dual ceiling surgical light",
+        "surgical light with satellite",
+        "LED operating room light",
+        "LED-X3636 Ilumitec"
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "Are both heads identical?",
+          "a": "Yes. They are two LED-X36 lights, each with 36 LEDs and a 62 cm diameter."
+        },
+        {
+          "q": "What is the working distance?",
+          "a": "60 to 200 cm. At one meter the light field ranges from 17 to 30 cm."
+        },
+        {
+          "q": "Can the light tone be changed?",
+          "a": "Yes. The datasheet lists three color temperatures: 3,800, 4,500 and 6,000 K."
+        },
+        {
+          "q": "How much does it weigh?",
+          "a": "About 92 kg. The ceiling and anchor must be checked before installation."
+        }
+      ],
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Ilumitec S.A.S. (Colombia)"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Model / SKU",
+          "valor": "LED-X3636"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Lights",
+          "valor": "Two LED-X36 with 36 LEDs, 6 modules each"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Intensity",
+          "valor": "60,000 to 160,000 lux, 11 levels"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Color temperature",
+          "valor": "3,800, 4,500 and 6,000 K"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Color rendering index",
+          "valor": "Ra 95"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Light field at 1 m",
+          "valor": "17 to 30 cm"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Depth of illumination",
+          "valor": "120 cm (20% EC), 70 cm (60% EC)"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Working distance",
+          "valor": "60 to 200 cm"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Total irradiance",
+          "valor": "392 W/m²"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "LED service life",
+          "valor": "50,000 hours minimum"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Supply",
+          "valor": "120 V AC, 60 Hz"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Power source",
+          "valor": "12 V, 8.5 A"
+        },
+        {
+          "grupo": "Power supply",
+          "clave": "Consumption",
+          "valor": "40 W per light"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Light heads",
+          "valor": "Aluminum, 62 cm diameter"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Mounting",
+          "valor": "Single ceiling anchor, stainless steel bodies"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Handle",
+          "valor": "Stainless steel, removable for sterilization"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Joints",
+          "valor": "On bearings, with brake in all three planes"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Mount rotation",
+          "valor": "360°, continuous"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Finish",
+          "valor": "Oven-baked electrostatic epoxy paint"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Weight",
+          "valor": "Approx. 92 kg"
+        }
+      ]
     },
     "beneficios_es": [
-      "Referencia LED-X3636",
-      "Lámpara quirúrgica Ilumitec",
-      "Ficha técnica PDF"
+      "Dos cabezas iguales de 36 LED",
+      "Hasta 160.000 lux en 11 niveles",
+      "Distancia de trabajo de 60 a 200 cm",
+      "Mangos removibles y esterilizables"
     ],
     "beneficios_en": [
-      "Reference LED-X3636",
-      "Ilumitec surgical light",
-      "PDF datasheet"
+      "Two identical 36-LED heads",
+      "Up to 160,000 lux in 11 levels",
+      "60 to 200 cm working distance",
+      "Removable, sterilizable handles"
     ],
-    "valor_es": "Lámpara Cielítica LED-X3636 con Satélite (LED-X3636) Ilumitec con ficha PDF en catálogo IME.",
-    "valor_en": "Lámpara Cielítica LED-X3636 con Satélite (LED-X3636) Ilumitec with PDF datasheet in the IME catalog.",
+    "valor_es": "Dos lámparas de quirófano de la misma potencia, orientables por separado desde un solo anclaje.",
+    "valor_en": "Two operating lights with the same output, aimed separately from a single mount.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Qué lámpara es la LED-X3636?",
-        "a": "Lámpara Ilumitec del catálogo IME, referencia LED-X3636."
+        "q": "¿Las dos cabezas son iguales?",
+        "a": "Sí. Son dos lámparas LED-X36, cada una con 36 LED y 62 cm de diámetro."
       },
       {
-        "q": "¿Hay ficha técnica?",
-        "a": "Sí: descargue el PDF en esta página (archivo por modelo exacto)."
+        "q": "¿A qué distancia trabaja?",
+        "a": "De 60 a 200 cm. A un metro, el campo de foco va de 17 a 30 cm."
       },
       {
-        "q": "¿Fabricante?",
-        "a": "Ilumitec S.A.S. (Colombia), distribuida vía IME."
+        "q": "¿Se puede cambiar el tono de la luz?",
+        "a": "Sí. La ficha indica tres temperaturas de color: 3.800, 4.500 y 6.000 K."
       },
       {
-        "q": "¿Aplicaciones?",
-        "a": "Iluminación quirúrgica / clínica según evaluación hospitalaria."
-      },
-      {
-        "q": "¿Cómo cotizo?",
-        "a": "Indique el modelo exacto LED-X3636 y el área clínica a IME."
-      },
-      {
-        "q": "¿Dónde descargo la ficha técnica de Lámpara Cielítica LED-X3636 con Satélite?",
-        "a": "En esta página, con el botón «Descargar ficha técnica»: es el PDF oficial de Ilumitec (en español)."
+        "q": "¿Cuánto pesa?",
+        "a": "Unos 92 kg. Hay que revisar el techo y el anclaje antes de instalarla."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "What is the LED-X3636?",
-        "a": "Ilumitec light in the IME catalog, reference LED-X3636."
+        "q": "Are both heads identical?",
+        "a": "Yes. They are two LED-X36 lights, each with 36 LEDs and a 62 cm diameter."
       },
       {
-        "q": "Datasheet available?",
-        "a": "Yes: download the PDF on this page (exact-model file)."
+        "q": "What is the working distance?",
+        "a": "60 to 200 cm. At one meter the light field ranges from 17 to 30 cm."
       },
       {
-        "q": "Manufacturer?",
-        "a": "Ilumitec S.A.S. (Colombia), via IME."
+        "q": "Can the light tone be changed?",
+        "a": "Yes. The datasheet lists three color temperatures: 3,800, 4,500 and 6,000 K."
       },
       {
-        "q": "Applications?",
-        "a": "Surgical/clinical lighting per hospital evaluation."
-      },
-      {
-        "q": "How to quote?",
-        "a": "Provide exact model LED-X3636 and clinical area to IME."
-      },
-      {
-        "q": "Where can I download the Ceiling Surgical Light LED-X3636 with Satellite datasheet?",
-        "a": "On this page, with the “Download datasheet” button: it is the official Ilumitec PDF (in Spanish)."
+        "q": "How much does it weigh?",
+        "a": "About 92 kg. The ceiling and anchor must be checked before installation."
       }
     ],
     "seo_keywords_es": [
-      "Lámpara Cielítica LED-X3636 con Satélite",
-      "LED-X3636 Ilumitec",
-      "ficha técnica LED-X3636",
-      "lámpara quirúrgica Colombia",
-      "IME"
+      "lámpara cialítica doble",
+      "lámpara cielítica con satélite",
+      "lámpara de quirófano",
+      "luces para quirófano",
+      "LED-X3636 Ilumitec"
     ],
     "seo_keywords_en": [
-      "Lámpara Cielítica LED-X3636 con Satélite",
-      "LED-X3636 Ilumitec",
-      "surgical light datasheet",
-      "IME Colombia"
+      "dual ceiling surgical light",
+      "surgical light with satellite",
+      "LED operating room light",
+      "LED-X3636 Ilumitec"
     ],
     "marca": "Ilumitec"
   },
@@ -38590,11 +39439,32 @@
     "tipo_id": "981d6cc2-2445-48eb-956c-1337ae4125d3",
     "nombre_es": "Lámpara Cialítica LED Doble para Quirófano",
     "nombre_en": "Double LED Surgical Light for Operating Room",
-    "descripcion_corta_es": "Doble lámpara LED de 120.000 lux para quirófano. Sin sombras, temperatura de color 4500K, brazo de montaje en techo.",
-    "descripcion_corta_en": "Double 120,000 lux LED lamp for OR. Shadowless, 4500K color temperature, ceiling mount arm.",
-    "descripcion_larga_es": "Lámpara cialítica LED doble con intensidad de 120.000 lux para quirófano. Diseño sin sombras con temperatura de color de 4500 K. Brazo de montaje en techo con ajuste de posición. Eficiencia energética alta con ciclo de vida extenso para operación continua.",
-    "descripcion_larga_en": "Double LED surgical light with 120,000 lux intensity for the operating room. Shadowless design with 4500 K color temperature. Ceiling mount arm with position adjustment. High energy efficiency with long life cycle for continuous operation.",
-    "especificaciones": [],
+    "descripcion_corta_es": "Lámpara cialítica LED doble para quirófano: 120.000 lux, luz de 4.500 K y brazo de techo con ajuste de posición.",
+    "descripcion_corta_en": "Dual LED surgical light for the operating room: 120,000 lux, 4,500 K light and a ceiling arm with position adjustment.",
+    "descripcion_larga_es": "Esta lámpara cialítica LED doble ilumina el quirófano con dos cabezas montadas en el techo. En Colombia también se la conoce como lámpara cielítica o lámpara de quirófano.\n\nOfrece 120.000 lux con una temperatura de color de 4.500 K, una luz blanca neutra. Al orientar las dos cabezas desde ángulos distintos, el equipo reduce las sombras sobre el campo quirúrgico.\n\nEl brazo de techo permite ajustar la posición y deja libre el piso alrededor de la mesa de cirugía. Se usa en cirugía general, trauma, laparoscopia y procedimientos de precisión.\n\nPara elegirla conviene tener a mano la altura de la sala, el tipo de techo y la ubicación de la mesa. Con esos datos, I-ME confirma la configuración y la documentación del fabricante.",
+    "descripcion_larga_en": "This dual LED surgical light illuminates the operating room with two ceiling-mounted heads. In Colombia it is known as lámpara cialítica or cielítica.\n\nIt delivers 120,000 lux at a 4,500 K color temperature, a neutral white light. By aiming the two heads from different angles, the team reduces shadows over the surgical field.\n\nThe ceiling arm allows position adjustment and keeps the floor clear around the operating table. It is used in general surgery, trauma, laparoscopy and precision procedures.\n\nTo choose it, have the room height, ceiling type and table location at hand. With that information, I-ME confirms the configuration and the manufacturer documentation.",
+    "especificaciones": [
+      {
+        "grupo": "Iluminación",
+        "clave": "Configuración",
+        "valor": "Doble cabeza LED"
+      },
+      {
+        "grupo": "Iluminación",
+        "clave": "Intensidad",
+        "valor": "120.000 lux"
+      },
+      {
+        "grupo": "Iluminación",
+        "clave": "Temperatura de color",
+        "valor": "4.500 K"
+      },
+      {
+        "grupo": "Estructura e instalación",
+        "clave": "Montaje",
+        "valor": "Brazo de techo con ajuste de posición"
+      }
+    ],
     "imagen_principal": "/assets/extraccion/img/Img22.jpg",
     "galeria": [
       "/assets/extraccion/img/Img22.jpg"
@@ -38623,59 +39493,155 @@
       "High-precision interventions"
     ],
     "beneficios_es": [
-      "Doble lámpara LED de 120.000 lux para quirófano. Sin sombras, temperatura de color 4500K, brazo de montaje en techo."
+      "Dos cabezas orientables",
+      "120.000 lux",
+      "Luz blanca neutra de 4.500 K",
+      "Montaje en techo"
     ],
     "beneficios_en": [
-      "Double 120,000 lux LED lamp for OR. Shadowless, 4500K color temperature, ceiling mount arm."
+      "Two aimable heads",
+      "120,000 lux",
+      "Neutral white 4,500 K light",
+      "Ceiling mounted"
     ],
-    "valor_es": "Lámpara Cialítica LED Doble para Quirófano para evaluación institucional; Doble lámpara LED de 120.000 lux para quirófano.. Cotización y validación de ficha con I-ME; sin inventar prestaciones no documentadas.",
-    "valor_en": "Double LED Surgical Light for Operating Room for institutional evaluation; Double 120,000 lux LED lamp for OR.. Quoting and datasheet validation with I-ME; no undocumented claims.",
+    "valor_es": "Dos cabezas LED de techo para iluminar el campo quirúrgico y dejar libre el piso.",
+    "valor_en": "Two ceiling LED heads that light the surgical field and keep the floor clear.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Cómo cotizar Lámpara Cialítica LED Doble para Quirófano para mi institución?",
-        "a": "Solicite cotización en esta página o por WhatsApp I-ME. Indicamos disponibilidad, plazo y documentación del fabricante."
+        "q": "¿Qué intensidad tiene?",
+        "a": "120.000 lux, con una temperatura de color de 4.500 K."
       },
       {
-        "q": "¿Hay ficha técnica PDF de Lámpara Cialítica LED Doble para Quirófano?",
-        "a": "En este momento no hay PDF publicado en la ficha web. I-ME gestiona la ficha oficial del fabricante al cotizar, sin inventar especificaciones."
+        "q": "¿Dónde se instala?",
+        "a": "En el techo del quirófano, con un brazo que permite ajustar la posición."
       },
       {
-        "q": "¿Qué problema resuelve Lámpara Cialítica LED Doble para Quirófano en piso o servicio?",
-        "a": "Doble lámpara LED de 120.000 lux para quirófano. Sin sombras, temperatura de color 4500K, brazo de montaje en techo. La adecuación exacta se confirma con contexto clínico-operativo en asesoría I-ME."
+        "q": "¿Qué datos necesita I-ME para configurarla?",
+        "a": "La altura de la sala, el tipo de techo y la ubicación de la mesa quirúrgica."
+      },
+      {
+        "q": "¿Hay ficha técnica en PDF?",
+        "a": "No está publicada en esta página. Pídala a I-ME por WhatsApp."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "How do I quote Double LED Surgical Light for Operating Room for my institution?",
-        "a": "Request a quote on this page or via I-ME WhatsApp. We confirm availability, lead time and manufacturer documentation."
+        "q": "What intensity does it deliver?",
+        "a": "120,000 lux, at a 4,500 K color temperature."
       },
       {
-        "q": "Is there a PDF datasheet for Double LED Surgical Light for Operating Room?",
-        "a": "No PDF is published on this web sheet yet. I-ME obtains the official manufacturer datasheet when quoting — without inventing specs."
+        "q": "Where is it installed?",
+        "a": "On the operating room ceiling, with an arm that allows position adjustment."
       },
       {
-        "q": "What floor/service problem does Double LED Surgical Light for Operating Room address?",
-        "a": "Double 120,000 lux LED lamp for OR. Shadowless, 4500K color temperature, ceiling mount arm. Exact fit is confirmed with clinical-operational context in I-ME advisory."
+        "q": "What does I-ME need to configure it?",
+        "a": "Room height, ceiling type and the location of the operating table."
+      },
+      {
+        "q": "Is there a PDF datasheet?",
+        "a": "It is not published on this page. Ask I-ME for it by WhatsApp."
       }
     ],
     "seo_keywords_es": [
-      "lámpara cialítica led doble para quirófano",
-      "cotización",
-      "equipo hospitalario",
-      "I-ME Colombia"
+      "lámpara cialítica LED",
+      "lámpara cielítica doble",
+      "lámpara de quirófano",
+      "luces para quirófano"
     ],
     "seo_keywords_en": [
-      "double led surgical light for operating room",
-      "quote",
-      "hospital equipment",
-      "I-ME Colombia"
+      "dual surgical light",
+      "LED operating room light",
+      "ceiling surgical light"
     ],
     "atributos": {
       "enriquecimiento": {
         "tipo": "sin_ficha_pdf",
         "fecha": "2026-10-18",
         "nota": "Landing ligera sin inventar specs; PDF pendiente de fabricante"
-      }
+      },
+      "beneficios_es": [
+        "Dos cabezas orientables",
+        "120.000 lux",
+        "Luz blanca neutra de 4.500 K",
+        "Montaje en techo"
+      ],
+      "valor_es": "Dos cabezas LED de techo para iluminar el campo quirúrgico y dejar libre el piso.",
+      "seo_keywords_es": [
+        "lámpara cialítica LED",
+        "lámpara cielítica doble",
+        "lámpara de quirófano",
+        "luces para quirófano"
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué intensidad tiene?",
+          "a": "120.000 lux, con una temperatura de color de 4.500 K."
+        },
+        {
+          "q": "¿Dónde se instala?",
+          "a": "En el techo del quirófano, con un brazo que permite ajustar la posición."
+        },
+        {
+          "q": "¿Qué datos necesita I-ME para configurarla?",
+          "a": "La altura de la sala, el tipo de techo y la ubicación de la mesa quirúrgica."
+        },
+        {
+          "q": "¿Hay ficha técnica en PDF?",
+          "a": "No está publicada en esta página. Pídala a I-ME por WhatsApp."
+        }
+      ],
+      "beneficios_en": [
+        "Two aimable heads",
+        "120,000 lux",
+        "Neutral white 4,500 K light",
+        "Ceiling mounted"
+      ],
+      "valor_en": "Two ceiling LED heads that light the surgical field and keep the floor clear.",
+      "seo_keywords_en": [
+        "dual surgical light",
+        "LED operating room light",
+        "ceiling surgical light"
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "What intensity does it deliver?",
+          "a": "120,000 lux, at a 4,500 K color temperature."
+        },
+        {
+          "q": "Where is it installed?",
+          "a": "On the operating room ceiling, with an arm that allows position adjustment."
+        },
+        {
+          "q": "What does I-ME need to configure it?",
+          "a": "Room height, ceiling type and the location of the operating table."
+        },
+        {
+          "q": "Is there a PDF datasheet?",
+          "a": "It is not published on this page. Ask I-ME for it by WhatsApp."
+        }
+      ],
+      "especificaciones_en": [
+        {
+          "grupo": "Lighting",
+          "clave": "Configuration",
+          "valor": "Dual LED head"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Intensity",
+          "valor": "120,000 lux"
+        },
+        {
+          "grupo": "Lighting",
+          "clave": "Color temperature",
+          "valor": "4,500 K"
+        },
+        {
+          "grupo": "Structure and installation",
+          "clave": "Mounting",
+          "valor": "Ceiling arm with position adjustment"
+        }
+      ]
     }
   },
   {

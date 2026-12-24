@@ -32,6 +32,8 @@ interface Props {
   faqs: Faq[];
   filtro?: boolean;
   guia?: { href: string; label: string };
+  /** Lista sin precios, sin orden por precio y sin menciones a ellos. */
+  sinPrecio?: boolean;
 }
 
 const {
@@ -46,6 +48,7 @@ const {
   faqs,
   filtro = true,
   guia,
+  sinPrecio = false,
 } = Astro.props;
 const isEn = locale === 'en';
 const productBase = isEn ? '/en/products/' : '/es/productos/';
@@ -88,7 +91,7 @@ const jsonLd = combineJsonLd(
       <p style="color:var(--text-mid);margin:0.75rem 0 0;line-height:1.55">{lead}</p>
     </div>
   </div>
-  <section class="container" style="padding:var(--space-xl) 0;max-width:960px">
+  <section class="container" style="padding-block:var(--space-xl);max-width:960px">
     {intro.map(p => <p style="margin:0 0 1rem;line-height:1.6;color:var(--text-mid)">{p}</p>)}
     {
       guia && (
@@ -107,7 +110,7 @@ const jsonLd = combineJsonLd(
           <label>
             {isEn ? 'Sort' : 'Orden'}
             <select id="tienda-orden">
-              <option value="precio">{isEn ? 'Price' : 'Precio'}</option>
+              {!sinPrecio && <option value="precio">{isEn ? 'Price' : 'Precio'}</option>}
               <option value="nombre">{isEn ? 'Name' : 'Nombre'}</option>
             </select>
           </label>
@@ -128,29 +131,49 @@ const jsonLd = combineJsonLd(
             >
               <a href={`${productBase}${producto.slug}/`}>
                 <strong>{producto.nombre}</strong>
-                <span>
-                  {sinVenta
-                    ? t(locale, 'producto.catalogo_consulta_precio')
-                    : tienePrecioPublico(producto.precio)
-                      ? formatMoneda(producto.precio, producto.moneda, locale)
-                      : isEn
-                        ? 'Price on request'
-                        : 'Precio bajo cotización'}
-                </span>
+                {sinPrecio ? (
+                  <small>{producto.descripcion_corta}</small>
+                ) : (
+                  <span>
+                    {sinVenta
+                      ? t(locale, 'producto.catalogo_consulta_precio')
+                      : tienePrecioPublico(producto.precio)
+                        ? formatMoneda(producto.precio, producto.moneda, locale)
+                        : isEn
+                          ? 'Price on request'
+                          : 'Precio bajo cotización'}
+                  </span>
+                )}
               </a>
               {sinVenta ? (
                 <a href={consulta} target="_blank" rel="noopener noreferrer">
                   {t(locale, 'producto.catalogo_consulta')}
                 </a>
               ) : (
-                <a href={`${quoteBase}${producto.slug}`}>{isEn ? 'Request a quote' : 'Cotizar'}</a>
+                <a href={`${quoteBase}${producto.slug}`}>
+                  {sinPrecio
+                    ? t(locale, 'producto.catalogo_consulta_precio')
+                    : isEn
+                      ? 'Request a quote'
+                      : 'Cotizar'}
+                </a>
               )}
             </li>
           );
         })
       }
     </ul>
-    <h2>{isEn ? 'Shipping' : 'Envío'}</h2>
+    <h2>
+      {
+        sinPrecio
+          ? isEn
+            ? 'Frequently asked questions'
+            : 'Preguntas frecuentes'
+          : isEn
+            ? 'Shipping'
+            : 'Envío'
+      }
+    </h2>
     {
       faqs.map(faq => (
         <details>
@@ -233,8 +256,18 @@ const jsonLd = combineJsonLd(
     padding: 0.85rem 0;
     border-bottom: 1px solid var(--border);
   }
+  .tienda-lista + h2 {
+    margin-block: 2rem 0.75rem;
+  }
   .tienda-lista a {
     color: var(--t900);
+  }
+  .tienda-lista small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--text-mid);
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
   .tienda-lista span {
     display: block;

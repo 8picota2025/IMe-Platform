@@ -121,22 +121,76 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'Rayto RT-1904C semi-automatic biochemistry analyzer in Colombia. Request a quote by WhatsApp or online.',
     },
   },
+  // Lámparas cielíticas: consultas de Search Console (sep-oct 2026): «lámpara cialítica»,
+  // «lampara auxiliar de quirofano», «cialitica quirofano», «luces para quirofano».
   'lampara-cielitica-led-x3636-con-satelite-ref-led-x3636-ilumitec': {
     es: {
-      title: 'Lámpara cielítica LED-X3636 en Colombia | I-ME',
+      title: 'Lámpara cielítica doble LED-X3636 en Colombia | I-ME',
       description:
-        'Lámpara cielítica LED-X3636 con satélite en Colombia. La ficha publica el precio con IVA. Cotice el envío por WhatsApp.',
-      h1: 'Lámpara cielítica LED-X3636 con satélite en Colombia',
-      intro:
-        'Lámpara cielítica LED-X3636 con satélite en Colombia. La ficha publica el precio con IVA. Cotice el envío por WhatsApp.',
+        'Lámpara cialítica doble LED-X3636 de Ilumitec: dos cabezas de 36 LED, hasta 160.000 lux y trabajo de 60 a 200 cm. Asesoría para su quirófano.',
+      h1: 'Lámpara cielítica doble LED-X3636 para quirófano',
     },
     en: {
-      title: 'LED-X3636 surgical light in Colombia | I-ME',
+      title: 'LED-X3636 dual surgical light in Colombia | I-ME',
       description:
-        'LED-X3636 ceiling surgical light with satellite in Colombia. The sheet publishes a VAT price. Ask about shipping by WhatsApp.',
-      h1: 'LED-X3636 ceiling surgical light in Colombia',
-      intro:
-        'LED-X3636 ceiling surgical light with satellite in Colombia. The sheet publishes a VAT price. Ask about shipping by WhatsApp.',
+        'LED-X3636 dual ceiling surgical light by Ilumitec: two 36-LED heads, up to 160,000 lux and 60 to 200 cm working distance. Advice for your OR.',
+      h1: 'LED-X3636 dual ceiling surgical light',
+    },
+  },
+  'lampara-cielitica-led-x3618-con-satelite-ref-led-x3618-ilumitec': {
+    es: {
+      title: 'Lámpara cielítica LED-X3618 con satélite | I-ME Colombia',
+      description:
+        'Lámpara cialítica LED-X3618 con lámpara auxiliar de quirófano: 160.000 lux en la principal y 80.000 en el satélite. Para salas desde 2,80 m.',
+      h1: 'Lámpara cielítica LED-X3618 con satélite para quirófano',
+    },
+    en: {
+      title: 'LED-X3618 surgical light with satellite | I-ME Colombia',
+      description:
+        'LED-X3618 ceiling surgical light with auxiliary head: 160,000 lux main and 80,000 lux satellite on a single mount. For rooms from 2.80 m high.',
+      h1: 'LED-X3618 ceiling surgical light with satellite',
+    },
+  },
+  'lampara-cielitica-ref-led-x36-ilumitec': {
+    es: {
+      title: 'Lámpara cielítica LED-X36 para quirófano | I-ME Colombia',
+      description:
+        'Lámpara cielítica o cialítica LED-X36 de techo: 36 LED, 25.000 a 160.000 lux, Ra 95 y cabeza de 62 cm. Hecha en Colombia por Ilumitec.',
+      h1: 'Lámpara cielítica LED-X36 para quirófano',
+    },
+    en: {
+      title: 'LED-X36 ceiling surgical light | I-ME Colombia',
+      description:
+        'LED-X36 ceiling surgical light: 36 LEDs, 25,000 to 160,000 lux, Ra 95 and a 62 cm head. Made in Colombia by Ilumitec.',
+      h1: 'LED-X36 ceiling surgical light',
+    },
+  },
+  'lampara-cielitica-ref-led-x18-100k-ilumitec': {
+    es: {
+      title: 'Lámpara cielítica compacta LED-X18 100K | I-ME Colombia',
+      description:
+        'Lámpara cialítica compacta LED-X18 de techo: 18 LED, hasta 100.000 lux, 4.500 K, cabeza de 40 cm y 35 kg. Para cirugía y procedimientos.',
+      h1: 'Lámpara cielítica compacta LED-X18 100K',
+    },
+    en: {
+      title: 'LED-X18 100K compact surgical light | I-ME Colombia',
+      description:
+        'LED-X18 100K compact ceiling surgical light: 18 LEDs, up to 100,000 lux, 4,500 K, 40 cm head and 35 kg. For surgery and procedure rooms.',
+      h1: 'LED-X18 100K compact ceiling surgical light',
+    },
+  },
+  'lampara-cialitica-led-doble-para-quirofano': {
+    es: {
+      title: 'Lámpara cialítica LED doble para quirófano | I-ME Colombia',
+      description:
+        'Lámpara cialítica LED doble de techo para quirófano: 120.000 lux, luz de 4.500 K y dos cabezas orientables. Asesoría de I-ME en Colombia.',
+      h1: 'Lámpara cialítica LED doble para quirófano',
+    },
+    en: {
+      title: 'Dual LED surgical light for the OR | I-ME Colombia',
+      description:
+        'Dual LED ceiling surgical light: 120,000 lux, 4,500 K light and two aimable heads for the operating room. Advice from I-ME in Colombia.',
+      h1: 'Dual LED surgical light for the operating room',
     },
   },
   'silla-de-ruedas-de-transporte-basica-en-acero-ref-kbe-9125t-konfort-plus': {

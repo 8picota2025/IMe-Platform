@@ -9,6 +9,7 @@ import { formatMoneda, tienePrecioPublico } from '../lib/format';
 import { getAccionComercial } from '../lib/comercial';
 import { nivelDisponibilidad, valorCortoDisponibilidad } from '../lib/disponibilidad-producto';
 import { fichaZuoweiSinVenta } from '../lib/zuowei-sin-venta';
+import { fichaSinMencionPrecio } from '../lib/ficha-sin-precio';
 import { getOptimizedImageUrl, isSupabaseStorageImage } from '../lib/image';
 
 interface ProductoCardData {
@@ -50,6 +51,7 @@ const segment = locale === 'en' ? 'products' : 'productos';
 const href = `/${locale}/${segment}/${producto.slug}/`;
 const noDisponible = producto.disponible === false;
 const sinVenta = fichaZuoweiSinVenta(producto);
+const sinMencionPrecio = fichaSinMencionPrecio(producto.slug);
 const tienePrecio = tienePrecioPublico(producto.precio);
 const precioFormateado = tienePrecio
   ? formatMoneda(producto.precio, producto.moneda ?? 'COP', locale)
@@ -179,21 +181,21 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
       <h3 class="producto-card__nombre">{producto.nombre}</h3>
       <p class="producto-card__desc">{producto.descripcion_corta}</p>
       <div class="producto-card__meta" aria-label={t(locale, 'producto.ficha_resumen_titulo')}>
-        <div class="producto-card__meta-item">
-          <span class="producto-card__meta-label">{t(locale, 'producto.ficha_precio')}</span>
-          <strong class="producto-card__meta-value">
-            {
-              sinVenta
-                ? t(locale, 'producto.catalogo_consulta_precio')
-                : (precioFormateado ?? t(locale, 'producto.precio_solicitud_corto'))
-            }
-          </strong>
-          {
-            tienePrecio && (
-              <span class="producto-card__tax">{t(locale, 'producto.iva_incluido')}</span>
-            )
-          }
-        </div>
+        {
+          !sinMencionPrecio && (
+            <div class="producto-card__meta-item">
+              <span class="producto-card__meta-label">{t(locale, 'producto.ficha_precio')}</span>
+              <strong class="producto-card__meta-value">
+                {sinVenta
+                  ? t(locale, 'producto.catalogo_consulta_precio')
+                  : (precioFormateado ?? t(locale, 'producto.precio_solicitud_corto'))}
+              </strong>
+              {tienePrecio && (
+                <span class="producto-card__tax">{t(locale, 'producto.iva_incluido')}</span>
+              )}
+            </div>
+          )
+        }
         <div class="producto-card__meta-item">
           <span class="producto-card__meta-label">
             {
@@ -204,7 +206,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
           </span>
           <strong class="producto-card__meta-value">
             {
-              sinVenta
+              sinVenta || sinMencionPrecio
                 ? t(locale, 'producto.catalogo_consulta_disponibilidad')
                 : valorCortoDisponibilidad(producto, locale, stock =>
                     t(locale, 'carrito.stock_limitado').replace('{stock}', String(stock))
@@ -306,7 +308,9 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
     position: absolute;
     top: 0.75rem;
     left: 0.75rem;
+    right: 0.75rem;
     display: flex;
+    flex-wrap: wrap;
     gap: 0.4rem;
   }
   .producto-card__body {

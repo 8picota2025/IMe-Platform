@@ -7,6 +7,7 @@ import { t, type Locale } from '../i18n/utils';
 import { normalizarTexto, type CatalogoIndexItem } from './catalogo';
 import { getAccionComercial } from './comercial';
 import { etiquetaDisponibilidad, valorCortoDisponibilidad } from './disponibilidad-producto';
+import { fichaSinMencionPrecio } from './ficha-sin-precio';
 import { normalizarMoneda, tienePrecioPublico } from './format';
 import { resetTransientUiState } from './motion';
 import {
@@ -1354,6 +1355,7 @@ export function initCatalogo(locale: Locale): () => void {
     const precio = card.dataset['precio'] ?? '';
     const href = card.dataset['href'] ?? '#';
     const sinVenta = card.dataset['sinVenta'] === '1';
+    const sinMencionPrecio = fichaSinMencionPrecio(card.dataset['productoSlug']);
     const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
       `${sinVenta ? t(locale, 'producto.catalogo_consulta') : t(locale, 'producto.cta_consultar_disponibilidad')}: ${nombre}`
     )}`;
@@ -1374,17 +1376,22 @@ export function initCatalogo(locale: Locale): () => void {
       fulfillment_mode: fulfillment,
     };
     if (quickviewDisponibilidad)
-      quickviewDisponibilidad.textContent = sinVenta
-        ? t(locale, 'producto.catalogo_consulta_disponibilidad')
-        : etiquetaDisponibilidad(entradaDisponibilidad, locale, stockLimitadoTexto);
+      quickviewDisponibilidad.textContent =
+        sinVenta || sinMencionPrecio
+          ? t(locale, 'producto.catalogo_consulta_disponibilidad')
+          : etiquetaDisponibilidad(entradaDisponibilidad, locale, stockLimitadoTexto);
     if (quickviewStock)
-      quickviewStock.textContent = sinVenta
-        ? t(locale, 'producto.catalogo_consulta_disponibilidad')
-        : valorCortoDisponibilidad(entradaDisponibilidad, locale, stockLimitadoTexto);
-    if (quickviewPrecio)
+      quickviewStock.textContent =
+        sinVenta || sinMencionPrecio
+          ? t(locale, 'producto.catalogo_consulta_disponibilidad')
+          : valorCortoDisponibilidad(entradaDisponibilidad, locale, stockLimitadoTexto);
+    if (quickviewPrecio) {
       quickviewPrecio.textContent = sinVenta
         ? t(locale, 'producto.catalogo_consulta_precio')
         : precioTexto(card);
+      const filaPrecio = quickviewPrecio.parentElement;
+      if (filaPrecio) filaPrecio.hidden = sinMencionPrecio;
+    }
     if (quickviewFicha) quickviewFicha.href = href;
 
     // Misma política que ProductoCard/Landing/crear-pago (F4.2) — no rutear por tipo_comercial.

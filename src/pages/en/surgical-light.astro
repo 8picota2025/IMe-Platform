@@ -1,45 +1,49 @@
 ---
 import TiendaCategoria from '../../components/TiendaCategoria.astro';
 import { getProductosBySlugs } from '../../lib/datos';
-import { rangoPrecios } from '../../lib/tienda-catalogo';
-import { formatMoneda } from '../../lib/format';
 
 const locale = 'en' as const;
 const slugs = [
+  'lampara-cielitica-ref-led-x36-ilumitec',
+  'lampara-cielitica-ref-led-x18-100k-ilumitec',
   'lampara-cielitica-led-x3618-con-satelite-ref-led-x3618-ilumitec',
   'lampara-cielitica-led-x3636-con-satelite-ref-led-x3636-ilumitec',
-  'lampara-cielitica-ref-led-x18-100k-ilumitec',
-  'lampara-cielitica-ref-led-x36-ilumitec',
   'lampara-cialitica-led-doble-para-quirofano',
 ];
 const productos = await getProductosBySlugs(slugs, locale);
-const rango = rangoPrecios(productos);
-if (!rango) throw new Error('Surgical lights without a catalog price');
-const min = formatMoneda(rango.min, 'COP', locale);
-const max = formatMoneda(rango.max, 'COP', locale);
 ---
 
 <TiendaCategoria
   locale={locale}
   currentPath="/en/surgical-light/"
-  filtro={true}
-  title={`Surgical light (lámpara cialítica) from ${min} | I-ME`}
-  description={`Operating-room surgical lights from ${min} to ${max} COP, VAT included. LED-X18, LED-X36 and the double light have no price and are quoted.`}
+  filtro={false}
+  sinPrecio={true}
+  title="Ceiling surgical lights for the operating room | I-ME"
+  description="LED ceiling surgical lights for operating rooms in Colombia: single, compact, with satellite or dual, up to 160,000 lux. Compare five models."
   h1="Surgical light for the operating room"
-  lead={`Two Ilumitec references have a published price, from ${min} to ${max} COP including VAT. The catalog spells “Cielítica” on Ilumitec and “Cialítica” on the double light.`}
+  lead="A ceiling surgical light, known in Colombia as lámpara cielítica or cialítica, illuminates the surgical field. Compare five LED models here."
   intro={[
-    'LED-X3618 (36+18 LEDs with satellite) and LED-X3636 (36+36 LEDs with double satellite) have a price. LED-X18, LED-X36 and the double LED surgical light (120,000 lux, 4500K, ceiling) have no price and are quoted.',
-    'Lux and color temperature are not copied from one reference to another.',
+    'Single-head options are the LED-X36 (36 LEDs, up to 160,000 lux) and the LED-X18 100K (18 LEDs, up to 100,000 lux), which is more compact and lighter.',
+    'With two heads on the same mount, the LED-X3618 adds an 18-LED auxiliary light to the main one. The LED-X3636 has two identical 36-LED heads. The dual LED surgical light delivers 120,000 lux at 4,500 K.',
+    'Before choosing, measure the room height and check that the ceiling can hold the weight: from about 35 kg for the LED-X18 to about 92 kg for the LED-X3636.',
   ]}
   productos={productos}
   faqs={[
     {
-      q: 'Which surgical light has a price?',
-      a: `LED-X3618 and LED-X3636. The published range is ${min} to ${max} COP including VAT. The other lights on this page are quoted.`,
+      q: 'What is a lámpara cielítica?',
+      a: 'It is the Colombian name for the ceiling light in an operating room. It is also spelled cialítica.',
     },
     {
-      q: 'Does the double light include a price?',
-      a: 'No. The published sheet says 120,000 lux, 4500K and ceiling mount. The price is not in the catalog.',
+      q: 'How many lux does a surgical light have?',
+      a: 'On this page, from 80,000 lux on the LED-X3618 satellite to 160,000 lux on the 36-LED heads.',
+    },
+    {
+      q: 'When is a satellite head useful?',
+      a: 'When the team needs light from a second angle or at another working point without moving the main light.',
+    },
+    {
+      q: 'What room height is required?',
+      a: 'For the LED-X3618 the manufacturer requires at least 2.80 m. For the others, mounting height is adapted to each room.',
     },
   ]}
 />

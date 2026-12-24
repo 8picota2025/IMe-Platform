@@ -441,6 +441,8 @@
     "relacionados_titulo": "Productos relacionados",
     "cotizar_cta": "Solicitar cotización",
     "asesor_cta": "Hablar con un asesor",
+    "quote_configuracion_titulo": "Configuración para su quirófano",
+    "quote_configuracion_desc": "Indíquenos la altura de la sala y el tipo de techo. Respondemos al +57 313 724 7353.",
     "quote_precio_titulo": "Precio bajo cotización",
     "quote_precio_desc": "Precio bajo cotización. Respondemos al +57 313 724 7353.",
     "quote_referencia": "Ref: {ref}",
