@@ -765,15 +765,26 @@
 /* La baraja se queda fija y avanza con el desplazamiento. */
 @media (min-width: 1024px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
   .hr-equipos {
-    height: calc(100svh + (var(--n) - 1) * 55svh);
+    --paso: 32svh;
+    height: calc(100svh + (var(--n) - 1) * var(--paso));
     padding-bottom: 0;
   }
   .hr-pasos {
     position: absolute;
     inset: 0;
-    display: grid;
-    grid-auto-rows: 1fr;
+    display: flex;
+    flex-direction: column;
     pointer-events: none;
+  }
+  /* Cada carta queda centrada en su tramo; el primero y el último cubren los extremos. */
+  .hr-pasos span {
+    flex: 0 0 var(--paso);
+  }
+  .hr-pasos span:first-child {
+    flex-basis: calc(50svh + var(--paso) / 2);
+  }
+  .hr-pasos span:last-child {
+    flex: 1;
   }
   .hr-equipos__fijo {
     position: sticky;

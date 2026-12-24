@@ -259,6 +259,7 @@ const cookiesPolicyHref = getLocalizedPath('/legal/cookies/', locale);
 <script>
   import { replayPageViewToGtag } from '../lib/analytics';
   import {
+    CONSENT_ACCEPTED_EVENT,
     analyticsScriptsAreLoaded,
     applyConsentModeUpdate,
     clearAnalyticsCookies,
@@ -310,6 +311,8 @@ const cookiesPolicyHref = getLocalizedPath('/legal/cookies/', locale);
       clearAnalyticsCookies();
     }
     getBanner()?.setAttribute('hidden', '');
+    // Solo al aceptar en el primer aviso, no al cambiar preferencias desde el pie.
+    if (analytics && !focusBeforeOpen) window.dispatchEvent(new Event(CONSENT_ACCEPTED_EVENT));
     if (focusBeforeOpen?.isConnected) focusBeforeOpen.focus();
     focusBeforeOpen = null;
   }

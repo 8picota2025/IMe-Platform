@@ -29,7 +29,8 @@ describe('portada Recorrido', () => {
     }
   });
 
-  it('no repite equipos en la baraja', () => {
+  it('muestra al menos 8 equipos y no repite ninguno', () => {
+    expect(EQUIPOS_PORTADA.length).toBeGreaterThanOrEqual(8);
     expect(new Set(EQUIPOS_PORTADA).size).toBe(EQUIPOS_PORTADA.length);
   });
 });

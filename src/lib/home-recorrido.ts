@@ -61,14 +61,14 @@ function initBaraja(seccion: HTMLElement): void {
 
   const mover = (delta: number) => {
     const destino = Math.max(0, Math.min(cartas.length - 1, activa + delta));
-    const paso = pasos[destino];
-    if (!fijada() || !paso) {
+    if (!fijada()) {
       mostrar(destino);
       return;
     }
-    const caja = paso.getBoundingClientRect();
+    const caja = seccion.getBoundingClientRect();
+    const recorrido = caja.height - window.innerHeight;
     window.scrollTo({
-      top: window.scrollY + caja.top + caja.height / 2 - window.innerHeight / 2,
+      top: window.scrollY + caja.top + (recorrido * destino) / (cartas.length - 1),
       behavior: 'smooth',
     });
   };

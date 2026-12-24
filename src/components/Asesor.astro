@@ -611,6 +611,7 @@ const asesorConfig = {
 
 <script>
   import { resetTransientUiState } from '../lib/motion';
+  import { CONSENT_ACCEPTED_EVENT } from '../lib/consent';
   import {
     ASESOR_TURNSTILE_IFRAME_WAIT_MS,
     ASESOR_TURNSTILE_RETRY_WAIT_MS,
@@ -1418,6 +1419,19 @@ const asesorConfig = {
     trigger.addEventListener('click', () => void openDialog(), { signal });
     closeBtn?.addEventListener('click', closeDialog, { signal });
 
+    // Tras aceptar las cookies se invita a charlar, solo en PC y sin robar el foco.
+    window.addEventListener(
+      CONSENT_ACCEPTED_EVENT,
+      () => {
+        const esPc = window.matchMedia(
+          '(min-width: 1024px) and (hover: hover) and (pointer: fine)'
+        ).matches;
+        if (!esPc || sessionStorage.getItem(ASESOR_DISMISSED_KEY) === '1') return;
+        void openDialog(false);
+      },
+      { signal }
+    );
+
     document.addEventListener(
       'keydown',
       (e: KeyboardEvent) => {
@@ -1465,7 +1479,7 @@ const asesorConfig = {
       { signal }
     );
 
-    // PDP/UX: chat starts closed; user must open explicitly.
+    // PDP/UX: chat starts closed; se abre a petición o al aceptar las cookies en PC.
     dialog.setAttribute('hidden', '');
     trigger.setAttribute('aria-expanded', 'false');
     if (sessionStorage.getItem(ASESOR_DISMISSED_KEY) !== '1') {

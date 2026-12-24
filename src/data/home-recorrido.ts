@@ -25,12 +25,18 @@ interface Servicio {
   enlace: Enlace;
 }
 
-/** Equipos de la baraja, en orden de aparición. */
+/** Equipos de la baraja, en orden de aparición: uno por familia. */
 export const EQUIPOS_PORTADA = [
   'arco-en-c-alc-280-series-ref-alc-280-angell',
   'incubadora-neonatal-ref-a3186-advanced',
   'desfibrilador-bifasico-con-monitor',
   'ventilador-mecanico-uci-adulto-pediatrico',
+  'sistema-de-ultrasonido-ref-dus-7000-advanced',
+  'maquina-de-anestesia-ref-am-6000-plus-advanced',
+  'monitor-de-paciente-ref-m12-biolight',
+  'autoclave-ref-t-max-6-tuttnauer',
+  'electrocardiografo-ref-ecg-12c-advanced',
+  'bomba-de-infusion-ref-ip-200-advanced',
 ];
 
 const IMG = '/assets/img';
@@ -193,7 +199,7 @@ const textos = {
     verEquipos: 'Ver equipos',
     equipos: 'Equipos destacados',
     equiposDesc:
-      'Radiología, reanimación, ventilación y neonatología. Cada referencia, con su ficha y su documentación por confirmar antes de cotizar.',
+      'Radiología, neonatología, anestesia, monitoreo y esterilización, entre otras áreas. Cada referencia, con su ficha y su documentación por confirmar antes de cotizar.',
     verFicha: 'Ver ficha',
     anterior: 'Equipo anterior',
     siguiente: 'Equipo siguiente',
@@ -219,7 +225,7 @@ const textos = {
     verEquipos: 'View equipment',
     equipos: 'Featured equipment',
     equiposDesc:
-      'Radiology, resuscitation, ventilation and neonatology. Each item has its own page, and its documentation is confirmed before we quote.',
+      'Radiology, neonatology, anesthesia, monitoring and sterilization, among other areas. Each item has its own page, and its documentation is confirmed before we quote.',
     verFicha: 'View details',
     anterior: 'Previous item',
     siguiente: 'Next item',
