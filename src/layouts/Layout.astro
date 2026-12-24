@@ -39,6 +39,8 @@ interface Props {
   lcpImage?: string;
   /** Oculta en el pie el enlace cuyo slug es telepresencia. */
   ocultarEnlaceTelepresencia?: boolean;
+  /** La página se muestra siempre en claro, sin selector de tema. */
+  soloClaro?: boolean;
 }
 
 const {
@@ -61,6 +63,7 @@ const {
   ocultarMencionesInvima = false,
   lcpImage,
   ocultarEnlaceTelepresencia = false,
+  soloClaro = false,
 } = Astro.props;
 
 const commercialBarAllowed =
@@ -76,7 +79,7 @@ const commercialBarAllowed =
 ---
 
 <!doctype html>
-<html lang={locale === 'en' ? 'en' : 'es'} dir="ltr">
+<html lang={locale === 'en' ? 'en' : 'es'} dir="ltr" data-solo-claro={soloClaro ? '' : undefined}>
   <head>
     <BaseHead
       title={title}

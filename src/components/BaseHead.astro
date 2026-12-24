@@ -165,6 +165,7 @@ const googleFontsHref =
 <!-- Anti-FOUC: detecta tema guardado antes de pintar -->
 <script is:inline>
   (function () {
+    if (document.documentElement.hasAttribute('data-solo-claro')) return;
     try {
       const t = localStorage.getItem('ime-theme');
       if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
