@@ -1355,7 +1355,7 @@ export function initCatalogo(locale: Locale): () => void {
     const href = card.dataset['href'] ?? '#';
     const sinVenta = card.dataset['sinVenta'] === '1';
     const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
-      `${sinVenta ? t(locale, 'producto.sin_venta_cta') : t(locale, 'producto.cta_consultar_disponibilidad')}: ${nombre}`
+      `${sinVenta ? t(locale, 'producto.catalogo_consulta') : t(locale, 'producto.cta_consultar_disponibilidad')}: ${nombre}`
     )}`;
 
     quickviewImagen.src = imagen;
@@ -1375,15 +1375,15 @@ export function initCatalogo(locale: Locale): () => void {
     };
     if (quickviewDisponibilidad)
       quickviewDisponibilidad.textContent = sinVenta
-        ? t(locale, 'producto.sin_venta_cta')
+        ? t(locale, 'producto.catalogo_consulta_disponibilidad')
         : etiquetaDisponibilidad(entradaDisponibilidad, locale, stockLimitadoTexto);
     if (quickviewStock)
       quickviewStock.textContent = sinVenta
-        ? t(locale, 'producto.sin_venta_cta')
+        ? t(locale, 'producto.catalogo_consulta_disponibilidad')
         : valorCortoDisponibilidad(entradaDisponibilidad, locale, stockLimitadoTexto);
     if (quickviewPrecio)
       quickviewPrecio.textContent = sinVenta
-        ? t(locale, 'producto.sin_venta_cta')
+        ? t(locale, 'producto.catalogo_consulta_precio')
         : precioTexto(card);
     if (quickviewFicha) quickviewFicha.href = href;
 
