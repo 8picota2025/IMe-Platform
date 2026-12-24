@@ -624,7 +624,8 @@
   backdrop-filter: blur(4px);
   border-radius: var(--radius-xl);
 }
-.site-faithful #quienes-somos .about-text > * {
+/* La foto de fondo queda fuera: con position: relative ocupa sitio y recorta el texto. */
+.site-faithful #quienes-somos .about-text > :not(.about-text-bg) {
   position: relative;
   z-index: 2;
 }
@@ -1438,6 +1439,10 @@
   }
   .site-faithful .about-grid {
     gap: 56px;
+  }
+  /* A dos columnas, «Compromiso» no cabe en su tarjeta. */
+  .site-faithful .mv-grid {
+    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 900px) {
