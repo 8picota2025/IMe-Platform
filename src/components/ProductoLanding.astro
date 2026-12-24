@@ -25,6 +25,7 @@ import {
   specMencionaInvima,
   textoSinPromesaDeVenta,
 } from '../lib/zuowei-sin-venta';
+import { fichaSinMencionPrecio } from '../lib/ficha-sin-precio';
 import { muestraPromoPadbot } from '../data/promo-padbot';
 import NotaPromoPadbot from './NotaPromoPadbot.astro';
 import ResumenLinea from './ResumenLinea.astro';
@@ -59,6 +60,15 @@ const especificaciones = normalizarEspecificaciones(
 ).filter(item => !(fichaZuowei && specMencionaInvima(item)));
 const notaSinVenta = notaRegulatoriaZuowei(producto, locale);
 const ctaSinVenta = t(locale, 'producto.sin_venta_cta');
+const sinMencionPrecio = fichaSinMencionPrecio(producto.slug);
+const quoteTitulo = t(
+  locale,
+  sinMencionPrecio ? 'producto.quote_configuracion_titulo' : 'producto.quote_precio_titulo'
+);
+const quoteDesc = t(
+  locale,
+  sinMencionPrecio ? 'producto.quote_configuracion_desc' : 'producto.quote_precio_desc'
+);
 const descripcionLarga = sinVenta
   ? textoSinPromesaDeVenta(producto.descripcion_larga, notaSinVenta)
   : producto.descripcion_larga;
@@ -128,9 +138,11 @@ const modalidadTexto =
 // Sin stock documentado nunca se afirma «Disponible» (ver lib/disponibilidad-producto).
 const disponibilidadTexto = sinVenta
   ? ctaSinVenta
-  : etiquetaDisponibilidad(producto, locale, stock =>
-      t(locale, 'carrito.stock_limitado').replace('{stock}', String(stock))
-    );
+  : sinMencionPrecio
+    ? t(locale, 'producto.catalogo_consulta_disponibilidad')
+    : etiquetaDisponibilidad(producto, locale, stock =>
+        t(locale, 'carrito.stock_limitado').replace('{stock}', String(stock))
+      );
 const productSegment = locale === 'en' ? 'products' : 'productos';
 const productUrl = `https://i-me.com.co/${locale}/${productSegment}/${producto.slug}/`;
 const modelo = especificaciones.find(item => /^(modelo|model)$/i.test(item.clave))?.valor;
@@ -622,7 +634,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
             <section
               class="quote-card"
               id="cta-principal"
-              aria-label={t(locale, 'producto.quote_precio_titulo')}
+              aria-label={quoteTitulo}
               data-quote-card
               data-price-mode="quote"
               data-product-slug={producto.slug}
@@ -646,8 +658,8 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
                 )}
               </div>
 
-              <p class="quote-card__precio">{t(locale, 'producto.quote_precio_titulo')}</p>
-              <p class="quote-card__desc">{t(locale, 'producto.quote_precio_desc')}</p>
+              <p class="quote-card__precio">{quoteTitulo}</p>
+              <p class="quote-card__desc">{quoteDesc}</p>
 
               <div class="quote-card__qty">
                 <label for="quote-qty-input" class="quote-card__qty-label">
@@ -1291,21 +1303,23 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     sinVenta ? (
       <div class="cta-sticky cta-sticky--quote" id="cta-sticky" hidden>
         <div class="container cta-sticky__inner">
-          <p class="cta-sticky__precio">{ctaSinVenta}</p>
+          <p class="cta-sticky__nombre">{producto.nombre}</p>
           <a
             class="quote-btn quote-btn--secondary quote-btn--compact"
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
           >
-            {ctaSinVenta}
+            {t(locale, 'producto.catalogo_consulta_precio')}
           </a>
         </div>
       </div>
     ) : esCotizacion ? (
       <div class="cta-sticky cta-sticky--quote" id="cta-sticky" hidden>
         <div class="container cta-sticky__inner">
-          <p class="cta-sticky__precio">{t(locale, 'producto.quote_precio_titulo')}</p>
+          <p class={sinMencionPrecio ? 'cta-sticky__nombre' : 'cta-sticky__precio'}>
+            {sinMencionPrecio ? producto.nombre : quoteTitulo}
+          </p>
           <button
             type="button"
             class="quote-btn quote-btn--primary quote-btn--compact"
@@ -1665,6 +1679,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     border: none;
     border-radius: var(--radius-lg);
     padding: var(--space-md);
+    margin: auto;
     max-width: min(90vw, 900px);
     background: var(--white);
   }
@@ -1743,6 +1758,14 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     padding: 0.7rem 1.25rem;
     font-size: 0.9rem;
     border-block-end: 1px solid var(--border);
+    /* Una URL o referencia larga parte de línea en vez de ensanchar la página. */
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 767px) {
+    .specs-table th,
+    .specs-table td {
+      padding-inline: 0.85rem;
+    }
   }
   .specs-table tbody th {
     font-family: var(--font-display);
@@ -1937,6 +1960,17 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   }
   .pdp-tabs__panel[hidden] {
     display: none;
+  }
+  .pdp-lower__main {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 767px) {
+    /* Todas las pestañas a la vista: antes la última quedaba fuera de la pantalla. */
+    .pdp-tabs {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
   }
   .pdp-assist-card {
     display: grid;
@@ -2906,6 +2940,26 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     justify-content: space-between;
     gap: 1rem;
   }
+  .cta-sticky__inner > * {
+    min-width: 0;
+  }
+  .cta-sticky__inner > :is(a, button) {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  @media (max-width: 479px) {
+    /* En móvil el botón ocupa la barra; si el texto no cabe a su lado, pasa a otra línea. */
+    .cta-sticky__inner {
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+    }
+    .cta-sticky__inner > :is(a, button) {
+      flex: 1 0 auto;
+    }
+    .cta-sticky .cta-sticky__nombre {
+      display: none;
+    }
+  }
   .cta-sticky__nombre {
     margin: 0;
     font-weight: 600;
@@ -2938,6 +2992,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   }
   .producto-faq {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
     max-width: none;
   }

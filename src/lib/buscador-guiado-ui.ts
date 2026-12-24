@@ -13,6 +13,7 @@ import {
 } from './buscador-guiado';
 import { getAccionComercial } from './comercial';
 import { buildWhatsAppHref } from './contacto-oficial';
+import { fichaSinMencionPrecio } from './ficha-sin-precio';
 import { formatMoneda, tienePrecioPublico } from './format';
 
 const PLACEHOLDER = '/assets/img-placeholder.svg';
@@ -93,6 +94,7 @@ function opcion(id: string, accion: string): HTMLButtonElement {
 }
 
 function precioDe(item: CatalogoIndexItem, locale: Locale): string {
+  if (fichaSinMencionPrecio(item.slug)) return t(locale, 'producto.catalogo_consulta_precio');
   if (!tienePrecioPublico(item.precio)) return t(locale, 'producto.precio_solicitud_corto');
   return (
     formatMoneda(item.precio, item.moneda, locale) ?? t(locale, 'producto.precio_solicitud_corto')
