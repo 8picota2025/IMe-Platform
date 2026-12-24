@@ -714,6 +714,24 @@
   }
 }
 
+/* Con el asistente abierto, el texto y los botones de la portada quedan a su izquierda.
+   --libre: ancho que deja el panel (mismo ancho que .asesor-dialog, más márgenes). */
+@media (min-width: 1024px) {
+  body:has(#asesor-dialog:not([hidden])) .hr-hero {
+    --libre: calc(100vw - max(40px, (100vw - 1320px) / 2 + 40px) - max(470px, 33.33vw) - 56px);
+  }
+  body:has(#asesor-dialog:not([hidden])) .hr-hero h1 {
+    max-width: var(--libre);
+    font-size: min(5.25rem, var(--libre) / 10.2);
+  }
+  body:has(#asesor-dialog:not([hidden])) .hr-hero__linea {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: var(--libre);
+  }
+}
+
 @media (min-width: 1100px) {
   .hr-areas {
     padding: 96px 0 120px;
