@@ -1,0 +1,303 @@
+---
+/**
+ * Portada «Recorrido»: quirófano a pantalla completa, áreas que se abren,
+ * baraja de equipos y servicios. Siempre en claro (ver `soloClaro` en Layout).
+ */
+import type { Locale } from '../i18n/utils';
+import { getProductosBySlugs, getProductosDestacados } from '../lib/datos';
+import { EQUIPOS_PORTADA, contenidoPortada } from '../data/home-recorrido';
+import QueEsIme from './QueEsIme.astro';
+import '../styles/home-recorrido.css';
+
+interface Props {
+  locale: Locale;
+  faq: Array<{ q: string; a: string }>;
+}
+
+const { locale, faq } = Astro.props;
+const { t, areas, servicios, guias } = contenidoPortada(locale);
+
+// La base no garantiza el orden. Si un equipo se retira, lo sustituye un destacado.
+const elegidos = await getProductosBySlugs(EQUIPOS_PORTADA, locale);
+const ordenados = EQUIPOS_PORTADA.flatMap(slug => elegidos.filter(p => p.slug === slug));
+const suplentes =
+  ordenados.length < EQUIPOS_PORTADA.length
+    ? (await getProductosDestacados(locale)).filter(p => !EQUIPOS_PORTADA.includes(p.slug))
+    : [];
+const equipos = [...ordenados, ...suplentes].slice(0, EQUIPOS_PORTADA.length);
+
+const AREA_INICIAL = 1;
+const SERVICIO_INICIAL = 1;
+---
+
+<div class="hr" data-home-recorrido>
+  <section class="hr-hero" aria-labelledby="hero-h1">
+    <div class="hr-hero__media" aria-hidden="true">
+      <img
+        src="/assets/img/quirofano-claro.webp"
+        alt=""
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <video
+        muted
+        loop
+        playsinline
+        preload="none"
+        tabindex="-1"
+        data-src="/assets/video/quirofano-claro.mp4"></video>
+    </div>
+    <div class="hr-hero__texto">
+      <div class="hr-w">
+        <h1 id="hero-h1">{t.h1}</h1>
+        <div class="hr-hero__linea">
+          <p>{t.sub}</p>
+          <div class="hr-cta">
+            <button
+              type="button"
+              class="hr-btn hr-btn--p"
+              data-open-cotizacion
+              data-quote-cta="home_hero">{t.cotizar}</button
+            >
+            <a class="hr-btn hr-btn--g" href={t.catalogo.href}>{t.catalogo.label}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg class="hr-ecg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        pathLength="1"
+        d="M0 30H300l14-20 16 40 12-20H640l12-24 18 48 12-24H960l14-20 16 40 12-20H1200"></path>
+    </svg>
+  </section>
+
+  <section class="hr-areas" aria-labelledby="areas-h2">
+    <div class="hr-w hr-rev"><h2 id="areas-h2">{t.areas}</h2></div>
+    <div class="hr-franjas hr-rev" data-acordeon>
+      {
+        areas.map((a, i) => (
+          <article class:list={['hr-area', { 'is-on': i === AREA_INICIAL }]} data-panel>
+            <img
+              src={a.img}
+              alt=""
+              width="1168"
+              height="784"
+              loading="lazy"
+              decoding="async"
+              style={a.posicion ? `object-position:${a.posicion}` : undefined}
+            />
+            <div class="hr-area__t">
+              <h3>
+                <button
+                  type="button"
+                  aria-expanded={i === AREA_INICIAL ? 'true' : 'false'}
+                  aria-controls={`area-${i}`}
+                >
+                  {a.nombre}
+                </button>
+              </h3>
+              <div class="hr-area__c" id={`area-${i}`}>
+                <p>{a.desc}</p>
+                <a
+                  class="hr-btn hr-btn--g"
+                  href={a.href}
+                  aria-label={`${t.verEquipos}: ${a.nombre}`}
+                >
+                  {t.verEquipos}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section
+    class="hr-equipos"
+    id="productos"
+    aria-labelledby="equipos-h2"
+    style={`--n:${equipos.length}`}
+    data-baraja
+  >
+    <div class="hr-pasos" aria-hidden="true">
+      {equipos.map((_, i) => <span data-paso={i} />)}
+    </div>
+    <div class="hr-equipos__fijo">
+      <div class="hr-w hr-equipos__g">
+        <div class="hr-rev">
+          <h2 id="equipos-h2">{t.equipos}</h2>
+          <p>{t.equiposDesc}</p>
+          <div class="hr-equipos__a">
+            <a class="hr-btn hr-btn--g" href={t.catalogo.href}>{t.catalogo.label}</a>
+            <button
+              type="button"
+              class="hr-flecha"
+              data-mover="-1"
+              aria-label={t.anterior}
+              disabled
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"
+                ><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg
+              >
+            </button>
+            <button type="button" class="hr-flecha" data-mover="1" aria-label={t.siguiente}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"
+                ><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg
+              >
+            </button>
+          </div>
+        </div>
+        <div class="hr-baraja" data-cartas>
+          {
+            equipos.map((p, i) => (
+              <article class="hr-carta" data-pos={Math.min(i, 3)} inert={i > 0}>
+                <div class="hr-carta__i">
+                  <img
+                    src={p.imagen_principal}
+                    alt={p.nombre}
+                    width="1168"
+                    height="784"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="hr-carta__c">
+                  <div>
+                    <h3>{p.nombre}</h3>
+                    <p>{p.descripcion_corta}</p>
+                  </div>
+                  <a
+                    class="hr-btn hr-btn--g"
+                    href={`${t.productos}${p.slug}/`}
+                    aria-label={`${t.verFicha}: ${p.nombre}`}
+                  >
+                    {t.verFicha}
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hr-servicios" id="servicios" aria-labelledby="servicios-h2">
+    <div class="hr-w">
+      <h2 id="servicios-h2" class="hr-rev">{t.servicios}</h2>
+      <div class="hr-filas hr-rev" data-acordeon>
+        {
+          servicios.map((s, i) => (
+            <article class:list={['hr-fila', { 'is-on': i === SERVICIO_INICIAL }]} data-panel>
+              <h3>
+                <button
+                  type="button"
+                  aria-expanded={i === SERVICIO_INICIAL ? 'true' : 'false'}
+                  aria-controls={`servicio-${i}`}
+                >
+                  {s.nombre}
+                </button>
+              </h3>
+              <div class="hr-fila__c" id={`servicio-${i}`}>
+                <div>
+                  <p>{s.desc}</p>
+                  <a class="hr-enlace" href={s.enlace.href}>
+                    {s.enlace.label}
+                  </a>
+                  <img
+                    src={s.img}
+                    alt=""
+                    width="880"
+                    height="540"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="hr-robotica" aria-labelledby="robotica-h2">
+    <div class="hr-robotica__i">
+      <img
+        src="/assets/img/robotica-rehabilitacion-institucional-colombia.webp"
+        alt={t.roboticaAlt}
+        width="1600"
+        height="850"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="hr-robotica__t hr-rev">
+      <h2 id="robotica-h2">{t.robotica}</h2>
+      <p>{t.roboticaDesc}</p>
+      <a class="hr-btn hr-btn--g" href={t.roboticaCta.href}>{t.roboticaCta.label}</a>
+    </div>
+  </section>
+
+  <div class="hr-info">
+    <div class="hr-w">
+      <QueEsIme locale={locale} />
+      <nav class="hr-guias" aria-labelledby="guias-h2">
+        <h2 id="guias-h2">{t.guias}</h2>
+        <ul>
+          {
+            guias.map(g => (
+              <li>
+                <a href={g.href}>{g.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <section class="hr-faq" aria-labelledby="faq-h2">
+    <div class="hr-w hr-faq__g">
+      <h2 id="faq-h2">{t.faq}</h2>
+      <div>
+        {
+          faq.map(f => (
+            <details>
+              <summary>
+                <span>{f.q}</span>
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="hr-cierre" aria-labelledby="cierre-h2">
+    <div class="hr-w hr-rev">
+      <h2 id="cierre-h2">{t.cierre}</h2>
+      <div class="hr-cierre__l">
+        <p>{t.cierreDesc}</p>
+        <button
+          type="button"
+          class="hr-btn hr-btn--p"
+          data-open-cotizacion
+          data-quote-cta="home_cierre">{t.cotizar}</button
+        >
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { initHomeRecorrido } from '../lib/home-recorrido';
+
+  // Con ClientRouter el módulo solo se evalúa una vez: se reinicia en cada page-load.
+  document.addEventListener('astro:page-load', initHomeRecorrido);
+  initHomeRecorrido();
+</script>
