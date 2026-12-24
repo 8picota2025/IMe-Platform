@@ -1,0 +1,55 @@
+name: Cotización Canary (intento)
+
+# Un intento de cotizacion-canary.yml. Hostinger corta a menudo la web a los runners que GitHub
+# aloja en AWS: ahí no se comprueba nada y se pide otro runner, para no dar una falsa alarma.
+on:
+  workflow_call:
+    secrets:
+      CANARY_SMOKE_SECRET:
+        required: true
+    outputs:
+      otro_runner:
+        description: "'true' si tocó un runner en AWS y la canary no se ejecutó"
+        value: ${{ jobs.canary.outputs.otro_runner }}
+
+jobs:
+  canary:
+    name: Contacto · Modal · Edge
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      otro_runner: ${{ steps.runner.outputs.aws }}
+    steps:
+      - name: Comprobar si el runner está en AWS
+        id: runner
+        run: |
+          proveedor="$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null || echo desconocido)"
+          echo "Proveedor del runner: ${proveedor}"
+          case "$proveedor" in
+            *Amazon*)
+              echo "::notice::Runner en AWS: Hostinger corta la conexión. Se prueba en otro."
+              echo "aws=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "aws=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - uses: actions/checkout@v5
+        if: steps.runner.outputs.aws != 'true'
+
+      - name: Setup Node
+        if: steps.runner.outputs.aws != 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Wait for CDN / FTP settle
+        if: steps.runner.outputs.aws != 'true' && github.event_name == 'workflow_run'
+        run: sleep 45
+
+      - name: Run cotización canary
+        if: steps.runner.outputs.aws != 'true'
+        env:
+          CANARY_BASE_URL: https://i-me.com.co
+          PUBLIC_SUPABASE_URL: https://nnfbucwiasuggyfoyydo.supabase.co
+          PUBLIC_SUPABASE_ANON_KEY: sb_publishable_5nGmPS2W7yzG3B1NC7piCQ_Imt5f9b2
+          CANARY_SMOKE_SECRET: ${{ secrets.CANARY_SMOKE_SECRET }}
+        run: node scripts/canary-cotizacion.mjs
