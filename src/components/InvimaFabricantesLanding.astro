@@ -410,12 +410,12 @@ const jsonLd = combineJsonLd(
 
 <style>
   .ifl {
-    --ifl-canvas: #f7f9fb;
+    --ifl-canvas: var(--off);
     --ifl-ink: var(--ink);
-    --ifl-ink-soft: #1a5f6e;
-    --ifl-body: #1d3a47;
-    --ifl-muted: #456070;
-    --ifl-line: rgba(15, 76, 92, 0.12);
+    --ifl-ink-soft: var(--t700);
+    --ifl-body: var(--text);
+    --ifl-muted: var(--text-mid);
+    --ifl-line: color-mix(in srgb, var(--t900) 12%, transparent);
     --ifl-float-h: 4.75rem;
     background: var(--ifl-canvas);
     color: var(--ifl-body);
@@ -528,7 +528,7 @@ const jsonLd = combineJsonLd(
     padding: 4rem 0;
   }
   .ifl-section--tint {
-    background: rgba(15, 76, 92, 0.04);
+    background: color-mix(in srgb, var(--t900) 4%, transparent);
   }
   .ifl-section--form {
     padding-block: 3.5rem 4.5rem;
@@ -571,7 +571,7 @@ const jsonLd = combineJsonLd(
     }
   }
   .ifl-barriers li {
-    background: #fff;
+    background: var(--white);
     padding: 1.5rem 1.35rem;
   }
   .ifl-barriers h3 {
@@ -624,7 +624,7 @@ const jsonLd = combineJsonLd(
   .ifl-limits {
     margin-top: 1.75rem;
     padding: 1.35rem 1.4rem;
-    background: #fff;
+    background: var(--white);
     border: 1px solid var(--ifl-line);
     border-radius: var(--radius);
   }
@@ -656,7 +656,7 @@ const jsonLd = combineJsonLd(
     }
   }
   .ifl-steps li {
-    background: #fff;
+    background: var(--white);
     border: 1px solid var(--ifl-line);
     border-radius: var(--radius);
     padding: 1.2rem 1.1rem 1.35rem;
@@ -695,7 +695,7 @@ const jsonLd = combineJsonLd(
     }
   }
   .ifl-aud__no {
-    background: #fff;
+    background: var(--white);
     border: 1px solid var(--ifl-line);
     border-radius: var(--radius);
     padding: 1.35rem 1.4rem;
@@ -722,7 +722,7 @@ const jsonLd = combineJsonLd(
 
   .ifl-table-wrap {
     overflow-x: auto;
-    background: #fff;
+    background: var(--white);
     border: 1px solid var(--ifl-line);
     border-radius: var(--radius);
   }
@@ -744,11 +744,11 @@ const jsonLd = combineJsonLd(
   .ifl-table th {
     font-family: var(--font-display);
     color: var(--ifl-ink);
-    background: rgba(15, 76, 92, 0.04);
+    background: color-mix(in srgb, var(--t900) 4%, transparent);
   }
 
   .ifl-form-panel {
-    background: #fff;
+    background: var(--white);
     border: 1px solid var(--ifl-line);
     border-radius: var(--radius);
     padding: 1.75rem 1.35rem 2rem;
@@ -766,7 +766,7 @@ const jsonLd = combineJsonLd(
     max-width: 48rem;
   }
   .ifl-faq details {
-    background: #fff;
+    background: var(--white);
     border: 1px solid var(--ifl-line);
     border-radius: var(--radius);
     padding: 0.15rem 1rem;
@@ -825,7 +825,7 @@ const jsonLd = combineJsonLd(
     padding: 2rem 0;
   }
   .ifl-cta-band--soft {
-    background: rgba(15, 76, 92, 0.08);
+    background: color-mix(in srgb, var(--t900) 8%, transparent);
     color: var(--ifl-body);
   }
   .ifl-cta-band--soft .ifl-cta-band__text {
@@ -860,7 +860,7 @@ const jsonLd = combineJsonLd(
     max-width: 40rem;
   }
   .ifl-cta-band--soft .ifl-cta-band__inner .btn-secondary {
-    background: #fff;
+    background: var(--white);
   }
 
   .ifl-float {
@@ -869,7 +869,7 @@ const jsonLd = combineJsonLd(
     right: 0;
     bottom: 0;
     z-index: 60;
-    background: rgba(255, 255, 255, 0.96);
+    background: color-mix(in srgb, var(--white) 96%, transparent);
     border-top: 1px solid var(--ifl-line);
     box-shadow: 0 -8px 28px rgba(11, 42, 51, 0.08);
     transform: translateY(110%);
