@@ -1110,6 +1110,9 @@ export interface FamiliaHubLink {
   href_en: string;
   label_es: string;
   label_en: string;
+  /** Comienzo de la etiqueta que basta en móvil. */
+  corto_es?: string;
+  corto_en?: string;
 }
 
 const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
@@ -1133,6 +1136,8 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
         '/en/robot-distributors-and-robotics-engineering-in-colombia-and-latin-america/',
       label_es: 'Distribuidores de robots e ingeniería robótica en Colombia y Latinoamérica',
       label_en: 'Robot distributors and robotics engineering in Colombia and Latin America',
+      corto_es: 'Distribuidores de robots',
+      corto_en: 'Robot distributors',
     },
     {
       href_es: '/es/robotica-rehabilitacion/comunicacion-videollamada/',
@@ -1494,11 +1499,12 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
 export function getFamiliaHubLinks(
   slug: string,
   locale: Locale
-): Array<{ href: string; label: string }> {
+): Array<{ href: string; label: string; corto?: string | undefined }> {
   const links = FAMILIA_HUB_LINKS[slug];
   if (!links?.length) return [];
   return links.map(link => ({
     href: locale === 'en' ? link.href_en : link.href_es,
     label: locale === 'en' ? link.label_en : link.label_es,
+    corto: locale === 'en' ? link.corto_en : link.corto_es,
   }));
 }

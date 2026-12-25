@@ -17,7 +17,7 @@ interface Props {
   paragraphs: string[];
   faq: Array<{ q: string; a: string }>;
   criterios: string[];
-  hubLinks: Array<{ href: string; label: string }>;
+  hubLinks: Array<{ href: string; label: string; corto?: string | undefined }>;
   items: CatalogoIndexItem[];
   pageCount: number;
   total: number;
@@ -92,7 +92,14 @@ const equiposId = isEn ? 'equipment' : 'equipos';
             <nav class="robots-hub" aria-label={isEn ? 'Related guides' : 'Guías relacionadas'}>
               {hubLinks.map(link => (
                 <a class="btn btn-secondary" href={link.href}>
-                  {link.label}
+                  {link.corto && link.label.startsWith(link.corto) ? (
+                    <span>
+                      {link.corto}
+                      <span class="robots-hub__resto">{link.label.slice(link.corto.length)}</span>
+                    </span>
+                  ) : (
+                    link.label
+                  )}
                 </a>
               ))}
             </nav>
@@ -400,6 +407,9 @@ const equiposId = isEn ? 'equipment' : 'equipos';
     .robots-actions .btn,
     .robots-hub .btn {
       flex: 1 1 100%;
+    }
+    .robots-hub__resto {
+      display: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {
