@@ -535,7 +535,7 @@ const pagePath = (targetPage: number) =>
   .catalogo-tipo-chip {
     appearance: none;
     border: 1px solid var(--border, #d6e0e8);
-    background: var(--surface, #fff);
+    background: var(--white);
     color: var(--ink, #12202a);
     border-radius: var(--radius);
     padding: 0.35rem 0.85rem;
@@ -553,7 +553,7 @@ const pagePath = (targetPage: number) =>
   .catalogo-tipo-chip--activa {
     background: var(--t800, #0b6e4f);
     border-color: var(--t800, #0b6e4f);
-    color: #fff;
+    color: var(--white);
   }
   .catalogo-tipo-chip:focus-visible {
     outline: 2px solid var(--t800, #0b6e4f);
@@ -1138,7 +1138,7 @@ const pagePath = (targetPage: number) =>
     height: 38px;
     border-radius: 999px;
     border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.88);
+    background: color-mix(in srgb, var(--white) 88%, transparent);
     color: var(--ink);
     cursor: pointer;
     z-index: 2;

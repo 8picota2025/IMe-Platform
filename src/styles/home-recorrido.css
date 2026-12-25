@@ -67,7 +67,7 @@
 }
 .hr-btn--p {
   background: var(--green);
-  color: var(--ink);
+  color: var(--on-green);
 }
 .hr-btn--p:hover {
   background: color-mix(in srgb, var(--green) 86%, var(--t900));
@@ -122,6 +122,10 @@
     var(--velo-0) 78%,
     color-mix(in srgb, var(--off) 82%, transparent) 95%
   );
+}
+/* En oscuro, el título claro necesita la foto más apagada. */
+[data-theme='dark'] .hr-hero__media > * {
+  filter: brightness(0.6);
 }
 .hr-hero__texto {
   position: absolute;
@@ -350,6 +354,10 @@
   height: 100%;
   object-fit: cover;
   mix-blend-mode: multiply;
+}
+/* En oscuro, multiplicar apagaría la foto: el equipo se ve sobre su fondo original. */
+[data-theme='dark'] .hr-carta__i img {
+  mix-blend-mode: normal;
 }
 .hr-carta__c {
   display: flex;

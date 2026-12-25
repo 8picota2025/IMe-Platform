@@ -162,13 +162,11 @@ const googleFontsHref =
 <!-- JSON-LD: un solo nodo de organización en cada página pública. -->
 <script is:inline type="application/ld+json" set:html={jsonLdOut} />
 
-<!-- Anti-FOUC: detecta tema guardado antes de pintar -->
+<!-- Anti-FOUC: la web abre en claro; el oscuro se aplica solo si se eligió con el selector. -->
 <script is:inline>
   (function () {
-    if (document.documentElement.hasAttribute('data-solo-claro')) return;
     try {
-      const t = localStorage.getItem('ime-theme');
-      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      if (localStorage.getItem('ime-theme') === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
     } catch {

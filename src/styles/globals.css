@@ -25,6 +25,10 @@
   /* Verde acento / estados positivos */
   --green: #7ed957;
   --green-pale: rgba(126, 217, 87, 0.12);
+  /* Texto sobre el verde: oscuro en los dos temas */
+  --on-green: #0b1b22;
+  --green-text: #2f6b17;
+  --error: #c0392b;
 
   /* Tipografía */
   --ink: #0b1b22;
@@ -110,6 +114,7 @@
 
 /* === Tema oscuro === */
 [data-theme='dark'] {
+  color-scheme: dark;
   --white: #0b1b22;
   --off: #111e26;
   --off2: #17252f;
@@ -127,6 +132,8 @@
   --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 8px 40px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 20px 80px rgba(0, 0, 0, 0.5);
+  --green-text: #7ed957;
+  --error: #ffb4ab;
 }
 
 /* === Base reset / globals === */
@@ -284,12 +291,12 @@ a:hover {
 .btn-primary,
 .btn-green {
   background-color: var(--green);
-  color: var(--ink);
+  color: var(--on-green);
 }
 .btn-primary:hover,
 .btn-green:hover {
   background-color: color-mix(in srgb, var(--green) 86%, var(--t900));
-  color: var(--ink);
+  color: var(--on-green);
 }
 
 .btn-secondary,
@@ -383,7 +390,7 @@ img {
 }
 .badge-green {
   background: var(--green-pale);
-  color: #2f6b17;
+  color: var(--green-text);
 }
 .badge-gris {
   background: var(--off2);

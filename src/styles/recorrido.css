@@ -2,16 +2,16 @@
    Los tokens y los botones están en globals.css; lo propio de la portada, en home-recorrido.css. */
 
 /* Cabecera de página */
-[data-solo-claro] .page-hero {
+:root .page-hero {
   position: relative;
   padding-block: clamp(7rem, 5.5rem + 5vw, 10rem) clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
   background: var(--off);
   color: var(--text);
 }
-[data-solo-claro] .page-hero :is(h1, p) {
+:root .page-hero :is(h1, p) {
   margin: 0;
 }
-[data-solo-claro] .page-hero h1 {
+:root .page-hero h1 {
   max-width: 20ch;
   font-size: clamp(2.25rem, 1.35rem + 3.8vw, 4.5rem);
   font-weight: 700;
@@ -20,36 +20,36 @@
   color: var(--ink);
   overflow-wrap: break-word;
 }
-[data-solo-claro] .page-hero p:not(.page-hero__tema) {
+:root .page-hero p:not(.page-hero__tema) {
   max-width: 60ch;
   margin-top: 1.125rem;
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   line-height: 1.6;
   color: var(--text);
 }
-[data-solo-claro] .page-hero .btn {
+:root .page-hero .btn {
   margin: 0.25rem 0.5rem 0.25rem 0;
 }
-[data-solo-claro] .page-hero__tema {
+:root .page-hero__tema {
   margin-bottom: 0.625rem;
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
   color: var(--t900);
 }
-[data-solo-claro] .breadcrumb {
+:root .breadcrumb {
   display: block;
   font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--text-mid);
 }
-[data-solo-claro] .page-hero .breadcrumb {
+:root .page-hero .breadcrumb {
   margin: 0 0 1.25rem;
 }
-[data-solo-claro] .breadcrumb a {
+:root .breadcrumb a {
   color: var(--t900);
 }
-[data-solo-claro] .breadcrumb .sep {
+:root .breadcrumb .sep {
   margin-inline: 0.45em;
   color: var(--text-muted);
 }
@@ -80,19 +80,19 @@
       color-mix(in srgb, var(--off) 84%, transparent) 94%
     );
 }
-[data-solo-claro] .page-hero--foto {
+:root .page-hero--foto {
   display: flex;
   align-items: flex-end;
   min-height: min(76svh, 620px);
 }
-[data-solo-claro] .page-hero--foto > .container {
+:root .page-hero--foto > .container {
   position: relative;
   width: 100%;
 }
-[data-solo-claro] .page-hero--foto h1 {
+:root .page-hero--foto h1 {
   max-width: 13ch;
 }
-[data-solo-claro] .page-hero--foto p:not(.page-hero__tema) {
+:root .page-hero--foto p:not(.page-hero__tema) {
   max-width: 44ch;
 }
 @media (max-width: 1023px) {
@@ -110,7 +110,7 @@
       color-mix(in srgb, var(--off) 80%, transparent) 100%
     );
   }
-  [data-solo-claro] .page-hero--foto {
+  :root .page-hero--foto {
     min-height: 0;
     padding-top: 296px;
   }
@@ -122,34 +122,31 @@
 }
 
 /* Cabecera y pie. */
-[data-solo-claro] #theme-toggle {
-  display: none;
-}
-[data-solo-claro] .navbar .navbar__inner,
-[data-solo-claro] .footer .container {
+:root .navbar .navbar__inner,
+:root .footer .container {
   max-width: 1320px;
 }
-[data-solo-claro] .navbar .navbar__cta {
+:root .navbar .navbar__cta {
   border-radius: 6px;
   background: var(--green);
-  color: var(--ink);
+  color: var(--on-green);
   box-shadow: none;
 }
-[data-solo-claro] .navbar .navbar__link {
+:root .navbar .navbar__link {
   color: var(--text);
 }
-[data-solo-claro] .navbar:not(.scrolled) {
+:root .navbar:not(.scrolled) {
   border-color: transparent;
   background: transparent;
   backdrop-filter: none;
 }
-[data-solo-claro] .footer {
+:root .footer {
   --pie: var(--text);
   border-top: 1px solid var(--border);
   background: var(--off);
   color: var(--pie);
 }
-[data-solo-claro]
+:root
   .footer
   :is(
     .footer__desc,
@@ -165,19 +162,19 @@
   ) {
   color: var(--pie);
 }
-[data-solo-claro] .footer .footer__slogan,
-[data-solo-claro] .footer .contact-icon,
-[data-solo-claro] .footer .footer__heading-icon,
-[data-solo-claro] .footer .footer__group-chevron {
+:root .footer .footer__slogan,
+:root .footer .contact-icon,
+:root .footer .footer__heading-icon,
+:root .footer .footer__group-chevron {
   color: var(--t900);
 }
-[data-solo-claro] .footer .footer__group {
+:root .footer .footer__group {
   border-color: var(--border-mid);
 }
-[data-solo-claro] .footer :is(.footer__contact-item, .footer__social-link):hover {
+:root .footer :is(.footer__contact-item, .footer__social-link):hover {
   background: var(--t100);
 }
-[data-solo-claro] .footer .footer__bottom {
+:root .footer .footer__bottom {
   border-color: var(--border);
   background: var(--off2);
 }

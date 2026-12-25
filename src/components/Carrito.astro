@@ -424,7 +424,7 @@ const config = {
     justify-content: space-between;
     padding: 1.25rem 1.5rem;
     background: var(--t900);
-    color: white;
+    color: var(--white);
   }
   .carrito-drawer__title {
     margin: 0;
@@ -439,8 +439,8 @@ const config = {
     height: 32px;
     border-radius: 8px;
     border: none;
-    background: rgba(255, 255, 255, 0.12);
-    color: white;
+    background: color-mix(in srgb, var(--white) 12%, transparent);
+    color: var(--white);
     cursor: pointer;
   }
   .carrito-drawer__close:hover {
@@ -718,7 +718,7 @@ const config = {
     display: none;
   }
   .carrito-input--error {
-    border-color: #c0392b;
+    border-color: var(--error);
     box-shadow: 0 0 0 2px rgb(192 57 43 / 18%);
   }
   .carrito-exito {
