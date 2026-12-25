@@ -68,9 +68,11 @@ describe('cumplimiento SEO diciembre 2026', () => {
     }
   });
 
-  it('conserva la nota de no venta en el resto de fichas Zuowei', () => {
+  it('indica la falta de registro en el resto de fichas Zuowei', () => {
     const otra = ZUOWEI_PRODUCTOS.find(item => item.sku === 'ZW302');
-    expect(notaRegulatoriaZuowei(otra!, 'es')).toContain('no disponible para venta');
+    expect(notaRegulatoriaZuowei(otra!, 'es')).toBe(
+      'Producto sin registro sanitario INVIMA en Colombia.'
+    );
     const cuerpo = textoSinPromesaDeVenta(
       'Texto. Producto sin registro sanitario INVIMA en Colombia; no disponible para venta.',
       notaRegulatoriaZuowei({ sku: 'ZW568' }, 'es')

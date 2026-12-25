@@ -1,7 +1,7 @@
 /**
  * Las 9 fichas Zuowei publicadas en el catálogo (PR #242).
  * ZW568, ZW598 y ZW518: «Registro sanitario INVIMA en trámite», sin número.
- * Las otras seis conservan la nota de no venta. La plantilla sigue `disponible`.
+ * Las otras seis indican que no tienen registro sanitario. La plantilla sigue `disponible`.
  */
 const ZUOWEI_SKUS = new Set([
   'ZW568',
@@ -15,15 +15,14 @@ const ZUOWEI_SKUS = new Set([
   'ZW502',
 ]);
 
-/** Fichas cuya nota pública es el trámite, no «no disponible para venta». */
+/** Fichas cuya nota pública es el trámite, no la falta de registro. */
 export const SKUS_INVIMA_TRAMITE = new Set(['ZW568', 'ZW598', 'ZW518']);
 
 export const NOTA_TRAMITE_ES = 'Registro sanitario INVIMA en trámite';
 export const NOTA_TRAMITE_EN = 'INVIMA sanitary registration in process';
 
-const NOTA_ES = 'Producto sin registro sanitario INVIMA en Colombia; no disponible para venta.';
-const NOTA_EN =
-  'This product has no INVIMA health registration in Colombia; not available for sale.';
+const NOTA_ES = 'Producto sin registro sanitario INVIMA en Colombia.';
+const NOTA_EN = 'This product has no INVIMA health registration in Colombia.';
 
 const ZUOWEI_SLUG = /zuowei-zw(?:568|598|518|302|365d-2|366s|186|501|502)$/;
 const SLUG_TRAMITE = /zuowei-zw(?:568|598|518)(?:-|$)/i;
@@ -85,11 +84,11 @@ export function textoSinPromesaDeVenta(texto: string, nota: string): string {
     .replace(/Precio bajo cotización\.?/g, nota)
     .replace(/Price on request\.?/g, nota)
     .replace(
-      /Producto sin registro sanitario INVIMA en Colombia; no disponible para venta\.?/g,
+      /Producto sin registro sanitario INVIMA en Colombia(?:; no disponible para venta)?\.?/g,
       nota
     )
     .replace(
-      /This product has no INVIMA health registration in Colombia; not available for sale\.?/g,
+      /This product has no INVIMA health registration in Colombia(?:; not available for sale)?\.?/g,
       nota
     );
   if (tramite) {

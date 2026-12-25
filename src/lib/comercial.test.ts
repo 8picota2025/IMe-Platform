@@ -60,9 +60,9 @@ describe('getAccionComercial — precio → carrito', () => {
       'es'
     );
     expect(es.tipo).toBe('consultar');
-    expect(es.label).toBe('No disponible — consúltenos');
+    expect(es.label).toBe('Disponible-Consúltenos');
     const en = getAccionComercial({ precio: null, disponible: false, sku: 'ZW502' }, 'en');
-    expect(en.label).toBe('Not available — contact us');
+    expect(en.label).toBe('Available-Contact us');
   });
 
   it('producto sin precio → cotizacion', () => {

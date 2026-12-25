@@ -87,11 +87,7 @@ function resumenZuowei(producto: (typeof ZUOWEI_PRODUCTOS)[number], locale: Loca
     hace: oraciones(en ? producto.descripcion_corta_en : producto.descripcion_corta_es, 3),
     paraQuien: (en ? producto.aplicaciones_en : producto.aplicaciones_es).slice(0, 3),
     beneficios: (en ? producto.beneficios_en : producto.beneficios_es).slice(0, 3),
-    precio: tramite
-      ? INVIMA_TRAMITE[locale]
-      : en
-        ? 'Not available for sale.'
-        : 'No está a la venta.',
+    precio: tramite ? INVIMA_TRAMITE[locale] : en ? 'Contact us.' : 'Consúltenos.',
     invima: tramite ? null : INVIMA_TRAMITE[locale],
   };
 }
