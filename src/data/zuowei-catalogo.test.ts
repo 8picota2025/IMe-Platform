@@ -50,8 +50,8 @@ describe('catálogo Zuowei', () => {
     const texto = JSON.stringify(ZUOWEI_PRODUCTOS);
     expect(texto).toContain(PHONE);
     expect(texto).toContain(ZUOWEI_GARANTIA.es);
-    expect(texto).toContain('Producto sin registro sanitario INVIMA en Colombia.');
-    expect(texto).toContain('This product has no INVIMA health registration in Colombia.');
+    expect(texto).toContain('Registro sanitario INVIMA en trámite.');
+    expect(texto).toContain('INVIMA sanitary registration in process.');
     expect(texto).not.toMatch(/no disponible|No está a la venta|not available for sale/i);
     expect(texto).not.toMatch(/Equitronic|Northern|Monnal|INVIMA\s+\d/i);
     for (const sku of ['ZW568', 'ZW598', 'ZW518']) {

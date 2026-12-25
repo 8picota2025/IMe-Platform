@@ -11,7 +11,7 @@ import {
   type UnixRobot,
 } from '../data/robotica-ingenieria';
 import { ZUOWEI_PRODUCTOS } from '../data/zuowei-catalogo';
-import { esZuoweiInvimaEnTramite, NOTA_TRAMITE_EN, NOTA_TRAMITE_ES } from './zuowei-sin-venta';
+import { NOTA_TRAMITE_EN, NOTA_TRAMITE_ES } from './zuowei-sin-venta';
 
 export interface ResumenLinea {
   hace: string[];
@@ -82,13 +82,12 @@ function resumenRobot(
 
 function resumenZuowei(producto: (typeof ZUOWEI_PRODUCTOS)[number], locale: Locale): ResumenLinea {
   const en = locale === 'en';
-  const tramite = esZuoweiInvimaEnTramite(producto);
   return {
     hace: oraciones(en ? producto.descripcion_corta_en : producto.descripcion_corta_es, 3),
     paraQuien: (en ? producto.aplicaciones_en : producto.aplicaciones_es).slice(0, 3),
     beneficios: (en ? producto.beneficios_en : producto.beneficios_es).slice(0, 3),
-    precio: tramite ? INVIMA_TRAMITE[locale] : en ? 'Contact us.' : 'Consúltenos.',
-    invima: tramite ? null : INVIMA_TRAMITE[locale],
+    precio: INVIMA_TRAMITE[locale],
+    invima: null,
   };
 }
 
