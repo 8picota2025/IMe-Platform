@@ -21,12 +21,21 @@ const canonical = buildCanonical('/en/projects');
   ogImage={getInstitutionalOgImage()}
 >
   <div class="site-faithful proy-page">
-    <header class="page-hero">
+    <header class="page-hero page-hero--foto">
+      <div class="page-hero__foto" aria-hidden="true">
+        <img
+          src="/assets/img/sala-cirugia-robotica.webp"
+          alt=""
+          width="1200"
+          height="685"
+          fetchpriority="high"
+        />
+      </div>
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/en/">Home</a><span class="sep">/</span><span aria-current="page">Projects</span>
         </nav>
-        <p class="proy-eyebrow">Biomedical advisory</p>
+        <p class="page-hero__tema">Biomedical advisory</p>
         <h1>What is costing your institution sleep?</h1>
         <p class="ph-sub">
           Pick the thread closest to your reality. Each page speaks OR, sterilization central or
@@ -71,17 +80,6 @@ const canonical = buildCanonical('/en/projects');
 </Layout>
 
 <style>
-  .proy-page .page-hero {
-    padding: calc(5.5rem + 20px) 0 3.25rem;
-  }
-  .proy-page .page-hero h1 {
-    max-width: 16ch;
-    margin-bottom: 1.15rem;
-  }
-  .proy-page .ph-sub {
-    max-width: 40ch;
-    margin: 0;
-  }
   .proy-fab-link {
     margin: 1.25rem 0 0;
     font-size: 0.95rem;
@@ -89,19 +87,6 @@ const canonical = buildCanonical('/en/projects');
   .proy-fab-link a {
     color: var(--t800);
     font-weight: 600;
-  }
-  .proy-eyebrow {
-    display: inline-block;
-    font-family: var(--font-display), 'Sora', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--t900);
-    background: var(--t100);
-    padding: 0.4rem 0.9rem;
-    border-radius: 999px;
-    margin: 0 0 1.15rem;
   }
   .proy-grid-wrap {
     padding-block: clamp(3.5rem, 6vw, 5.5rem);
@@ -120,7 +105,7 @@ const canonical = buildCanonical('/en/projects');
     display: flex;
     flex-direction: column;
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     overflow: hidden;
     background: var(--white);
     text-decoration: none;

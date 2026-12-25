@@ -46,16 +46,16 @@
   --shadow-lg: 0 20px 80px rgba(15, 76, 92, 0.16);
 
   /* Radios */
-  --radius: 14px;
-  --radius-lg: 24px;
-  --radius-xl: 36px;
+  --radius: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
 
   /* Ease custom */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Contenedores */
-  --container-max: 1280px;
-  --container-inner: 1180px;
+  --container-max: 1320px;
+  --container-inner: 1320px;
 
   /* Tipografía fluida */
   --font-display: 'Sora', sans-serif;
@@ -146,7 +146,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--step-0);
   color: var(--text);
-  background-color: var(--white);
+  background-color: var(--off);
   line-height: 1.6;
   margin: 0;
   -webkit-font-smoothing: antialiased;
@@ -182,13 +182,13 @@ body {
 .container {
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 2.5rem);
+  padding-inline: clamp(1.25rem, 5.2vw, 2.5rem);
 }
 
 .container-inner {
   max-width: var(--container-inner);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 2.5rem);
+  padding-inline: clamp(1.25rem, 5.2vw, 2.5rem);
 }
 
 /* === Tipografía base === */
@@ -204,17 +204,28 @@ h6 {
   font-weight: 700;
 }
 
+h1,
+h2 {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
 h1 {
-  font-size: var(--step-4);
+  font-size: clamp(2.125rem, 1.35rem + 3.2vw, 4rem);
+  line-height: 1.06;
 }
 h2 {
-  font-size: var(--step-3);
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
 }
 h3 {
-  font-size: var(--step-2);
+  letter-spacing: -0.02em;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
 }
 h4 {
   font-size: var(--step-1);
+}
+
+:where(h1, h2, h3) + :where(p, ul, ol) {
+  margin-block-start: 0.625rem;
 }
 
 p {
@@ -237,58 +248,65 @@ a:hover {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.75rem;
+  min-height: 48px;
+  padding: 0.7rem 1.5rem;
+  border: 1.5px solid transparent;
   border-radius: var(--radius);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  border: none;
   transition:
-    background-color 180ms var(--ease),
-    transform 180ms var(--ease),
-    box-shadow 180ms var(--ease);
+    background-color 200ms var(--ease),
+    border-color 200ms var(--ease),
+    transform 200ms var(--ease);
   white-space: nowrap;
 }
-
+.btn:active {
+  transform: translateY(1px);
+}
+@media (max-width: 767px) {
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
 .btn:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--t900);
   outline-offset: 3px;
 }
 
-.btn-primary {
-  background-color: var(--t900);
-  color: var(--white);
-  box-shadow: var(--shadow-sm);
+.btn-primary,
+.btn-green {
+  background-color: var(--green);
+  color: var(--ink);
 }
-.btn-primary:hover {
-  background-color: var(--t800);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
-  color: var(--white);
+.btn-primary:hover,
+.btn-green:hover {
+  background-color: color-mix(in srgb, var(--green) 86%, var(--t900));
+  color: var(--ink);
 }
 
-.btn-secondary {
-  background-color: transparent;
+.btn-secondary,
+.btn-ghost,
+.btn-outline,
+.btn-outline-white {
+  border-color: color-mix(in srgb, var(--t900) 55%, transparent);
+  background-color: color-mix(in srgb, var(--white) 72%, transparent);
   color: var(--t900);
-  border: 2px solid var(--t900);
 }
-.btn-secondary:hover {
-  background-color: var(--t50);
-  color: var(--t800);
-}
-
-.btn-ghost {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(8px);
-}
-.btn-ghost:hover {
-  background-color: rgba(255, 255, 255, 0.22);
-  color: var(--white);
+.btn-secondary:hover,
+.btn-ghost:hover,
+.btn-outline:hover,
+.btn-outline-white:hover {
+  border-color: var(--t900);
+  background-color: var(--white);
+  color: var(--t900);
 }
 
 /* === Secciones === */
@@ -353,7 +371,7 @@ img {
   align-items: center;
   gap: 0.35rem;
   padding: 0.25rem 0.75rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-size: 0.78rem;
   font-weight: 600;
   font-family: var(--font-display);
@@ -365,7 +383,7 @@ img {
 }
 .badge-green {
   background: var(--green-pale);
-  color: #3a7d1e;
+  color: #2f6b17;
 }
 .badge-gris {
   background: var(--off2);

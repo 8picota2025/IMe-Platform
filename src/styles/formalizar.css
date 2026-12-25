@@ -224,7 +224,7 @@
   padding: 0.55rem 0.8rem;
   background: var(--white);
   border: 1px solid var(--text-muted);
-  border-radius: 8px;
+  border-radius: var(--radius);
   color: var(--ink);
   font: inherit;
   font-weight: 400;
@@ -269,7 +269,7 @@
   margin: 0;
   padding: 1rem;
   border: 1px solid var(--border-mid);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 .formalizar__fiscal legend {
   padding: 0 0.35rem;

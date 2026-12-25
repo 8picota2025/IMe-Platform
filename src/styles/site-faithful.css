@@ -3,41 +3,14 @@
    Portados 1:1 desde /css/styles.css y namespaced bajo `.site-faithful`
    para que SOLO afecten al cuerpo replicado de Home y Servicios y
    NO interfieran con navbar/footer/drawers nuevos ni el resto del sitio.
-   Tokens de producción forzados en el wrapper para fidelidad pixel-perfect
-   (independiente del tema claro/oscuro nuevo).
+   Los tokens, los botones y la cabecera de página son los comunes del sitio
+   (globals.css y recorrido.css).
    ================================================================ */
 
 .site-faithful {
-  --white: #ffffff;
-  --off: #f7f9fb;
-  --off2: #eff4f7;
-  --t900: #0f4c5c;
-  --t800: #145567;
-  --t700: #1a5f6e;
-  --t100: #e6eff3;
-  --t50: #f0f6f8;
-  --blue: #4a90e2;
-  --blue-light: rgba(74, 144, 226, 0.1);
-  --green: #7ed957;
-  --green-pale: rgba(126, 217, 87, 0.12);
-  --ink: #0b1b22;
-  --text: #1d3a47;
-  --text-mid: #456070;
-  --text-muted: #4d6e7e;
-  --border: rgba(15, 76, 92, 0.1);
-  --border-mid: rgba(15, 76, 92, 0.18);
-  --shadow-sm: 0 2px 12px rgba(15, 76, 92, 0.08);
-  --shadow-md: 0 8px 40px rgba(15, 76, 92, 0.12);
-  --shadow-lg: 0 20px 80px rgba(15, 76, 92, 0.16);
-  --radius: 14px;
-  --radius-lg: 24px;
-  --radius-xl: 36px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-
   color: var(--text);
   font-family: 'Inter', sans-serif;
   line-height: 1.65;
-  background: var(--white);
 }
 .site-faithful *,
 .site-faithful *::before,
@@ -46,11 +19,6 @@
 }
 
 /* ── CONTAINER ──────────────────────────────────────────── */
-.site-faithful .container {
-  max-width: 1260px;
-  margin: 0 auto;
-  padding: 0 40px;
-}
 
 .site-faithful .section,
 .site-faithful .img-band,
@@ -124,7 +92,7 @@
 .site-faithful .hero-product-img {
   width: 100%;
   max-width: 460px;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius);
   overflow: hidden;
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(24px);
@@ -136,7 +104,7 @@
   width: 100%;
   height: auto;
   display: block;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
 }
 .site-faithful .hero-badge-overlay {
   position: absolute;
@@ -145,7 +113,7 @@
   background: rgba(15, 76, 92, 0.85);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 16px 22px;
   color: white;
 }
@@ -433,67 +401,6 @@
   font-size: 7px;
 }
 
-/* ── BUTTONS ────────────────────────────────────────────── */
-.site-faithful .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 14px 32px;
-  border-radius: 100px;
-  font-family: 'Sora', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  border: none;
-  transition: all 0.35s var(--ease);
-  white-space: nowrap;
-  position: relative;
-  line-height: 1;
-}
-.site-faithful .btn-primary {
-  background: var(--t900);
-  color: white;
-  box-shadow: 0 4px 24px rgba(15, 76, 92, 0.25);
-}
-.site-faithful .btn-primary:hover {
-  background: var(--t700);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 36px rgba(15, 76, 92, 0.3);
-}
-.site-faithful .btn-green {
-  background: var(--green);
-  color: var(--ink);
-  box-shadow: 0 4px 18px rgba(126, 217, 87, 0.3);
-}
-.site-faithful .btn-green:hover {
-  background: #8de76a;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 32px rgba(126, 217, 87, 0.4);
-}
-.site-faithful .btn-outline {
-  background: transparent;
-  color: var(--t900);
-  border: 1.5px solid var(--border-mid);
-}
-.site-faithful .btn-outline:hover {
-  border-color: var(--t900);
-  transform: translateY(-2px);
-}
-.site-faithful .btn-outline-white {
-  background: transparent;
-  color: white;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-}
-.site-faithful .btn-outline-white:hover {
-  border-color: white;
-  background: rgba(255, 255, 255, 0.07);
-}
-.site-faithful .btn-sm {
-  padding: 10px 22px;
-  font-size: 13px;
-}
-
 /* ── SECTION ────────────────────────────────────────────── */
 .site-faithful .section {
   padding: 68px 0;
@@ -502,7 +409,7 @@
   background: var(--off);
 }
 .site-faithful .section-teal {
-  background: var(--t900);
+  background: var(--t100);
 }
 .site-faithful .s-label {
   display: inline-flex;
@@ -524,7 +431,7 @@
   background: var(--green);
 }
 .site-faithful .s-label-white {
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--t900);
 }
 .site-faithful .s-label-white::before {
   background: var(--green);
@@ -532,14 +439,14 @@
 .site-faithful .s-title {
   font-family: 'Sora', sans-serif;
   font-size: clamp(28px, 3.8vw, 54px);
-  font-weight: 800;
-  letter-spacing: -2px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
   line-height: 1.08;
   color: var(--ink);
   margin-bottom: 16px;
 }
 .site-faithful .s-title-white {
-  color: white;
+  color: var(--ink);
 }
 .site-faithful .s-sub {
   font-size: 17px;
@@ -548,7 +455,7 @@
   line-height: 1.75;
 }
 .site-faithful .s-sub-white {
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--text);
 }
 .site-faithful .s-header {
   margin-bottom: 40px;
@@ -580,7 +487,7 @@
 .site-faithful .about-imgs-bg {
   min-height: 500px;
   height: 100%;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius);
   background: var(--off2);
   box-shadow: var(--shadow-lg);
   position: relative;
@@ -593,16 +500,9 @@
   height: 100%;
   object-fit: cover;
 }
-.site-faithful .about-imgs-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(135deg, rgba(15, 76, 92, 0.35) 0%, rgba(0, 0, 0, 0.15) 100%);
-}
 .site-faithful #quienes-somos .about-text {
   background: var(--off);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius);
   position: relative;
   overflow: hidden;
   padding: 48px 44px;
@@ -622,7 +522,7 @@
   z-index: 1;
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(4px);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius);
 }
 /* La foto de fondo queda fuera: con position: relative ocupa sitio y recorta el texto. */
 .site-faithful #quienes-somos .about-text > :not(.about-text-bg) {
@@ -630,7 +530,7 @@
   z-index: 2;
 }
 .site-faithful .about-img-main {
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius);
   overflow: hidden;
   height: 480px;
   box-shadow: var(--shadow-lg);
@@ -708,7 +608,7 @@
 .site-faithful .val-card {
   background: var(--white);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   padding: 36px 22px;
   position: relative;
   overflow: hidden;
@@ -727,7 +627,7 @@
   width: 52px;
   height: 52px;
   background: var(--t50);
-  border-radius: 14px;
+  border-radius: var(--radius);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -846,7 +746,7 @@
 .site-faithful .product-card {
   background: var(--white);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   overflow: hidden;
   transition: all 0.45s var(--ease);
   display: flex;
@@ -898,7 +798,7 @@
   backdrop-filter: blur(8px);
   color: var(--t900);
   padding: 5px 12px;
-  border-radius: 100px;
+  border-radius: var(--radius);
   font-family: 'Sora', sans-serif;
   font-size: 10px;
   font-weight: 700;
@@ -969,7 +869,7 @@
   width: 52px;
   height: 52px;
   background: var(--t50);
-  border-radius: 14px;
+  border-radius: var(--radius);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1042,7 +942,7 @@
   gap: 14px;
 }
 .site-faithful .env-card {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   overflow: hidden;
   position: relative;
   height: 260px;
@@ -1053,30 +953,26 @@
   height: 100%;
   object-fit: cover;
   transition: transform 0.6s var(--ease);
-  filter: brightness(0.75) saturate(0.85);
 }
 .site-faithful .env-card:hover img {
-  transform: scale(1.06);
-  filter: brightness(0.65);
+  transform: scale(1.04);
 }
 .site-faithful .env-card-label {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 22px;
-  background: linear-gradient(0deg, rgba(15, 76, 92, 0.85) 0%, transparent 100%);
+  inset: auto 0 0;
+  padding: 72px 22px 20px;
+  background: linear-gradient(0deg, var(--off) 34%, color-mix(in srgb, var(--off) 0%, transparent));
 }
 .site-faithful .env-card-label span {
   font-family: 'Sora', sans-serif;
-  font-size: 15px;
+  font-size: 1.25rem;
   font-weight: 700;
-  color: white;
+  color: var(--ink);
   display: block;
 }
 .site-faithful .env-card-label small {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.875rem;
+  color: var(--text);
 }
 
 /* ── FAQ ────────────────────────────────────────────────── */
@@ -1158,32 +1054,11 @@
 
 /* ── CTA ────────────────────────────────────────────────── */
 .site-faithful .cta-block {
-  background: var(--t900);
-  border-radius: var(--radius-xl);
-  padding: 64px 72px;
-  text-align: center;
+  padding: clamp(2.5rem, 6vw, 5rem);
+  border-radius: var(--radius);
+  background: var(--t100);
   position: relative;
   overflow: hidden;
-}
-.site-faithful .cta-block::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(126, 217, 87, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(126, 217, 87, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-.site-faithful .cta-block::after {
-  content: '';
-  position: absolute;
-  width: 560px;
-  height: 560px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(126, 217, 87, 0.1) 0%, transparent 70%);
-  bottom: -200px;
-  right: -80px;
-  pointer-events: none;
 }
 .site-faithful .cta-block .s-label {
   position: relative;
@@ -1194,9 +1069,9 @@
 .site-faithful .cta-title {
   font-family: 'Sora', sans-serif;
   font-size: clamp(26px, 4.2vw, 58px);
-  font-weight: 800;
-  color: white;
-  letter-spacing: -2px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.035em;
   line-height: 1.08;
   position: relative;
   z-index: 1;
@@ -1204,7 +1079,7 @@
 }
 .site-faithful .cta-sub {
   font-size: 17px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--text);
   position: relative;
   z-index: 1;
   max-width: 520px;
@@ -1218,47 +1093,6 @@
   flex-wrap: wrap;
   position: relative;
   z-index: 1;
-}
-
-/* ── PAGE HERO (servicios) ──────────────────────────────── */
-.site-faithful .page-hero {
-  padding: 120px 0 44px;
-  background: var(--white);
-  border-bottom: 1px solid var(--border);
-}
-.site-faithful .breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
-.site-faithful .breadcrumb a {
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.site-faithful .breadcrumb a:hover {
-  color: var(--t900);
-}
-.site-faithful .breadcrumb .sep {
-  color: var(--border-mid);
-}
-.site-faithful .page-hero h1 {
-  font-family: 'Sora', sans-serif;
-  font-size: clamp(32px, 5vw, 64px);
-  font-weight: 800;
-  letter-spacing: -2px;
-  color: var(--ink);
-  line-height: 1.1;
-  margin-bottom: 14px;
-}
-.site-faithful .page-hero .ph-sub {
-  font-size: 17px;
-  color: var(--text-mid);
-  max-width: 560px;
-  line-height: 1.75;
 }
 
 /* ── MODAL (detalle de producto) ────────────────────────── */
@@ -1282,7 +1116,7 @@
 }
 .site-faithful .modal-box {
   background: white;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius);
   max-width: 760px;
   width: 100%;
   overflow: hidden;
@@ -1472,9 +1306,6 @@
   .site-faithful .section {
     padding: 52px 0;
   }
-  .site-faithful .container {
-    padding: 0 24px;
-  }
   .site-faithful .cat-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1500,9 +1331,6 @@
   }
 }
 @media (max-width: 540px) {
-  .site-faithful .container {
-    padding: 0 20px;
-  }
   .site-faithful .hero-title {
     letter-spacing: -1.5px;
   }

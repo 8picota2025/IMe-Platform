@@ -24,14 +24,19 @@ const canonical = buildCanonical('/es/financiacion');
   currentPath="/es/financiacion"
   ogImage={getInstitutionalOgImage()}
 >
-  <div
-    class="page-hero"
-    style="padding-top:130px;padding-bottom:var(--space-2xl);background:var(--t900);color:white"
-  >
+  <div class="page-hero page-hero--foto">
+    <div class="page-hero__foto" aria-hidden="true">
+      <img
+        src="/assets/img/hospital-facility.webp"
+        alt=""
+        width="1536"
+        height="864"
+        fetchpriority="high"
+      />
+    </div>
     <div class="container">
-      <span class="section-tag-light">Financiación</span>
-      <h1 style="color:white;margin:0.75rem 0">{t(locale, 'financiacion.titulo')}</h1>
-      <p style="color:rgba(255,255,255,0.78);max-width:600px;margin:0">
+      <h1>{t(locale, 'financiacion.titulo')}</h1>
+      <p>
         Facilitamos la adquisición de equipos mediante planes de financiamiento flexibles,
         incluyendo opción de financiamiento para la creación de clínicas y salas de cirugía.
       </p>
@@ -67,22 +72,18 @@ const canonical = buildCanonical('/es/financiacion');
       <h2>¿Por qué financiar con I-ME?</h2>
       <ul class="features-grid" role="list">
         <li class="feature-card">
-          <div class="feature-icon" aria-hidden="true">💰</div>
           <h3>Cuotas mensuales flexibles</h3>
           <p>Adaptamos las cuotas a la capacidad financiera de su institución.</p>
         </li>
         <li class="feature-card">
-          <div class="feature-icon" aria-hidden="true">📅</div>
           <h3>Plazos extendidos</h3>
           <p>Plazos adaptados a cada proyecto, sujetos a evaluación y propuesta formal.</p>
         </li>
         <li class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🏥</div>
           <h3>Sin codeudor para instituciones</h3>
           <p>Condiciones especiales para hospitales, clínicas y centros de salud.</p>
         </li>
         <li class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🏗️</div>
           <h3>Creación de espacios clínicos</h3>
           <p>Financiamiento para la implementación de clínicas, consultorios y salas de cirugía.</p>
         </li>
@@ -121,22 +122,8 @@ const canonical = buildCanonical('/es/financiacion');
 </Layout>
 
 <style>
-  .section-tag-light {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: white;
-    background: rgba(255, 255, 255, 0.15);
-    padding: 0.3rem 0.875rem;
-    border-radius: 999px;
-    margin-block-end: 0.75rem;
-  }
   .financiacion-intro {
     max-width: 760px;
-    margin-inline: auto;
     margin-block-end: var(--space-2xl);
   }
   .financiacion-intro h2 {
@@ -153,7 +140,7 @@ const canonical = buildCanonical('/es/financiacion');
   .financiacion-confianza {
     background: linear-gradient(135deg, rgba(15, 76, 92, 0.08), rgba(15, 76, 92, 0.02));
     border: 1px solid rgba(15, 76, 92, 0.18);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 1.5rem 1.75rem;
     margin-block: var(--space-xl);
     box-shadow: 0 10px 30px rgba(15, 76, 92, 0.08);
@@ -162,7 +149,7 @@ const canonical = buildCanonical('/es/financiacion');
     display: inline-block;
     margin: 0 0 0.75rem;
     padding: 0.3rem 0.75rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: rgba(15, 76, 92, 0.12);
     color: var(--t700);
     font-size: 0.75rem;
@@ -195,13 +182,9 @@ const canonical = buildCanonical('/es/financiacion');
   }
   .feature-card {
     background: var(--off);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 1.75rem;
     border: 1px solid var(--border);
-  }
-  .feature-icon {
-    font-size: 2rem;
-    margin-block-end: 0.75rem;
   }
   .feature-card h3 {
     font-size: 1rem;
@@ -221,7 +204,7 @@ const canonical = buildCanonical('/es/financiacion');
     padding: 1.25rem 1.5rem;
   }
   .financiacion-disclaimer h3 {
-    color: #a67c00;
+    color: #7a5b00;
     font-size: 0.9rem;
     font-weight: 700;
     margin: 0 0 0.5rem;

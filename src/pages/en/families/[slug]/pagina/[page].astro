@@ -73,17 +73,14 @@ const pagePath = (target: number) =>
   noindex={true}
   noindexFollow={true}
 >
-  <div
-    class="page-hero"
-    style="padding-top:130px;padding-bottom:var(--space-md);background:var(--off)"
-  >
+  <div class="page-hero">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/en/">Home</a> / <a href="/en/catalog/">Catalog</a> / <a
           href={`/en/families/${slug}/`}>{name}</a
         >
       </nav>
-      <span class="section-tag">Family</span>
+      <p class="page-hero__tema">Family</p>
       <h1>{name}: page {familyPage.page}</h1>
       <p>{familyPage.total} devices · page {familyPage.page} of {familyPage.pageCount}</p>
     </div>
@@ -120,14 +117,6 @@ const pagePath = (target: number) =>
   .breadcrumb a {
     color: var(--teal, #0f4c5c);
   }
-  .section-tag {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--teal, #0f4c5c);
-  }
   .page-hero p {
     color: var(--text-mid);
   }
@@ -141,6 +130,7 @@ const pagePath = (target: number) =>
   }
   .family-pagination {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 1rem;

@@ -54,7 +54,7 @@ const copy = {
   noindex={true}
 >
   <section class="commerce-route container">
-    <span class="section-tag">{copy.badge}</span>
+    <span class="page-hero__tema">{copy.badge}</span>
     <h1>{copy.title}</h1>
     <p>{copy.description}</p>
 
@@ -101,14 +101,12 @@ const copy = {
 
 <style>
   .commerce-route {
-    padding-block: clamp(3rem, 8vw, 6rem);
+    padding-block: clamp(7rem, 5.5rem + 5vw, 10rem) clamp(3rem, 8vw, 6rem);
   }
   .commerce-route h1 {
     max-width: 760px;
     margin: 0.4rem 0 1rem;
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    line-height: 0.95;
     color: var(--ink);
   }
   .commerce-route p {
@@ -163,7 +161,7 @@ const copy = {
   }
   .commerce-route__states li {
     padding: 0.35rem 0.7rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: var(--white);
     color: var(--text-mid);
   }

@@ -21,14 +21,23 @@ const canonical = buildCanonical('/es/fabricantes');
   ogImage={getInstitutionalOgImage()}
 >
   <div class="site-faithful fab-hub">
-    <header class="page-hero">
+    <header class="page-hero page-hero--foto">
+      <div class="page-hero__foto" aria-hidden="true">
+        <img
+          src="/assets/img/equipamiento-biomedico-vanguardia.webp"
+          alt=""
+          width="1200"
+          height="1200"
+          fetchpriority="high"
+        />
+      </div>
       <div class="container">
         <nav class="breadcrumb" aria-label="Ruta">
           <a href="/es/">Inicio</a><span class="sep">/</span><span aria-current="page"
             >Fabricantes</span
           >
         </nav>
-        <p class="fab-eyebrow">Tipologías por especialidad</p>
+        <p class="page-hero__tema">Tipologías por especialidad</p>
         <h1>Fabricantes explicados por tipología — no por catálogo</h1>
         <p class="ph-sub">
           Cada marca con las tipologías en las que es especialista y los problemas que el sector
@@ -67,30 +76,6 @@ const canonical = buildCanonical('/es/fabricantes');
 </Layout>
 
 <style>
-  .fab-hub .page-hero {
-    padding: calc(5.5rem + 20px) 0 3.25rem;
-  }
-  .fab-hub .page-hero h1 {
-    max-width: 18ch;
-    margin-bottom: 1.15rem;
-  }
-  .fab-hub .ph-sub {
-    max-width: 44ch;
-    margin: 0;
-  }
-  .fab-eyebrow {
-    display: inline-block;
-    font-family: var(--font-display), 'Sora', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--t900);
-    background: var(--t100);
-    padding: 0.4rem 0.9rem;
-    border-radius: 999px;
-    margin: 0 0 1.15rem;
-  }
   .fab-link-proy {
     margin: 1.25rem 0 0;
     font-size: 0.95rem;

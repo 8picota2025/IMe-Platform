@@ -110,11 +110,8 @@ const jsonLd = combineJsonLd(
       />
     ) : (
       <>
-        <div
-          class="page-hero"
-          style="padding-top:130px;padding-bottom:var(--space-lg);background:var(--off)"
-        >
-          <div class="container" style="max-width:760px">
+        <div class="page-hero">
+          <div class="container container--lectura">
             <nav
               class="breadcrumb"
               aria-label="Breadcrumb"
@@ -130,7 +127,7 @@ const jsonLd = combineJsonLd(
               </>
               <span aria-current="page">{name}</span>
             </nav>
-            <span class="section-tag">Family</span>
+            <p class="page-hero__tema">Family</p>
             <h1>{name}</h1>
             {slug === 'robots' && (
               <p style="margin:0.75rem 0 0">
@@ -142,9 +139,7 @@ const jsonLd = combineJsonLd(
                 <a href="/en/families/soluciones-iv/">View infusion pumps</a>
               </p>
             )}
-            <p style="color:var(--text-mid);margin:0.75rem 0 0;line-height:1.55">
-              {content.intro_en}
-            </p>
+            <p>{content.intro_en}</p>
             {slug === 'mobiliario' && (
               <nav aria-label="Beds in the catalog" style="margin-top:1rem">
                 {relatedProducts.length > 0 && (
@@ -184,7 +179,7 @@ const jsonLd = combineJsonLd(
           </div>
         </div>
 
-        <section class="container" style="padding:var(--space-xl) 0;max-width:760px">
+        <section class="container container--lectura" style="padding-block:var(--space-xl)">
           {content.body_en.map(p => (
             <p style="margin:0 0 1rem;line-height:1.6;color:var(--text-mid)">{p}</p>
           ))}
@@ -222,7 +217,7 @@ const jsonLd = combineJsonLd(
           )}
         </section>
 
-        <section class="container" style="padding:0 0 var(--space-xl);max-width:760px">
+        <section class="container container--lectura" style="padding-bottom:var(--space-xl)">
           <h2>How to structure an institutional purchase</h2>
           <p style="color:var(--text-mid);line-height:1.6">
             Use this guide to prepare a comparable request. It does not replace clinical or
@@ -291,7 +286,7 @@ const jsonLd = combineJsonLd(
           </section>
         )}
 
-        <section class="container" style="padding-bottom:var(--space-2xl);max-width:760px">
+        <section class="container container--lectura" style="padding-bottom:var(--space-2xl)">
           <h2>FAQ</h2>
           {faq.map(item => (
             <details style="margin:0.75rem 0;padding:0.75rem 0;border-bottom:1px solid var(--border, #e2e8ed)">
@@ -306,14 +301,6 @@ const jsonLd = combineJsonLd(
 </Layout>
 
 <style>
-  .section-tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--teal, #0f4c5c);
-  }
   .breadcrumb a {
     color: var(--teal, #0f4c5c);
   }
@@ -328,6 +315,7 @@ const jsonLd = combineJsonLd(
   }
   .family-pagination {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 1rem;

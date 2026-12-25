@@ -276,7 +276,7 @@ const jsonLd = combineJsonLd(
     font-size: 0.85rem;
     letter-spacing: 0.04em;
   }
-  .site-faithful .article-shell {
+  .site-faithful .article-shell > :global(*) {
     max-width: 860px;
   }
   .site-faithful .article-meta {
@@ -297,7 +297,7 @@ const jsonLd = combineJsonLd(
   .site-faithful .image-wrapper {
     position: relative;
     overflow: visible;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
   }
 
   .site-faithful .image-wrapper img {
@@ -306,7 +306,7 @@ const jsonLd = combineJsonLd(
     max-width: 100%;
     height: auto;
     object-fit: unset;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     box-shadow: var(--shadow-md);
   }
 
@@ -338,7 +338,7 @@ const jsonLd = combineJsonLd(
     margin: 1.5em 0;
     overflow-x: auto;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
   .site-faithful .article-body :global(table) {
     width: 100%;
@@ -386,7 +386,7 @@ const jsonLd = combineJsonLd(
   .site-faithful .article-body :global(img) {
     max-width: 100%;
     height: auto;
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
   .site-faithful .article-footer {
     clear: both;

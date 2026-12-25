@@ -67,16 +67,26 @@ const propuesta = [
   jsonLd={jsonLd}
 >
   <div class="site-faithful">
-    <header class="hero-nosotros" aria-labelledby="about-h1">
+    <header class="page-hero page-hero--foto" aria-labelledby="about-h1">
+      <div class="page-hero__foto" aria-hidden="true">
+        <img
+          src="/assets/img/asesoramiento-integral-biomedico.webp"
+          alt=""
+          width="1408"
+          height="768"
+          fetchpriority="high"
+          style="object-position:70% 30%"
+        />
+      </div>
       <div class="container">
         <nav class="breadcrumb" aria-label="Ruta">
           <a href="/es/">Inicio</a><span class="sep">/</span><span aria-current="page"
             >Quiénes somos</span
           >
         </nav>
-        <div class="hero-content">
-          <h1 id="about-h1" class="hero-title">I-ME — International Medical Enterprise</h1>
-          <p class="hero-subtitle">
+        <div>
+          <h1 id="about-h1">I-ME — International Medical Enterprise</h1>
+          <p>
             i-me.com.co · Distribuidor biomédico en Colombia — tecnología, experiencia y ejecución
             al servicio de la salud
           </p>
@@ -413,38 +423,6 @@ const propuesta = [
 </Layout>
 
 <style>
-  .hero-nosotros {
-    background: linear-gradient(135deg, var(--t900) 0%, var(--t800) 100%);
-    color: var(--white);
-    padding: var(--space-lg) 0 var(--space-3xl);
-  }
-
-  .hero-nosotros .breadcrumb {
-    font-size: 0.875rem;
-    margin-bottom: var(--space-lg);
-    opacity: 0.85;
-  }
-
-  .hero-content {
-    max-width: 800px;
-  }
-
-  .hero-title {
-    font-family: var(--font-display);
-    font-size: var(--step-5);
-    font-weight: 700;
-    overflow-wrap: break-word;
-    margin: 0 0 var(--space-md) 0;
-    line-height: 1.1;
-  }
-
-  .hero-subtitle {
-    font-size: var(--step-1);
-    line-height: 1.7;
-    opacity: 0.95;
-    margin: 0;
-  }
-
   .story-layout {
     display: block;
   }
@@ -482,7 +460,7 @@ const propuesta = [
   .image-wrapper {
     position: relative;
     overflow: hidden;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     aspect-ratio: 16 / 10;
     box-shadow: var(--shadow-md);
   }
@@ -510,7 +488,7 @@ const propuesta = [
     margin-bottom: var(--space-md);
     padding: 0.5rem 1rem;
     background: var(--t50);
-    border-radius: 24px;
+    border-radius: var(--radius);
   }
 
   .story-badge-green {
@@ -519,8 +497,8 @@ const propuesta = [
   }
 
   .story-badge-on-dark {
-    background: rgba(255, 255, 255, 0.2);
-    color: rgba(255, 255, 255, 0.95);
+    background: var(--white);
+    color: var(--t900);
   }
 
   .story-title {
@@ -533,7 +511,7 @@ const propuesta = [
   }
 
   .story-title-white {
-    color: var(--white);
+    color: var(--ink);
   }
 
   .story-body p {
@@ -579,7 +557,7 @@ const propuesta = [
   .team-card {
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: var(--space-lg);
   }
 
@@ -622,8 +600,7 @@ const propuesta = [
   }
 
   .section-vision-combo {
-    background: linear-gradient(135deg, var(--t900) 0%, var(--t800) 100%);
-    color: var(--white);
+    background: var(--t100);
     padding: var(--space-2xl) 0;
   }
 
@@ -675,7 +652,7 @@ const propuesta = [
     color: var(--t900);
     background: var(--t50);
     padding: 0.5rem 1rem;
-    border-radius: 24px;
+    border-radius: var(--radius);
     margin-bottom: var(--space-md);
   }
 
@@ -698,7 +675,7 @@ const propuesta = [
   .value-item {
     background: var(--white);
     padding: var(--space-lg);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     border: 1px solid var(--border);
   }
 
@@ -720,7 +697,7 @@ const propuesta = [
   .propuesta-block {
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: var(--space-xl);
     max-width: 900px;
     margin: 0 auto;
@@ -791,15 +768,5 @@ const propuesta = [
     border-radius: var(--radius);
     transition: all 200ms var(--ease);
     border: none;
-  }
-
-  .btn-primary {
-    background: var(--t900);
-    color: var(--white);
-  }
-
-  .btn-primary:hover {
-    background: var(--t800);
-    transform: translateY(-2px);
   }
 </style>

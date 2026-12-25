@@ -428,6 +428,7 @@ const config = {
   }
   .carrito-drawer__title {
     margin: 0;
+    color: inherit;
     font-size: 1.1rem;
   }
   .carrito-drawer__close {
@@ -523,7 +524,7 @@ const config = {
   .carrito-item__qty button {
     width: 44px;
     height: 44px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     border: 1px solid var(--border-mid);
     background: transparent;
     cursor: pointer;
@@ -575,7 +576,7 @@ const config = {
   }
   .carrito-aviso--contingencia {
     border: 1px solid color-mix(in srgb, var(--t900) 18%, transparent);
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: var(--t50);
     color: var(--t900);
     font-size: 0.76rem;
@@ -669,7 +670,7 @@ const config = {
   .carrito-field input {
     padding: 0.7rem 0.75rem;
     border: 1px solid var(--border-mid);
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 1rem;
     background: var(--white);
     color: var(--ink);
@@ -678,7 +679,7 @@ const config = {
   .carrito-field select {
     padding: 0.55rem 0.7rem;
     border: 1px solid var(--border-mid);
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 0.875rem;
     background: var(--white);
     color: var(--ink);
@@ -709,7 +710,7 @@ const config = {
     background: #fdecea;
     border: 1px solid #f5b5ad;
     color: #8a1f11;
-    border-radius: 8px;
+    border-radius: var(--radius);
     padding: 0.6rem 0.8rem;
     font-size: 0.8rem;
   }
@@ -724,7 +725,7 @@ const config = {
     background: #eef9f2;
     border: 1px solid #9fd7b4;
     color: #176334;
-    border-radius: 8px;
+    border-radius: var(--radius);
     padding: 0.6rem 0.8rem;
     font-size: 0.8rem;
   }

@@ -113,12 +113,9 @@ const jsonLd = combineJsonLd(
       />
     ) : (
       <>
-        <div
-          class="page-hero"
-          style="padding-top:130px;padding-bottom:var(--space-lg);background:var(--off)"
-        >
-          <div class="container" style="max-width:760px">
-            <nav class="breadcrumb" aria-label="Ruta" style="margin-bottom:1rem;font-size:0.875rem">
+        <div class="page-hero">
+          <div class="container container--lectura">
+            <nav class="breadcrumb" aria-label="Ruta">
               <>
                 <a href="/es/">Inicio</a>
                 <span aria-hidden="true"> / </span>
@@ -129,7 +126,7 @@ const jsonLd = combineJsonLd(
               </>
               <span aria-current="page">{name}</span>
             </nav>
-            <span class="section-tag">Familia</span>
+            <p class="page-hero__tema">Familia</p>
             <h1>{name}</h1>
             {slug === 'robots' && (
               <p style="margin:0.75rem 0 0">
@@ -141,9 +138,7 @@ const jsonLd = combineJsonLd(
                 <a href="/es/familias/soluciones-iv/">Ver bombas de infusión</a>
               </p>
             )}
-            <p style="color:var(--text-mid);margin:0.75rem 0 0;line-height:1.55">
-              {content.intro_es}
-            </p>
+            <p>{content.intro_es}</p>
             {slug === 'monitores' && (
               <p style="margin:0.75rem 0 0">
                 <a href="/es/conocimiento/repuestos-accesorios-monitor-signos-vitales/">
@@ -190,7 +185,7 @@ const jsonLd = combineJsonLd(
           </div>
         </div>
 
-        <section class="container" style="padding:var(--space-xl) 0;max-width:760px">
+        <section class="container container--lectura" style="padding-block:var(--space-xl)">
           {content.body_es.map(p => (
             <p style="margin:0 0 1rem;line-height:1.6;color:var(--text-mid)">{p}</p>
           ))}
@@ -230,7 +225,7 @@ const jsonLd = combineJsonLd(
           )}
         </section>
 
-        <section class="container" style="padding:0 0 var(--space-xl);max-width:760px">
+        <section class="container container--lectura" style="padding-bottom:var(--space-xl)">
           <h2>Cómo estructurar la compra institucional</h2>
           <p style="color:var(--text-mid);line-height:1.6">
             Use esta guía para preparar una solicitud comparable. No reemplaza la evaluación
@@ -299,7 +294,7 @@ const jsonLd = combineJsonLd(
           </section>
         )}
 
-        <section class="container" style="padding-bottom:var(--space-2xl);max-width:760px">
+        <section class="container container--lectura" style="padding-bottom:var(--space-2xl)">
           <h2>Preguntas frecuentes</h2>
           {faq.map(item => (
             <details style="margin:0.75rem 0;padding:0.75rem 0;border-bottom:1px solid var(--border, #e2e8ed)">
@@ -314,14 +309,6 @@ const jsonLd = combineJsonLd(
 </Layout>
 
 <style>
-  .section-tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--teal, #0f4c5c);
-  }
   .breadcrumb a {
     color: var(--teal, #0f4c5c);
   }
@@ -336,6 +323,7 @@ const jsonLd = combineJsonLd(
   }
   .family-pagination {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 1rem;
