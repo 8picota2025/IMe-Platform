@@ -55,15 +55,9 @@ describe('resumen de línea', () => {
     for (const producto of ZUOWEI_PRODUCTOS) {
       const resumen = resumenLinea(producto.slug, 'es');
       const en = resumenLinea(producto.slug, 'en');
-      const tramite = ['ZW568', 'ZW598', 'ZW518'].includes(producto.sku);
-      if (tramite) {
-        expect(resumen?.precio).toBe('Registro sanitario INVIMA en trámite.');
-        expect(en?.precio).toBe('INVIMA sanitary registration in process.');
-        expect(resumen?.invima).toBeNull();
-      } else {
-        expect(resumen?.invima).toBe('Registro sanitario INVIMA en trámite.');
-        expect(resumen?.precio).toBe('Consúltenos.');
-      }
+      expect(resumen?.precio).toBe('Registro sanitario INVIMA en trámite.');
+      expect(en?.precio).toBe('INVIMA sanitary registration in process.');
+      expect(resumen?.invima).toBeNull();
       expect(`${resumen?.invima ?? ''} ${resumen?.precio ?? ''}`).not.toMatch(/\d/);
     }
     const padbot = resumenLinea(ROBOTS[0]!.slug, 'es');

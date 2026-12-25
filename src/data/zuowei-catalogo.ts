@@ -5,7 +5,7 @@
  * (carga del ZW518, ficha ZW186-2, carga y autonomía del ZW502).
  */
 import type { Locale } from '../i18n/utils';
-import { esZuoweiInvimaEnTramite, NOTA_TRAMITE_EN, NOTA_TRAMITE_ES } from '../lib/zuowei-sin-venta';
+import { NOTA_TRAMITE_EN, NOTA_TRAMITE_ES } from '../lib/zuowei-sin-venta';
 
 const PHONE = '+57 313 724 7353';
 const FABRICANTE = 'Shenzhen Zuowei Technology';
@@ -186,11 +186,6 @@ function img(slug: string, file: string, alt: L10n, ancho: number, alto: number)
 }
 
 const cierre = {
-  es: `Producto sin registro sanitario INVIMA en Colombia. ${ZUOWEI_GARANTIA.es} WhatsApp ${PHONE}.`,
-  en: `This product has no INVIMA health registration in Colombia. ${ZUOWEI_GARANTIA.en} WhatsApp ${PHONE}.`,
-};
-
-const cierreTramite = {
   es: `${NOTA_TRAMITE_ES}. ${ZUOWEI_GARANTIA.es} WhatsApp ${PHONE}.`,
   en: `${NOTA_TRAMITE_EN}. ${ZUOWEI_GARANTIA.en} WhatsApp ${PHONE}.`,
 };
@@ -1297,8 +1292,7 @@ const aviso568: L10n = {
 
 for (const producto of ZUOWEI_PRODUCTOS) {
   const cuerpo = { es: producto.descripcion_corta_es, en: producto.descripcion_corta_en };
-  const pie = esZuoweiInvimaEnTramite(producto) ? cierreTramite : cierre;
-  const texto = larga(cuerpo, producto.sku === 'ZW568' ? aviso568 : undefined, pie);
+  const texto = larga(cuerpo, producto.sku === 'ZW568' ? aviso568 : undefined, cierre);
   producto.descripcion_larga_es = texto.es;
   producto.descripcion_larga_en = texto.en;
   producto.seo_es.intro = producto.descripcion_corta_es;

@@ -52,10 +52,8 @@ describe('cumplimiento SEO diciembre 2026', () => {
     for (const sku of ['ZW568', 'ZW598', 'ZW518']) {
       const producto = ZUOWEI_PRODUCTOS.find(item => item.sku === sku);
       expect(producto).toBeTruthy();
-      expect(notaRegulatoriaZuowei(producto!, 'es')).toBe('Registro sanitario INVIMA en trámite');
-      expect(notaRegulatoriaZuowei(producto!, 'en')).toBe(
-        'INVIMA sanitary registration in process'
-      );
+      expect(notaRegulatoriaZuowei('es')).toBe('Registro sanitario INVIMA en trámite');
+      expect(notaRegulatoriaZuowei('en')).toBe('INVIMA sanitary registration in process');
       const seoEs = seoZuowei(producto!.slug, 'es');
       const seoEn = seoZuowei(producto!.slug, 'en');
       expect(seoEs?.description.length).toBeLessThanOrEqual(155);
@@ -68,16 +66,18 @@ describe('cumplimiento SEO diciembre 2026', () => {
     }
   });
 
-  it('indica la falta de registro en el resto de fichas Zuowei', () => {
-    const otra = ZUOWEI_PRODUCTOS.find(item => item.sku === 'ZW302');
-    expect(notaRegulatoriaZuowei(otra!, 'es')).toBe(
-      'Producto sin registro sanitario INVIMA en Colombia.'
-    );
+  it('ninguna ficha Zuowei contradice el trámite', () => {
+    for (const producto of ZUOWEI_PRODUCTOS) {
+      const ficha = JSON.stringify(producto);
+      expect(ficha).toContain('Registro sanitario INVIMA en trámite');
+      expect(ficha).toContain('INVIMA sanitary registration in process');
+      expect(ficha).not.toMatch(/sin registro sanitario|no INVIMA health registration/i);
+    }
     const cuerpo = textoSinPromesaDeVenta(
       'Texto. Producto sin registro sanitario INVIMA en Colombia; no disponible para venta.',
-      notaRegulatoriaZuowei({ sku: 'ZW568' }, 'es')
+      notaRegulatoriaZuowei('es')
     );
-    expect(cuerpo).toContain('Registro sanitario INVIMA en trámite');
+    expect(cuerpo).toBe('Texto. Registro sanitario INVIMA en trámite.');
     expect(cuerpo).not.toMatch(/no disponible para venta/i);
   });
 });

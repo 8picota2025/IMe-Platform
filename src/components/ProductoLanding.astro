@@ -58,7 +58,7 @@ const especificaciones = normalizarEspecificaciones(
     ? producto.especificaciones_en
     : producto.especificaciones
 ).filter(item => !(fichaZuowei && specMencionaInvima(item)));
-const notaSinVenta = notaRegulatoriaZuowei(producto, locale);
+const notaSinVenta = notaRegulatoriaZuowei(locale);
 const ctaSinVenta = t(locale, 'producto.sin_venta_cta');
 const sinMencionPrecio = fichaSinMencionPrecio(producto.slug);
 const quoteTitulo = t(
