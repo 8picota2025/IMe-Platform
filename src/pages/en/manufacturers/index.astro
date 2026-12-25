@@ -21,14 +21,23 @@ const canonical = buildCanonical('/en/manufacturers');
   ogImage={getInstitutionalOgImage()}
 >
   <div class="site-faithful fab-hub">
-    <header class="page-hero">
+    <header class="page-hero page-hero--foto">
+      <div class="page-hero__foto" aria-hidden="true">
+        <img
+          src="/assets/img/equipamiento-biomedico-vanguardia.webp"
+          alt=""
+          width="1200"
+          height="1200"
+          fetchpriority="high"
+        />
+      </div>
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/en/">Home</a><span class="sep">/</span><span aria-current="page"
             >Manufacturers</span
           >
         </nav>
-        <p class="fab-eyebrow">Typologies by specialty</p>
+        <p class="page-hero__tema">Typologies by specialty</p>
         <h1>Manufacturers explained by typology — not by catalog</h1>
         <p class="ph-sub">
           Each brand with the typologies it specializes in and the problems the sector asks every
@@ -66,30 +75,6 @@ const canonical = buildCanonical('/en/manufacturers');
 </Layout>
 
 <style>
-  .fab-hub .page-hero {
-    padding: calc(5.5rem + 20px) 0 3.25rem;
-  }
-  .fab-hub .page-hero h1 {
-    max-width: 18ch;
-    margin-bottom: 1.15rem;
-  }
-  .fab-hub .ph-sub {
-    max-width: 44ch;
-    margin: 0;
-  }
-  .fab-eyebrow {
-    display: inline-block;
-    font-family: var(--font-display), 'Sora', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--t900);
-    background: var(--t100);
-    padding: 0.4rem 0.9rem;
-    border-radius: 999px;
-    margin: 0 0 1.15rem;
-  }
   .fab-link-proy {
     margin: 1.25rem 0 0;
     font-size: 0.95rem;

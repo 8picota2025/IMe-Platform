@@ -58,17 +58,14 @@ const jsonLd = combineJsonLd(
   currentPath="/es/camas-hospitalarias"
   jsonLd={jsonLd}
 >
-  <div
-    class="page-hero"
-    style="padding-top:130px;padding-bottom:var(--space-lg);background:var(--off)"
-  >
-    <div class="container" style="max-width:760px">
+  <div class="page-hero">
+    <div class="container container--lectura">
       <nav class="breadcrumb" aria-label="Ruta">
         <a href="/es/">Inicio</a> / <a href="/es/familias/mobiliario/">Mobiliario</a> /
         <span aria-current="page">Camas hospitalarias eléctricas</span>
       </nav>
       <h1>Camas hospitalarias eléctricas</h1>
-      <p style="color:var(--text-mid);line-height:1.6">
+      <p>
         Estas son las camas hospitalarias eléctricas publicadas en el catálogo. El resto del
         mobiliario sigue en la familia. El precio aparece solo cuando la ficha lo trae. Esta página
         no indica un tratamiento.
@@ -80,7 +77,7 @@ const jsonLd = combineJsonLd(
       </p>
     </div>
   </div>
-  <section class="container" style="max-width:760px;padding:var(--space-xl) 0">
+  <section class="container container--lectura" style="padding-block:var(--space-xl)">
     <h2>Referencias del catálogo</h2>
     <ul>
       {

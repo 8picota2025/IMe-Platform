@@ -82,16 +82,13 @@ const jsonLd = combineJsonLd(
   currentPath={currentPath}
   jsonLd={jsonLd}
 >
-  <div
-    class="page-hero"
-    style="padding-top:130px;padding-bottom:var(--space-lg);background:var(--off)"
-  >
-    <div class="container" style="max-width:760px">
+  <div class="page-hero">
+    <div class="container container--lectura">
       <h1>{h1}</h1>
-      <p style="color:var(--text-mid);margin:0.75rem 0 0;line-height:1.55">{lead}</p>
+      <p>{lead}</p>
     </div>
   </div>
-  <section class="container" style="padding-block:var(--space-xl);max-width:960px">
+  <section class="container container--lectura" style="padding-block:var(--space-xl);--col:960px">
     {intro.map(p => <p style="margin:0 0 1rem;line-height:1.6;color:var(--text-mid)">{p}</p>)}
     {
       guia && (

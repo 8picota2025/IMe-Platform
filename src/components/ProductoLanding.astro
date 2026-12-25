@@ -1396,12 +1396,12 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     position: relative;
     overflow: hidden;
     padding-block: var(--space-2xl) var(--space-xl);
-    color: var(--white);
+    color: var(--ink);
   }
   .hero-producto__bg {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, var(--t900) 0%, var(--t700) 100%);
+    background: var(--t100);
     z-index: -1;
   }
   .hero-producto__bg::after {
@@ -1438,7 +1438,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     background: rgba(255, 255, 255, 0.14);
     border: 1px solid rgba(255, 255, 255, 0.25);
     padding: 0.35rem 0.9rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     font-family: var(--font-display);
     font-size: 0.75rem;
     font-weight: 700;
@@ -1447,14 +1447,14 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   }
   .hero-producto__content h1 {
     margin: 0;
-    color: var(--white);
+    color: var(--ink);
     font-size: clamp(1.9rem, 3.6vw, 2.7rem);
     line-height: 1.15;
   }
   .hero-producto__desc {
     margin: 0;
     max-width: 46ch;
-    color: rgba(255, 255, 255, 0.88);
+    color: var(--ink);
     line-height: 1.6;
   }
   .hero-producto__cta-group {
@@ -1465,7 +1465,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   }
   .hero-producto__price-notice {
     margin: 0.9rem 0 0;
-    color: rgba(255, 255, 255, 0.88);
+    color: var(--ink);
     font-size: 0.85rem;
     line-height: 1.5;
   }
@@ -1496,7 +1496,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     gap: 0.5rem;
     background: rgba(255, 255, 255, 0.12);
     border: 1.5px solid rgba(255, 255, 255, 0.35);
-    color: var(--white);
+    color: var(--ink);
     font-family: inherit;
     font-weight: 600;
     font-size: 0.95rem;
@@ -1541,7 +1541,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     align-items: center;
     gap: 0.5rem;
     font-size: 0.825rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--ink);
     cursor: pointer;
     margin-block-start: 0.5rem;
   }
@@ -1553,7 +1553,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
 
   .hero-producto__media {
     position: relative;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     overflow: hidden;
     background: var(--off2);
     aspect-ratio: 4/3;
@@ -1620,7 +1620,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   .beneficios__card {
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 1.4rem 1.4rem 1.5rem;
     box-shadow: var(--shadow-sm);
     transition:
@@ -1677,7 +1677,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   }
   #galeria-lightbox {
     border: none;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: var(--space-md);
     margin: auto;
     max-width: min(90vw, 900px);
@@ -1734,7 +1734,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   .specs-table {
     width: 100%;
     border-collapse: collapse;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
     background: var(--white);
@@ -1822,7 +1822,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     position: relative;
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 1.35rem 1.5rem;
     box-shadow: var(--shadow-md);
     max-width: none;
@@ -1840,7 +1840,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     align-items: center;
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius);
     padding: 0.4rem 1rem;
     font-size: 0.78rem;
     font-weight: 600;
@@ -1870,13 +1870,13 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     position: relative;
     overflow: hidden;
     padding-block: var(--space-2xl);
-    color: var(--white);
+    color: var(--ink);
     text-align: center;
   }
   .cta-final__bg {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, var(--t900) 0%, var(--t700) 100%);
+    background: var(--t100);
     z-index: -1;
   }
   .cta-final__inner h2 {
@@ -1884,7 +1884,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     font-size: clamp(1.5rem, 2.8vw, 2.1rem);
     font-weight: 800;
     margin: 0 0 0.75rem;
-    color: var(--white);
+    color: var(--ink);
   }
   .cta-final__inner p {
     max-width: 520px;
@@ -1910,8 +1910,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   .producto-landing > .section.container,
   .producto-landing > .pdp-tabs.container,
   .producto-landing > .pdp-lower.container {
-    max-width: 1440px;
-    padding-inline: clamp(24px, 3vw, 48px);
+    max-width: var(--container-max);
   }
 
   .pdp-lower {
@@ -2160,7 +2159,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     max-height: min(480px, 58vh);
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 1rem;
+    border-radius: var(--radius);
     overflow: hidden;
     display: grid;
     place-items: center;
@@ -2184,7 +2183,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     color: var(--text);
   }
   .pdp-highlights li > span:first-child {
-    color: var(--green, #2f9e44);
+    color: var(--t800);
     font-weight: 800;
     flex-shrink: 0;
   }
@@ -2258,7 +2257,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   }
   .pdp-identity h1 {
     margin: 0 0 0.75rem;
-    color: var(--t900, #0f4c5c);
+    color: var(--ink);
     font-family: var(--font-display);
     font-size: clamp(1.65rem, 2.8vw, 2.45rem);
     line-height: 1.18;
@@ -2353,7 +2352,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     gap: 0.45rem;
     margin: 0;
     padding: 0.35rem 0.7rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: var(--green-pale);
     font-weight: 700;
     font-size: 0.82rem;
@@ -2465,7 +2464,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     justify-content: center;
     min-height: 48px;
     width: 100%;
-    border-radius: 14px;
+    border-radius: var(--radius);
     font-weight: 800;
     font-size: 1rem;
     letter-spacing: 0.01em;
@@ -2507,7 +2506,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     outline-offset: 3px;
   }
   .pdp-help-link--on-dark {
-    color: var(--white);
+    color: var(--ink);
   }
   .btn-pdp--secondary:hover {
     filter: brightness(1.06);
@@ -2684,7 +2683,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     flex-direction: column;
     gap: 0.95rem;
     padding: 1.35rem 1.4rem;
-    border-radius: 1rem;
+    border-radius: var(--radius);
     background: var(--white);
     color: var(--ink);
     border: 1px solid var(--border);
@@ -2801,7 +2800,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     gap: 0.55rem;
     min-height: 48px;
     padding: 0.8rem 1.2rem;
-    border-radius: 14px;
+    border-radius: var(--radius);
     border: 2px solid transparent;
     font-family: inherit;
     font-size: 1rem;
@@ -2857,7 +2856,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     gap: 0.3rem 0.75rem;
     margin: 0;
     padding: 0.6rem 0.8rem;
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: var(--green-pale);
     border: 1px solid var(--border);
     font-size: 0.85rem;

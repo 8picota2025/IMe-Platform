@@ -35,11 +35,19 @@ const jsonLd = combineJsonLd(buildFaqJsonLd(faqPoliticas(locale), canonical));
   ogImage={getInstitutionalOgImage()}
   jsonLd={jsonLd}
 >
-  <div class="page-hero contacto-hero">
+  <div class="page-hero contacto-hero page-hero--foto">
+    <div class="page-hero__foto" aria-hidden="true">
+      <img
+        src="/assets/img/radiology-room.webp"
+        alt=""
+        width="1536"
+        height="878"
+        fetchpriority="high"
+      />
+    </div>
     <div class="container">
-      <span class="section-tag">Contacto</span>
       <h1>{t(locale, 'contacto.titulo')}</h1>
-      <p style="color:var(--text-mid);max-width:560px;margin:0.75rem 0 0">
+      <p>
         Cuéntanos sobre el equipo que necesitas. Un asesor especializado te responderá en menos de
         24 horas.
       </p>
@@ -215,19 +223,6 @@ const jsonLd = combineJsonLd(buildFaqJsonLd(faqPoliticas(locale), canonical));
 </Layout>
 
 <style>
-  .section-tag {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--t900);
-    background: var(--t100);
-    padding: 0.3rem 0.875rem;
-    border-radius: 999px;
-    margin-block-end: 0.75rem;
-  }
   .contacto-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -363,7 +358,7 @@ const jsonLd = combineJsonLd(buildFaqJsonLd(faqPoliticas(locale), canonical));
     gap: 1rem;
     padding: 1.25rem;
     background: var(--off);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     border: 1px solid var(--border);
   }
   .contacto-info__icon {

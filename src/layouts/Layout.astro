@@ -15,6 +15,7 @@ import QuoteRequestModal from '../components/QuoteRequestModal.astro';
 import MobileCommercialBar from '../components/MobileCommercialBar.astro';
 import PWABanner from '../components/PWABanner.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import '../styles/recorrido.css';
 import type { Locale } from '../i18n/utils';
 import { t } from '../i18n/utils';
 
@@ -63,7 +64,7 @@ const {
   ocultarMencionesInvima = false,
   lcpImage,
   ocultarEnlaceTelepresencia = false,
-  soloClaro = false,
+  soloClaro = true,
 } = Astro.props;
 
 const commercialBarAllowed =

@@ -52,7 +52,17 @@ const jsonLd = combineJsonLd(
   jsonLd={jsonLd}
 >
   <div class="site-faithful">
-    <header class="page-hero" aria-labelledby="knowledge-h1">
+    <header class="page-hero page-hero--foto" aria-labelledby="knowledge-h1">
+      <div class="page-hero__foto" aria-hidden="true">
+        <img
+          src="/assets/img/soluciones-biomedicas-opt.webp"
+          alt=""
+          width="900"
+          height="506"
+          fetchpriority="high"
+          style="object-position:50% 30%"
+        />
+      </div>
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/en/">Home</a><span class="sep">/</span><span aria-current="page"
@@ -138,7 +148,7 @@ const jsonLd = combineJsonLd(
   .site-faithful .knowledge-empty {
     padding: 40px;
     border: 1px dashed var(--border, #e2e8f0);
-    border-radius: 16px;
+    border-radius: var(--radius);
     text-align: center;
     color: var(--text-mid, #4a5a66);
   }

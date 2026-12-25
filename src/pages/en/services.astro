@@ -39,7 +39,16 @@ const jsonLd = combineJsonLd(
   fontAwesome={true}
 >
   <div class="site-faithful">
-    <header class="page-hero" aria-labelledby="svc-h1">
+    <header class="page-hero page-hero--foto" aria-labelledby="svc-h1">
+      <div class="page-hero__foto" aria-hidden="true">
+        <img
+          src="/assets/img/monitor-recepcion-instalacion.webp"
+          alt=""
+          width="1168"
+          height="784"
+          fetchpriority="high"
+        />
+      </div>
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/en/">Home</a><span class="sep">/</span><span aria-current="page">Services</span>
@@ -298,13 +307,13 @@ const jsonLd = combineJsonLd(
     </section>
 
     <section class="section" aria-labelledby="garantia-anticipo-services">
-      <div class="container" style="max-width:760px">
+      <div class="container container--lectura">
         <GarantiaAnticipo locale={locale} headingId="garantia-anticipo-services" />
       </div>
     </section>
 
     <section class="section section-off" id="faq" aria-labelledby="svc-faq-h2">
-      <div class="container" style="max-width:760px">
+      <div class="container container--lectura">
         <h2 id="svc-faq-h2" class="s-title">Frequently asked questions</h2>
         <dl class="svc-faq">
           {
@@ -350,7 +359,7 @@ const jsonLd = combineJsonLd(
 
   .site-faithful .service-image-frame {
     overflow: hidden;
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius);
     aspect-ratio: 16 / 10;
     box-shadow: var(--shadow-lg);
   }

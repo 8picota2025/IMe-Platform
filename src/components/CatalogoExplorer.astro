@@ -537,7 +537,7 @@ const pagePath = (targetPage: number) =>
     border: 1px solid var(--border, #d6e0e8);
     background: var(--surface, #fff);
     color: var(--ink, #12202a);
-    border-radius: 999px;
+    border-radius: var(--radius);
     padding: 0.35rem 0.85rem;
     font: inherit;
     font-size: 0.875rem;
@@ -562,7 +562,7 @@ const pagePath = (targetPage: number) =>
   .catalogo__familia-actual-icono {
     width: 46px;
     height: 46px;
-    border-radius: 14px;
+    border-radius: var(--radius);
     background: linear-gradient(135deg, var(--t100), rgba(15, 76, 92, 0.08));
     color: var(--t900);
     display: none;
@@ -601,7 +601,7 @@ const pagePath = (targetPage: number) =>
     gap: 0.75rem;
     padding: 1.5rem;
     background: var(--white);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     border: 1px solid var(--border);
     text-decoration: none;
     color: var(--text);
@@ -658,7 +658,7 @@ const pagePath = (targetPage: number) =>
     display: inline-flex;
     align-items: center;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius);
     padding: 0.32rem 0.55rem;
     background: var(--white);
     color: var(--text-mid);
@@ -709,7 +709,7 @@ const pagePath = (targetPage: number) =>
     display: none;
     width: 36px;
     height: 36px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     border: 1px solid var(--border);
     background: transparent;
     font-size: 1.5rem;
@@ -749,7 +749,7 @@ const pagePath = (targetPage: number) =>
     padding: 0.45rem 0.6rem;
     border: none;
     background: transparent;
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 0.875rem;
     color: var(--text-mid);
     cursor: pointer;
@@ -975,7 +975,7 @@ const pagePath = (targetPage: number) =>
   .catalogo__sin-resultados {
     background: var(--off);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: var(--space-lg);
     text-align: center;
   }
@@ -1023,7 +1023,7 @@ const pagePath = (targetPage: number) =>
     gap: var(--space-md);
     background: var(--ink);
     color: var(--white);
-    border-radius: 999px;
+    border-radius: var(--radius);
     padding: 0.75rem 1.25rem;
     box-shadow: var(--shadow-md);
     z-index: 60;
@@ -1054,7 +1054,7 @@ const pagePath = (targetPage: number) =>
 
   #comparador-dialog {
     border: none;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: var(--space-md);
     max-width: min(90vw, 900px);
     width: 100%;
@@ -1114,7 +1114,7 @@ const pagePath = (targetPage: number) =>
 
   #quickview-dialog {
     border: none;
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius);
     padding: 0;
     /* El reset global quita el margin:auto del navegador y pegaba el diálogo a la esquina. */
     margin: auto;
