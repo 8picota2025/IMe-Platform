@@ -186,8 +186,8 @@ function img(slug: string, file: string, alt: L10n, ancho: number, alto: number)
 }
 
 const cierre = {
-  es: `Producto sin registro sanitario INVIMA en Colombia; no disponible para venta. ${ZUOWEI_GARANTIA.es} WhatsApp ${PHONE}.`,
-  en: `This product has no INVIMA health registration in Colombia; not available for sale. ${ZUOWEI_GARANTIA.en} WhatsApp ${PHONE}.`,
+  es: `Producto sin registro sanitario INVIMA en Colombia. ${ZUOWEI_GARANTIA.es} WhatsApp ${PHONE}.`,
+  en: `This product has no INVIMA health registration in Colombia. ${ZUOWEI_GARANTIA.en} WhatsApp ${PHONE}.`,
 };
 
 const cierreTramite = {
@@ -793,14 +793,14 @@ export const ZUOWEI_PRODUCTOS: readonly ZuoweiProducto[] = [
     seo_es: {
       title: 'Silla de transferencia hidráulica Zuowei ZW302 | I-ME',
       description:
-        'Silla de transferencia Zuowei ZW302 con elevación hidráulica por pedal, asiento dividido 180° y 120 kg de carga. No está a la venta.',
+        'Silla de transferencia Zuowei ZW302 con elevación hidráulica por pedal, asiento dividido 180° y 120 kg de carga.',
       h1: 'Silla de transferencia hidráulica Zuowei ZW302',
       intro: '',
     },
     seo_en: {
       title: 'Zuowei ZW302 hydraulic transfer chair | I-ME',
       description:
-        'Zuowei ZW302 transfer chair with pedal hydraulic lift, 180° split seat and 120 kg load. For home and care residences. Not available for sale.',
+        'Zuowei ZW302 transfer chair with pedal hydraulic lift, 180° split seat and 120 kg load. For home and care residences.',
       h1: 'Zuowei ZW302 hydraulic transfer chair',
       intro: '',
     },
@@ -878,14 +878,14 @@ export const ZUOWEI_PRODUCTOS: readonly ZuoweiProducto[] = [
     seo_es: {
       title: 'Silla de transferencia eléctrica Zuowei ZW365D-2 | I-ME',
       description:
-        'Silla de transferencia eléctrica Zuowei ZW365D-2: elevación de 30 cm, asiento de 51 cm, 200 kg de carga y pantalla LED de batería. No está a la venta.',
+        'Silla de transferencia eléctrica Zuowei ZW365D-2: elevación de 30 cm, asiento de 51 cm, 200 kg de carga y pantalla LED de batería.',
       h1: 'Silla de transferencia eléctrica Zuowei ZW365D-2',
       intro: '',
     },
     seo_en: {
       title: 'Zuowei ZW365D-2 electric transfer chair | I-ME',
       description:
-        'Zuowei ZW365D-2 electric transfer chair: 30 cm lift, 51 cm seat, 200 kg load and battery LED display. Not available for sale.',
+        'Zuowei ZW365D-2 electric transfer chair: 30 cm lift, 51 cm seat, 200 kg load and battery LED display.',
       h1: 'Zuowei ZW365D-2 electric transfer chair',
       intro: '',
     },
@@ -963,14 +963,14 @@ export const ZUOWEI_PRODUCTOS: readonly ZuoweiProducto[] = [
     seo_es: {
       title: 'Silla de transferencia manual Zuowei ZW366S | I-ME',
       description:
-        'Silla de transferencia Zuowei ZW366S con elevación por manivela, asiento dividido 180° y 120 kg de carga. Sin batería. No está a la venta.',
+        'Silla de transferencia Zuowei ZW366S con elevación por manivela, asiento dividido 180° y 120 kg de carga. Sin batería.',
       h1: 'Silla de transferencia manual con manivela Zuowei ZW366S',
       intro: '',
     },
     seo_en: {
       title: 'Zuowei ZW366S manual transfer chair | I-ME',
       description:
-        'Zuowei ZW366S transfer chair with crank lift, 180° split seat and 120 kg load. No battery. Not available for sale in Colombia.',
+        'Zuowei ZW366S transfer chair with crank lift, 180° split seat and 120 kg load. No battery.',
       h1: 'Zuowei ZW366S manual crank transfer chair',
       intro: '',
     },
@@ -1048,14 +1048,14 @@ export const ZUOWEI_PRODUCTOS: readonly ZuoweiProducto[] = [
     seo_es: {
       title: 'Ducha portátil para pacientes en cama Zuowei ZW186 | I-ME',
       description:
-        'Zuowei ZW186: máquina de ducha portátil para el aseo de pacientes encamados. Higiene en cama, con atención a la dignidad. No está a la venta.',
+        'Zuowei ZW186: máquina de ducha portátil para el aseo de pacientes encamados. Higiene en cama, con atención a la dignidad.',
       h1: 'Máquina de ducha portátil para pacientes encamados Zuowei ZW186',
       intro: '',
     },
     seo_en: {
       title: 'Zuowei ZW186 portable bed shower | I-ME',
       description:
-        'Zuowei ZW186 portable shower for bathing people who are in bed. In-bed hygiene, with attention to dignity. Not available for sale in Colombia.',
+        'Zuowei ZW186 portable shower for bathing people who are in bed. In-bed hygiene, with attention to dignity.',
       h1: 'Zuowei ZW186 portable shower for people in bed',
       intro: '',
     },
@@ -1133,14 +1133,14 @@ export const ZUOWEI_PRODUCTOS: readonly ZuoweiProducto[] = [
     seo_es: {
       title: 'Scooter eléctrico plegable Zuowei ZW501 | I-ME',
       description:
-        'Scooter de movilidad Zuowei ZW501: plegado en 3 segundos, 6,4 km/h, hasta 30 km con dos baterías de litio y 120 kg de carga. No está a la venta.',
+        'Scooter de movilidad Zuowei ZW501: plegado en 3 segundos, 6,4 km/h, hasta 30 km con dos baterías de litio y 120 kg de carga.',
       h1: 'Scooter eléctrico de movilidad plegable Zuowei ZW501',
       intro: '',
     },
     seo_en: {
       title: 'Zuowei ZW501 foldable mobility scooter | I-ME',
       description:
-        'Zuowei ZW501 mobility scooter: folds in 3 seconds, 6.4 km/h, up to 30 km with two lithium batteries and a 120 kg load. Not available for sale.',
+        'Zuowei ZW501 mobility scooter: folds in 3 seconds, 6.4 km/h, up to 30 km with two lithium batteries and a 120 kg load.',
       h1: 'Zuowei ZW501 foldable mobility scooter',
       intro: '',
     },
@@ -1222,14 +1222,14 @@ export const ZUOWEI_PRODUCTOS: readonly ZuoweiProducto[] = [
     seo_es: {
       title: 'Scooter 4 ruedas ultraligero Zuowei ZW502 16 kg | I-ME',
       description:
-        'Scooter eléctrico Zuowei ZW502 de 4 ruedas en aluminio: 16 kg, plegado en 1 s y 8 km/h. Cabe en el baúl. No está a la venta.',
+        'Scooter eléctrico Zuowei ZW502 de 4 ruedas en aluminio: 16 kg, plegado en 1 s y 8 km/h. Cabe en el baúl.',
       h1: 'Scooter eléctrico de 4 ruedas plegable Zuowei ZW502',
       intro: '',
     },
     seo_en: {
       title: 'Zuowei ZW502 ultralight 4-wheel scooter, 16 kg | I-ME',
       description:
-        'Zuowei ZW502 four-wheel aluminum scooter: 16 kg, folds in 1 s and travels at 8 km/h. Fits in a trunk. Not available for sale.',
+        'Zuowei ZW502 four-wheel aluminum scooter: 16 kg, folds in 1 s and travels at 8 km/h. Fits in a trunk.',
       h1: 'Zuowei ZW502 foldable 4-wheel electric scooter',
       intro: '',
     },

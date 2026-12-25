@@ -62,7 +62,7 @@ describe('resumen de línea', () => {
         expect(resumen?.invima).toBeNull();
       } else {
         expect(resumen?.invima).toBe('Registro sanitario INVIMA en trámite.');
-        expect(resumen?.precio).toBe('No está a la venta.');
+        expect(resumen?.precio).toBe('Consúltenos.');
       }
       expect(`${resumen?.invima ?? ''} ${resumen?.precio ?? ''}`).not.toMatch(/\d/);
     }

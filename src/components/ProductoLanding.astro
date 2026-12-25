@@ -206,7 +206,7 @@ const whatsappMensajeCompra =
 const whatsappMensajeSinVenta =
   locale === 'en'
     ? [
-        'Hello, I would like to ask about this product. It is not available for sale.',
+        'Hello, I would like to ask about this product.',
         `Product: ${producto.nombre}`,
         modelo ? `Model: ${modelo}` : '',
         `Product page: ${productUrl}`,
@@ -214,7 +214,7 @@ const whatsappMensajeSinVenta =
         .filter(Boolean)
         .join('\n')
     : [
-        'Hola, quiero consultar este producto. No está disponible para venta.',
+        'Hola, quiero consultar este producto.',
         `Producto: ${producto.nombre}`,
         modelo ? `Referencia: ${modelo}` : '',
         `Página del producto: ${productUrl}`,

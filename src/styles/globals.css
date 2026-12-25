@@ -95,6 +95,19 @@
   }
 }
 
+/* En pantalla ancha el asistente sube cuando aparece la barra de compra de la ficha:
+   antes tapaba su botón. En móvil ya lo resuelve has-mobile-commercial-bar. */
+@media (min-width: 768px) {
+  body:has(#cta-sticky:not([hidden])) .asesor-fab {
+    bottom: 6.25rem;
+  }
+
+  body:has(#cta-sticky:not([hidden])) .asesor-dialog {
+    bottom: 6.25rem;
+    max-height: calc(100dvh - 7.25rem);
+  }
+}
+
 /* === Tema oscuro === */
 [data-theme='dark'] {
   --white: #0b1b22;
