@@ -337,24 +337,24 @@ const verFamiliaLabel =
               />
             )
           }
-          {
-            (producto.destacado || producto.nuevo || noDisponible) && (
-              <div class="pdp-gallery__badges" aria-hidden="true">
-                {producto.nuevo && (
-                  <span class="badge badge-green">{t(locale, 'producto.badge_nuevo')}</span>
-                )}
-                {producto.destacado && (
-                  <span class="badge badge-teal">{t(locale, 'producto.badge_destacado')}</span>
-                )}
-                {noDisponible && (
-                  <span class="badge badge-gris">
-                    {sinVenta ? ctaSinVenta : t(locale, 'producto.badge_no_disponible')}
-                  </span>
-                )}
-              </div>
-            )
-          }
         </div>
+        {
+          (producto.destacado || producto.nuevo || noDisponible) && (
+            <div class="pdp-gallery__badges" aria-hidden="true">
+              {producto.nuevo && (
+                <span class="badge badge-green">{t(locale, 'producto.badge_nuevo')}</span>
+              )}
+              {producto.destacado && (
+                <span class="badge badge-teal">{t(locale, 'producto.badge_destacado')}</span>
+              )}
+              {noDisponible && (
+                <span class="badge badge-gris">
+                  {sinVenta ? ctaSinVenta : t(locale, 'producto.badge_no_disponible')}
+                </span>
+              )}
+            </div>
+          )
+        }
         {
           imagenes.length > 1 && (
             <ul class="pdp-gallery__thumbs" role="list">
@@ -2134,20 +2134,11 @@ const verFamiliaLabel =
     }
     .pdp-top__grid--quote {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      align-items: stretch;
       gap: 1.25rem 1.75rem;
     }
     .pdp-top__grid--quote .pdp-gallery {
       grid-column: 1;
       grid-row: 1 / span 2;
-      display: flex;
-      flex-direction: column;
-      min-height: 100%;
-    }
-    .pdp-top__grid--quote .pdp-gallery__main {
-      flex: 1 1 auto;
-      max-height: none;
-      min-height: 280px;
     }
     .pdp-top__grid--quote .pdp-identity {
       grid-column: 2;
@@ -2156,6 +2147,13 @@ const verFamiliaLabel =
     .pdp-top__grid--quote .quote-card {
       grid-column: 2;
       grid-row: 2;
+    }
+  }
+  /* La foto conserva su proporción y acompaña al texto largo de la derecha. */
+  @media (min-width: 900px) and (min-height: 800px) {
+    .pdp-top__grid--quote .pdp-gallery {
+      position: sticky;
+      top: 96px;
     }
   }
   @media (min-width: 1200px) {
@@ -2221,19 +2219,20 @@ const verFamiliaLabel =
       max-height: 36vh;
     }
   }
+  /* Fuera del flujo: una foto cuadrada no puede estirar el marco ni salir cortada. */
   .pdp-gallery__img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
     padding: 0.35rem;
   }
   .pdp-gallery__badges {
-    position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
+    margin-top: 0.75rem;
   }
   .pdp-gallery__thumbs {
     display: flex;
