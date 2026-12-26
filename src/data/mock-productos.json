@@ -9,8 +9,8 @@
     "nombre_en": "Neonatal Transport Incubator A3158",
     "descripcion_corta_es": "Incubadora neonatal de transporte para uso terrestre y aéreo",
     "descripcion_corta_en": "Neonatal transport incubator for ground and air use",
-    "descripcion_larga_es": "La incubadora de transporte neonatal Advanced A3158 está pensada para trasladar recién nacidos por tierra o aire con un equipo compacto y fácil de manejar. Combina doble pared de acrílico de alta calidad óptica, distribución precisa del calor en toda la campana y un nivel de ruido interno inferior a 60 dB. Controla la temperatura del aire y de la piel del paciente, incorpora un completo sistema de alarmas y puede funcionar con alimentación AC 100/240 V o con voltaje DC. La ficha del fabricante la presenta como una incubadora de transporte de nueva generación con dos años de garantía, cumplimiento de la directiva CE 93/42/EEC y estándar de calidad ISO 13485.",
-    "descripcion_larga_en": "The Advanced A3158 transport incubator is designed to move newborns by ground or air using a compact, easy-to-handle unit. It combines a double acrylic wall of high optical quality, precise heat distribution across the hood and an internal noise level below 60 dB. It monitors air and patient skin temperature, includes a comprehensive alarm system and runs on AC 100/240 V or DC power. The manufacturer datasheet presents it as a next-generation transport incubator with a two-year warranty, compliance with Directive CE 93/42/EEC and the ISO 13485 quality standard.",
+    "descripcion_larga_es": "La incubadora de transporte neonatal Advanced A3158 está pensada para trasladar recién nacidos por tierra o aire con un equipo compacto y fácil de manejar. Combina doble pared de acrílico de alta calidad óptica, distribución precisa del calor en toda la campana y un nivel de ruido interno inferior a 60 dB. Controla la temperatura del aire y de la piel del paciente, incorpora un completo sistema de alarmas y puede funcionar con alimentación AC 100/240 V o con voltaje DC. La ficha del fabricante la presenta como una incubadora de transporte de nueva generación con cumplimiento de la directiva CE 93/42/EEC y estándar de calidad ISO 13485. Tiene un año de garantía.",
+    "descripcion_larga_en": "The Advanced A3158 transport incubator is designed to move newborns by ground or air using a compact, easy-to-handle unit. It combines a double acrylic wall of high optical quality, precise heat distribution across the hood and an internal noise level below 60 dB. It monitors air and patient skin temperature, includes a comprehensive alarm system and runs on AC 100/240 V or DC power. The manufacturer datasheet presents it as a next-generation transport incubator compliant with Directive CE 93/42/EEC and the ISO 13485 quality standard. It has a one-year warranty.",
     "especificaciones": [
       {
         "clave": "Modelo",
@@ -50,7 +50,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -120,8 +120,8 @@
       "Alarms for heater failure, skin sensor, air sensor, air circulation, power supply, system and low battery.",
       "Wheels with brakes, IV pole and oval access ports to work with the patient without opening the hood."
     ],
-    "valor_es": "Una incubadora de transporte con control de temperatura de aire y piel, alarmas integrales y alimentación AC/DC, respaldada por dos años de garantía del fabricante.",
-    "valor_en": "A transport incubator with air and skin temperature control, comprehensive alarms and AC/DC power, backed by the manufacturer's two-year warranty.",
+    "valor_es": "Una incubadora de transporte con control de temperatura de aire y piel, alarmas integrales y alimentación AC/DC, respaldada por un año de garantía.",
+    "valor_en": "A transport incubator with air and skin temperature control, comprehensive alarms and AC/DC power, backed by a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Sirve para transporte aéreo y terrestre?",
@@ -133,7 +133,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "El fabricante declara dos años de garantía y cumplimiento de la norma de calidad ISO 13485."
+        "a": "Un año de garantía. El fabricante declara cumplimiento de la norma de calidad ISO 13485."
       },
       {
         "q": "¿Dónde descargo la ficha técnica de Incubadora Neonatal de Transporte A3158?",
@@ -151,7 +151,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "The manufacturer declares a two-year warranty and compliance with the ISO 13485 quality standard."
+        "a": "One-year warranty. The manufacturer declares compliance with the ISO 13485 quality standard."
       },
       {
         "q": "Where can I download the Neonatal Transport Incubator A3158 datasheet?",
@@ -234,7 +234,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -299,8 +299,8 @@
       "Skin and air control modes with monitoring of both temperatures and a patient skin probe.",
       "Options to grow with the service: variable height, X-ray tray and phototherapy lamp."
     ],
-    "valor_es": "Una incubadora neonatal de nueva generación con acceso fácil, operación silenciosa y alarmas completas, con garantía de dos años del fabricante.",
-    "valor_en": "A next-generation neonatal incubator with easy access, quiet operation and complete alarms, backed by a two-year manufacturer warranty.",
+    "valor_es": "Una incubadora neonatal de nueva generación con acceso fácil, operación silenciosa y alarmas completas, con garantía de un año.",
+    "valor_en": "A next-generation neonatal incubator with easy access, quiet operation and complete alarms, backed by a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué modos de control tiene?",
@@ -408,7 +408,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -474,8 +474,8 @@
       "Access through six windows and a large door with hood noise below 50 dBA.",
       "Options: adjustable-height cart, phototherapy, SpO2 oximeter and integrated infant scale."
     ],
-    "valor_es": "Una incubadora neonatal con pantalla de tendencias, humedad activa y opcionales de SpO2 y balanza, con dos años de garantía del fabricante.",
-    "valor_en": "A neonatal incubator with a trend display, active humidity and SpO2 and scale options, with a two-year manufacturer warranty.",
+    "valor_es": "Una incubadora neonatal con pantalla de tendencias, humedad activa y opcionales de SpO2 y balanza, con un año de garantía.",
+    "valor_en": "A neonatal incubator with a trend display, active humidity and SpO2 and scale options, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿En qué se diferencia de la A3186?",
@@ -487,7 +487,7 @@
       },
       {
         "q": "¿Qué garantía ofrece?",
-        "a": "Dos años de garantía del fabricante y cumplimiento ISO 13485."
+        "a": "Un año de garantía y cumplimiento ISO 13485."
       },
       {
         "q": "¿Dónde descargo la ficha técnica de Incubadora Neonatal A3186+?",
@@ -505,7 +505,7 @@
       },
       {
         "q": "What warranty does it offer?",
-        "a": "Two-year manufacturer warranty and ISO 13485 compliance."
+        "a": "One-year warranty and ISO 13485 compliance."
       },
       {
         "q": "Where can I download the Neonatal Incubator A3186+ datasheet?",
@@ -583,7 +583,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -652,8 +652,8 @@
       "Time and Apgar counters, oxygen and air flowmeters and a gas panel with suction and resuscitator.",
       "Two phototherapy options: 5-LED lamp or reverse phototherapy."
     ],
-    "valor_es": "Una cuna de calor radiante con servocontrol, acceso a rayos X y fototerapia integrable, con dos años de garantía del fabricante.",
-    "valor_en": "A radiant warmer with servo control, X-ray access and integrable phototherapy, with a two-year manufacturer warranty.",
+    "valor_es": "Una cuna de calor radiante con servocontrol, acceso a rayos X y fototerapia integrable, con un año de garantía.",
+    "valor_en": "A radiant warmer with servo control, X-ray access and integrable phototherapy, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué opciones de pantalla tiene?",
@@ -1443,7 +1443,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -1505,8 +1505,8 @@
       "Patient controls on both front rails and nurse control on the foot panel.",
       "Built-in backup battery, central brake and four IV pole receptacles."
     ],
-    "valor_es": "Una cama eléctrica de ocho funciones con batería de respaldo y control dual para paciente y personal, con dos años de garantía.",
-    "valor_en": "An eight-function electric bed with backup battery and dual patient/staff control, with a two-year warranty.",
+    "valor_es": "Una cama eléctrica de ocho funciones con batería de respaldo y control dual para paciente y personal, con un año de garantía.",
+    "valor_en": "An eight-function electric bed with backup battery and dual patient/staff control, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Cuántas funciones motorizadas tiene?",
@@ -1617,7 +1617,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -1679,8 +1679,8 @@
       "Backrest 0 to 65°, knee support 0 to 45° and ±10° Trendelenburg/reverse.",
       "CPR function with reset button and backup batteries."
     ],
-    "valor_es": "Una cama hospitalaria de 250 kg de capacidad con ajustes de altura y posición definidos en la ficha técnica y dos años de garantía.",
-    "valor_en": "A hospital bed with 250 kg capacity and height and position adjustments defined in the datasheet, with a two-year warranty.",
+    "valor_es": "Una cama hospitalaria de 250 kg de capacidad con ajustes de altura y posición definidos en la ficha técnica y un año de garantía.",
+    "valor_en": "A hospital bed with 250 kg capacity and height and position adjustments defined in the datasheet, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué capacidad de carga tiene?",
@@ -1786,7 +1786,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -6542,7 +6542,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -6607,8 +6607,8 @@
       "Real-time panoramic imaging, spatial compound imaging and automatic IMT measurement.",
       "Biopsy guide with needle visualization enhancement and DICOM 3.0 with WiFi."
     ],
-    "valor_es": "Un ecógrafo compacto con Doppler completo y herramientas avanzadas de imagen, respaldado por dos años de garantía.",
-    "valor_en": "A compact ultrasound with full Doppler and advanced imaging tools, backed by a two-year warranty.",
+    "valor_es": "Un ecógrafo compacto con Doppler completo y herramientas avanzadas de imagen, respaldado por un año de garantía.",
+    "valor_en": "A compact ultrasound with full Doppler and advanced imaging tools, backed by a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué transductores admite?",
@@ -6620,7 +6620,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "Dos años de garantía del fabricante."
+        "a": "Un año de garantía."
       },
       {
         "q": "¿Dónde descargo la ficha técnica de Sistema de Ultrasonido DUS-5000 Plus?",
@@ -6638,7 +6638,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "Two-year manufacturer warranty."
+        "a": "One-year warranty."
       },
       {
         "q": "Where can I download the Ultrasound System DUS-5000 Plus datasheet?",
@@ -6709,7 +6709,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -6794,8 +6794,8 @@
       "Tissue harmonic imaging and pulsed Doppler, with measurement and calculation packages.",
       "Convex, linear, transvaginal, endorectal and micro-convex transducers; DICOM 3.0."
     ],
-    "valor_es": "Un ecógrafo portátil versátil con Doppler pulsado y conectividad DICOM, con dos años de garantía.",
-    "valor_en": "A versatile portable ultrasound with pulsed Doppler and DICOM connectivity, with a two-year warranty.",
+    "valor_es": "Un ecógrafo portátil versátil con Doppler pulsado y conectividad DICOM, con un año de garantía.",
+    "valor_en": "A versatile portable ultrasound with pulsed Doppler and DICOM connectivity, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué tamaño de pantalla tiene?",
@@ -6901,7 +6901,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -6968,8 +6968,8 @@
       "Four active transducer ports and a rotating, fully adjustable control panel.",
       "Elastography, contrast imaging, stress echo (optional) and measurement packages by specialty."
     ],
-    "valor_es": "Un ecógrafo de alta resolución 3D/4D para vascular, abdominal, pediatría y obstetricia, con dos años de garantía.",
-    "valor_en": "A high-resolution 3D/4D ultrasound for vascular, abdominal, pediatric and obstetric use, with a two-year warranty.",
+    "valor_es": "Un ecógrafo de alta resolución 3D/4D para vascular, abdominal, pediatría y obstetricia, con un año de garantía.",
+    "valor_en": "A high-resolution 3D/4D ultrasound for vascular, abdominal, pediatric and obstetric use, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Hace imagen 3D y 4D?",
@@ -7301,7 +7301,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -7372,8 +7372,8 @@
       "Pacemaker and lead-off detection, with integrated thermal recorder.",
       "DAT and PDF files; optional WiFi and barcode scanner; Ethernet and RS232 ports."
     ],
-    "valor_es": "Un electrocardiógrafo de 12 canales con interpretación, pantalla a color y batería de respaldo, con dos años de garantía.",
-    "valor_en": "A 12-channel electrocardiograph with interpretation, colour display and backup battery, with a two-year warranty.",
+    "valor_es": "Un electrocardiógrafo de 12 canales con interpretación, pantalla a color y batería de respaldo, con un año de garantía.",
+    "valor_en": "A 12-channel electrocardiograph with interpretation, colour display and backup battery, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Cuántos canales tiene?",
@@ -7479,7 +7479,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -7566,8 +7566,8 @@
       "Automatic measurements and interpretation, with three selectable print formats.",
       "Data can be transferred to a PC; high-capacity rechargeable battery."
     ],
-    "valor_es": "Un electrocardiógrafo portátil de 2,5 kg con interpretación automática e impresora térmica, con dos años de garantía.",
-    "valor_en": "A portable 2.5 kg electrocardiograph with automatic interpretation and thermal printer, with a two-year warranty.",
+    "valor_es": "Un electrocardiógrafo portátil de 2,5 kg con interpretación automática e impresora térmica, con un año de garantía.",
+    "valor_en": "A portable 2.5 kg electrocardiograph with automatic interpretation and thermal printer, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Cuánto pesa?",
@@ -7796,7 +7796,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -7877,8 +7877,8 @@
       "Continuous maternal monitoring: ECG, NIBP, SpO2, HR and temperature.",
       "15 mm/s printing, CTG analysis and Insight software for PC data management."
     ],
-    "valor_es": "Un monitor fetal y materno con función gemelos y pantalla táctil, con dos años de garantía.",
-    "valor_en": "A fetal and maternal monitor with twins function and touchscreen, with a two-year warranty.",
+    "valor_es": "Un monitor fetal y materno con función gemelos y pantalla táctil, con un año de garantía.",
+    "valor_en": "A fetal and maternal monitor with twins function and touchscreen, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Monitoriza gemelos?",
@@ -8267,8 +8267,8 @@
     "nombre_en": "Open Incubator or Heated Crib Ref BT550 Bistos",
     "descripcion_corta_es": "La incubadora abierta BT550 está diseñada para proporcionar un ambiente controlado y seguro para el cuidado de recién nacidos, especialmente en unidades de cuidado intensivo neonatal.",
     "descripcion_corta_en": "Open incubator designed to provide a controlled and safe environment for newborn care, especially in neonatal intensive care units.",
-    "descripcion_larga_es": "La cuna de calor radiante BT-550 de Bistos (servocuna) controla la temperatura de la piel de 34 a 38 °C en modos Prewarm, Baby y Manual, con calefactor infrarrojo de 600 W y 5000 horas de vida, giro de 90°, temporizador APGAR (pitidos a 1, 5 y 10 min) y luz de examen LED de 40 W con tres niveles (> 7000 lx). Incluye bandeja de rayos X de 35 x 40 cm, pantalla TFT de 7\", 6 eventos de alarma, colchón de 80 x 49 cm y opcionales de báscula, SpO₂ Masimo, inclinación y entrega de oxígeno. Mide 1890 x 1027 x 690 mm, pesa 83 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Bistos BT-550 radiant warmer (open care unit) controls skin temperature from 34 to 38 °C in Prewarm, Baby and Manual modes, with a 600 W infrared heater of 5000-hour life, 90° rotation, an APGAR timer (beeps at 1, 5 and 10 min) and a 40 W LED examination light with three levels (> 7000 lx). It includes a 35 x 40 cm X-ray tray, 7\" TFT display, 6 alarm events, an 80 x 49 cm mattress and options for scale, Masimo SpO₂, tilting and oxygen delivery. It measures 1890 x 1027 x 690 mm, weighs 83 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "La cuna de calor radiante BT-550 de Bistos (servocuna) controla la temperatura de la piel de 34 a 38 °C en modos Prewarm, Baby y Manual, con calefactor infrarrojo de 600 W y 5000 horas de vida, giro de 90°, temporizador APGAR (pitidos a 1, 5 y 10 min) y luz de examen LED de 40 W con tres niveles (> 7000 lx). Incluye bandeja de rayos X de 35 x 40 cm, pantalla TFT de 7\", 6 eventos de alarma, colchón de 80 x 49 cm y opcionales de báscula, SpO₂ Masimo, inclinación y entrega de oxígeno. Mide 1890 x 1027 x 690 mm, pesa 83 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Bistos BT-550 radiant warmer (open care unit) controls skin temperature from 34 to 38 °C in Prewarm, Baby and Manual modes, with a 600 W infrared heater of 5000-hour life, 90° rotation, an APGAR timer (beeps at 1, 5 and 10 min) and a 40 W LED examination light with three levels (> 7000 lx). It includes a 35 x 40 cm X-ray tray, 7\" TFT display, 6 alarm events, an 80 x 49 cm mattress and options for scale, Masimo SpO₂, tilting and oxygen delivery. It measures 1890 x 1027 x 690 mm, weighs 83 kg and has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Modelo",
@@ -8303,7 +8303,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años (unidad principal)"
+        "valor": "1 año (unidad principal)"
       }
     ],
     "imagen_principal": "/assets/productos/importados/incubadora-abierta-o-servocuna-ref-bt550-bistos/imagen-principal-incubadora-abierta-o-servocuna-ref-bt550-bistos.png",
@@ -8419,8 +8419,8 @@
     "nombre_en": "Intensive Care Incubator Ref BT-500 Bistos",
     "descripcion_corta_es": "La BT-500 es una incubadora neonatal avanzada, diseñada para proporcionar un entorno seguro y controlado para bebés prematuros o de bajo peso (menos de 2 kg).",
     "descripcion_corta_en": "Advanced neonatal incubator designed for premature or low-weight babies (under 2 kg).",
-    "descripcion_larga_es": "La incubadora BT-500 de Bistos controla temperatura (aire 23-37 °C; piel 35-37,5 °C) y humedad (30-95 %), con doble pared y cortina de aire, ruido inferior a 45 dB, bandeja de rayos X y báscula integrada (0-10 kg), seis puertas de acceso y tanque de agua autoclavable de 1000 ml. Incluye pantalla TFT de 7\", tendencias de 72 horas, 27 eventos de alarma, cámara CCD opcional, oximetría Masimo opcional y control de O₂ opcional. Mide 1354 x 1024 x 690 mm, pesa 99,3 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Bistos BT-500 incubator controls temperature (air 23-37 °C; skin 35-37.5 °C) and humidity (30-95%), with a double wall and air curtain, noise below 45 dB, X-ray tray and integrated scale (0-10 kg), six access doors and a 1000 ml autoclavable water tank. It includes a 7\" TFT display, 72-hour trends, 27 alarm events, optional CCD camera, optional Masimo oximetry and optional O₂ control. It measures 1354 x 1024 x 690 mm, weighs 99.3 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "La incubadora BT-500 de Bistos controla temperatura (aire 23-37 °C; piel 35-37,5 °C) y humedad (30-95 %), con doble pared y cortina de aire, ruido inferior a 45 dB, bandeja de rayos X y báscula integrada (0-10 kg), seis puertas de acceso y tanque de agua autoclavable de 1000 ml. Incluye pantalla TFT de 7\", tendencias de 72 horas, 27 eventos de alarma, cámara CCD opcional, oximetría Masimo opcional y control de O₂ opcional. Mide 1354 x 1024 x 690 mm, pesa 99,3 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Bistos BT-500 incubator controls temperature (air 23-37 °C; skin 35-37.5 °C) and humidity (30-95%), with a double wall and air curtain, noise below 45 dB, X-ray tray and integrated scale (0-10 kg), six access doors and a 1000 ml autoclavable water tank. It includes a 7\" TFT display, 72-hour trends, 27 alarm events, optional CCD camera, optional Masimo oximetry and optional O₂ control. It measures 1354 x 1024 x 690 mm, weighs 99.3 kg and has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Modelo",
@@ -8460,7 +8460,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años (unidad principal)"
+        "valor": "1 año (unidad principal)"
       }
     ],
     "imagen_principal": "/assets/productos/importados/incubadora-de-cuidado-intensivo-ref-bt-500-bistos/imagen-principal-incubadora-de-cuidado-intensivo-ref-bt-500-bistos.jpg",
@@ -8515,7 +8515,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años en la unidad principal."
+        "a": "1 año en la unidad principal."
       },
       {
         "q": "¿Dónde descargo la ficha técnica de Incubadora de Cuidado Intensivo Ref BT-500 Bistos?",
@@ -8533,7 +8533,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years on the main unit."
+        "a": "1 year on the main unit."
       },
       {
         "q": "Where can I download the Intensive Care Incubator Ref BT-500 Bistos datasheet?",
@@ -8761,7 +8761,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -8849,8 +8849,8 @@
       "Flow rate 0.01 - 1200 ml/h, VTBI up to 9999 ml, manual and automatic bolus.",
       "Drug library, 4000+ record history and four-level occlusion alarm."
     ],
-    "valor_es": "Una bomba de infusión compacta con biblioteca de fármacos, historial y batería de unas 9 horas, con dos años de garantía.",
-    "valor_en": "A compact infusion pump with drug library, history log and a battery of about 9 hours, with a two-year warranty.",
+    "valor_es": "Una bomba de infusión compacta con biblioteca de fármacos, historial y batería de unas 9 horas, con un año de garantía.",
+    "valor_en": "A compact infusion pump with drug library, history log and a battery of about 9 hours, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué rango de caudal tiene?",
@@ -9621,8 +9621,8 @@
     "nombre_en": "Phototherapy Lamp Ref BT-400 Bistos",
     "descripcion_corta_es": "La BT-400 es una avanzada lámpara de fototerapia diseñada especialmente para el tratamiento de la ictericia neonatal.",
     "descripcion_corta_en": "The BT-400 is an advanced phototherapy lamp specially designed for the treatment of neonatal jaundice.",
-    "descripcion_larga_es": "La lámpara de fototerapia BT-400 de Bistos usa LED azul con pico entre 450 y 475 nm, intensidad baja de 25-35 y alta de 35-55 µW/cm²/nm, vida útil de LED de hasta 100 000 horas, superficie efectiva de unos 40 x 20 cm a 40 cm y diseño sin ventilador (ruido < 30 dB). Muestra tiempo de tratamiento y de uso total en una pantalla TFT de 2,4\", con temporizador de 30 min a 999 h. Cabezal de 3,6 kg (13 kg con carro) y 2 años de garantía.",
-    "descripcion_larga_en": "The Bistos BT-400 phototherapy lamp uses blue LED with a peak between 450 and 475 nm, low intensity of 25-35 and high of 35-55 µW/cm²/nm, LED life of up to 100,000 hours, an effective surface of about 40 x 20 cm at 40 cm and a fan-less design (noise < 30 dB). It shows treatment time and total used time on a 2.4\" TFT display, with a timer from 30 min to 999 h. The head weighs 3.6 kg (13 kg with cart) and has a 2-year warranty.",
+    "descripcion_larga_es": "La lámpara de fototerapia BT-400 de Bistos usa LED azul con pico entre 450 y 475 nm, intensidad baja de 25-35 y alta de 35-55 µW/cm²/nm, vida útil de LED de hasta 100 000 horas, superficie efectiva de unos 40 x 20 cm a 40 cm y diseño sin ventilador (ruido < 30 dB). Muestra tiempo de tratamiento y de uso total en una pantalla TFT de 2,4\", con temporizador de 30 min a 999 h. Cabezal de 3,6 kg (13 kg con carro) y 1 año de garantía.",
+    "descripcion_larga_en": "The Bistos BT-400 phototherapy lamp uses blue LED with a peak between 450 and 475 nm, low intensity of 25-35 and high of 35-55 µW/cm²/nm, LED life of up to 100,000 hours, an effective surface of about 40 x 20 cm at 40 cm and a fan-less design (noise < 30 dB). It shows treatment time and total used time on a 2.4\" TFT display, with a timer from 30 min to 999 h. The head weighs 3.6 kg (13 kg with cart) and has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Modelo",
@@ -9662,7 +9662,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "/assets/productos/importados/lampara-de-fototerapia-ref-bt-400-bistos/imagen-principal-lampara-de-fototerapia-ref-bt-400-bistos.jpg",
@@ -14283,7 +14283,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -14349,8 +14349,8 @@
       "Hydraulic height and multiple position adjustments for a wide range of surgeries.",
       "Included accessories: anaesthesia screen, arm boards and body and leg supports."
     ],
-    "valor_es": "Una mesa quirúrgica manual versátil en acero inoxidable con accesorios incluidos y dos años de garantía.",
-    "valor_en": "A versatile manual stainless-steel operating table with accessories included and a two-year warranty.",
+    "valor_es": "Una mesa quirúrgica manual versátil en acero inoxidable con accesorios incluidos y un año de garantía.",
+    "valor_en": "A versatile manual stainless-steel operating table with accessories included and a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué medidas tiene la superficie?",
@@ -14523,7 +14523,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -14588,8 +14588,8 @@
       "Longitudinal slide to ease intraoperative imaging.",
       "Options: kidney elevator, orthopaedic extension and neurosurgery frame."
     ],
-    "valor_es": "Una mesa quirúrgica eléctrica multipropósito con opcionales por especialidad y dos años de garantía.",
-    "valor_en": "A multipurpose electric operating table with specialty options and a two-year warranty.",
+    "valor_es": "Una mesa quirúrgica eléctrica multipropósito con opcionales por especialidad y un año de garantía.",
+    "valor_en": "A multipurpose electric operating table with specialty options and a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Cómo se opera?",
@@ -14695,7 +14695,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -14761,8 +14761,8 @@
       "ECG with arrhythmia and ST-segment analysis; SpO2, NIBP, respiration and two temperatures.",
       "96 h trends, neonatal OxyCRG and connection to the CMS-2000 central station."
     ],
-    "valor_es": "Un monitor de paciente básico con ECG 3/5 derivaciones, tendencias de 96 h y opcionales de IBP y CO2, con dos años de garantía.",
-    "valor_en": "A basic patient monitor with 3/5-lead ECG, 96 h trends and IBP and CO2 options, with a two-year warranty.",
+    "valor_es": "Un monitor de paciente básico con ECG 3/5 derivaciones, tendencias de 96 h y opcionales de IBP y CO2, con un año de garantía.",
+    "valor_en": "A basic patient monitor with 3/5-lead ECG, 96 h trends and IBP and CO2 options, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué tamaño de pantalla tiene?",
@@ -14863,7 +14863,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -14935,8 +14935,8 @@
       "Advanced options: ICG, RM and BIS.",
       "PM-2000TM neonatal module, lightweight and quiet, with OxyCRG display."
     ],
-    "valor_es": "Un monitor modular plug-and-play para cuidados críticos y anestesia con opcionales avanzados, con dos años de garantía.",
-    "valor_en": "A plug-and-play modular monitor for critical care and anaesthesia with advanced options, with a two-year warranty.",
+    "valor_es": "Un monitor modular plug-and-play para cuidados críticos y anestesia con opcionales avanzados, con un año de garantía.",
+    "valor_en": "A plug-and-play modular monitor for critical care and anaesthesia with advanced options, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Es modular?",
@@ -14948,7 +14948,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "Dos años de garantía del fabricante."
+        "a": "Un año de garantía."
       },
       {
         "q": "¿Dónde descargo la ficha técnica de Monitor Modular PM-2000M?",
@@ -14966,7 +14966,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "Two-year manufacturer warranty."
+        "a": "One-year warranty."
       },
       {
         "q": "Where can I download the Modular Monitor PM-2000M datasheet?",
@@ -15037,7 +15037,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -15108,8 +15108,8 @@
       "120 h trends and review of 1200 NIBP measurements.",
       "Optional sidestream or mainstream CO2; HL7 communication with CMS-2000 by cable or WiFi."
     ],
-    "valor_es": "Un monitor portátil multifuncional con CMS-2000/HL7 y CO2 opcional, con dos años de garantía.",
-    "valor_en": "A portable multifunction monitor with CMS-2000/HL7 and optional CO2, with a two-year warranty.",
+    "valor_es": "Un monitor portátil multifuncional con CMS-2000/HL7 y CO2 opcional, con un año de garantía.",
+    "valor_en": "A portable multifunction monitor with CMS-2000/HL7 and optional CO2, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Para qué entornos está pensado?",
@@ -15215,7 +15215,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -15276,8 +15276,8 @@
       "12-lead ECG, defibrillation and electrosurgical protection.",
       "Options for cardiac output, anaesthetic agent, N2O and FiO2; WiFi, HL7 and SD slot."
     ],
-    "valor_es": "Un monitor todo en uno con pantalla táctil de 15\" para UCI, recuperación y quirófano, con dos años de garantía.",
-    "valor_en": "An all-in-one monitor with a 15\" touchscreen for ICU, recovery and operating rooms, with a two-year warranty.",
+    "valor_es": "Un monitor todo en uno con pantalla táctil de 15\" para UCI, recuperación y quirófano, con un año de garantía.",
+    "valor_en": "An all-in-one monitor with a 15\" touchscreen for ICU, recovery and operating rooms, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué pantalla tiene?",
@@ -15966,7 +15966,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -16059,8 +16059,8 @@
       "Attenuates infrared and ultraviolet; noise below 52 dBA.",
       "Timer, lamp counter, radiation memory and RS232 output."
     ],
-    "valor_es": "Una lámpara de fototerapia LED con control de intensidad y registro de uso, con dos años de garantía.",
-    "valor_en": "An LED phototherapy lamp with intensity control and usage logging, with a two-year warranty.",
+    "valor_es": "Una lámpara de fototerapia LED con control de intensidad y registro de uso, con un año de garantía.",
+    "valor_en": "An LED phototherapy lamp with intensity control and usage logging, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué irradiancia entrega?",
@@ -32976,7 +32976,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -33049,8 +33049,8 @@
       "Two bulbs with automatic switch-on for continuous illumination.",
       "Intensity control with bar-graph LED indicator and handle to position the head."
     ],
-    "valor_es": "Una lámpara quirúrgica halógena de hasta 120 000 lux con bombillo auxiliar automático, con dos años de garantía.",
-    "valor_en": "A halogen surgical light up to 120,000 lux with automatic auxiliary bulb, with a two-year warranty.",
+    "valor_es": "Una lámpara quirúrgica halógena de hasta 120 000 lux con bombillo auxiliar automático, con un año de garantía.",
+    "valor_en": "A halogen surgical light up to 120,000 lux with automatic auxiliary bulb, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué intensidad alcanza?",
@@ -33156,7 +33156,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -33254,8 +33254,8 @@
       "0 to 45° gas-spring backrest and folding rails.",
       "Oxygen cylinder holder, IV pole included and foot brakes."
     ],
-    "valor_es": "Una camilla manual de 250 kg con soporte de oxígeno y atril de suero incluido, con dos años de garantía.",
-    "valor_en": "A 250 kg manual stretcher with oxygen holder and included IV pole, with a two-year warranty.",
+    "valor_es": "Una camilla manual de 250 kg con soporte de oxígeno y atril de suero incluido, con un año de garantía.",
+    "valor_en": "A 250 kg manual stretcher with oxygen holder and included IV pole, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué capacidad tiene?",
@@ -33351,7 +33351,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -33414,8 +33414,8 @@
       "Retractable fifth wheel and four-pedal central brake for safe manoeuvring.",
       "X-ray translucent bed plate and optional cassette tray."
     ],
-    "valor_es": "Una camilla hidráulica de 250 kg con cinco funciones y quinta rueda de dirección, con dos años de garantía.",
-    "valor_en": "A 250 kg hydraulic stretcher with five functions and fifth steering wheel, with a two-year warranty.",
+    "valor_es": "Una camilla hidráulica de 250 kg con cinco funciones y quinta rueda de dirección, con un año de garantía.",
+    "valor_en": "A 250 kg hydraulic stretcher with five functions and fifth steering wheel, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué peso soporta?",
@@ -35692,7 +35692,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Característica",
@@ -35754,8 +35754,8 @@
       "Two-way wired or wireless network communication and compatible barcode reader.",
       "Lightweight and portable: 3.5 kg with battery."
     ],
-    "valor_es": "Un monitor de signos vitales portátil con conectividad a estación central, con dos años de garantía.",
-    "valor_en": "A portable vital signs monitor with central station connectivity, with a two-year warranty.",
+    "valor_es": "Un monitor de signos vitales portátil con conectividad a estación central, con un año de garantía.",
+    "valor_en": "A portable vital signs monitor with central station connectivity, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué parámetros mide?",
@@ -36647,8 +36647,8 @@
     "nombre_en": "Standard Steel Wheelchair with 22\" Star Wheel Rim, 45.7 cm wide",
     "descripcion_corta_es": "La silla de ruedas estándar en acero con Rin Estrella 22\" está diseñada para brindar soporte, estabilidad y confort en el uso diario de personas con movilidad reducida.",
     "descripcion_corta_en": "The standard steel wheelchair with 22\" Star Wheel Rim is designed to provide support, stability and comfort for daily use by people with reduced mobility.",
-    "descripcion_larga_es": "La silla de ruedas estándar en acero con Rin Estrella 22\" está diseñada para brindar soporte, estabilidad y confort en el uso diario de personas con movilidad reducida. Su estructura en acero ofrece resistencia y durabilidad, siendo adecuada tanto para el hogar como para entornos institucionales o clínicos. Su diseño clásico y funcional permite un desplazamiento seguro y estable.\n\nLa silla de ruedas estándar en acero con rin estrella Konfort Plus (KBE-622) es resistente y funcional, con recubrimiento electrostático para mayor durabilidad, pensada como solución confiable de asistencia en entornos de alta afluencia como centros comerciales y aeropuertos o en uso domiciliario. Pesa 14,5 kg, tiene asiento de 46 cm de ancho, capacidad de 100 kg, 62 cm de ancho total (26 cm plegada), tapicería de nailon ignífugo acolchado y 2 años de garantía.",
-    "descripcion_larga_en": "The standard steel wheelchair with 22\" Star Wheel Rim is designed to provide support, stability and comfort for daily use by people with reduced mobility. Its steel structure offers strength and durability, making it suitable for both home and institutional or clinical environments. Its classic and functional design allows safe and stable movement.\n\nThe Konfort Plus standard steel wheelchair with star rims (KBE-622) is sturdy and functional, with electrostatic coating for durability, designed as a reliable assistance solution in high-traffic settings such as shopping centres and airports or for home use. It weighs 14.5 kg, has a 46 cm wide seat, 100 kg capacity, 62 cm overall width (26 cm folded), flame-retardant padded nylon upholstery and a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas estándar en acero con Rin Estrella 22\" está diseñada para brindar soporte, estabilidad y confort en el uso diario de personas con movilidad reducida. Su estructura en acero ofrece resistencia y durabilidad, siendo adecuada tanto para el hogar como para entornos institucionales o clínicos. Su diseño clásico y funcional permite un desplazamiento seguro y estable.\n\nLa silla de ruedas estándar en acero con rin estrella Konfort Plus (KBE-622) es resistente y funcional, con recubrimiento electrostático para mayor durabilidad, pensada como solución confiable de asistencia en entornos de alta afluencia como centros comerciales y aeropuertos o en uso domiciliario. Pesa 14,5 kg, tiene asiento de 46 cm de ancho, capacidad de 100 kg, 62 cm de ancho total (26 cm plegada), tapicería de nailon ignífugo acolchado y 1 año de garantía.",
+    "descripcion_larga_en": "The standard steel wheelchair with 22\" Star Wheel Rim is designed to provide support, stability and comfort for daily use by people with reduced mobility. Its steel structure offers strength and durability, making it suitable for both home and institutional or clinical environments. Its classic and functional design allows safe and stable movement.\n\nThe Konfort Plus standard steel wheelchair with star rims (KBE-622) is sturdy and functional, with electrostatic coating for durability, designed as a reliable assistance solution in high-traffic settings such as shopping centres and airports or for home use. It weighs 14.5 kg, has a 46 cm wide seat, 100 kg capacity, 62 cm overall width (26 cm folded), flame-retardant padded nylon upholstery and a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -36678,7 +36678,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Registro sanitario",
@@ -36731,12 +36731,12 @@
     "beneficios_es": [
       "Acero con recubrimiento electrostático para mayor durabilidad.",
       "Asiento de 46 cm, capacidad de 100 kg y solo 26 cm de ancho plegada.",
-      "2 años de garantía y tapicería ignífuga acolchada."
+      "1 año de garantía y tapicería ignífuga acolchada."
     ],
     "beneficios_en": [
       "Electrostatic-coated steel for durability.",
       "46 cm seat, 100 kg capacity and only 26 cm wide when folded.",
-      "2-year warranty and flame-retardant padded upholstery."
+      "1-year warranty and flame-retardant padded upholstery."
     ],
     "valor_es": "Una silla de ruedas estándar de acero, resistente y plegable.",
     "valor_en": "A sturdy, foldable standard steel wheelchair.",
@@ -36751,7 +36751,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       },
       {
         "q": "¿Dónde descargo la ficha técnica de Silla De Ruedas Estándar en Acero con Rin Estrella 22\" de 45,7 cm de ancho?",
@@ -36769,7 +36769,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       },
       {
         "q": "Where can I download the Standard Steel Wheelchair with 22\" Star Wheel Rim, 45.7 cm wide datasheet?",
@@ -36845,7 +36845,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Modelo / SKU",
@@ -36944,8 +36944,8 @@
       "12-lead ECG, defibrillation and electrosurgical protection.",
       "Options for cardiac output, anaesthetic agent, N2O and FiO2; WiFi, HL7 and SD slot."
     ],
-    "valor_es": "Un monitor todo en uno con pantalla táctil de 15\" para UCI, recuperación y quirófano, con dos años de garantía.",
-    "valor_en": "An all-in-one monitor with a 15\" touchscreen for ICU, recovery and operating rooms, with a two-year warranty.",
+    "valor_es": "Un monitor todo en uno con pantalla táctil de 15\" para UCI, recuperación y quirófano, con un año de garantía.",
+    "valor_en": "An all-in-one monitor with a 15\" touchscreen for ICU, recovery and operating rooms, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué pantalla tiene?",
@@ -37018,8 +37018,8 @@
     "nombre_en": "Standard Steel Wheelchair with 22\" Star Wheel and Assistive Brake, 45.7 cm width",
     "descripcion_corta_es": "La silla de ruedas estándar en acero con Rin Estrella 22\" y  freno de asistencia está diseñada para brindar soporte, estabilidad y confort en el uso diario de personas con movilid…",
     "descripcion_corta_en": "Standard steel wheelchair with 22\" star wheel and assistive brake, designed to provide support, stability and comfort for daily use by people with reduced mobility.",
-    "descripcion_larga_es": "La silla de ruedas estándar en acero con Rin Estrella 22\" y  freno de asistencia está diseñada para brindar soporte, estabilidad y confort en el uso diario de personas con movilidad reducida. Su estructura en acero ofrece resistencia y durabilidad, siendo adecuada tanto para el hogar como para entornos institucionales o clínicos. Su diseño clásico y funcional permite un desplazamiento seguro y estable, su freno de asistencia permite el uso seguro por personas cuidadoras o familiares.\n\nLa silla de ruedas estándar en acero con freno de cuidador Konfort Plus (KBE-622FR) incorpora un freno de asistencia que permite al acompañante controlarla. Pesa 14,5 kg, tiene asiento de 46 cm de ancho, capacidad de 100 kg, 62 cm de ancho total (26 cm plegada), color verde oscuro y 2 años de garantía.",
-    "descripcion_larga_en": "The standard steel wheelchair with 22\" star wheel and assistive brake is designed to provide support, stability and comfort for daily use by people with reduced mobility. Its steel structure offers resistance and durability, making it suitable for both home and institutional or clinical settings. Its classic and functional design allows safe and stable movement, and the assistive brake enables safe use by caregivers or family members.\n\nThe Konfort Plus standard steel wheelchair with caregiver brake (KBE-622FR) includes an assistance brake that lets the companion control it. It weighs 14.5 kg, has a 46 cm wide seat, 100 kg capacity, 62 cm overall width (26 cm folded), dark green colour and a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas estándar en acero con Rin Estrella 22\" y  freno de asistencia está diseñada para brindar soporte, estabilidad y confort en el uso diario de personas con movilidad reducida. Su estructura en acero ofrece resistencia y durabilidad, siendo adecuada tanto para el hogar como para entornos institucionales o clínicos. Su diseño clásico y funcional permite un desplazamiento seguro y estable, su freno de asistencia permite el uso seguro por personas cuidadoras o familiares.\n\nLa silla de ruedas estándar en acero con freno de cuidador Konfort Plus (KBE-622FR) incorpora un freno de asistencia que permite al acompañante controlarla. Pesa 14,5 kg, tiene asiento de 46 cm de ancho, capacidad de 100 kg, 62 cm de ancho total (26 cm plegada), color verde oscuro y 1 año de garantía.",
+    "descripcion_larga_en": "The standard steel wheelchair with 22\" star wheel and assistive brake is designed to provide support, stability and comfort for daily use by people with reduced mobility. Its steel structure offers resistance and durability, making it suitable for both home and institutional or clinical settings. Its classic and functional design allows safe and stable movement, and the assistive brake enables safe use by caregivers or family members.\n\nThe Konfort Plus standard steel wheelchair with caregiver brake (KBE-622FR) includes an assistance brake that lets the companion control it. It weighs 14.5 kg, has a 46 cm wide seat, 100 kg capacity, 62 cm overall width (26 cm folded), dark green colour and a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -37054,7 +37054,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/68ebebd6b47c7e46c241bfd5a7ff9a6c27ec2079285ea89751adc80f14a9f270.avif",
@@ -37101,12 +37101,12 @@
     "beneficios_es": [
       "Freno de cuidador para que el acompañante controle la silla.",
       "Asiento de 46 cm y capacidad de 100 kg.",
-      "Estructura de acero plegable (26 cm) con 2 años de garantía."
+      "Estructura de acero plegable (26 cm) con 1 año de garantía."
     ],
     "beneficios_en": [
       "Caregiver brake so the companion can control the chair.",
       "46 cm seat and 100 kg capacity.",
-      "Foldable steel structure (26 cm) with 2-year warranty."
+      "Foldable steel structure (26 cm) with 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas de acero con freno de cuidador.",
     "valor_en": "A steel wheelchair with caregiver brake.",
@@ -37215,7 +37215,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Modelo / SKU",
@@ -37300,8 +37300,8 @@
       "Two-way wired or wireless network communication and compatible barcode reader.",
       "Lightweight and portable: 3.5 kg with battery."
     ],
-    "valor_es": "Un monitor de signos vitales portátil con conectividad a estación central, con dos años de garantía.",
-    "valor_en": "A portable vital signs monitor with central station connectivity, with a two-year warranty.",
+    "valor_es": "Un monitor de signos vitales portátil con conectividad a estación central, con un año de garantía.",
+    "valor_en": "A portable vital signs monitor with central station connectivity, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué parámetros mide?",
@@ -37374,8 +37374,8 @@
     "nombre_en": "Standard Plus Aluminum Wheelchair with Radio Wheel -18L",
     "descripcion_corta_es": "Silla de Ruedas Estándar Plus aluminio rin radio -18L está diseñada para personas que buscan una solución liviana, funcional y adaptable para el uso diario.",
     "descripcion_corta_en": "Standard Plus aluminum wheelchair with radio wheel -18L is designed for people seeking a lightweight, functional and adaptable solution for daily use.",
-    "descripcion_larga_es": "Silla de Ruedas Estándar Plus aluminio rin radio -18L está diseñada para personas que buscan una solución liviana, funcional y adaptable para el uso diario. Su estructura en aluminio ofrece un equilibrio entre resistencia y ligereza, favoreciendo una movilidad más ágil y controlada. Cuenta con un marco plegable que facilita el transporte y el almacenamiento, junto con ruedas traseras con pin de desmonte rápido, permitiendo reducir el volumen de la silla de manera sencilla. Su respaldo de tensión regulable y su cojín con contorno acompañan la postura y se adaptan a las necesidades del cuerpo en movimiento, brindando mayor confort durante el desplazamiento.\n\nLa silla de ruedas Estándar Plus en aluminio con rin radio Konfort Plus (18\") está fabricada en aluminio con tijera de acero y pintura electrostática gris, para usuarios activos que buscan independencia y control. Sus llantas traseras de 24\" en PU con desmonte rápido, apoyabrazos abatibles de altura ajustable, reposapiés removibles y ruedas antivuelco la convierten en una silla compacta y segura para el uso diario. Soporta 130 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Standard Plus aluminum wheelchair with radio wheel -18L is designed for people seeking a lightweight, functional and adaptable solution for daily use. Its aluminum structure offers a balance between strength and lightness, favoring more agile and controlled mobility. It features a folding frame that facilitates transport and storage, along with rear wheels with quick-release pins, allowing the chair volume to be easily reduced. Its adjustable tension backrest and contoured cushion support posture and adapt to the needs of the body in motion, providing greater comfort during movement.\n\nThe Konfort Plus Standard Plus aluminium spoked-rim wheelchair (18\") is made of aluminium with a steel cross-brace and grey electrostatic paint, for active users seeking independence and control. Its 24\" quick-release PU rear wheels, height-adjustable folding armrests, removable footrests and anti-tip wheels make it a compact, safe chair for daily use. It supports 130 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "Silla de Ruedas Estándar Plus aluminio rin radio -18L está diseñada para personas que buscan una solución liviana, funcional y adaptable para el uso diario. Su estructura en aluminio ofrece un equilibrio entre resistencia y ligereza, favoreciendo una movilidad más ágil y controlada. Cuenta con un marco plegable que facilita el transporte y el almacenamiento, junto con ruedas traseras con pin de desmonte rápido, permitiendo reducir el volumen de la silla de manera sencilla. Su respaldo de tensión regulable y su cojín con contorno acompañan la postura y se adaptan a las necesidades del cuerpo en movimiento, brindando mayor confort durante el desplazamiento.\n\nLa silla de ruedas Estándar Plus en aluminio con rin radio Konfort Plus (18\") está fabricada en aluminio con tijera de acero y pintura electrostática gris, para usuarios activos que buscan independencia y control. Sus llantas traseras de 24\" en PU con desmonte rápido, apoyabrazos abatibles de altura ajustable, reposapiés removibles y ruedas antivuelco la convierten en una silla compacta y segura para el uso diario. Soporta 130 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Standard Plus aluminum wheelchair with radio wheel -18L is designed for people seeking a lightweight, functional and adaptable solution for daily use. Its aluminum structure offers a balance between strength and lightness, favoring more agile and controlled mobility. It features a folding frame that facilitates transport and storage, along with rear wheels with quick-release pins, allowing the chair volume to be easily reduced. Its adjustable tension backrest and contoured cushion support posture and adapt to the needs of the body in motion, providing greater comfort during movement.\n\nThe Konfort Plus Standard Plus aluminium spoked-rim wheelchair (18\") is made of aluminium with a steel cross-brace and grey electrostatic paint, for active users seeking independence and control. Its 24\" quick-release PU rear wheels, height-adjustable folding armrests, removable footrests and anti-tip wheels make it a compact, safe chair for daily use. It supports 130 kg and has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -37405,7 +37405,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/4c1297ae50d3a075bf96de05eb171bc3e41cd72aafd98bbb43b5dd943ef635a5.avif",
@@ -37455,12 +37455,12 @@
     "beneficios_es": [
       "Aluminio con tijera de acero y llantas traseras de PU de 24\" con desmonte rápido.",
       "Apoyabrazos abatibles ajustables y ruedas antivuelco.",
-      "Capacidad de 130 kg y 2 años de garantía."
+      "Capacidad de 130 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Aluminium with steel cross-brace and 24\" quick-release PU rear wheels.",
       "Adjustable folding armrests and anti-tip wheels.",
-      "130 kg capacity and 2-year warranty."
+      "130 kg capacity and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas de aluminio Estándar Plus para 130 kg.",
     "valor_en": "A Standard Plus aluminium wheelchair for 130 kg.",
@@ -37471,7 +37471,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       },
       {
         "q": "¿Qué llantas traseras tiene?",
@@ -37489,7 +37489,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       },
       {
         "q": "Which rear wheels does it have?",
@@ -37564,7 +37564,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Modelo / SKU",
@@ -37624,8 +37624,8 @@
       "120 h trends and review of 1200 NIBP measurements.",
       "Optional sidestream or mainstream CO2; HL7 communication with CMS-2000 by cable or WiFi."
     ],
-    "valor_es": "Un monitor portátil multifuncional con CMS-2000/HL7 y CO2 opcional, con dos años de garantía.",
-    "valor_en": "A portable multifunction monitor with CMS-2000/HL7 and optional CO2, with a two-year warranty.",
+    "valor_es": "Un monitor portátil multifuncional con CMS-2000/HL7 y CO2 opcional, con un año de garantía.",
+    "valor_en": "A portable multifunction monitor with CMS-2000/HL7 and optional CO2, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Para qué entornos está pensado?",
@@ -37722,8 +37722,8 @@
     "nombre_en": "Standard Plus Aluminum Wheelchair 16L",
     "descripcion_corta_es": "La Silla de Ruedas Estándar Plus aluminio rin radio -16L -está diseñada para personas que buscan una solución liviana, funcional y adaptable para el uso diario.",
     "descripcion_corta_en": "Lightweight, functional and adaptable aluminum wheelchair for daily use. Foldable frame, quick-release rear wheels, adjustable backrest and contoured cushion for enhanced mobility.",
-    "descripcion_larga_es": "La Silla de Ruedas Estándar Plus aluminio rin radio -16L -está diseñada para personas que buscan una solución liviana, funcional y adaptable para el uso diario. Su estructura en aluminio ofrece un equilibrio entre resistencia y ligereza, favoreciendo una movilidad más ágil y controlada. Cuenta con un marco plegable que facilita el transporte y el almacenamiento, junto con ruedas traseras con pin de desmonte rápido, permitiendo reducir el volumen de la silla de manera sencilla. Su respaldo de tensión regulable y su cojín con contorno acompañan la postura y se adaptan a las necesidades del cuerpo en movimiento, brindando mayor confort durante el desplazamiento.\n\nLa silla de ruedas Estándar Plus en aluminio con rin radio Konfort Plus (16\") está fabricada en aluminio con tijera de acero y pintura electrostática gris, para usuarios activos que buscan independencia y control. Sus llantas traseras de 24\" en PU con desmonte rápido, apoyabrazos abatibles de altura ajustable, reposapiés removibles y ruedas antivuelco la convierten en una silla compacta y segura para el uso diario. Soporta 130 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Standard Plus Aluminum Wheelchair 16L is designed for individuals seeking a lightweight, functional and adaptable solution for daily use. Its aluminum structure offers a balance between strength and lightness, promoting more agile and controlled mobility. It features a foldable frame that facilitates transport and storage, along with rear wheels with a quick-release pin, allowing easy volume reduction. Its adjustable tension backrest and contoured cushion support posture and adapt to the body's needs in motion, providing greater comfort during movement.\n\nThe Konfort Plus Standard Plus aluminium spoked-rim wheelchair (16\") is made of aluminium with a steel cross-brace and grey electrostatic paint, for active users seeking independence and control. Its 24\" quick-release PU rear wheels, height-adjustable folding armrests, removable footrests and anti-tip wheels make it a compact, safe chair for daily use. It supports 130 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "La Silla de Ruedas Estándar Plus aluminio rin radio -16L -está diseñada para personas que buscan una solución liviana, funcional y adaptable para el uso diario. Su estructura en aluminio ofrece un equilibrio entre resistencia y ligereza, favoreciendo una movilidad más ágil y controlada. Cuenta con un marco plegable que facilita el transporte y el almacenamiento, junto con ruedas traseras con pin de desmonte rápido, permitiendo reducir el volumen de la silla de manera sencilla. Su respaldo de tensión regulable y su cojín con contorno acompañan la postura y se adaptan a las necesidades del cuerpo en movimiento, brindando mayor confort durante el desplazamiento.\n\nLa silla de ruedas Estándar Plus en aluminio con rin radio Konfort Plus (16\") está fabricada en aluminio con tijera de acero y pintura electrostática gris, para usuarios activos que buscan independencia y control. Sus llantas traseras de 24\" en PU con desmonte rápido, apoyabrazos abatibles de altura ajustable, reposapiés removibles y ruedas antivuelco la convierten en una silla compacta y segura para el uso diario. Soporta 130 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Standard Plus Aluminum Wheelchair 16L is designed for individuals seeking a lightweight, functional and adaptable solution for daily use. Its aluminum structure offers a balance between strength and lightness, promoting more agile and controlled mobility. It features a foldable frame that facilitates transport and storage, along with rear wheels with a quick-release pin, allowing easy volume reduction. Its adjustable tension backrest and contoured cushion support posture and adapt to the body's needs in motion, providing greater comfort during movement.\n\nThe Konfort Plus Standard Plus aluminium spoked-rim wheelchair (16\") is made of aluminium with a steel cross-brace and grey electrostatic paint, for active users seeking independence and control. Its 24\" quick-release PU rear wheels, height-adjustable folding armrests, removable footrests and anti-tip wheels make it a compact, safe chair for daily use. It supports 130 kg and has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -37753,7 +37753,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/4c1297ae50d3a075bf96de05eb171bc3e41cd72aafd98bbb43b5dd943ef635a5.avif",
@@ -37802,12 +37802,12 @@
     "beneficios_es": [
       "Aluminio con tijera de acero y llantas traseras de PU de 24\" con desmonte rápido.",
       "Apoyabrazos abatibles ajustables y ruedas antivuelco.",
-      "Capacidad de 130 kg y 2 años de garantía."
+      "Capacidad de 130 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Aluminium with steel cross-brace and 24\" quick-release PU rear wheels.",
       "Adjustable folding armrests and anti-tip wheels.",
-      "130 kg capacity and 2-year warranty."
+      "130 kg capacity and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas de aluminio Estándar Plus para 130 kg.",
     "valor_en": "A Standard Plus aluminium wheelchair for 130 kg.",
@@ -37818,7 +37818,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       },
       {
         "q": "¿Qué llantas traseras tiene?",
@@ -37836,7 +37836,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       },
       {
         "q": "Which rear wheels does it have?",
@@ -37911,7 +37911,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Modelo / SKU",
@@ -38016,8 +38016,8 @@
       "Advanced options: ICG, RM and BIS.",
       "PM-2000TM neonatal module, lightweight and quiet, with OxyCRG display."
     ],
-    "valor_es": "Un monitor modular plug-and-play para cuidados críticos y anestesia con opcionales avanzados, con dos años de garantía.",
-    "valor_en": "A plug-and-play modular monitor for critical care and anaesthesia with advanced options, with a two-year warranty.",
+    "valor_es": "Un monitor modular plug-and-play para cuidados críticos y anestesia con opcionales avanzados, con un año de garantía.",
+    "valor_en": "A plug-and-play modular monitor for critical care and anaesthesia with advanced options, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Es modular?",
@@ -38029,7 +38029,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "Dos años de garantía del fabricante."
+        "a": "Un año de garantía."
       },
       {
         "q": "¿Dónde obtengo la ficha técnica?",
@@ -38055,7 +38055,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "Two-year manufacturer warranty."
+        "a": "One-year warranty."
       },
       {
         "q": "Where is the datasheet?",
@@ -38131,7 +38131,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Modelo / SKU",
@@ -38214,8 +38214,8 @@
       "Pacemaker and lead-off detection, with integrated thermal recorder.",
       "DAT and PDF files; optional WiFi and barcode scanner; Ethernet and RS232 ports."
     ],
-    "valor_es": "Un electrocardiógrafo de 12 canales con interpretación, pantalla a color y batería de respaldo, con dos años de garantía.",
-    "valor_en": "A 12-channel electrocardiograph with interpretation, colour display and backup battery, with a two-year warranty.",
+    "valor_es": "Un electrocardiógrafo de 12 canales con interpretación, pantalla a color y batería de respaldo, con un año de garantía.",
+    "valor_en": "A 12-channel electrocardiograph with interpretation, colour display and backup battery, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Cuántos canales tiene?",
@@ -38696,8 +38696,8 @@
     "nombre_en": "Iron Move Wheelchair 45.7 cm wide",
     "descripcion_corta_es": "La Silla de Ruedas Iron Move está diseñada para ofrecer resistencia, funcionalidad y practicidad en el uso diario de personas con movilidad reducida.",
     "descripcion_corta_en": "The Iron Move Wheelchair is designed to offer resistance, functionality and practicality in the daily use of people with reduced mobility.",
-    "descripcion_larga_es": "La Silla de Ruedas Iron Move está diseñada para ofrecer resistencia, funcionalidad y practicidad en el uso diario de personas con movilidad reducida. Su estructura en acero brinda firmeza y durabilidad, adecuada para un uso frecuente en el hogar, instituciones o entornos de cuidado. Cuenta con un marco plegable que facilita el transporte y el almacenamiento. Incorpora apoyabrazos tipo escritorio, que permiten un mejor acercamiento a mesas y superficies de trabajo, ruedas con rin estrella que aportan estabilidad durante el desplazamiento, y reposapiés abatibles y removibles, facilitando las transferencias y la adaptación a diferentes situaciones de uso.\n\nLa silla de ruedas Iron Move (estándar plus, rin estrella) Konfort Plus de 45,7 cm está diseñada para dar soporte, estabilidad y comodidad a personas con sobrepeso, con capacidad de hasta 135 kg. Sus apoyabrazos abatibles tipo escritorio facilitan la adaptación a las actividades cotidianas, y su estructura reforzada de acero con pintura electrostática y ruedas macizas favorece un uso seguro y funcional. Tiene frenos de cuidador y 2 años de garantía.",
-    "descripcion_larga_en": "Wheelchair designed to offer resistance, functionality and practicality in the daily use of people with reduced mobility. Its steel structure provides firmness and durability, suitable for frequent use at home, institutions or care settings. Features a folding frame that facilitates transport and storage. Incorporates desk-type armrests, allowing better access to tables and work surfaces, star wheels that provide stability during movement, and swing-away, removable footrests, facilitating transfers and adaptation to different use situations.\n\nThe Konfort Plus Iron Move wheelchair (standard plus, star rim) in 45.7 cm is designed to provide support, stability and comfort to people with overweight, with capacity up to 135 kg. Its desk-type folding armrests make it easy to adapt to daily activities, and its reinforced electrostatic-painted steel structure and solid wheels favour safe, functional use. It has caregiver brakes and a 2-year warranty.",
+    "descripcion_larga_es": "La Silla de Ruedas Iron Move está diseñada para ofrecer resistencia, funcionalidad y practicidad en el uso diario de personas con movilidad reducida. Su estructura en acero brinda firmeza y durabilidad, adecuada para un uso frecuente en el hogar, instituciones o entornos de cuidado. Cuenta con un marco plegable que facilita el transporte y el almacenamiento. Incorpora apoyabrazos tipo escritorio, que permiten un mejor acercamiento a mesas y superficies de trabajo, ruedas con rin estrella que aportan estabilidad durante el desplazamiento, y reposapiés abatibles y removibles, facilitando las transferencias y la adaptación a diferentes situaciones de uso.\n\nLa silla de ruedas Iron Move (estándar plus, rin estrella) Konfort Plus de 45,7 cm está diseñada para dar soporte, estabilidad y comodidad a personas con sobrepeso, con capacidad de hasta 135 kg. Sus apoyabrazos abatibles tipo escritorio facilitan la adaptación a las actividades cotidianas, y su estructura reforzada de acero con pintura electrostática y ruedas macizas favorece un uso seguro y funcional. Tiene frenos de cuidador y 1 año de garantía.",
+    "descripcion_larga_en": "Wheelchair designed to offer resistance, functionality and practicality in the daily use of people with reduced mobility. Its steel structure provides firmness and durability, suitable for frequent use at home, institutions or care settings. Features a folding frame that facilitates transport and storage. Incorporates desk-type armrests, allowing better access to tables and work surfaces, star wheels that provide stability during movement, and swing-away, removable footrests, facilitating transfers and adaptation to different use situations.\n\nThe Konfort Plus Iron Move wheelchair (standard plus, star rim) in 45.7 cm is designed to provide support, stability and comfort to people with overweight, with capacity up to 135 kg. Its desk-type folding armrests make it easy to adapt to daily activities, and its reinforced electrostatic-painted steel structure and solid wheels favour safe, functional use. It has caregiver brakes and a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -38727,7 +38727,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/e557cf91c33bf77ba5d79851b7f10bf8531da66029bde272765f997b89069fe3.avif",
@@ -38775,12 +38775,12 @@
     "beneficios_es": [
       "Capacidad de hasta 135 kg con estructura de acero reforzada.",
       "Apoyabrazos abatibles tipo escritorio y ruedas macizas.",
-      "Frenos de cuidador y 2 años de garantía."
+      "Frenos de cuidador y 1 año de garantía."
     ],
     "beneficios_en": [
       "Capacity up to 135 kg with reinforced steel structure.",
       "Desk-type folding armrests and solid wheels.",
-      "Caregiver brakes and 2-year warranty."
+      "Caregiver brakes and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas reforzada de hasta 135 kg.",
     "valor_en": "A reinforced wheelchair up to 135 kg.",
@@ -38795,7 +38795,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       },
       {
         "q": "¿Dónde descargo la ficha técnica de Silla De Ruedas Iron Move de 45,7 cm de ancho?",
@@ -38813,7 +38813,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       },
       {
         "q": "Where can I download the Iron Move Wheelchair 45.7 cm wide datasheet?",
@@ -38944,8 +38944,8 @@
     "nombre_en": "Iron Move Wheelchair 50 cm wide",
     "descripcion_corta_es": "La Silla de Ruedas Iron Move de ancho está diseñada para ofrecer resistencia, estabilidad y soporte a personas con movilidad reducida que requieren una silla robusta para el uso d…",
     "descripcion_corta_en": "The wide Iron Move Wheelchair is designed to offer resistance, stability and support to people with reduced mobility who require a robust chair for daily use.",
-    "descripcion_larga_es": "La Silla de Ruedas Iron Move de ancho está diseñada para ofrecer resistencia, estabilidad y soporte a personas con movilidad reducida que requieren una silla robusta para el uso diario. Su estructura en acero proporciona firmeza y durabilidad, adecuada para un uso frecuente tanto en el hogar como en otros entornos. Iron Move cuenta con un sistema de doble cruceta, que refuerza la estructura del marco y aporta mayor estabilidad durante el desplazamiento y las transferencias.\n\nLa silla de ruedas Iron Move (estándar plus, rin estrella) Konfort Plus de 50 cm está diseñada para dar soporte, estabilidad y comodidad a personas con sobrepeso, con capacidad de hasta 135 kg. Sus apoyabrazos abatibles tipo escritorio facilitan la adaptación a las actividades cotidianas, y su estructura reforzada de acero con pintura electrostática y ruedas macizas favorece un uso seguro y funcional. Tiene frenos de cuidador y 2 años de garantía.",
-    "descripcion_larga_en": "Wide wheelchair designed to offer resistance, stability and support to people with reduced mobility requiring a robust chair for daily use. Its steel structure provides firmness and durability, suitable for frequent use both at home and other settings. Iron Move features a double cross-brace system that reinforces the frame structure and provides greater stability during movement and transfers.\n\nThe Konfort Plus Iron Move wheelchair (standard plus, star rim) in 50 cm is designed to provide support, stability and comfort to people with overweight, with capacity up to 135 kg. Its desk-type folding armrests make it easy to adapt to daily activities, and its reinforced electrostatic-painted steel structure and solid wheels favour safe, functional use. It has caregiver brakes and a 2-year warranty.",
+    "descripcion_larga_es": "La Silla de Ruedas Iron Move de ancho está diseñada para ofrecer resistencia, estabilidad y soporte a personas con movilidad reducida que requieren una silla robusta para el uso diario. Su estructura en acero proporciona firmeza y durabilidad, adecuada para un uso frecuente tanto en el hogar como en otros entornos. Iron Move cuenta con un sistema de doble cruceta, que refuerza la estructura del marco y aporta mayor estabilidad durante el desplazamiento y las transferencias.\n\nLa silla de ruedas Iron Move (estándar plus, rin estrella) Konfort Plus de 50 cm está diseñada para dar soporte, estabilidad y comodidad a personas con sobrepeso, con capacidad de hasta 135 kg. Sus apoyabrazos abatibles tipo escritorio facilitan la adaptación a las actividades cotidianas, y su estructura reforzada de acero con pintura electrostática y ruedas macizas favorece un uso seguro y funcional. Tiene frenos de cuidador y 1 año de garantía.",
+    "descripcion_larga_en": "Wide wheelchair designed to offer resistance, stability and support to people with reduced mobility requiring a robust chair for daily use. Its steel structure provides firmness and durability, suitable for frequent use both at home and other settings. Iron Move features a double cross-brace system that reinforces the frame structure and provides greater stability during movement and transfers.\n\nThe Konfort Plus Iron Move wheelchair (standard plus, star rim) in 50 cm is designed to provide support, stability and comfort to people with overweight, with capacity up to 135 kg. Its desk-type folding armrests make it easy to adapt to daily activities, and its reinforced electrostatic-painted steel structure and solid wheels favour safe, functional use. It has caregiver brakes and a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -38975,7 +38975,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/e557cf91c33bf77ba5d79851b7f10bf8531da66029bde272765f997b89069fe3.avif",
@@ -39023,12 +39023,12 @@
     "beneficios_es": [
       "Capacidad de hasta 135 kg con estructura de acero reforzada.",
       "Apoyabrazos abatibles tipo escritorio y ruedas macizas.",
-      "Frenos de cuidador y 2 años de garantía."
+      "Frenos de cuidador y 1 año de garantía."
     ],
     "beneficios_en": [
       "Capacity up to 135 kg with reinforced steel structure.",
       "Desk-type folding armrests and solid wheels.",
-      "Caregiver brakes and 2-year warranty."
+      "Caregiver brakes and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas reforzada de hasta 135 kg.",
     "valor_en": "A reinforced wheelchair up to 135 kg.",
@@ -39043,7 +39043,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       },
       {
         "q": "¿Dónde descargo la ficha técnica de Silla De Ruedas Iron Move de 50 cm de ancho?",
@@ -39061,7 +39061,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       },
       {
         "q": "Where can I download the Iron Move Wheelchair 50 cm wide datasheet?",
@@ -39132,7 +39132,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Modelo / SKU",
@@ -39191,8 +39191,8 @@
       "Longitudinal slide to ease intraoperative imaging.",
       "Options: kidney elevator, orthopaedic extension and neurosurgery frame."
     ],
-    "valor_es": "Una mesa quirúrgica eléctrica multipropósito con opcionales por especialidad y dos años de garantía.",
-    "valor_en": "A multipurpose electric operating table with specialty options and a two-year warranty.",
+    "valor_es": "Una mesa quirúrgica eléctrica multipropósito con opcionales por especialidad y un año de garantía.",
+    "valor_en": "A multipurpose electric operating table with specialty options and a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Cómo se opera?",
@@ -39289,8 +39289,8 @@
     "nombre_en": "Pediatric Aluminum Wheelchair Uva 30.4 cm wide",
     "descripcion_corta_es": "La Silla de Ruedas en Aluminio Pediátrica Uva está diseñada para acompañar a niñas y niños con movilidad reducida en sus actividades cotidianas, ofreciendo una solución resistente…",
     "descripcion_corta_en": "The Pediatric Aluminum Wheelchair Uva is designed to accompany girls and boys with reduced mobility in their daily activities, offering a resistant, safe and functional solution for daily use.",
-    "descripcion_larga_es": "La Silla de Ruedas en Aluminio Pediátrica Uva está diseñada para acompañar a niñas y niños con movilidad reducida en sus actividades cotidianas, ofreciendo una solución resistente, segura y funcional para el uso diario. Su estructura en aluminio la hace más ligera. Uva cuenta con un marco plegable que facilita el transporte y el almacenamiento, adaptándose a los distintos espacios del hogar, la escuela y otros entornos. Su respaldo de tensión regulable y su cojín con contorno acompañan la postura y se adaptan a las necesidades del cuerpo en movimiento.\n\nLa silla de ruedas pediátrica Uva Konfort Plus (asiento de 30,4 cm) está fabricada en aluminio ligero con pintura electrostática morada y está diseñada para brindar movilidad segura y cómoda a niños y jóvenes. Su estructura compacta y plegable se combina con ruedas de coraza maciza en PU, apoyabrazos y reposapiés abatibles, cinturón de seguridad y tapicería ignífuga; la ficha indica capacidad de 100 kg y 2 años de garantía.",
-    "descripcion_larga_en": "Pediatric aluminum wheelchair designed to accompany girls and boys with reduced mobility in their daily activities, offering a resistant, safe and functional solution for daily use. Its aluminum structure makes it lighter. Uva features a folding frame that facilitates transport and storage, adapting to different home, school and other environments. The adjustable tension backrest and contoured cushion support posture and adapt to the needs of the body in motion.\n\nThe Konfort Plus Uva paediatric wheelchair (30.4 cm seat) is made of lightweight aluminium with purple electrostatic paint and is designed to provide safe, comfortable mobility to children and young people. Its compact, foldable structure combines PU solid-tyre wheels, folding armrests and footrests, a safety belt and flame-retardant upholstery; the datasheet states a 100 kg capacity and a 2-year warranty.",
+    "descripcion_larga_es": "La Silla de Ruedas en Aluminio Pediátrica Uva está diseñada para acompañar a niñas y niños con movilidad reducida en sus actividades cotidianas, ofreciendo una solución resistente, segura y funcional para el uso diario. Su estructura en aluminio la hace más ligera. Uva cuenta con un marco plegable que facilita el transporte y el almacenamiento, adaptándose a los distintos espacios del hogar, la escuela y otros entornos. Su respaldo de tensión regulable y su cojín con contorno acompañan la postura y se adaptan a las necesidades del cuerpo en movimiento.\n\nLa silla de ruedas pediátrica Uva Konfort Plus (asiento de 30,4 cm) está fabricada en aluminio ligero con pintura electrostática morada y está diseñada para brindar movilidad segura y cómoda a niños y jóvenes. Su estructura compacta y plegable se combina con ruedas de coraza maciza en PU, apoyabrazos y reposapiés abatibles, cinturón de seguridad y tapicería ignífuga; la ficha indica capacidad de 100 kg. Tiene 1 año de garantía.",
+    "descripcion_larga_en": "Pediatric aluminum wheelchair designed to accompany girls and boys with reduced mobility in their daily activities, offering a resistant, safe and functional solution for daily use. Its aluminum structure makes it lighter. Uva features a folding frame that facilitates transport and storage, adapting to different home, school and other environments. The adjustable tension backrest and contoured cushion support posture and adapt to the needs of the body in motion.\n\nThe Konfort Plus Uva paediatric wheelchair (30.4 cm seat) is made of lightweight aluminium with purple electrostatic paint and is designed to provide safe, comfortable mobility to children and young people. Its compact, foldable structure combines PU solid-tyre wheels, folding armrests and footrests, a safety belt and flame-retardant upholstery; the datasheet states a 100 kg capacity. It has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -39320,7 +39320,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/0b7c5dde8331024526f5ceafc9892a6ffe843b105d3bb926f7e2f55a709bbdbe.avif",
@@ -39368,12 +39368,12 @@
     "beneficios_es": [
       "Aluminio ligero con pintura morada y estructura plegable.",
       "Cinturón de seguridad, apoyabrazos y reposapiés abatibles, tapicería ignífuga.",
-      "Capacidad de 100 kg y 2 años de garantía."
+      "Capacidad de 100 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Lightweight aluminium with purple paint and foldable structure.",
       "Safety belt, folding armrests and footrests, flame-retardant upholstery.",
-      "100 kg capacity and 2-year warranty."
+      "100 kg capacity and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas pediátrica de aluminio, plegable y con cinturón.",
     "valor_en": "A foldable paediatric aluminium wheelchair with belt.",
@@ -39654,8 +39654,8 @@
     "nombre_en": "Pediatric Aluminum Wheelchair Uva 35.5 cm wide",
     "descripcion_corta_es": "La Silla de Ruedas en Aluminio Pediátrica Uva está diseñada para acompañar a niñas y niños con movilidad reducida en sus actividades cotidianas, ofreciendo una solución resistente…",
     "descripcion_corta_en": "The Pediatric Aluminum Wheelchair Uva is designed to accompany girls and boys with reduced mobility in their daily activities, offering a resistant, safe and functional solution for daily use.",
-    "descripcion_larga_es": "La Silla de Ruedas en Aluminio Pediátrica Uva está diseñada para acompañar a niñas y niños con movilidad reducida en sus actividades cotidianas, ofreciendo una solución resistente, segura y funcional para el uso diario. Su estructura en aluminio la hace más ligera. Uva cuenta con un marco plegable que facilita el transporte y el almacenamiento, adaptándose a los distintos espacios del hogar, la escuela y otros entornos. Su respaldo de tensión regulable y su cojín con contorno acompañan la postura y se adaptan a las necesidades del cuerpo en movimiento.\n\nLa silla de ruedas pediátrica Uva Konfort Plus (asiento de 35,5 cm) está fabricada en aluminio ligero con pintura electrostática morada y está diseñada para brindar movilidad segura y cómoda a niños y jóvenes. Su estructura compacta y plegable se combina con ruedas de coraza maciza en PU, apoyabrazos y reposapiés abatibles, cinturón de seguridad y tapicería ignífuga; la ficha indica capacidad de 100 kg y 2 años de garantía.",
-    "descripcion_larga_en": "Pediatric aluminum wheelchair designed for 35.5 cm width, offering a resistant, safe and functional solution for daily use. Its aluminum structure makes it lighter. Uva features a folding frame that facilitates transport and storage, adapting to different home, school and other environments. The adjustable tension backrest and contoured cushion support posture and adapt to the needs of the body in motion.\n\nThe Konfort Plus Uva paediatric wheelchair (35.5 cm seat) is made of lightweight aluminium with purple electrostatic paint and is designed to provide safe, comfortable mobility to children and young people. Its compact, foldable structure combines PU solid-tyre wheels, folding armrests and footrests, a safety belt and flame-retardant upholstery; the datasheet states a 100 kg capacity and a 2-year warranty.",
+    "descripcion_larga_es": "La Silla de Ruedas en Aluminio Pediátrica Uva está diseñada para acompañar a niñas y niños con movilidad reducida en sus actividades cotidianas, ofreciendo una solución resistente, segura y funcional para el uso diario. Su estructura en aluminio la hace más ligera. Uva cuenta con un marco plegable que facilita el transporte y el almacenamiento, adaptándose a los distintos espacios del hogar, la escuela y otros entornos. Su respaldo de tensión regulable y su cojín con contorno acompañan la postura y se adaptan a las necesidades del cuerpo en movimiento.\n\nLa silla de ruedas pediátrica Uva Konfort Plus (asiento de 35,5 cm) está fabricada en aluminio ligero con pintura electrostática morada y está diseñada para brindar movilidad segura y cómoda a niños y jóvenes. Su estructura compacta y plegable se combina con ruedas de coraza maciza en PU, apoyabrazos y reposapiés abatibles, cinturón de seguridad y tapicería ignífuga; la ficha indica capacidad de 100 kg. Tiene 1 año de garantía.",
+    "descripcion_larga_en": "Pediatric aluminum wheelchair designed for 35.5 cm width, offering a resistant, safe and functional solution for daily use. Its aluminum structure makes it lighter. Uva features a folding frame that facilitates transport and storage, adapting to different home, school and other environments. The adjustable tension backrest and contoured cushion support posture and adapt to the needs of the body in motion.\n\nThe Konfort Plus Uva paediatric wheelchair (35.5 cm seat) is made of lightweight aluminium with purple electrostatic paint and is designed to provide safe, comfortable mobility to children and young people. Its compact, foldable structure combines PU solid-tyre wheels, folding armrests and footrests, a safety belt and flame-retardant upholstery; the datasheet states a 100 kg capacity. It has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -39685,7 +39685,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/0b7c5dde8331024526f5ceafc9892a6ffe843b105d3bb926f7e2f55a709bbdbe.avif",
@@ -39733,12 +39733,12 @@
     "beneficios_es": [
       "Aluminio ligero con pintura morada y estructura plegable.",
       "Cinturón de seguridad, apoyabrazos y reposapiés abatibles, tapicería ignífuga.",
-      "Capacidad de 100 kg y 2 años de garantía."
+      "Capacidad de 100 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Lightweight aluminium with purple paint and foldable structure.",
       "Safety belt, folding armrests and footrests, flame-retardant upholstery.",
-      "100 kg capacity and 2-year warranty."
+      "100 kg capacity and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas pediátrica de aluminio, plegable y con cinturón.",
     "valor_en": "A foldable paediatric aluminium wheelchair with belt.",
@@ -39902,8 +39902,8 @@
     "nombre_en": "Pediatric Steel Wheelchair Lima 35.5 cm wide",
     "descripcion_corta_es": "La Silla de Ruedas en Acero Pediátrica Lima está diseñada para acompañar a niñas y niños con movilidad reducida en sus actividades cotidianas, ofreciendo una solución resistente,…",
     "descripcion_corta_en": "The Pediatric Steel Wheelchair Lima is designed to accompany girls and boys with reduced mobility in their daily activities, offering a resistant, safe and functional solution.",
-    "descripcion_larga_es": "La Silla de Ruedas en Acero Pediátrica Lima está diseñada para acompañar a niñas y niños con movilidad reducida en sus actividades cotidianas, ofreciendo una solución resistente, segura y funcional para el uso diario. Su estructura en acero proporciona firmeza y durabilidad, adecuada para el ritmo activo y cambiante de la infancia. Lima cuenta con un marco plegable que facilita el transporte y el almacenamiento, adaptándose a los distintos espacios del hogar, la escuela y otros entornos. . Su respaldo de tensión regulable y su cojín con contorno acompañan la postura y se adaptan a las necesidades del cuerpo en movimiento.\n\nLa silla de ruedas pediátrica en acero Lima Konfort Plus (asiento de 35,5 cm) ofrece movilidad segura y confortable a niños gracias a sus dimensiones, estructura compacta y estable. Su espaldar con tensión ajustable permite adaptar el soporte a la postura y la anatomía del usuario. Incluye frenos de cuidador, cinturón de seguridad, ruedas traseras de 20\" con aros de propulsión y bomba de aire con kit para pinchaduras; tiene 2 años de garantía.",
-    "descripcion_larga_en": "Pediatric steel wheelchair designed to accompany children with reduced mobility in daily activities, offering a resistant, safe and functional solution. Its steel structure provides firmness and durability, suitable for the active and changing pace of childhood. Lima features a folding frame that facilitates transport and storage, adapting to different home, school and other environments. The adjustable tension backrest and contoured cushion support posture and adapt to the needs of the body in motion.\n\nThe Konfort Plus Lima paediatric steel wheelchair (35.5 cm seat) offers safe, comfortable mobility to children thanks to its dimensions and compact, stable structure. Its adjustable-tension backrest lets you adapt the support to the user's posture and anatomy. It includes caregiver brakes, a safety belt, 20\" rear wheels with propulsion rims and an air pump with puncture repair kit; it has a 2-year warranty.",
+    "descripcion_larga_es": "La Silla de Ruedas en Acero Pediátrica Lima está diseñada para acompañar a niñas y niños con movilidad reducida en sus actividades cotidianas, ofreciendo una solución resistente, segura y funcional para el uso diario. Su estructura en acero proporciona firmeza y durabilidad, adecuada para el ritmo activo y cambiante de la infancia. Lima cuenta con un marco plegable que facilita el transporte y el almacenamiento, adaptándose a los distintos espacios del hogar, la escuela y otros entornos. . Su respaldo de tensión regulable y su cojín con contorno acompañan la postura y se adaptan a las necesidades del cuerpo en movimiento.\n\nLa silla de ruedas pediátrica en acero Lima Konfort Plus (asiento de 35,5 cm) ofrece movilidad segura y confortable a niños gracias a sus dimensiones, estructura compacta y estable. Su espaldar con tensión ajustable permite adaptar el soporte a la postura y la anatomía del usuario. Incluye frenos de cuidador, cinturón de seguridad, ruedas traseras de 20\" con aros de propulsión y bomba de aire con kit para pinchaduras; tiene 1 año de garantía.",
+    "descripcion_larga_en": "Pediatric steel wheelchair designed to accompany children with reduced mobility in daily activities, offering a resistant, safe and functional solution. Its steel structure provides firmness and durability, suitable for the active and changing pace of childhood. Lima features a folding frame that facilitates transport and storage, adapting to different home, school and other environments. The adjustable tension backrest and contoured cushion support posture and adapt to the needs of the body in motion.\n\nThe Konfort Plus Lima paediatric steel wheelchair (35.5 cm seat) offers safe, comfortable mobility to children thanks to its dimensions and compact, stable structure. Its adjustable-tension backrest lets you adapt the support to the user's posture and anatomy. It includes caregiver brakes, a safety belt, 20\" rear wheels with propulsion rims and an air pump with puncture repair kit; it has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -39933,7 +39933,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/6a70837af6c7047f0286071a3f200f182b4d4caadd080cc2c9e8c935ccd5d794.avif",
@@ -39981,12 +39981,12 @@
     "beneficios_es": [
       "Espaldar con tensión ajustable para adaptar el soporte a la postura.",
       "Frenos de cuidador, cinturón de seguridad y aros de propulsión.",
-      "Incluye bomba de aire y kit para pinchaduras; 2 años de garantía."
+      "Incluye bomba de aire y kit para pinchaduras; 1 año de garantía."
     ],
     "beneficios_en": [
       "Adjustable-tension backrest to adapt support to posture.",
       "Caregiver brakes, safety belt and propulsion rims.",
-      "Air pump and puncture kit included; 2-year warranty."
+      "Air pump and puncture kit included; 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas pediátrica de acero con espaldar ajustable.",
     "valor_en": "A paediatric steel wheelchair with adjustable backrest.",
@@ -40001,7 +40001,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       },
       {
         "q": "¿Dónde descargo la ficha técnica de Silla De Ruedas en Acero Pediátrica Lima de 35,5 cm de ancho?",
@@ -40019,7 +40019,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       },
       {
         "q": "Where can I download the Pediatric Steel Wheelchair Lima 35.5 cm wide datasheet?",
@@ -40054,8 +40054,8 @@
     "nombre_en": "Neonatal Transport Incubator",
     "descripcion_corta_es": "Incubadora neonatal de transporte con servo-temperatura, SpO2 integrado y batería de larga duración para traslados UCI.",
     "descripcion_corta_en": "Neonatal transport incubator with servo-temperature, integrated SpO2 and long-life battery for ICU transfers.",
-    "descripcion_larga_es": "El Incubadora neonatal de transporte A3158 de Advanced Instrumentations está en el catálogo IME Colombia con ficha técnica PDF oficial descargable en esta landing.\n\nLa incubadora de transporte neonatal Advanced A3158 está pensada para trasladar recién nacidos por tierra o aire con un equipo compacto y fácil de manejar. Combina doble pared de acrílico de alta calidad óptica, distribución precisa del calor en toda la campana y un nivel de ruido interno inferior a 60 dB. Controla la temperatura del aire y de la piel del paciente, incorpora un completo sistema de alarmas y puede funcionar con alimentación AC 100/240 V o con voltaje DC. La ficha del fabricante la presenta como una incubadora de transporte de nueva generación con dos años de garantía, cumplimiento de la directiva CE 93/42/EEC y estándar de calidad ISO 13485.\n\nSegún la ficha técnica Advanced (a3158-spa.pdf): Control: Modo aire y modo piel; monitoreo de temperatura del aire y del paciente; Nivel de ruido interno: < 60 dB; Alimentación: AC 100/240 V, 50/60 Hz; DC 12 V; Alarmas: Falla de calefacción, sensor de piel, sensor de aire, circulación de aire, fuente de alimentación, sistema, batería baja.\n\nModelo / SKU: A3158. Use la ficha PDF del fabricante para validar parámetros, accesorios y normativa antes de cotizar; IME apoya compras de equipos médicos en Colombia.",
-    "descripcion_larga_en": "The A3158 neonatal transport incubator from Advanced Instrumentations is listed in the IME Colombia catalog with an official manufacturer PDF datasheet available on this page.\n\nThe Advanced A3158 transport incubator is designed to move newborns by ground or air using a compact, easy-to-handle unit. It combines a double acrylic wall of high optical quality, precise heat distribution across the hood and an internal noise level below 60 dB. It monitors air and patient skin temperature, includes a comprehensive alarm system and runs on AC 100/240 V or DC power. The manufacturer datasheet presents it as a next-generation transport incubator with a two-year warranty, compliance with Directive CE 93/42/EEC and the ISO 13485 quality standard.\n\nModel / SKU: A3158. Use the manufacturer PDF to validate parameters, accessories and compliance before quoting; IME supports medical equipment procurement in Colombia.",
+    "descripcion_larga_es": "El Incubadora neonatal de transporte A3158 de Advanced Instrumentations está en el catálogo IME Colombia con ficha técnica PDF oficial descargable en esta landing.\n\nLa incubadora de transporte neonatal Advanced A3158 está pensada para trasladar recién nacidos por tierra o aire con un equipo compacto y fácil de manejar. Combina doble pared de acrílico de alta calidad óptica, distribución precisa del calor en toda la campana y un nivel de ruido interno inferior a 60 dB. Controla la temperatura del aire y de la piel del paciente, incorpora un completo sistema de alarmas y puede funcionar con alimentación AC 100/240 V o con voltaje DC. La ficha del fabricante la presenta como una incubadora de transporte de nueva generación con cumplimiento de la directiva CE 93/42/EEC y estándar de calidad ISO 13485. Tiene un año de garantía.\n\nSegún la ficha técnica Advanced (a3158-spa.pdf): Control: Modo aire y modo piel; monitoreo de temperatura del aire y del paciente; Nivel de ruido interno: < 60 dB; Alimentación: AC 100/240 V, 50/60 Hz; DC 12 V; Alarmas: Falla de calefacción, sensor de piel, sensor de aire, circulación de aire, fuente de alimentación, sistema, batería baja.\n\nModelo / SKU: A3158. Use la ficha PDF del fabricante para validar parámetros, accesorios y normativa antes de cotizar; IME apoya compras de equipos médicos en Colombia.",
+    "descripcion_larga_en": "The A3158 neonatal transport incubator from Advanced Instrumentations is listed in the IME Colombia catalog with an official manufacturer PDF datasheet available on this page.\n\nThe Advanced A3158 transport incubator is designed to move newborns by ground or air using a compact, easy-to-handle unit. It combines a double acrylic wall of high optical quality, precise heat distribution across the hood and an internal noise level below 60 dB. It monitors air and patient skin temperature, includes a comprehensive alarm system and runs on AC 100/240 V or DC power. The manufacturer datasheet presents it as a next-generation transport incubator compliant with Directive CE 93/42/EEC and the ISO 13485 quality standard. It has a one-year warranty.\n\nModel / SKU: A3158. Use the manufacturer PDF to validate parameters, accessories and compliance before quoting; IME supports medical equipment procurement in Colombia.",
     "especificaciones": [
       {
         "clave": "Modelo",
@@ -40095,7 +40095,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Modelo / SKU",
@@ -40166,8 +40166,8 @@
       "Alarms for heater failure, skin sensor, air sensor, air circulation, power supply, system and low battery.",
       "Wheels with brakes, IV pole and oval access ports to work with the patient without opening the hood."
     ],
-    "valor_es": "Una incubadora de transporte con control de temperatura de aire y piel, alarmas integrales y alimentación AC/DC, respaldada por dos años de garantía del fabricante.",
-    "valor_en": "A transport incubator with air and skin temperature control, comprehensive alarms and AC/DC power, backed by the manufacturer's two-year warranty.",
+    "valor_es": "Una incubadora de transporte con control de temperatura de aire y piel, alarmas integrales y alimentación AC/DC, respaldada por un año de garantía.",
+    "valor_en": "A transport incubator with air and skin temperature control, comprehensive alarms and AC/DC power, backed by a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Sirve para transporte aéreo y terrestre?",
@@ -40179,7 +40179,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "El fabricante declara dos años de garantía y cumplimiento de la norma de calidad ISO 13485."
+        "a": "Un año de garantía. El fabricante declara cumplimiento de la norma de calidad ISO 13485."
       },
       {
         "q": "¿Dónde obtengo la ficha técnica?",
@@ -40205,7 +40205,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "The manufacturer declares a two-year warranty and compliance with the ISO 13485 quality standard."
+        "a": "One-year warranty. The manufacturer declares compliance with the ISO 13485 quality standard."
       },
       {
         "q": "Where is the datasheet?",
@@ -40305,7 +40305,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Modelo / SKU",
@@ -40378,8 +40378,8 @@
       "Time and Apgar counters, oxygen and air flowmeters and a gas panel with suction and resuscitator.",
       "Two phototherapy options: 5-LED lamp or reverse phototherapy."
     ],
-    "valor_es": "Una cuna de calor radiante con servocontrol, acceso a rayos X y fototerapia integrable, con dos años de garantía del fabricante.",
-    "valor_en": "A radiant warmer with servo control, X-ray access and integrable phototherapy, with a two-year manufacturer warranty.",
+    "valor_es": "Una cuna de calor radiante con servocontrol, acceso a rayos X y fototerapia integrable, con un año de garantía.",
+    "valor_en": "A radiant warmer with servo control, X-ray access and integrable phototherapy, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué opciones de pantalla tiene?",
@@ -40476,8 +40476,8 @@
     "nombre_en": "Pediatric Steel Wheelchair Lima 30.5 cm wide",
     "descripcion_corta_es": "La Silla de Ruedas en Acero Pediátrica Lima está diseñada para acompañar a niñas y niños con movilidad reducida en sus actividades cotidianas, ofreciendo una solución resistente,…",
     "descripcion_corta_en": "The Pediatric Steel Wheelchair Lima is designed to accompany girls and boys with reduced mobility in their daily activities, offering a resistant, safe and functional solution for daily use.",
-    "descripcion_larga_es": "La Silla de Ruedas en Acero Pediátrica Lima está diseñada para acompañar a niñas y niños con movilidad reducida en sus actividades cotidianas, ofreciendo una solución resistente, segura y funcional para el uso diario. Su estructura en acero proporciona firmeza y durabilidad, adecuada para el ritmo activo y cambiante de la infancia. Lima cuenta con un marco plegable que facilita el transporte y el almacenamiento, adaptándose a los distintos espacios del hogar, la escuela y otros entornos. Su respaldo de tensión regulable y su cojín con contorno acompañan la postura y se adaptan a las necesidades del cuerpo en movimiento.\n\nLa silla de ruedas pediátrica en acero Lima Konfort Plus (asiento de 30,5 cm) ofrece movilidad segura y confortable a niños gracias a sus dimensiones, estructura compacta y estable. Su espaldar con tensión ajustable permite adaptar el soporte a la postura y la anatomía del usuario. Incluye frenos de cuidador, cinturón de seguridad, ruedas traseras de 20\" con aros de propulsión y bomba de aire con kit para pinchaduras; tiene 2 años de garantía.",
-    "descripcion_larga_en": "Pediatric steel wheelchair designed to accompany children with reduced mobility in daily activities, offering a resistant, safe and functional solution. Its steel structure provides firmness and durability, suitable for the active and changing pace of childhood. Lima features a folding frame that facilitates transport and storage, adapting to different home, school and other environments. The adjustable tension backrest and contoured cushion support posture and adapt to the needs of the body in motion.\n\nThe Konfort Plus Lima paediatric steel wheelchair (30.5 cm seat) offers safe, comfortable mobility to children thanks to its dimensions and compact, stable structure. Its adjustable-tension backrest lets you adapt the support to the user's posture and anatomy. It includes caregiver brakes, a safety belt, 20\" rear wheels with propulsion rims and an air pump with puncture repair kit; it has a 2-year warranty.",
+    "descripcion_larga_es": "La Silla de Ruedas en Acero Pediátrica Lima está diseñada para acompañar a niñas y niños con movilidad reducida en sus actividades cotidianas, ofreciendo una solución resistente, segura y funcional para el uso diario. Su estructura en acero proporciona firmeza y durabilidad, adecuada para el ritmo activo y cambiante de la infancia. Lima cuenta con un marco plegable que facilita el transporte y el almacenamiento, adaptándose a los distintos espacios del hogar, la escuela y otros entornos. Su respaldo de tensión regulable y su cojín con contorno acompañan la postura y se adaptan a las necesidades del cuerpo en movimiento.\n\nLa silla de ruedas pediátrica en acero Lima Konfort Plus (asiento de 30,5 cm) ofrece movilidad segura y confortable a niños gracias a sus dimensiones, estructura compacta y estable. Su espaldar con tensión ajustable permite adaptar el soporte a la postura y la anatomía del usuario. Incluye frenos de cuidador, cinturón de seguridad, ruedas traseras de 20\" con aros de propulsión y bomba de aire con kit para pinchaduras; tiene 1 año de garantía.",
+    "descripcion_larga_en": "Pediatric steel wheelchair designed to accompany children with reduced mobility in daily activities, offering a resistant, safe and functional solution. Its steel structure provides firmness and durability, suitable for the active and changing pace of childhood. Lima features a folding frame that facilitates transport and storage, adapting to different home, school and other environments. The adjustable tension backrest and contoured cushion support posture and adapt to the needs of the body in motion.\n\nThe Konfort Plus Lima paediatric steel wheelchair (30.5 cm seat) offers safe, comfortable mobility to children thanks to its dimensions and compact, stable structure. Its adjustable-tension backrest lets you adapt the support to the user's posture and anatomy. It includes caregiver brakes, a safety belt, 20\" rear wheels with propulsion rims and an air pump with puncture repair kit; it has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -40507,7 +40507,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/6a70837af6c7047f0286071a3f200f182b4d4caadd080cc2c9e8c935ccd5d794.avif",
@@ -40555,12 +40555,12 @@
     "beneficios_es": [
       "Espaldar con tensión ajustable para adaptar el soporte a la postura.",
       "Frenos de cuidador, cinturón de seguridad y aros de propulsión.",
-      "Incluye bomba de aire y kit para pinchaduras; 2 años de garantía."
+      "Incluye bomba de aire y kit para pinchaduras; 1 año de garantía."
     ],
     "beneficios_en": [
       "Adjustable-tension backrest to adapt support to posture.",
       "Caregiver brakes, safety belt and propulsion rims.",
-      "Air pump and puncture kit included; 2-year warranty."
+      "Air pump and puncture kit included; 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas pediátrica de acero con espaldar ajustable.",
     "valor_en": "A paediatric steel wheelchair with adjustable backrest.",
@@ -40575,7 +40575,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       },
       {
         "q": "¿Dónde descargo la ficha técnica de Silla De Ruedas en Acero Pediátrica Lima de 30,5 cm de ancho?",
@@ -40593,7 +40593,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       },
       {
         "q": "Where can I download the Pediatric Steel Wheelchair Lima 30.5 cm wide datasheet?",
@@ -40821,8 +40821,8 @@
     "nombre_en": "Tilt and Recline Wheelchair 40.6 cm wide",
     "descripcion_corta_es": "La Silla de Ruedas Basculante y Reclinable está diseñada para acompañar a personas que requieren mayor soporte postural, cambios frecuentes de posición y un nivel profundo de conf…",
     "descripcion_corta_en": "The Tilt and Recline Wheelchair is designed to accompany people who require greater postural support, frequent position changes and a deep level of comfort during prolonged use.",
-    "descripcion_larga_es": "La Silla de Ruedas Basculante y Reclinable está diseñada para acompañar a personas que requieren mayor soporte postural, cambios frecuentes de posición y un nivel profundo de confort durante el uso prolongado. Su sistema de basculación permite inclinar todo el asiento para redistribuir presiones y brindar descanso, mientras que la reclinación del espaldar favorece una postura más abierta y relajada, ideal para quienes necesitan variar el ángulo del tronco sin esfuerzo. Está construida con una estructura resistente y liviana, fácil de maniobrar por acompañantes o cuidadores. Los soportes, laterales y otros soportes ajustables se adaptan a las necesidades del cuerpo para ofrecer estabilidad y seguridad.\n\nLa silla de ruedas de adulto basculante y reclinable Konfort Plus (KP140-16, ancho de asiento de 40,6 cm) brinda soporte postural avanzado, confort y seguridad a usuarios con necesidades neurológicas o limitaciones motoras. Su estructura de aluminio liviano, con sistema basculante y respaldo reclinable, permite ajustar la postura; incluye soporte cefálico, apoyos laterales, taco abductor y bandeja, además de frenos de cuidador y cinturón de seguridad. Soporta 90 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "Wheelchair with tilt and recline designed to accompany people requiring greater postural support, frequent position changes and a deep level of comfort during prolonged use. The tilting system allows the entire seat to incline for pressure redistribution and rest, while the backrest recline promotes a more open and relaxed posture, ideal for those needing to vary trunk angle without effort. Constructed with a resistant and lightweight structure, easy to maneuver by companions or caregivers. Adjustable lateral supports and other supports adapt to body needs for stability and safety.\n\nThe Konfort Plus adult tilt-in-space reclining wheelchair (KP140-16, 40.6 cm seat width) provides advanced postural support, comfort and safety to users with neurological needs or motor limitations. Its lightweight aluminium structure, with tilt system and reclining backrest, lets you adjust posture; it includes a headrest, lateral supports, abductor wedge and tray, plus caregiver brakes and a safety belt. It supports 90 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "La Silla de Ruedas Basculante y Reclinable está diseñada para acompañar a personas que requieren mayor soporte postural, cambios frecuentes de posición y un nivel profundo de confort durante el uso prolongado. Su sistema de basculación permite inclinar todo el asiento para redistribuir presiones y brindar descanso, mientras que la reclinación del espaldar favorece una postura más abierta y relajada, ideal para quienes necesitan variar el ángulo del tronco sin esfuerzo. Está construida con una estructura resistente y liviana, fácil de maniobrar por acompañantes o cuidadores. Los soportes, laterales y otros soportes ajustables se adaptan a las necesidades del cuerpo para ofrecer estabilidad y seguridad.\n\nLa silla de ruedas de adulto basculante y reclinable Konfort Plus (KP140-16, ancho de asiento de 40,6 cm) brinda soporte postural avanzado, confort y seguridad a usuarios con necesidades neurológicas o limitaciones motoras. Su estructura de aluminio liviano, con sistema basculante y respaldo reclinable, permite ajustar la postura; incluye soporte cefálico, apoyos laterales, taco abductor y bandeja, además de frenos de cuidador y cinturón de seguridad. Soporta 90 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "Wheelchair with tilt and recline designed to accompany people requiring greater postural support, frequent position changes and a deep level of comfort during prolonged use. The tilting system allows the entire seat to incline for pressure redistribution and rest, while the backrest recline promotes a more open and relaxed posture, ideal for those needing to vary trunk angle without effort. Constructed with a resistant and lightweight structure, easy to maneuver by companions or caregivers. Adjustable lateral supports and other supports adapt to body needs for stability and safety.\n\nThe Konfort Plus adult tilt-in-space reclining wheelchair (KP140-16, 40.6 cm seat width) provides advanced postural support, comfort and safety to users with neurological needs or motor limitations. Its lightweight aluminium structure, with tilt system and reclining backrest, lets you adjust posture; it includes a headrest, lateral supports, abductor wedge and tray, plus caregiver brakes and a safety belt. It supports 90 kg and has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -40852,7 +40852,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/78d5edd3d3231456277c118002efaaf80a3273d0161eac99651284866f528d2f.avif",
@@ -40900,12 +40900,12 @@
     "beneficios_es": [
       "Basculante y reclinable para ajustar la postura del usuario adulto.",
       "Soporte cefálico, apoyos laterales, taco abductor y bandeja.",
-      "Aluminio liviano, frenos de cuidador y cinturón; 2 años de garantía."
+      "Aluminio liviano, frenos de cuidador y cinturón; 1 año de garantía."
     ],
     "beneficios_en": [
       "Tilt and recline to adjust the adult user's posture.",
       "Headrest, lateral supports, abductor wedge and tray.",
-      "Lightweight aluminium, caregiver brakes and belt; 2-year warranty."
+      "Lightweight aluminium, caregiver brakes and belt; 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas basculante y reclinable para adultos con soporte postural.",
     "valor_en": "A tilt-in-space reclining wheelchair for adults with postural support.",
@@ -41009,7 +41009,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Modelo / SKU",
@@ -41102,8 +41102,8 @@
       "Real-time panoramic imaging, spatial compound imaging and automatic IMT measurement.",
       "Biopsy guide with needle visualization enhancement and DICOM 3.0 with WiFi."
     ],
-    "valor_es": "Un ecógrafo compacto con Doppler completo y herramientas avanzadas de imagen, respaldado por dos años de garantía.",
-    "valor_en": "A compact ultrasound with full Doppler and advanced imaging tools, backed by a two-year warranty.",
+    "valor_es": "Un ecógrafo compacto con Doppler completo y herramientas avanzadas de imagen, respaldado por un año de garantía.",
+    "valor_en": "A compact ultrasound with full Doppler and advanced imaging tools, backed by a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué transductores admite?",
@@ -41115,7 +41115,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "Dos años de garantía del fabricante."
+        "a": "Un año de garantía."
       },
       {
         "q": "¿Dónde obtengo la ficha técnica?",
@@ -41141,7 +41141,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "Two-year manufacturer warranty."
+        "a": "One-year warranty."
       },
       {
         "q": "Where is the datasheet?",
@@ -41176,8 +41176,8 @@
     "nombre_en": "Tilt and Recline Wheelchair Énova 35.5 cm wide",
     "descripcion_corta_es": "La Silla de Ruedas Basculante y Reclinable Énova está diseñada para ofrecer confort, adaptabilidad y facilidad de uso en procesos de movilidad y cuidado prolongado.",
     "descripcion_corta_en": "The Tilt and Recline Wheelchair Énova is designed to offer comfort, adaptability and ease of use in mobility and long-term care processes.",
-    "descripcion_larga_es": "La Silla de Ruedas Basculante y Reclinable Énova está diseñada para ofrecer confort, adaptabilidad y facilidad de uso en procesos de movilidad y cuidado prolongado. Su estructura en aluminio combina ligereza y resistencia, mientras que su marco plegable facilita el transporte y el almacenamiento. Cuenta con ruedas traseras con pin de desmonte rápido, tiene sistema de basculación y reclinación, permitiendo ajustar la postura de la persona usuaria según sus necesidades de descanso, posicionamiento y estabilidad. Es una opción funcional para el hogar y entornos de atención especializada.\n\nLa silla de ruedas pediátrica basculante Énova Konfort Plus (KP140-14) brinda soporte postural avanzado, confort y seguridad a niños con necesidades neurológicas o limitaciones motoras. Su estructura de aluminio liviano, con sistema basculante y respaldo reclinable, permite ajustar la postura; incluye soporte cefálico, apoyos laterales, taco abductor y bandeja, además de frenos de cuidador y cinturón de seguridad. Soporta 90 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "Tilt and recline wheelchair designed to offer comfort, adaptability and ease of use in mobility and long-term care processes. Its aluminum structure combines lightness and resistance, while the folding frame facilitates transport and storage. Features quick-release rear wheels and a tilt and recline system, allowing adjustment of the user's posture according to their rest, positioning and stability needs. A functional option for home and specialized care environments.\n\nThe Konfort Plus Énova paediatric tilt-in-space wheelchair (KP140-14) provides advanced postural support, comfort and safety to children with neurological needs or motor limitations. Its lightweight aluminium structure, with tilt system and reclining backrest, lets you adjust posture; it includes a headrest, lateral supports, abductor wedge and tray, plus caregiver brakes and a safety belt. It supports 90 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "La Silla de Ruedas Basculante y Reclinable Énova está diseñada para ofrecer confort, adaptabilidad y facilidad de uso en procesos de movilidad y cuidado prolongado. Su estructura en aluminio combina ligereza y resistencia, mientras que su marco plegable facilita el transporte y el almacenamiento. Cuenta con ruedas traseras con pin de desmonte rápido, tiene sistema de basculación y reclinación, permitiendo ajustar la postura de la persona usuaria según sus necesidades de descanso, posicionamiento y estabilidad. Es una opción funcional para el hogar y entornos de atención especializada.\n\nLa silla de ruedas pediátrica basculante Énova Konfort Plus (KP140-14) brinda soporte postural avanzado, confort y seguridad a niños con necesidades neurológicas o limitaciones motoras. Su estructura de aluminio liviano, con sistema basculante y respaldo reclinable, permite ajustar la postura; incluye soporte cefálico, apoyos laterales, taco abductor y bandeja, además de frenos de cuidador y cinturón de seguridad. Soporta 90 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "Tilt and recline wheelchair designed to offer comfort, adaptability and ease of use in mobility and long-term care processes. Its aluminum structure combines lightness and resistance, while the folding frame facilitates transport and storage. Features quick-release rear wheels and a tilt and recline system, allowing adjustment of the user's posture according to their rest, positioning and stability needs. A functional option for home and specialized care environments.\n\nThe Konfort Plus Énova paediatric tilt-in-space wheelchair (KP140-14) provides advanced postural support, comfort and safety to children with neurological needs or motor limitations. Its lightweight aluminium structure, with tilt system and reclining backrest, lets you adjust posture; it includes a headrest, lateral supports, abductor wedge and tray, plus caregiver brakes and a safety belt. It supports 90 kg and has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -41207,7 +41207,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/63a1176bfdbb70bc8165af84436cb483f66a30fd78b1810a29346fb2ff06b085.avif",
@@ -41255,12 +41255,12 @@
     "beneficios_es": [
       "Sistema basculante y respaldo reclinable para ajustar la postura.",
       "Soporte cefálico, apoyos laterales, taco abductor y bandeja.",
-      "Aluminio liviano, frenos de cuidador y cinturón; 2 años de garantía."
+      "Aluminio liviano, frenos de cuidador y cinturón; 1 año de garantía."
     ],
     "beneficios_en": [
       "Tilt system and reclining backrest to adjust posture.",
       "Headrest, lateral supports, abductor wedge and tray.",
-      "Lightweight aluminium, caregiver brakes and belt; 2-year warranty."
+      "Lightweight aluminium, caregiver brakes and belt; 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas pediátrica basculante y reclinable con soporte postural.",
     "valor_en": "A paediatric tilt-in-space reclining wheelchair with postural support.",
@@ -41517,7 +41517,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Modelo / SKU",
@@ -41606,8 +41606,8 @@
       "Tissue harmonic imaging and pulsed Doppler, with measurement and calculation packages.",
       "Convex, linear, transvaginal, endorectal and micro-convex transducers; DICOM 3.0."
     ],
-    "valor_es": "Un ecógrafo portátil versátil con Doppler pulsado y conectividad DICOM, con dos años de garantía.",
-    "valor_en": "A versatile portable ultrasound with pulsed Doppler and DICOM connectivity, with a two-year warranty.",
+    "valor_es": "Un ecógrafo portátil versátil con Doppler pulsado y conectividad DICOM, con un año de garantía.",
+    "valor_en": "A versatile portable ultrasound with pulsed Doppler and DICOM connectivity, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué tamaño de pantalla tiene?",
@@ -41745,7 +41745,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Modelo / SKU",
@@ -41816,8 +41816,8 @@
       "Flow rate 0.01 - 1200 ml/h, VTBI up to 9999 ml, manual and automatic bolus.",
       "Drug library, 4000+ record history and four-level occlusion alarm."
     ],
-    "valor_es": "Una bomba de infusión compacta con biblioteca de fármacos, historial y batería de unas 9 horas, con dos años de garantía.",
-    "valor_en": "A compact infusion pump with drug library, history log and a battery of about 9 hours, with a two-year warranty.",
+    "valor_es": "Una bomba de infusión compacta con biblioteca de fármacos, historial y batería de unas 9 horas, con un año de garantía.",
+    "valor_en": "A compact infusion pump with drug library, history log and a battery of about 9 hours, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué rango de caudal tiene?",
@@ -42340,7 +42340,7 @@
       {
         "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "clave": "Modelo / SKU",
@@ -42401,8 +42401,8 @@
       "Patient controls on both front rails and nurse control on the foot panel.",
       "Built-in backup battery, central brake and four IV pole receptacles."
     ],
-    "valor_es": "Una cama eléctrica de ocho funciones con batería de respaldo y control dual para paciente y personal, con dos años de garantía.",
-    "valor_en": "An eight-function electric bed with backup battery and dual patient/staff control, with a two-year warranty.",
+    "valor_es": "Una cama eléctrica de ocho funciones con batería de respaldo y control dual para paciente y personal, con un año de garantía.",
+    "valor_en": "An eight-function electric bed with backup battery and dual patient/staff control, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
         "q": "¿Cuántas funciones motorizadas tiene?",
@@ -46028,8 +46028,8 @@
     "nombre_en": "3-Function Electric Hospital Bed",
     "descripcion_corta_es": "La cama eléctrica de 3 funciones está diseñada para ofrecer comodidad al paciente y facilitar las labores de cuidado.",
     "descripcion_corta_en": "The 3-function electric hospital bed is designed to provide patient comfort and facilitate caregiving tasks.",
-    "descripcion_larga_es": "La cama eléctrica de 3 funciones está diseñada para ofrecer comodidad al paciente y facilitar las labores de cuidado. Permite ajustar de manera eléctrica la elevación del espaldar, la sección de las piernas y la altura de la cama, adaptándose a diferentes necesidades de descanso y posicionamiento. Su estructura resistente proporciona estabilidad durante el uso.\n\nLa cama eléctrica de 3 funciones Konfort Plus permite ajustar eléctricamente la posición (respaldo 0° a 75° y piernas 0° a 25°) con un control de fácil operación. Soporta 200 kg, tiene barandas de un cuerpo con seguro, atril portasueros, colchón de espuma de alta densidad, bandeja auxiliar de alimentación, ruedas de 5\" y opera a 100-230 V. Registro sanitario 2025DM-0031142; garantía de 1 año en estructura y 2 años en componentes eléctricos.",
-    "descripcion_larga_en": "The 3-function electric hospital bed is designed to provide patient comfort and facilitate caregiving tasks. It allows electric adjustment of the backrest, leg section, and bed height, adapting to different resting and positioning needs. Its sturdy structure ensures stability during use.\n\nThe Konfort Plus 3-function electric bed lets you electrically adjust the position (backrest 0° to 75° and legs 0° to 25°) with an easy-to-use control. It supports 200 kg, has one-piece locking side rails, an IV pole, a high-density foam mattress, an auxiliary meal tray, 5\" wheels and operates at 100-230 V. Health registration 2025DM-0031142; 1-year warranty on structure and 2 years on electrical components.",
+    "descripcion_larga_es": "La cama eléctrica de 3 funciones está diseñada para ofrecer comodidad al paciente y facilitar las labores de cuidado. Permite ajustar de manera eléctrica la elevación del espaldar, la sección de las piernas y la altura de la cama, adaptándose a diferentes necesidades de descanso y posicionamiento. Su estructura resistente proporciona estabilidad durante el uso.\n\nLa cama eléctrica de 3 funciones Konfort Plus permite ajustar eléctricamente la posición (respaldo 0° a 75° y piernas 0° a 25°) con un control de fácil operación. Soporta 200 kg, tiene barandas de un cuerpo con seguro, atril portasueros, colchón de espuma de alta densidad, bandeja auxiliar de alimentación, ruedas de 5\" y opera a 100-230 V. Registro sanitario 2025DM-0031142; garantía de 1 año en estructura y componentes eléctricos.",
+    "descripcion_larga_en": "The 3-function electric hospital bed is designed to provide patient comfort and facilitate caregiving tasks. It allows electric adjustment of the backrest, leg section, and bed height, adapting to different resting and positioning needs. Its sturdy structure ensures stability during use.\n\nThe Konfort Plus 3-function electric bed lets you electrically adjust the position (backrest 0° to 75° and legs 0° to 25°) with an easy-to-use control. It supports 200 kg, has one-piece locking side rails, an IV pole, a high-density foam mattress, an auxiliary meal tray, 5\" wheels and operates at 100-230 V. Health registration 2025DM-0031142; 1-year warranty on structure and electrical components.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -46114,12 +46114,12 @@
     "beneficios_es": [
       "Ajuste eléctrico de respaldo (0-75°) y piernas (0-25°) con control sencillo.",
       "Capacidad de 200 kg, barandas con seguro, atril y bandeja auxiliar.",
-      "Garantía de 1 año en estructura y 2 años en componentes eléctricos."
+      "Garantía de 1 año en estructura y componentes eléctricos."
     ],
     "beneficios_en": [
       "Electric adjustment of backrest (0-75°) and legs (0-25°) with a simple control.",
       "200 kg capacity, locking rails, IV pole and auxiliary tray.",
-      "1-year warranty on structure and 2 years on electrical components."
+      "1-year warranty on structure and electrical components."
     ],
     "valor_es": "Una cama eléctrica de tres funciones para uso domiciliario o institucional.",
     "valor_en": "A three-function electric bed for home or institutional use.",
@@ -46134,7 +46134,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "1 año en estructura metálica y sistema mecánico, y 2 años en componentes eléctricos."
+        "a": "1 año en estructura metálica, sistema mecánico y componentes eléctricos."
       },
       {
         "q": "¿Dónde descargo la ficha técnica de Cama Eléctrica 3 funciones?",
@@ -46152,7 +46152,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "1 year on metal structure and mechanical system, and 2 years on electrical components."
+        "a": "1 year on metal structure, mechanical system and electrical components."
       },
       {
         "q": "Where can I download the 3-Function Electric Hospital Bed datasheet?",
@@ -47569,8 +47569,8 @@
     "nombre_en": "Latidos Body Fat Monitor Scale",
     "descripcion_corta_es": "La Balanza con Monitor de Grasa Latidos es ideal para monitorear la composición corporal en el hogar o evaluaciones de salud.",
     "descripcion_corta_en": "The Latidos Body Fat Monitor Scale is ideal for monitoring body composition at home or health assessments.",
-    "descripcion_larga_es": "La Balanza con Monitor de Grasa Latidos es ideal para monitorear la composición corporal en el hogar o evaluaciones de salud. Equipada con tecnología de bioimpedancia de 4 electrodos y Bluetooth, ofrece mediciones precisas de peso, porcentaje de grasa, masa muscular e IMC, entre otros. Su plataforma de vidrio templado de 5 mm garantiza seguridad y durabilidad, mientras que la app Fitdays facilita el seguimiento de los resultados.\n\nLa balanza con monitor de grasa Latidos mide peso, porcentaje de grasa, masa muscular e IMC, entre otros parámetros, con tecnología de bioimpedancia de 4 electrodos y Bluetooth. Su plataforma de vidrio templado de 5 mm soporta hasta 180 kg y los resultados se siguen con la app Fitdays; tiene hasta 2 años de garantía.",
-    "descripcion_larga_en": "The Latidos Body Fat Monitor Scale is ideal for monitoring body composition at home or health assessments. Equipped with 4-electrode bioimpedance technology and Bluetooth, it offers precise measurements of weight, body fat percentage, muscle mass, and BMI, among others. Its 5 mm tempered glass platform ensures safety and durability, while the Fitdays app facilitates tracking results.\n\nThe Latidos body-fat monitor scale measures weight, body fat percentage, muscle mass and BMI, among other parameters, using 4-electrode bioimpedance technology and Bluetooth. Its 5 mm tempered glass platform supports up to 180 kg and results are tracked with the Fitdays app; it has up to 2 years of warranty.",
+    "descripcion_larga_es": "La Balanza con Monitor de Grasa Latidos es ideal para monitorear la composición corporal en el hogar o evaluaciones de salud. Equipada con tecnología de bioimpedancia de 4 electrodos y Bluetooth, ofrece mediciones precisas de peso, porcentaje de grasa, masa muscular e IMC, entre otros. Su plataforma de vidrio templado de 5 mm garantiza seguridad y durabilidad, mientras que la app Fitdays facilita el seguimiento de los resultados.\n\nLa balanza con monitor de grasa Latidos mide peso, porcentaje de grasa, masa muscular e IMC, entre otros parámetros, con tecnología de bioimpedancia de 4 electrodos y Bluetooth. Su plataforma de vidrio templado de 5 mm soporta hasta 180 kg y los resultados se siguen con la app Fitdays; tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Latidos Body Fat Monitor Scale is ideal for monitoring body composition at home or health assessments. Equipped with 4-electrode bioimpedance technology and Bluetooth, it offers precise measurements of weight, body fat percentage, muscle mass, and BMI, among others. Its 5 mm tempered glass platform ensures safety and durability, while the Fitdays app facilitates tracking results.\n\nThe Latidos body-fat monitor scale measures weight, body fat percentage, muscle mass and BMI, among other parameters, using 4-electrode bioimpedance technology and Bluetooth. Its 5 mm tempered glass platform supports up to 180 kg and results are tracked with the Fitdays app; it has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -47600,7 +47600,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "Hasta 2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/26c024579f2deafcd4030f32e2f4d45d9b7fc4fb001b87076ead4f021a907dc7.avif",
@@ -61103,8 +61103,8 @@
     "nombre_en": "Konfort Plus Dual Function Walker in Bronze KP1-8120L",
     "descripcion_corta_es": "El caminador Doble Función KP1-8120L en aluminio anodizado color bronce está diseñado para ofrecer una solución versátil y elegante a aquellos que requieren asistencia en la movil…",
     "descripcion_corta_en": "The KP1-8120L Dual Function Walker in anodized aluminum bronze color is designed to offer a versatile and elegant solution for those who require mobility assistance.",
-    "descripcion_larga_es": "El caminador Doble Función KP1-8120L en aluminio anodizado color bronce está diseñado para ofrecer una solución versátil y elegante a aquellos que requieren asistencia en la movilidad. Su diseño permite utilizarlo como un caminador paso a paso para mayor estabilidad o como un caminador estándar de un solo botón para una movilidad más rápida. Fabricado en aluminio anodizado, este caminador destaca por su acabado en color bronce, que combina estilo y durabilidad.\n\nEl caminador de doble función Konfort Plus en aluminio anodizado con manilares de PVC gris puede usarse paso a paso o como caminador estándar de un solo botón. Es plegable, graduable en altura con pines (77 a 96,5 cm), tiene tapones antideslizantes para mayor tracción, soporta 113 kg y ofrece 2 años de garantía.",
-    "descripcion_larga_en": "The KP1-8120L Dual Function Walker in anodized aluminum bronze color is designed to offer a versatile and elegant solution for those who require mobility assistance. Its design allows use as a step-by-step walker for greater stability or as a standard single-button walker for faster mobility. Made of anodized aluminum, this walker stands out for its bronze finish, which combines style and durability.\n\nThe Konfort Plus dual-function walker in anodised aluminium with grey PVC handles can be used step-by-step or as a standard one-button walker. It is foldable, height-adjustable with pins (77 to 96.5 cm), has anti-slip tips for greater traction, supports 113 kg and offers a 2-year warranty.",
+    "descripcion_larga_es": "El caminador Doble Función KP1-8120L en aluminio anodizado color bronce está diseñado para ofrecer una solución versátil y elegante a aquellos que requieren asistencia en la movilidad. Su diseño permite utilizarlo como un caminador paso a paso para mayor estabilidad o como un caminador estándar de un solo botón para una movilidad más rápida. Fabricado en aluminio anodizado, este caminador destaca por su acabado en color bronce, que combina estilo y durabilidad.\n\nEl caminador de doble función Konfort Plus en aluminio anodizado con manilares de PVC gris puede usarse paso a paso o como caminador estándar de un solo botón. Es plegable, graduable en altura con pines (77 a 96,5 cm), tiene tapones antideslizantes para mayor tracción, soporta 113 kg y ofrece 1 año de garantía.",
+    "descripcion_larga_en": "The KP1-8120L Dual Function Walker in anodized aluminum bronze color is designed to offer a versatile and elegant solution for those who require mobility assistance. Its design allows use as a step-by-step walker for greater stability or as a standard single-button walker for faster mobility. Made of anodized aluminum, this walker stands out for its bronze finish, which combines style and durability.\n\nThe Konfort Plus dual-function walker in anodised aluminium with grey PVC handles can be used step-by-step or as a standard one-button walker. It is foldable, height-adjustable with pins (77 to 96.5 cm), has anti-slip tips for greater traction, supports 113 kg and offers a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -61134,7 +61134,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/226521c14d75650e8950496a71a089acc25df7f4c20d38260b75083c6185275b.avif",
@@ -61183,12 +61183,12 @@
     "beneficios_es": [
       "Doble función: paso a paso o estándar de un solo botón.",
       "Plegable y graduable de 77 a 96,5 cm con pines.",
-      "Soporta 113 kg y tiene 2 años de garantía."
+      "Soporta 113 kg y tiene 1 año de garantía."
     ],
     "beneficios_en": [
       "Dual function: step-by-step or standard one-button.",
       "Foldable and adjustable from 77 to 96.5 cm with pins.",
-      "Supports 113 kg and has a 2-year warranty."
+      "Supports 113 kg and has a 1-year warranty."
     ],
     "valor_es": "Un caminador plegable de aluminio con doble función, según la ficha oficial de Konfort Plus.",
     "valor_en": "A foldable aluminium walker with dual function, per the official Konfort Plus datasheet.",
@@ -61555,8 +61555,8 @@
     "nombre_en": "Konfort Plus Aluminum 5\" Wheel Walker Gray Color",
     "descripcion_corta_es": "El caminador con ruedas de 5” en aluminio anodizado KP es la elección perfecta para quienes buscan un dispositivo de movilidad que combine ligereza, durabilidad y funcionalidad.",
     "descripcion_corta_en": "The KP 5\" wheel walker in anodized aluminum is the perfect choice for those seeking a mobility device that combines lightness, durability and functionality.",
-    "descripcion_larga_es": "El caminador con ruedas de 5” en aluminio anodizado KP es la elección perfecta para quienes buscan un dispositivo de movilidad que combine ligereza, durabilidad y funcionalidad. El material de su estructura garantiza una larga vida útil, mientras que las ruedas macizas de 5” con rin estrella aseguran un desplazamiento suave en cualquier superficie. Ajustable en altura, este caminador se adapta a las necesidades de cada usuario, proporcionando un soporte cómodo y personalizado.\n\nEl caminador con ruedas de 5\" en aluminio anodizado Konfort Plus (gris) es una ayuda de movilidad estable y cómoda para personas con movilidad reducida. Su estructura de aluminio con barras laterales reforzadas ofrece dos funciones (fijo y paso a paso), es plegable con un solo botón, graduable en altura (78 a 96 cm), con ruedas macizas de rin estrella y empuñaduras ergonómicas; soporta 113 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The KP 5\" wheel walker in anodized aluminum is the perfect choice for those seeking a mobility device that combines lightness, durability and functionality. The material of its structure guarantees a long service life, while the 5\" solid wheels with star rim ensure smooth movement on any surface. Adjustable in height, this walker adapts to each user's needs, providing comfortable and personalized support.\n\nThe Konfort Plus 5\" wheeled walker in anodised aluminium (grey) is a stable, comfortable mobility aid for people with reduced mobility. Its aluminium structure with reinforced side bars offers two functions (fixed and step-by-step), folds with a single button, is height-adjustable (78 to 96 cm), with solid star-rim wheels and ergonomic handles; it supports 113 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "El caminador con ruedas de 5” en aluminio anodizado KP es la elección perfecta para quienes buscan un dispositivo de movilidad que combine ligereza, durabilidad y funcionalidad. El material de su estructura garantiza una larga vida útil, mientras que las ruedas macizas de 5” con rin estrella aseguran un desplazamiento suave en cualquier superficie. Ajustable en altura, este caminador se adapta a las necesidades de cada usuario, proporcionando un soporte cómodo y personalizado.\n\nEl caminador con ruedas de 5\" en aluminio anodizado Konfort Plus (gris) es una ayuda de movilidad estable y cómoda para personas con movilidad reducida. Su estructura de aluminio con barras laterales reforzadas ofrece dos funciones (fijo y paso a paso), es plegable con un solo botón, graduable en altura (78 a 96 cm), con ruedas macizas de rin estrella y empuñaduras ergonómicas; soporta 113 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The KP 5\" wheel walker in anodized aluminum is the perfect choice for those seeking a mobility device that combines lightness, durability and functionality. The material of its structure guarantees a long service life, while the 5\" solid wheels with star rim ensure smooth movement on any surface. Adjustable in height, this walker adapts to each user's needs, providing comfortable and personalized support.\n\nThe Konfort Plus 5\" wheeled walker in anodised aluminium (grey) is a stable, comfortable mobility aid for people with reduced mobility. Its aluminium structure with reinforced side bars offers two functions (fixed and step-by-step), folds with a single button, is height-adjustable (78 to 96 cm), with solid star-rim wheels and ergonomic handles; it supports 113 kg and has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -61591,7 +61591,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/81af3d3a4d463c04c3a2559ade1f6657703321b6928c5956073a293753382c84.avif",
@@ -61639,12 +61639,12 @@
     "beneficios_es": [
       "Dos funciones (fijo y paso a paso) y plegado con un solo botón.",
       "Ruedas macizas de 5\" con rin estrella y altura de 78 a 96 cm.",
-      "Capacidad de 113 kg y 2 años de garantía."
+      "Capacidad de 113 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Two functions (fixed and step-by-step) and one-button folding.",
       "Solid 5\" star-rim wheels and 78 to 96 cm height.",
-      "113 kg capacity and 2-year warranty."
+      "113 kg capacity and 1-year warranty."
     ],
     "valor_es": "Un caminador de aluminio con ruedas de 5\" y plegado de un botón, con ficha oficial de Konfort Plus.",
     "valor_en": "An aluminium walker with 5\" wheels and one-button folding, with official Konfort Plus datasheet.",
@@ -61712,8 +61712,8 @@
     "nombre_en": "Konfort Plus Aluminum 5\" Wheel Walker Blue Color",
     "descripcion_corta_es": "El caminador con ruedas de 5” en aluminio anodizado KP es la elección perfecta para quienes buscan un dispositivo de movilidad que combine ligereza, durabilidad y funcionalidad.",
     "descripcion_corta_en": "The KP 5\" wheel walker in anodized aluminum is the perfect choice for those seeking a mobility device that combines lightness, durability and functionality.",
-    "descripcion_larga_es": "El caminador con ruedas de 5” en aluminio anodizado KP es la elección perfecta para quienes buscan un dispositivo de movilidad que combine ligereza, durabilidad y funcionalidad. El material de su estructura garantiza una larga vida útil, mientras que las ruedas macizas de 5” con rin estrella aseguran un desplazamiento suave en cualquier superficie. Ajustable en altura, este caminador se adapta a las necesidades de cada usuario, proporcionando un soporte cómodo y personalizado.\n\nEl caminador con ruedas de 5\" en aluminio anodizado Konfort Plus (azul) es una ayuda de movilidad estable y cómoda para personas con movilidad reducida. Su estructura de aluminio con barras laterales reforzadas ofrece dos funciones (fijo y paso a paso), es plegable con un solo botón, graduable en altura (78 a 96 cm), con ruedas macizas de rin estrella y empuñaduras ergonómicas; soporta 113 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The KP 5\" wheel walker in anodized aluminum is the perfect choice for those seeking a mobility device that combines lightness, durability and functionality. The material of its structure guarantees a long service life, while the 5\" solid wheels with star rim ensure smooth movement on any surface. Adjustable in height, this walker adapts to each user's needs, providing comfortable and personalized support.\n\nThe Konfort Plus 5\" wheeled walker in anodised aluminium (blue) is a stable, comfortable mobility aid for people with reduced mobility. Its aluminium structure with reinforced side bars offers two functions (fixed and step-by-step), folds with a single button, is height-adjustable (78 to 96 cm), with solid star-rim wheels and ergonomic handles; it supports 113 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "El caminador con ruedas de 5” en aluminio anodizado KP es la elección perfecta para quienes buscan un dispositivo de movilidad que combine ligereza, durabilidad y funcionalidad. El material de su estructura garantiza una larga vida útil, mientras que las ruedas macizas de 5” con rin estrella aseguran un desplazamiento suave en cualquier superficie. Ajustable en altura, este caminador se adapta a las necesidades de cada usuario, proporcionando un soporte cómodo y personalizado.\n\nEl caminador con ruedas de 5\" en aluminio anodizado Konfort Plus (azul) es una ayuda de movilidad estable y cómoda para personas con movilidad reducida. Su estructura de aluminio con barras laterales reforzadas ofrece dos funciones (fijo y paso a paso), es plegable con un solo botón, graduable en altura (78 a 96 cm), con ruedas macizas de rin estrella y empuñaduras ergonómicas; soporta 113 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The KP 5\" wheel walker in anodized aluminum is the perfect choice for those seeking a mobility device that combines lightness, durability and functionality. The material of its structure guarantees a long service life, while the 5\" solid wheels with star rim ensure smooth movement on any surface. Adjustable in height, this walker adapts to each user's needs, providing comfortable and personalized support.\n\nThe Konfort Plus 5\" wheeled walker in anodised aluminium (blue) is a stable, comfortable mobility aid for people with reduced mobility. Its aluminium structure with reinforced side bars offers two functions (fixed and step-by-step), folds with a single button, is height-adjustable (78 to 96 cm), with solid star-rim wheels and ergonomic handles; it supports 113 kg and has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -61748,7 +61748,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/7902cb8603ab75b8d9ef0ee20d0236097ab41be263245e5afd9b8a7b00531c48.avif",
@@ -61797,12 +61797,12 @@
     "beneficios_es": [
       "Dos funciones (fijo y paso a paso) y plegado con un solo botón.",
       "Ruedas macizas de 5\" con rin estrella y altura de 78 a 96 cm.",
-      "Capacidad de 113 kg y 2 años de garantía."
+      "Capacidad de 113 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Two functions (fixed and step-by-step) and one-button folding.",
       "Solid 5\" star-rim wheels and 78 to 96 cm height.",
-      "113 kg capacity and 2-year warranty."
+      "113 kg capacity and 1-year warranty."
     ],
     "valor_es": "Un caminador de aluminio con ruedas de 5\" y plegado de un botón, con ficha oficial de Konfort Plus.",
     "valor_en": "An aluminium walker with 5\" wheels and one-button folding, with official Konfort Plus datasheet.",
@@ -66437,8 +66437,8 @@
     "nombre_en": "Konfort Plus Toilet Lift with Lock and Armrests",
     "descripcion_corta_es": "El Elevador Sanitario con Seguro y Apoyabrazos está diseñado para proporcionar una solución segura y cómoda a personas con movilidad reducida.",
     "descripcion_corta_en": "The Toilet Lift with Lock and Armrests is designed to provide a safe and comfortable solution for individuals with reduced mobility.",
-    "descripcion_larga_es": "El Elevador Sanitario con Seguro y Apoyabrazos está diseñado para proporcionar una solución segura y cómoda a personas con movilidad reducida. Fabricado en resina de polipropileno, este elevador sanitario es duradero, ligero y fácil de limpiar, asegurando una larga vida útil y un mantenimiento sencillo. Equipado con apoyabrazos integrados, ofrece el soporte necesario para facilitar el posicionamiento y el levantamiento del usuario, reduciendo el riesgo de caídas.\n\nEl eleva sanitario con seguro y apoyabrazos Konfort Plus está fabricado en resina de polipropileno y facilita el posicionamiento del usuario en el sanitario con el soporte adecuado. Se adapta a sanitarios clásicos, no requiere herramientas para instalarse, tiene mecanismo de ajuste y bloqueo manual seguro y apoyabrazos removibles forrados en espuma. Tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus Toilet Lift with Lock and Armrests is designed to provide a safe and comfortable solution for individuals with reduced mobility. Made from polypropylene resin, this toilet lift is durable, lightweight, and easy to clean, ensuring a long service life and simple maintenance. Equipped with integrated armrests, it provides the necessary support to facilitate user positioning and lifting, reducing the risk of falls.\n\nThe Konfort Plus toilet riser with lock and armrests is made of polypropylene resin and makes it easier to position the user on the toilet with the right support. It fits standard toilets, needs no tools to install, has a secure manual adjustment and locking mechanism and removable foam-padded armrests. It has a 2-year warranty.",
+    "descripcion_larga_es": "El Elevador Sanitario con Seguro y Apoyabrazos está diseñado para proporcionar una solución segura y cómoda a personas con movilidad reducida. Fabricado en resina de polipropileno, este elevador sanitario es duradero, ligero y fácil de limpiar, asegurando una larga vida útil y un mantenimiento sencillo. Equipado con apoyabrazos integrados, ofrece el soporte necesario para facilitar el posicionamiento y el levantamiento del usuario, reduciendo el riesgo de caídas.\n\nEl eleva sanitario con seguro y apoyabrazos Konfort Plus está fabricado en resina de polipropileno y facilita el posicionamiento del usuario en el sanitario con el soporte adecuado. Se adapta a sanitarios clásicos, no requiere herramientas para instalarse, tiene mecanismo de ajuste y bloqueo manual seguro y apoyabrazos removibles forrados en espuma. Tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus Toilet Lift with Lock and Armrests is designed to provide a safe and comfortable solution for individuals with reduced mobility. Made from polypropylene resin, this toilet lift is durable, lightweight, and easy to clean, ensuring a long service life and simple maintenance. Equipped with integrated armrests, it provides the necessary support to facilitate user positioning and lifting, reducing the risk of falls.\n\nThe Konfort Plus toilet riser with lock and armrests is made of polypropylene resin and makes it easier to position the user on the toilet with the right support. It fits standard toilets, needs no tools to install, has a secure manual adjustment and locking mechanism and removable foam-padded armrests. It has a 1-year warranty.",
     "especificaciones": [
       {
         "clave": "Marca / fabricante",
@@ -66463,7 +66463,7 @@
       {
         "clave": "Garantía",
         "grupo": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/gmd/c334bdaa23f38dc8b797feb32007439bab1cca8952d90bf914bbb86d3071e197.avif",
@@ -66511,12 +66511,12 @@
     "beneficios_es": [
       "Se instala sin herramientas en sanitarios clásicos.",
       "Apoyabrazos removibles forrados en espuma y bloqueo manual seguro.",
-      "Resina de polipropileno y 2 años de garantía."
+      "Resina de polipropileno y 1 año de garantía."
     ],
     "beneficios_en": [
       "Installs without tools on standard toilets.",
       "Removable foam-padded armrests and secure manual lock.",
-      "Polypropylene resin and 2-year warranty."
+      "Polypropylene resin and 1-year warranty."
     ],
     "valor_es": "Un eleva sanitario con apoyabrazos de fácil instalación.",
     "valor_en": "An easy-to-install toilet riser with armrests.",
@@ -66531,7 +66531,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       },
       {
         "q": "¿Dónde descargo la ficha técnica de Eleva Sanitario Con Seguro Y Apoyabrazos Konfort Plus?",
@@ -66549,7 +66549,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       },
       {
         "q": "Where can I download the Konfort Plus Toilet Lift with Lock and Armrests datasheet?",

@@ -1,8 +1,8 @@
 [
   {
     "sku": "A3158",
-    "descripcion_larga_es": "La incubadora de transporte neonatal Advanced A3158 está pensada para trasladar recién nacidos por tierra o aire con un equipo compacto y fácil de manejar. Combina doble pared de acrílico de alta calidad óptica, distribución precisa del calor en toda la campana y un nivel de ruido interno inferior a 60 dB. Controla la temperatura del aire y de la piel del paciente, incorpora un completo sistema de alarmas y puede funcionar con alimentación AC 100/240 V o con voltaje DC. La ficha del fabricante la presenta como una incubadora de transporte de nueva generación con dos años de garantía, cumplimiento de la directiva CE 93/42/EEC y estándar de calidad ISO 13485.",
-    "descripcion_larga_en": "The Advanced A3158 transport incubator is designed to move newborns by ground or air using a compact, easy-to-handle unit. It combines a double acrylic wall of high optical quality, precise heat distribution across the hood and an internal noise level below 60 dB. It monitors air and patient skin temperature, includes a comprehensive alarm system and runs on AC 100/240 V or DC power. The manufacturer datasheet presents it as a next-generation transport incubator with a two-year warranty, compliance with Directive CE 93/42/EEC and the ISO 13485 quality standard.",
+    "descripcion_larga_es": "La incubadora de transporte neonatal Advanced A3158 está pensada para trasladar recién nacidos por tierra o aire con un equipo compacto y fácil de manejar. Combina doble pared de acrílico de alta calidad óptica, distribución precisa del calor en toda la campana y un nivel de ruido interno inferior a 60 dB. Controla la temperatura del aire y de la piel del paciente, incorpora un completo sistema de alarmas y puede funcionar con alimentación AC 100/240 V o con voltaje DC. La ficha del fabricante la presenta como una incubadora de transporte de nueva generación con cumplimiento de la directiva CE 93/42/EEC y estándar de calidad ISO 13485. Tiene un año de garantía.",
+    "descripcion_larga_en": "The Advanced A3158 transport incubator is designed to move newborns by ground or air using a compact, easy-to-handle unit. It combines a double acrylic wall of high optical quality, precise heat distribution across the hood and an internal noise level below 60 dB. It monitors air and patient skin temperature, includes a comprehensive alarm system and runs on AC 100/240 V or DC power. The manufacturer datasheet presents it as a next-generation transport incubator compliant with Directive CE 93/42/EEC and the ISO 13485 quality standard. It has a one-year warranty.",
     "beneficios_es": [
       "Diseño compacto que facilita su manipulación en traslados terrestres y aéreos de recién nacidos.",
       "Doble pared de acrílico con visibilidad total y ruido interno inferior a 60 dB para un entorno más tranquilo.",
@@ -15,8 +15,8 @@
       "Alarms for heater failure, skin sensor, air sensor, air circulation, power supply, system and low battery.",
       "Wheels with brakes, IV pole and oval access ports to work with the patient without opening the hood."
     ],
-    "valor_es": "Una incubadora de transporte con control de temperatura de aire y piel, alarmas integrales y alimentación AC/DC, respaldada por dos años de garantía del fabricante.",
-    "valor_en": "A transport incubator with air and skin temperature control, comprehensive alarms and AC/DC power, backed by the manufacturer's two-year warranty.",
+    "valor_es": "Una incubadora de transporte con control de temperatura de aire y piel, alarmas integrales y alimentación AC/DC, respaldada por un año de garantía.",
+    "valor_en": "A transport incubator with air and skin temperature control, comprehensive alarms and AC/DC power, backed by a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Sirve para transporte aéreo y terrestre?",
@@ -28,7 +28,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "El fabricante declara dos años de garantía y cumplimiento de la norma de calidad ISO 13485."
+        "a": "Un año de garantía. El fabricante declara cumplimiento de la norma de calidad ISO 13485."
       }
     ],
     "faq_en": [
@@ -42,7 +42,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "The manufacturer declares a two-year warranty and compliance with the ISO 13485 quality standard."
+        "a": "One-year warranty. The manufacturer declares compliance with the ISO 13485 quality standard."
       }
     ],
     "seo_keywords_es": [
@@ -102,7 +102,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -122,8 +122,8 @@
       "Skin and air control modes with monitoring of both temperatures and a patient skin probe.",
       "Options to grow with the service: variable height, X-ray tray and phototherapy lamp."
     ],
-    "valor_es": "Una incubadora neonatal de nueva generación con acceso fácil, operación silenciosa y alarmas completas, con garantía de dos años del fabricante.",
-    "valor_en": "A next-generation neonatal incubator with easy access, quiet operation and complete alarms, backed by a two-year manufacturer warranty.",
+    "valor_es": "Una incubadora neonatal de nueva generación con acceso fácil, operación silenciosa y alarmas completas, con garantía de un año.",
+    "valor_en": "A next-generation neonatal incubator with easy access, quiet operation and complete alarms, backed by a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué modos de control tiene?",
@@ -214,7 +214,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -234,8 +234,8 @@
       "Access through six windows and a large door with hood noise below 50 dBA.",
       "Options: adjustable-height cart, phototherapy, SpO2 oximeter and integrated infant scale."
     ],
-    "valor_es": "Una incubadora neonatal con pantalla de tendencias, humedad activa y opcionales de SpO2 y balanza, con dos años de garantía del fabricante.",
-    "valor_en": "A neonatal incubator with a trend display, active humidity and SpO2 and scale options, with a two-year manufacturer warranty.",
+    "valor_es": "Una incubadora neonatal con pantalla de tendencias, humedad activa y opcionales de SpO2 y balanza, con un año de garantía.",
+    "valor_en": "A neonatal incubator with a trend display, active humidity and SpO2 and scale options, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿En qué se diferencia de la A3186?",
@@ -247,7 +247,7 @@
       },
       {
         "q": "¿Qué garantía ofrece?",
-        "a": "Dos años de garantía del fabricante y cumplimiento ISO 13485."
+        "a": "Un año de garantía y cumplimiento ISO 13485."
       }
     ],
     "faq_en": [
@@ -261,7 +261,7 @@
       },
       {
         "q": "What warranty does it offer?",
-        "a": "Two-year manufacturer warranty and ISO 13485 compliance."
+        "a": "One-year warranty and ISO 13485 compliance."
       }
     ],
     "seo_keywords_es": [
@@ -321,7 +321,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -341,8 +341,8 @@
       "Time and Apgar counters, oxygen and air flowmeters and a gas panel with suction and resuscitator.",
       "Two phototherapy options: 5-LED lamp or reverse phototherapy."
     ],
-    "valor_es": "Una cuna de calor radiante con servocontrol, acceso a rayos X y fototerapia integrable, con dos años de garantía del fabricante.",
-    "valor_en": "A radiant warmer with servo control, X-ray access and integrable phototherapy, with a two-year manufacturer warranty.",
+    "valor_es": "Una cuna de calor radiante con servocontrol, acceso a rayos X y fototerapia integrable, con un año de garantía.",
+    "valor_en": "A radiant warmer with servo control, X-ray access and integrable phototherapy, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué opciones de pantalla tiene?",
@@ -428,7 +428,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -446,8 +446,8 @@
       "Patient controls on both front rails and nurse control on the foot panel.",
       "Built-in backup battery, central brake and four IV pole receptacles."
     ],
-    "valor_es": "Una cama eléctrica de ocho funciones con batería de respaldo y control dual para paciente y personal, con dos años de garantía.",
-    "valor_en": "An eight-function electric bed with backup battery and dual patient/staff control, with a two-year warranty.",
+    "valor_es": "Una cama eléctrica de ocho funciones con batería de respaldo y control dual para paciente y personal, con un año de garantía.",
+    "valor_en": "An eight-function electric bed with backup battery and dual patient/staff control, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Cuántas funciones motorizadas tiene?",
@@ -526,7 +526,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -544,8 +544,8 @@
       "Backrest 0 to 65°, knee support 0 to 45° and ±10° Trendelenburg/reverse.",
       "CPR function with reset button and backup batteries."
     ],
-    "valor_es": "Una cama hospitalaria de 250 kg de capacidad con ajustes de altura y posición definidos en la ficha técnica y dos años de garantía.",
-    "valor_en": "A hospital bed with 250 kg capacity and height and position adjustments defined in the datasheet, with a two-year warranty.",
+    "valor_es": "Una cama hospitalaria de 250 kg de capacidad con ajustes de altura y posición definidos en la ficha técnica y un año de garantía.",
+    "valor_en": "A hospital bed with 250 kg capacity and height and position adjustments defined in the datasheet, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué capacidad de carga tiene?",
@@ -634,7 +634,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -737,7 +737,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -858,8 +858,8 @@
       "Real-time panoramic imaging, spatial compound imaging and automatic IMT measurement.",
       "Biopsy guide with needle visualization enhancement and DICOM 3.0 with WiFi."
     ],
-    "valor_es": "Un ecógrafo compacto con Doppler completo y herramientas avanzadas de imagen, respaldado por dos años de garantía.",
-    "valor_en": "A compact ultrasound with full Doppler and advanced imaging tools, backed by a two-year warranty.",
+    "valor_es": "Un ecógrafo compacto con Doppler completo y herramientas avanzadas de imagen, respaldado por un año de garantía.",
+    "valor_en": "A compact ultrasound with full Doppler and advanced imaging tools, backed by a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué transductores admite?",
@@ -871,7 +871,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "Dos años de garantía del fabricante."
+        "a": "Un año de garantía."
       }
     ],
     "faq_en": [
@@ -885,7 +885,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "Two-year manufacturer warranty."
+        "a": "One-year warranty."
       }
     ],
     "seo_keywords_es": [
@@ -938,7 +938,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -956,8 +956,8 @@
       "Tissue harmonic imaging and pulsed Doppler, with measurement and calculation packages.",
       "Convex, linear, transvaginal, endorectal and micro-convex transducers; DICOM 3.0."
     ],
-    "valor_es": "Un ecógrafo portátil versátil con Doppler pulsado y conectividad DICOM, con dos años de garantía.",
-    "valor_en": "A versatile portable ultrasound with pulsed Doppler and DICOM connectivity, with a two-year warranty.",
+    "valor_es": "Un ecógrafo portátil versátil con Doppler pulsado y conectividad DICOM, con un año de garantía.",
+    "valor_en": "A versatile portable ultrasound with pulsed Doppler and DICOM connectivity, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué tamaño de pantalla tiene?",
@@ -1036,7 +1036,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -1054,8 +1054,8 @@
       "Four active transducer ports and a rotating, fully adjustable control panel.",
       "Elastography, contrast imaging, stress echo (optional) and measurement packages by specialty."
     ],
-    "valor_es": "Un ecógrafo de alta resolución 3D/4D para vascular, abdominal, pediatría y obstetricia, con dos años de garantía.",
-    "valor_en": "A high-resolution 3D/4D ultrasound for vascular, abdominal, pediatric and obstetric use, with a two-year warranty.",
+    "valor_es": "Un ecógrafo de alta resolución 3D/4D para vascular, abdominal, pediatría y obstetricia, con un año de garantía.",
+    "valor_en": "A high-resolution 3D/4D ultrasound for vascular, abdominal, pediatric and obstetric use, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Hace imagen 3D y 4D?",
@@ -1139,7 +1139,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -1157,8 +1157,8 @@
       "Pacemaker and lead-off detection, with integrated thermal recorder.",
       "DAT and PDF files; optional WiFi and barcode scanner; Ethernet and RS232 ports."
     ],
-    "valor_es": "Un electrocardiógrafo de 12 canales con interpretación, pantalla a color y batería de respaldo, con dos años de garantía.",
-    "valor_en": "A 12-channel electrocardiograph with interpretation, colour display and backup battery, with a two-year warranty.",
+    "valor_es": "Un electrocardiógrafo de 12 canales con interpretación, pantalla a color y batería de respaldo, con un año de garantía.",
+    "valor_en": "A 12-channel electrocardiograph with interpretation, colour display and backup battery, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Cuántos canales tiene?",
@@ -1242,7 +1242,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -1260,8 +1260,8 @@
       "Automatic measurements and interpretation, with three selectable print formats.",
       "Data can be transferred to a PC; high-capacity rechargeable battery."
     ],
-    "valor_es": "Un electrocardiógrafo portátil de 2,5 kg con interpretación automática e impresora térmica, con dos años de garantía.",
-    "valor_en": "A portable 2.5 kg electrocardiograph with automatic interpretation and thermal printer, with a two-year warranty.",
+    "valor_es": "Un electrocardiógrafo portátil de 2,5 kg con interpretación automática e impresora térmica, con un año de garantía.",
+    "valor_en": "A portable 2.5 kg electrocardiograph with automatic interpretation and thermal printer, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Cuánto pesa?",
@@ -1345,7 +1345,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -1363,8 +1363,8 @@
       "Continuous maternal monitoring: ECG, NIBP, SpO2, HR and temperature.",
       "15 mm/s printing, CTG analysis and Insight software for PC data management."
     ],
-    "valor_es": "Un monitor fetal y materno con función gemelos y pantalla táctil, con dos años de garantía.",
-    "valor_en": "A fetal and maternal monitor with twins function and touchscreen, with a two-year warranty.",
+    "valor_es": "Un monitor fetal y materno con función gemelos y pantalla táctil, con un año de garantía.",
+    "valor_en": "A fetal and maternal monitor with twins function and touchscreen, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Monitoriza gemelos?",
@@ -1448,7 +1448,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -1466,8 +1466,8 @@
       "Flow rate 0.01 - 1200 ml/h, VTBI up to 9999 ml, manual and automatic bolus.",
       "Drug library, 4000+ record history and four-level occlusion alarm."
     ],
-    "valor_es": "Una bomba de infusión compacta con biblioteca de fármacos, historial y batería de unas 9 horas, con dos años de garantía.",
-    "valor_en": "A compact infusion pump with drug library, history log and a battery of about 9 hours, with a two-year warranty.",
+    "valor_es": "Una bomba de infusión compacta con biblioteca de fármacos, historial y batería de unas 9 horas, con un año de garantía.",
+    "valor_en": "A compact infusion pump with drug library, history log and a battery of about 9 hours, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué rango de caudal tiene?",
@@ -1551,7 +1551,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -1569,8 +1569,8 @@
       "Hydraulic height and multiple position adjustments for a wide range of surgeries.",
       "Included accessories: anaesthesia screen, arm boards and body and leg supports."
     ],
-    "valor_es": "Una mesa quirúrgica manual versátil en acero inoxidable con accesorios incluidos y dos años de garantía.",
-    "valor_en": "A versatile manual stainless-steel operating table with accessories included and a two-year warranty.",
+    "valor_es": "Una mesa quirúrgica manual versátil en acero inoxidable con accesorios incluidos y un año de garantía.",
+    "valor_en": "A versatile manual stainless-steel operating table with accessories included and a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué medidas tiene la superficie?",
@@ -1649,7 +1649,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -1667,8 +1667,8 @@
       "Longitudinal slide to ease intraoperative imaging.",
       "Options: kidney elevator, orthopaedic extension and neurosurgery frame."
     ],
-    "valor_es": "Una mesa quirúrgica eléctrica multipropósito con opcionales por especialidad y dos años de garantía.",
-    "valor_en": "A multipurpose electric operating table with specialty options and a two-year warranty.",
+    "valor_es": "Una mesa quirúrgica eléctrica multipropósito con opcionales por especialidad y un año de garantía.",
+    "valor_en": "A multipurpose electric operating table with specialty options and a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Cómo se opera?",
@@ -1747,7 +1747,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -1765,8 +1765,8 @@
       "ECG with arrhythmia and ST-segment analysis; SpO2, NIBP, respiration and two temperatures.",
       "96 h trends, neonatal OxyCRG and connection to the CMS-2000 central station."
     ],
-    "valor_es": "Un monitor de paciente básico con ECG 3/5 derivaciones, tendencias de 96 h y opcionales de IBP y CO2, con dos años de garantía.",
-    "valor_en": "A basic patient monitor with 3/5-lead ECG, 96 h trends and IBP and CO2 options, with a two-year warranty.",
+    "valor_es": "Un monitor de paciente básico con ECG 3/5 derivaciones, tendencias de 96 h y opcionales de IBP y CO2, con un año de garantía.",
+    "valor_en": "A basic patient monitor with 3/5-lead ECG, 96 h trends and IBP and CO2 options, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué tamaño de pantalla tiene?",
@@ -1850,7 +1850,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -1868,8 +1868,8 @@
       "Advanced options: ICG, RM and BIS.",
       "PM-2000TM neonatal module, lightweight and quiet, with OxyCRG display."
     ],
-    "valor_es": "Un monitor modular plug-and-play para cuidados críticos y anestesia con opcionales avanzados, con dos años de garantía.",
-    "valor_en": "A plug-and-play modular monitor for critical care and anaesthesia with advanced options, with a two-year warranty.",
+    "valor_es": "Un monitor modular plug-and-play para cuidados críticos y anestesia con opcionales avanzados, con un año de garantía.",
+    "valor_en": "A plug-and-play modular monitor for critical care and anaesthesia with advanced options, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Es modular?",
@@ -1881,7 +1881,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "Dos años de garantía del fabricante."
+        "a": "Un año de garantía."
       }
     ],
     "faq_en": [
@@ -1895,7 +1895,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "Two-year manufacturer warranty."
+        "a": "One-year warranty."
       }
     ],
     "seo_keywords_es": [
@@ -1948,7 +1948,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -1966,8 +1966,8 @@
       "120 h trends and review of 1200 NIBP measurements.",
       "Optional sidestream or mainstream CO2; HL7 communication with CMS-2000 by cable or WiFi."
     ],
-    "valor_es": "Un monitor portátil multifuncional con CMS-2000/HL7 y CO2 opcional, con dos años de garantía.",
-    "valor_en": "A portable multifunction monitor with CMS-2000/HL7 and optional CO2, with a two-year warranty.",
+    "valor_es": "Un monitor portátil multifuncional con CMS-2000/HL7 y CO2 opcional, con un año de garantía.",
+    "valor_en": "A portable multifunction monitor with CMS-2000/HL7 and optional CO2, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Para qué entornos está pensado?",
@@ -2046,7 +2046,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -2064,8 +2064,8 @@
       "12-lead ECG, defibrillation and electrosurgical protection.",
       "Options for cardiac output, anaesthetic agent, N2O and FiO2; WiFi, HL7 and SD slot."
     ],
-    "valor_es": "Un monitor todo en uno con pantalla táctil de 15\" para UCI, recuperación y quirófano, con dos años de garantía.",
-    "valor_en": "An all-in-one monitor with a 15\" touchscreen for ICU, recovery and operating rooms, with a two-year warranty.",
+    "valor_es": "Un monitor todo en uno con pantalla táctil de 15\" para UCI, recuperación y quirófano, con un año de garantía.",
+    "valor_en": "An all-in-one monitor with a 15\" touchscreen for ICU, recovery and operating rooms, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué pantalla tiene?",
@@ -2149,7 +2149,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -2265,8 +2265,8 @@
       "Attenuates infrared and ultraviolet; noise below 52 dBA.",
       "Timer, lamp counter, radiation memory and RS232 output."
     ],
-    "valor_es": "Una lámpara de fototerapia LED con control de intensidad y registro de uso, con dos años de garantía.",
-    "valor_en": "An LED phototherapy lamp with intensity control and usage logging, with a two-year warranty.",
+    "valor_es": "Una lámpara de fototerapia LED con control de intensidad y registro de uso, con un año de garantía.",
+    "valor_en": "An LED phototherapy lamp with intensity control and usage logging, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué irradiancia entrega?",
@@ -2350,7 +2350,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -2368,8 +2368,8 @@
       "Two bulbs with automatic switch-on for continuous illumination.",
       "Intensity control with bar-graph LED indicator and handle to position the head."
     ],
-    "valor_es": "Una lámpara quirúrgica halógena de hasta 120 000 lux con bombillo auxiliar automático, con dos años de garantía.",
-    "valor_en": "A halogen surgical light up to 120,000 lux with automatic auxiliary bulb, with a two-year warranty.",
+    "valor_es": "Una lámpara quirúrgica halógena de hasta 120 000 lux con bombillo auxiliar automático, con un año de garantía.",
+    "valor_en": "A halogen surgical light up to 120,000 lux with automatic auxiliary bulb, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué intensidad alcanza?",
@@ -2448,7 +2448,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -2466,8 +2466,8 @@
       "0 to 45° gas-spring backrest and folding rails.",
       "Oxygen cylinder holder, IV pole included and foot brakes."
     ],
-    "valor_es": "Una camilla manual de 250 kg con soporte de oxígeno y atril de suero incluido, con dos años de garantía.",
-    "valor_en": "A 250 kg manual stretcher with oxygen holder and included IV pole, with a two-year warranty.",
+    "valor_es": "Una camilla manual de 250 kg con soporte de oxígeno y atril de suero incluido, con un año de garantía.",
+    "valor_en": "A 250 kg manual stretcher with oxygen holder and included IV pole, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué capacidad tiene?",
@@ -2551,7 +2551,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -2569,8 +2569,8 @@
       "Retractable fifth wheel and four-pedal central brake for safe manoeuvring.",
       "X-ray translucent bed plate and optional cassette tray."
     ],
-    "valor_es": "Una camilla hidráulica de 250 kg con cinco funciones y quinta rueda de dirección, con dos años de garantía.",
-    "valor_en": "A 250 kg hydraulic stretcher with five functions and fifth steering wheel, with a two-year warranty.",
+    "valor_es": "Una camilla hidráulica de 250 kg con cinco funciones y quinta rueda de dirección, con un año de garantía.",
+    "valor_en": "A 250 kg hydraulic stretcher with five functions and fifth steering wheel, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué peso soporta?",
@@ -2644,7 +2644,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
@@ -2662,8 +2662,8 @@
       "Two-way wired or wireless network communication and compatible barcode reader.",
       "Lightweight and portable: 3.5 kg with battery."
     ],
-    "valor_es": "Un monitor de signos vitales portátil con conectividad a estación central, con dos años de garantía.",
-    "valor_en": "A portable vital signs monitor with central station connectivity, with a two-year warranty.",
+    "valor_es": "Un monitor de signos vitales portátil con conectividad a estación central, con un año de garantía.",
+    "valor_en": "A portable vital signs monitor with central station connectivity, with a one-year warranty.",
     "faq_es": [
       {
         "q": "¿Qué parámetros mide?",
@@ -2747,7 +2747,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   }

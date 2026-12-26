@@ -1262,8 +1262,8 @@
   },
   {
     "sku": "LTD-BD-260",
-    "descripcion_larga_es": "La balanza con monitor de grasa Latidos mide peso, porcentaje de grasa, masa muscular e IMC, entre otros parámetros, con tecnología de bioimpedancia de 4 electrodos y Bluetooth. Su plataforma de vidrio templado de 5 mm soporta hasta 180 kg y los resultados se siguen con la app Fitdays; tiene hasta 2 años de garantía.",
-    "descripcion_larga_en": "The Latidos body-fat monitor scale measures weight, body fat percentage, muscle mass and BMI, among other parameters, using 4-electrode bioimpedance technology and Bluetooth. Its 5 mm tempered glass platform supports up to 180 kg and results are tracked with the Fitdays app; it has up to 2 years of warranty.",
+    "descripcion_larga_es": "La balanza con monitor de grasa Latidos mide peso, porcentaje de grasa, masa muscular e IMC, entre otros parámetros, con tecnología de bioimpedancia de 4 electrodos y Bluetooth. Su plataforma de vidrio templado de 5 mm soporta hasta 180 kg y los resultados se siguen con la app Fitdays; tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Latidos body-fat monitor scale measures weight, body fat percentage, muscle mass and BMI, among other parameters, using 4-electrode bioimpedance technology and Bluetooth. Its 5 mm tempered glass platform supports up to 180 kg and results are tracked with the Fitdays app; it has a 1-year warranty.",
     "beneficios_es": [
       "Bioimpedancia de 4 electrodos para peso, grasa, masa muscular e IMC.",
       "Bluetooth y app Fitdays para seguir la evolución.",
@@ -1349,7 +1349,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "Hasta 2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true

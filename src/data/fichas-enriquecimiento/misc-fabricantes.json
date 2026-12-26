@@ -720,8 +720,8 @@
   },
   {
     "sku": "EQ-35-E-0001",
-    "descripcion_larga_es": "La incubadora BT-500 de Bistos controla temperatura (aire 23-37 °C; piel 35-37,5 °C) y humedad (30-95 %), con doble pared y cortina de aire, ruido inferior a 45 dB, bandeja de rayos X y báscula integrada (0-10 kg), seis puertas de acceso y tanque de agua autoclavable de 1000 ml. Incluye pantalla TFT de 7\", tendencias de 72 horas, 27 eventos de alarma, cámara CCD opcional, oximetría Masimo opcional y control de O₂ opcional. Mide 1354 x 1024 x 690 mm, pesa 99,3 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Bistos BT-500 incubator controls temperature (air 23-37 °C; skin 35-37.5 °C) and humidity (30-95%), with a double wall and air curtain, noise below 45 dB, X-ray tray and integrated scale (0-10 kg), six access doors and a 1000 ml autoclavable water tank. It includes a 7\" TFT display, 72-hour trends, 27 alarm events, optional CCD camera, optional Masimo oximetry and optional O₂ control. It measures 1354 x 1024 x 690 mm, weighs 99.3 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "La incubadora BT-500 de Bistos controla temperatura (aire 23-37 °C; piel 35-37,5 °C) y humedad (30-95 %), con doble pared y cortina de aire, ruido inferior a 45 dB, bandeja de rayos X y báscula integrada (0-10 kg), seis puertas de acceso y tanque de agua autoclavable de 1000 ml. Incluye pantalla TFT de 7\", tendencias de 72 horas, 27 eventos de alarma, cámara CCD opcional, oximetría Masimo opcional y control de O₂ opcional. Mide 1354 x 1024 x 690 mm, pesa 99,3 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Bistos BT-500 incubator controls temperature (air 23-37 °C; skin 35-37.5 °C) and humidity (30-95%), with a double wall and air curtain, noise below 45 dB, X-ray tray and integrated scale (0-10 kg), six access doors and a 1000 ml autoclavable water tank. It includes a 7\" TFT display, 72-hour trends, 27 alarm events, optional CCD camera, optional Masimo oximetry and optional O₂ control. It measures 1354 x 1024 x 690 mm, weighs 99.3 kg and has a 1-year warranty.",
     "beneficios_es": [
       "Doble pared con cortina de aire y ruido inferior a 45 dB para un entorno estable y silencioso.",
       "Báscula (0-10 kg) y bandeja de rayos X integradas para evitar sacar al bebé de la incubadora.",
@@ -745,7 +745,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años en la unidad principal."
+        "a": "1 año en la unidad principal."
       }
     ],
     "faq_en": [
@@ -759,7 +759,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years on the main unit."
+        "a": "1 year on the main unit."
       }
     ],
     "seo_keywords_es": [
@@ -817,14 +817,14 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años (unidad principal)"
+        "valor": "1 año (unidad principal)"
       }
     ]
   },
   {
     "sku": "EQ-35-E-0002",
-    "descripcion_larga_es": "La lámpara de fototerapia BT-400 de Bistos usa LED azul con pico entre 450 y 475 nm, intensidad baja de 25-35 y alta de 35-55 µW/cm²/nm, vida útil de LED de hasta 100 000 horas, superficie efectiva de unos 40 x 20 cm a 40 cm y diseño sin ventilador (ruido < 30 dB). Muestra tiempo de tratamiento y de uso total en una pantalla TFT de 2,4\", con temporizador de 30 min a 999 h. Cabezal de 3,6 kg (13 kg con carro) y 2 años de garantía.",
-    "descripcion_larga_en": "The Bistos BT-400 phototherapy lamp uses blue LED with a peak between 450 and 475 nm, low intensity of 25-35 and high of 35-55 µW/cm²/nm, LED life of up to 100,000 hours, an effective surface of about 40 x 20 cm at 40 cm and a fan-less design (noise < 30 dB). It shows treatment time and total used time on a 2.4\" TFT display, with a timer from 30 min to 999 h. The head weighs 3.6 kg (13 kg with cart) and has a 2-year warranty.",
+    "descripcion_larga_es": "La lámpara de fototerapia BT-400 de Bistos usa LED azul con pico entre 450 y 475 nm, intensidad baja de 25-35 y alta de 35-55 µW/cm²/nm, vida útil de LED de hasta 100 000 horas, superficie efectiva de unos 40 x 20 cm a 40 cm y diseño sin ventilador (ruido < 30 dB). Muestra tiempo de tratamiento y de uso total en una pantalla TFT de 2,4\", con temporizador de 30 min a 999 h. Cabezal de 3,6 kg (13 kg con carro) y 1 año de garantía.",
+    "descripcion_larga_en": "The Bistos BT-400 phototherapy lamp uses blue LED with a peak between 450 and 475 nm, low intensity of 25-35 and high of 35-55 µW/cm²/nm, LED life of up to 100,000 hours, an effective surface of about 40 x 20 cm at 40 cm and a fan-less design (noise < 30 dB). It shows treatment time and total used time on a 2.4\" TFT display, with a timer from 30 min to 999 h. The head weighs 3.6 kg (13 kg with cart) and has a 1-year warranty.",
     "beneficios_es": [
       "LED azul de 450-475 nm con dos niveles de intensidad y variación de ±10 % en 6 horas.",
       "Sin ventilador: ruido inferior a 30 dB y calor < 10 °C sobre el ambiente.",
@@ -920,14 +920,14 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ]
   },
   {
     "sku": "EQ-3-E-0004-1",
-    "descripcion_larga_es": "La cuna de calor radiante BT-550 de Bistos (servocuna) controla la temperatura de la piel de 34 a 38 °C en modos Prewarm, Baby y Manual, con calefactor infrarrojo de 600 W y 5000 horas de vida, giro de 90°, temporizador APGAR (pitidos a 1, 5 y 10 min) y luz de examen LED de 40 W con tres niveles (> 7000 lx). Incluye bandeja de rayos X de 35 x 40 cm, pantalla TFT de 7\", 6 eventos de alarma, colchón de 80 x 49 cm y opcionales de báscula, SpO₂ Masimo, inclinación y entrega de oxígeno. Mide 1890 x 1027 x 690 mm, pesa 83 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Bistos BT-550 radiant warmer (open care unit) controls skin temperature from 34 to 38 °C in Prewarm, Baby and Manual modes, with a 600 W infrared heater of 5000-hour life, 90° rotation, an APGAR timer (beeps at 1, 5 and 10 min) and a 40 W LED examination light with three levels (> 7000 lx). It includes a 35 x 40 cm X-ray tray, 7\" TFT display, 6 alarm events, an 80 x 49 cm mattress and options for scale, Masimo SpO₂, tilting and oxygen delivery. It measures 1890 x 1027 x 690 mm, weighs 83 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "La cuna de calor radiante BT-550 de Bistos (servocuna) controla la temperatura de la piel de 34 a 38 °C en modos Prewarm, Baby y Manual, con calefactor infrarrojo de 600 W y 5000 horas de vida, giro de 90°, temporizador APGAR (pitidos a 1, 5 y 10 min) y luz de examen LED de 40 W con tres niveles (> 7000 lx). Incluye bandeja de rayos X de 35 x 40 cm, pantalla TFT de 7\", 6 eventos de alarma, colchón de 80 x 49 cm y opcionales de báscula, SpO₂ Masimo, inclinación y entrega de oxígeno. Mide 1890 x 1027 x 690 mm, pesa 83 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Bistos BT-550 radiant warmer (open care unit) controls skin temperature from 34 to 38 °C in Prewarm, Baby and Manual modes, with a 600 W infrared heater of 5000-hour life, 90° rotation, an APGAR timer (beeps at 1, 5 and 10 min) and a 40 W LED examination light with three levels (> 7000 lx). It includes a 35 x 40 cm X-ray tray, 7\" TFT display, 6 alarm events, an 80 x 49 cm mattress and options for scale, Masimo SpO₂, tilting and oxygen delivery. It measures 1890 x 1027 x 690 mm, weighs 83 kg and has a 1-year warranty.",
     "beneficios_es": [
       "Tres modos (Prewarm, Baby, Manual) con control servo de piel de 34 a 38 °C.",
       "Temporizador APGAR y luz de examen LED de tres niveles (> 7000 lx).",
@@ -1018,7 +1018,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años (unidad principal)"
+        "valor": "1 año (unidad principal)"
       }
     ]
   },
