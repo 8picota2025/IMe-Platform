@@ -111,18 +111,23 @@ let lenisInitPromise: Promise<void> | null = null;
 /**
  * Anima la apertura de un drawer lateral (carrito/cotización) con GSAP,
  * deslizándolo desde la derecha y desvaneciendo el backdrop.
- * Con prefers-reduced-motion: aplica el estado final sin animación.
+ * El CSS deja el panel fuera de pantalla (`translateX(100%)`): sin animación
+ * (prefers-reduced-motion o GSAP no disponible) hay que colocarlo a mano.
  */
 export async function abrirDrawer(panel: HTMLElement, backdrop: HTMLElement | null): Promise<void> {
   panel.style.transform = '';
   if (backdrop) backdrop.style.opacity = '';
-  if (prefersReducedMotion()) return;
+  if (prefersReducedMotion()) {
+    panel.style.transform = 'none';
+    return;
+  }
   try {
     const { gsap } = await import('gsap');
     gsap.fromTo(panel, { x: '100%' }, { x: '0%', duration: 0.4, ease: 'power3.out' });
     if (backdrop) gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.3 });
   } catch (e) {
     console.warn('[motion] abrirDrawer: GSAP no disponible', e);
+    panel.style.transform = 'none';
   }
 }
 
