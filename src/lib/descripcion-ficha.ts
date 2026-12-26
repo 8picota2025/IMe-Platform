@@ -293,7 +293,10 @@ function cuerpos(nombre: string, corta: string, datos: string[], y: 'y' | 'and')
   const enteros = trozos.filter(
     t => frases.includes(t) || !/\b(?:diseñad|ideal|designed|perfect)/i.test(t)
   );
-  const codigo = nombre.split(' ').findLast(t => /\d/.test(t) || /^[A-Z]{2,}/.test(t));
+  const codigo = nombre
+    .split(' ')
+    .filter(t => /\d/.test(t) || /^[A-Z]{2,}/.test(t))
+    .at(-1);
   const distinta = plano(util).startsWith(plano(nombre)) || (codigo && util.includes(codigo));
   return [...enteros.map(t => (distinta ? t : unir(nombre, t))), ...conDatos(nombre)];
 }
