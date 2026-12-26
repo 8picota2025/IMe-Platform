@@ -6,6 +6,9 @@ import {
   INDEXNOW_PRIORITY_PATHS,
   assertIndexNowKey,
   buildIndexNowPayload,
+  changedUrls,
+  parseSitemap,
+  parseSitemapIndex,
 } from '../../scripts/indexnow-lib.mjs';
 
 describe('IndexNow', () => {
@@ -25,6 +28,47 @@ describe('IndexNow', () => {
     expect(payload.urlList).toContain('https://i-me.com.co/llms.txt');
     expect(payload.urlList).toContain('https://i-me.com.co/es/repuestos-equipos-biomedicos/');
     expect(payload.urlList.some((url: string) => url.includes('como-elegir-cama'))).toBe(false);
+  });
+
+  it('avisa solo de las URLs nuevas, cambiadas o retiradas del sitemap', () => {
+    const url = (path: string, lastmod?: string) =>
+      `<url><loc>https://i-me.com.co${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
+    const before = parseSitemap(
+      `<urlset>${url('/es/')}${url('/es/a/', '2026-12-01')}${url('/es/b/', '2026-12-01')}${url('/es/vieja/', '2026-12-01')}</urlset>`
+    );
+    const after = parseSitemap(
+      `<urlset>${url('/es/')}${url('/es/a/', '2026-12-01')}${url('/es/b/', '2026-12-20')}${url('/es/nueva/', '2026-12-20')}</urlset>`
+    );
+    expect(changedUrls(before, after)).toEqual([
+      'https://i-me.com.co/es/b/',
+      'https://i-me.com.co/es/nueva/',
+      'https://i-me.com.co/es/vieja/',
+    ]);
+    expect(changedUrls(after, after)).toEqual([]);
+    expect(
+      parseSitemapIndex(
+        '<sitemapindex><sitemap><loc>https://i-me.com.co/sitemap-pages-0.xml</loc></sitemap></sitemapindex>'
+      )
+    ).toEqual(['https://i-me.com.co/sitemap-pages-0.xml']);
+  });
+
+  it('el payload acepta URLs completas y respeta el máximo del protocolo', () => {
+    const urls = Array.from({ length: 10_001 }, (_, i) => `https://i-me.com.co/es/p${i}/`);
+    const payload = buildIndexNowPayload('ad145c59', urls);
+    expect(payload.urlList).toHaveLength(10_000);
+    expect(payload.urlList[0]).toBe('https://i-me.com.co/es/p0/');
+  });
+
+  it('el despliegue copia el sitemap antes del FTP y avisa después de la comprobación', () => {
+    const workflow = readFileSync(join(process.cwd(), '.github/workflows/deploy-prod.yml'), 'utf8');
+    const steps = [
+      'indexnow-ping.mjs --snapshot',
+      'name: Deploy to Hostinger Producción (FTP)',
+      'name: Smoke test producción',
+      'indexnow-ping.mjs --since "$RUNNER_TEMP/sitemap-anterior.json" --send',
+    ].map(text => workflow.indexOf(text));
+    expect(steps.every(at => at > 0)).toBe(true);
+    expect(steps).toEqual([...steps].sort((a, b) => a - b));
   });
 
   it('rechaza una clave que no es hexadecimal', () => {

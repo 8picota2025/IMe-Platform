@@ -132,6 +132,11 @@ jobs:
           PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
           PUBLIC_ASESOR_TURNSTILE: ${{ secrets.PUBLIC_ASESOR_TURNSTILE }}
 
+      # Antes de subir: después ya no se sabría qué URLs cambiaron.
+      - name: Copiar el sitemap publicado (para IndexNow)
+        continue-on-error: true
+        run: node scripts/indexnow-ping.mjs --snapshot "$RUNNER_TEMP/sitemap-anterior.json"
+
       - name: Deploy to Hostinger Producción (FTP)
         uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
         with:
@@ -177,18 +182,18 @@ jobs:
           echo "$manifest" | grep -Fq "\"commit\": \"${EXPECTED_SHA}\""
           echo "OK release ${EXPECTED_SHA}"
 
-      # No envía el ping. Para activarlo: Settings → Secrets and variables →
-      # Actions → Variables, variable de repositorio INDEXNOW_SEND = 1.
+      # Avisa a Bing y a los demás buscadores de IndexNow solo de las URLs que cambiaron.
+      # Para apagarlo: Settings → Secrets and variables → Actions → Variables, INDEXNOW_SEND = 0.
       # La clave IndexNow es pública; no hace falta un secret.
-      - name: IndexNow tras el deploy (dry-run salvo variable)
+      - name: IndexNow tras el deploy
         if: success()
         continue-on-error: true
         env:
-          INDEXNOW_SEND: ${{ vars.INDEXNOW_SEND }}
+          INDEXNOW_SEND: ${{ vars.INDEXNOW_SEND || '1' }}
         run: |
           if [ "${INDEXNOW_SEND}" = "1" ]; then
-            node scripts/indexnow-ping.mjs --send
+            node scripts/indexnow-ping.mjs --since "$RUNNER_TEMP/sitemap-anterior.json" --send
           else
-            echo "IndexNow en dry-run. Para enviarlo, define la variable de repositorio INDEXNOW_SEND=1."
-            node scripts/indexnow-ping.mjs
+            echo "IndexNow apagado por la variable de repositorio INDEXNOW_SEND."
+            node scripts/indexnow-ping.mjs --since "$RUNNER_TEMP/sitemap-anterior.json"
           fi

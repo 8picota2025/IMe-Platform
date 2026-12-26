@@ -1194,8 +1194,8 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
     {
       href_es: '/es/camas-hospitalarias/',
       href_en: '/en/hospital-beds/',
-      label_es: 'Listado de camas hospitalarias eléctricas',
-      label_en: 'Electric hospital bed list',
+      label_es: 'Comparar camas eléctricas: carga, medidas y altura',
+      label_en: 'Compare electric beds: load, size and height',
     },
     {
       href_es: '/es/productos/cama-electrica-3-funciones-ref-kpc-bd02/',

@@ -155,3 +155,15 @@ export async function productosTienda(
   });
   return { productos, rango: rangoPrecios(productos) };
 }
+
+/** Muletas completas (sin repuestos), de menor a mayor precio. Van aparte del rango de bastones. */
+export async function muletasTienda(locale: Locale): Promise<Producto[]> {
+  const indice = await buildCatalogoIndex(locale);
+  const slugs = indice.filter(item => /^muleta-/.test(item.slug)).map(item => item.slug);
+  return (await getProductosBySlugs(slugs, locale)).sort(
+    (a, b) =>
+      (tienePrecioPublico(a.precio) ? a.precio : Infinity) -
+        (tienePrecioPublico(b.precio) ? b.precio : Infinity) ||
+      a.nombre.localeCompare(b.nombre, locale)
+  );
+}

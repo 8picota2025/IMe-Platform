@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Sondeo de códigos HTTP por User-Agent en rutas públicas.
+# Google-Extended no es un rastreador: es una regla de robots.txt y Google pide con Googlebot.
+# El User-Agent va simulado desde esta máquina: no prueba que la IP real del bot pase el CDN.
 # No cambia el servidor. No abre /admin con un UA de confianza: solo informa el código.
 # Uso: scripts/probe-ai-crawlers.sh [--warn-only] [https://i-me.com.co]
 # Sin --warn-only sale distinto de cero si un UA de la lista recibe 429 o 403
@@ -21,6 +23,9 @@ declare -a AGENTS=(
   'ChatGPT-User|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ChatGPT-User/1.0; +https://openai.com/bot)'
   'OAI-SearchBot|Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot)'
   'ClaudeBot|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +https://www.anthropic.com/claudebot)'
+  'Claude-SearchBot|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +https://www.anthropic.com)'
+  'Claude-User|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)'
+  'Perplexity-User|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)'
   'PerplexityBot|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)'
   'Google-Extended|Mozilla/5.0 (compatible; Google-Extended)'
   'Googlebot|Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'

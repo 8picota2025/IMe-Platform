@@ -4,7 +4,8 @@
  * se pinta el desplegable y se navega con teclado.
  */
 import { t, type Locale } from '../i18n/utils';
-import { normalizarTexto, type CatalogoIndexItem } from './catalogo';
+import type { CatalogoIndexItem } from './catalogo';
+import { normalizarTexto } from './normalizar-texto';
 import {
   buscarGuiado,
   partesResaltadas,

@@ -88,7 +88,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
     en: {
       title: 'Mindray BC-10 analyzer in Colombia | I-ME',
       description:
-        'Mindray BC-10 hematology analyzer in Colombia. Request a quote by WhatsApp or online. Documentation per reference.',
+        'Mindray BC-10 hematology analyzer in Colombia: 20 parameters, 3-part differential, up to 30 samples per hour, 8.4-inch touchscreen. Request a quote.',
       h1: 'Mindray BC-10 hematology analyzer in Colombia',
       intro:
         'Mindray BC-10 hematology analyzer in Colombia. Request a quote by WhatsApp or online. Documentation per reference.',
@@ -115,7 +115,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
     en: {
       title: 'Rayto RT-1904C analyzer in Colombia | I-ME',
       description:
-        'Rayto RT-1904C semi-automatic biochemistry analyzer in Colombia. Request a quote by WhatsApp or online.',
+        'Rayto RT-1904C semi-automatic biochemistry analyzer in Colombia: 7 wavelengths from 340 to 670 nm, 160 protocols, 7-inch color LCD. Request a quote.',
       h1: 'Rayto RT-1904C biochemistry analyzer in Colombia',
       intro:
         'Rayto RT-1904C semi-automatic biochemistry analyzer in Colombia. Request a quote by WhatsApp or online.',
@@ -223,10 +223,16 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
   },
   // arreglos011126 — Monitor M12 (EN): meta con «Request a quote», sin plazos de respuesta
   'monitor-de-paciente-ref-m12-biolight': {
+    es: {
+      title: 'Monitor Biolight M12 en Colombia | I-ME',
+      description:
+        'Monitor de paciente Biolight M12 en Colombia: pantalla táctil de 12,1 pulgadas, ECG, SpO₂, NIBP y temperatura; IBP, CO₂ y C.O. opcionales. Bajo cotización.',
+      h1: 'Monitor de paciente Biolight M12 en Colombia',
+    },
     en: {
       title: 'Biolight M12 patient monitor in Colombia | I-ME',
       description:
-        'Biolight M12 patient monitor in Colombia. Price on quotation. Shipping and technical support by WhatsApp.',
+        'Biolight M12 patient monitor in Colombia: 12.1-inch touchscreen, ECG, SpO₂, NIBP and temperature; optional IBP, CO₂ and C.O. Price on quotation.',
       h1: 'Biolight M12 patient monitor in Colombia',
       intro:
         'Biolight M12 patient monitor in Colombia. Price on quotation. Shipping and technical support.',
@@ -236,7 +242,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
     es: {
       title: 'Monitor Biolight S12 en Colombia | I-ME',
       description:
-        'Monitor de paciente Biolight S12 en Colombia, pantalla HD de 12,1 pulgadas. Precio bajo cotización. Envío y soporte por WhatsApp.',
+        'Monitor de paciente Biolight S12 en Colombia: pantalla táctil de 12,1 pulgadas para adultos, niños y neonatos; CO₂ e IBP opcionales. Precio por WhatsApp.',
       h1: 'Monitor de paciente Biolight S12 en Colombia',
       intro:
         'Monitor de paciente Biolight S12 en Colombia, pantalla HD de 12,1 pulgadas. Precio bajo cotización. Envío y soporte técnico.',
@@ -244,7 +250,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
     en: {
       title: 'Biolight S12 patient monitor in Colombia | I-ME',
       description:
-        'Biolight S12 patient monitor in Colombia, 12.1-inch HD display. Price on quotation. Shipping and support by WhatsApp.',
+        'Biolight S12 patient monitor in Colombia: 12.1-inch HD touchscreen for adults, children and newborns; optional CO₂ and IBP. Quote by WhatsApp.',
       h1: 'Biolight S12 patient monitor in Colombia',
       intro:
         'Biolight S12 patient monitor in Colombia, 12.1-inch HD display. Price on quotation. Shipping and technical support.',
@@ -272,15 +278,15 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
     es: {
       title: 'Cama UCI eléctrica Y8T Saikang en Colombia | I-ME',
       description:
-        'Cama UCI eléctrica Y8T Saikang para hospitalización y cuidado intensivo en Colombia. Precio bajo cotización. WhatsApp +57 313 724 7353.',
+        'Cama UCI eléctrica Y8T de Saikang en Colombia: carga segura de 250 kg, 2140 × 1060 mm y respaldo hasta 75°. Precio bajo cotización.',
       h1: 'Cama UCI eléctrica Y8T Saikang',
       intro:
         'Cama UCI eléctrica Y8T de Saikang para hospitalización y cuidado intensivo. Precio bajo cotización. La configuración se confirma en la ficha.',
     },
     en: {
-      title: 'Y8T electric ICU bed Saikang in Colombia | I-ME',
+      title: 'Saikang Y8T electric ICU bed in Colombia | I-ME',
       description:
-        'Y8T electric ICU bed, Saikang, for inpatient and intensive care in Colombia. Price on quotation. WhatsApp +57 313 724 7353.',
+        'Saikang Y8T electric ICU bed in Colombia: 250 kg safe working load, 2140 × 1060 mm, backrest up to 75°. Price on quotation.',
       h1: 'Y8T electric ICU bed, Saikang',
       intro:
         'Saikang Y8T electric ICU bed for inpatient and intensive care. Price on quotation. Configuration is confirmed on the sheet.',

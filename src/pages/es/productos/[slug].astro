@@ -3,6 +3,7 @@
  * Landing estática de producto ES — getStaticPaths desde la capa de datos.
  */
 import Layout from '../../../layouts/Layout.astro';
+import { avifFicha } from '../../../lib/imagen-local';
 import ProductoLanding from '../../../components/ProductoLanding.astro';
 import { t } from '../../../i18n/utils';
 import {
@@ -28,6 +29,7 @@ import { getProductoSeoCopy } from '../../../data/producto-seo-copy';
 import { enlacesZuowei } from '../../../data/zuowei-catalogo';
 import { esFichaRobotGuia } from '../../../data/robots-colombia-guia';
 import { enlacesGuiaFicha } from '../../../data/enlaces-guias-ficha';
+import { enlaceCategoriaFicha } from '../../../data/enlaces-categoria';
 import { esFichaZuowei, fichaZuoweiSinVenta } from '../../../lib/zuowei-sin-venta';
 import { fichaSinSchemaProducto } from '../../../lib/ficha-publica';
 import RepuestoFicha from '../../../components/RepuestoFicha.astro';
@@ -130,6 +132,7 @@ const ficha =
             ]
           : [];
         const enlaces = [
+          ...enlaceCategoriaFicha(producto.slug, locale),
           ...enlacesZuowei(producto.slug, locale),
           ...guiaMonitor,
           ...(esFichaRobotGuia(producto.slug)
@@ -188,6 +191,9 @@ const ficha =
         {...(ficha.producto.imagen_ancho ? { ogImageWidth: ficha.producto.imagen_ancho } : {})}
         {...(ficha.producto.imagen_alto ? { ogImageHeight: ficha.producto.imagen_alto } : {})}
         jsonLd={ficha.jsonLd}
+        {...(avifFicha(ficha.producto.imagen_principal)
+          ? { lcpImage: avifFicha(ficha.producto.imagen_principal)! }
+          : {})}
         noindex={ficha.noindex}
         ocultarMencionesInvima={fichaZuoweiSinVenta(ficha.producto)}
       >

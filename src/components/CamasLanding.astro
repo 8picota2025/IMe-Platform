@@ -1,0 +1,325 @@
+---
+/**
+ * Landing de camas eléctricas ES/EN: tabla con las medidas de las fichas y grupos por uso.
+ */
+import Layout from '../layouts/Layout.astro';
+import { buildCatalogoIndex } from '../lib/catalogo';
+import { getProductosBySlugs, type Producto } from '../lib/datos';
+import {
+  FAQ_CAMAS,
+  grupoCama,
+  medidasCama,
+  MIN_CAMAS_LANDING,
+  SEO_CAMAS,
+  type GrupoCama,
+} from '../lib/camas-hospitalarias';
+import { normalizarEspecificaciones } from '../lib/especificaciones';
+import { formatMoneda, tienePrecioPublico } from '../lib/format';
+import { t, type Locale } from '../i18n/utils';
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonical,
+  buildFaqJsonLd,
+  buildOrganizationJsonLd,
+  buildPageTitle,
+  buildUrlItemList,
+  combineJsonLd,
+} from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const es = locale === 'es';
+const L = (textoEs: string, textoEn: string) => (es ? textoEs : textoEn);
+
+const slugs = (await buildCatalogoIndex(locale))
+  .map(item => item.slug)
+  .filter(slug => grupoCama(slug) !== null);
+const camas = (await getProductosBySlugs(slugs, locale)).sort((a, b) =>
+  a.nombre.localeCompare(b.nombre, locale)
+);
+const hospitalizacion = camas.filter(cama => grupoCama(cama.slug) === 'hospitalizacion');
+if (hospitalizacion.length < MIN_CAMAS_LANDING) {
+  throw new Error(
+    `La landing de camas exige al menos ${MIN_CAMAS_LANDING} camas eléctricas en el catálogo; hay ${hospitalizacion.length}.`
+  );
+}
+
+const productoBase = es ? '/es/productos/' : '/en/products/';
+const path = es ? '/es/camas-hospitalarias' : '/en/hospital-beds';
+const familiaHref = es ? '/es/familias/mobiliario/' : '/en/families/mobiliario/';
+const familiaNombre = L('Camas hospitalarias', 'Hospital beds');
+const guiaBase = es ? '/es/conocimiento/' : '/en/knowledge/';
+const h1 = L('Comparar camas hospitalarias eléctricas', 'Compare electric hospital beds');
+const canonical = buildCanonical(path);
+const faqs = [...FAQ_CAMAS[locale]];
+
+const USO: Record<GrupoCama, string> = {
+  hospitalizacion: L('Hospitalización', 'Ward'),
+  uci: L('UCI', 'ICU'),
+  casa: L('Casa', 'Home'),
+};
+const precio = (cama: Producto): string =>
+  (tienePrecioPublico(cama.precio) && formatMoneda(cama.precio, cama.moneda, locale)) ||
+  t(locale, 'producto.catalogo_consulta_precio');
+
+// En la tabla, solo las camas cuya ficha publica al menos dos medidas o un precio.
+const filas = camas
+  .map(cama => ({
+    cama,
+    uso: USO[grupoCama(cama.slug)!],
+    datos: medidasCama(normalizarEspecificaciones(cama.especificaciones)),
+  }))
+  .filter(
+    ({ cama, datos }) =>
+      tienePrecioPublico(cama.precio) || Object.values(datos).filter(Boolean).length >= 2
+  )
+  .sort(
+    (a, b) => Number(tienePrecioPublico(b.cama.precio)) - Number(tienePrecioPublico(a.cama.precio))
+  );
+const enTabla = new Set(filas.map(({ cama }) => cama.slug));
+const grupos = [
+  {
+    titulo: L('Más camas para hospitalización', 'More ward beds'),
+    camas: hospitalizacion,
+  },
+  {
+    titulo: L('Más camas para UCI', 'More ICU beds'),
+    camas: camas.filter(cama => grupoCama(cama.slug) === 'uci'),
+  },
+  {
+    titulo: L('Más camas para cuidado en casa', 'More home care beds'),
+    camas: camas.filter(cama => grupoCama(cama.slug) === 'casa'),
+  },
+]
+  .map(grupo => ({ ...grupo, camas: grupo.camas.filter(cama => !enTabla.has(cama.slug)) }))
+  .filter(grupo => grupo.camas.length > 0);
+
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  buildBreadcrumbJsonLd([
+    { name: L('Inicio', 'Home'), url: buildCanonical(es ? '/es/' : '/en/') },
+    { name: familiaNombre, url: buildCanonical(familiaHref) },
+    { name: h1, url: canonical },
+  ]),
+  buildFaqJsonLd(faqs, canonical),
+  buildUrlItemList({
+    name: h1,
+    items: camas.map(cama => ({
+      name: cama.nombre,
+      url: buildCanonical(`${productoBase}${cama.slug}`),
+    })),
+  })
+);
+---
+
+<Layout
+  title={buildPageTitle(SEO_CAMAS[locale].title)}
+  description={SEO_CAMAS[locale].description}
+  canonical={canonical}
+  locale={locale}
+  currentPath={path}
+  jsonLd={jsonLd}
+>
+  <div class="page-hero">
+    <div class="container container--lectura">
+      <nav class="breadcrumb" aria-label={L('Ruta', 'Breadcrumb')}>
+        <a href={es ? '/es/' : '/en/'}>{L('Inicio', 'Home')}</a>
+        <span aria-hidden="true">{' / '}</span>
+        <a href={familiaHref}>{familiaNombre}</a>
+        <span aria-hidden="true">{' / '}</span>
+        <span aria-current="page">{h1}</span>
+      </nav>
+      <h1>{h1}</h1>
+      <p>
+        {
+          L(
+            'Compare camas eléctricas para hospitalización, UCI y cuidado en casa. La tabla trae la carga, las medidas, la altura y el respaldo que publica la ficha de cada modelo.',
+            'Compare electric beds for wards, ICUs and home care. The table shows the load, size, height and backrest range published on the sheet of each model.'
+          )
+        }
+      </p>
+      <p>
+        <a class="btn btn-primary" href={es ? '/es/cotizacion/' : '/en/quote/'}>
+          {L('Solicitar cotización', 'Request a quote')}
+        </a>
+      </p>
+    </div>
+  </div>
+  <section class="container container--lectura camas" style="--col:960px">
+    <h2>{L('Comparar modelos', 'Compare models')}</h2>
+    <div
+      class="camas__tabla"
+      role="region"
+      tabindex="0"
+      aria-label={L('Tabla de camas eléctricas', 'Electric bed table')}
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{L('Cama', 'Bed')}</th>
+            <th scope="col">{L('Uso', 'Use')}</th>
+            <th scope="col">{L('Carga', 'Load')}</th>
+            <th scope="col">{L('Largo × ancho', 'Length × width')}</th>
+            <th scope="col">{L('Altura', 'Height')}</th>
+            <th scope="col">{L('Respaldo', 'Backrest')}</th>
+            <th scope="col">{L('Precio', 'Price')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            filas.map(({ cama, uso, datos }) => (
+              <tr>
+                <th scope="row">
+                  <a href={`${productoBase}${cama.slug}/`}>{cama.nombre}</a>
+                </th>
+                <td>{uso}</td>
+                {[datos.carga, datos.medidas, datos.altura, datos.respaldo].map(dato => (
+                  <td>{(es ? dato : dato?.replace(' a ', ' to ')) ?? L('Consultar', 'Ask us')}</td>
+                ))}
+                <td>{precio(cama)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>{L('Cómo elegir la cama según el uso', 'How to choose the bed by use')}</h2>
+    <ul>
+      <li>
+        {
+          L(
+            'Hospitalización: conviene una cama eléctrica cuando el paciente cambia de posición varias veces por turno. Si el ajuste es ocasional, una manual puede alcanzar.',
+            'Ward: an electric bed makes sense when the patient changes position several times a shift. If adjustments are occasional, a manual bed may be enough.'
+          )
+        }
+      </li>
+      <li>
+        {
+          L(
+            'UCI: pida una cama de esa línea. No es una cama de hospitalización con otro nombre.',
+            'ICU: ask for a bed from that line. It is not a ward bed with another name.'
+          )
+        }
+      </li>
+      <li>
+        {
+          L(
+            'Casa: compare el largo y el ancho total con las puertas, el ascensor y la habitación antes de pedirla.',
+            'Home: compare the total length and width with the doors, the elevator and the room before ordering.'
+          )
+        }
+      </li>
+    </ul>
+    <p>
+      {
+        L(
+          'En la cotización, pregunte si incluye colchón, barandas y atril, y quién la instala.',
+          'In the quote, ask whether the mattress, side rails and IV pole are included, and who installs the bed.'
+        )
+      }
+    </p>
+    <ul>
+      <li>
+        <a href={`${guiaBase}como-elegir-cama-hospitalaria-electrica/`}>
+          {
+            L(
+              'Cómo elegir una cama hospitalaria eléctrica',
+              'How to choose an electric hospital bed'
+            )
+          }
+        </a>
+      </li>
+      <li>
+        <a href={`${guiaBase}cama-manual-electrica-o-uci/`}>
+          {L('Cama manual, eléctrica o de UCI', 'Manual, electric or ICU bed')}
+        </a>
+      </li>
+    </ul>
+
+    {
+      grupos.map(grupo => (
+        <>
+          <h2>{grupo.titulo}</h2>
+          <ul class="camas__lista">
+            {grupo.camas.map(cama => (
+              <li>
+                <a href={`${productoBase}${cama.slug}/`}>{cama.nombre}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+
+    <h2>{L('Preguntas frecuentes', 'Frequently asked questions')}</h2>
+    {
+      faqs.map(item => (
+        <div>
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        </div>
+      ))
+    }
+    <p>
+      <a href={es ? '/es/contacto/' : '/en/contact/'}>
+        {L('Hablar con un asesor', 'Talk to an advisor')}
+      </a>
+      {' · '}
+      <a href="tel:+573137247353">+57 313 724 7353</a>
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .camas {
+    padding-block: var(--space-xl);
+    line-height: 1.6;
+  }
+  .camas h2 {
+    margin-block: 2rem 0.75rem;
+  }
+  .camas h2:first-child {
+    margin-top: 0;
+  }
+  .camas a:not(.btn) {
+    color: var(--t900);
+  }
+  .camas ul {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .camas li + li {
+    margin-top: 0.35rem;
+  }
+  .camas__tabla {
+    overflow-x: auto;
+  }
+  .camas__tabla table {
+    width: 100%;
+    min-width: 46rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .camas__tabla th,
+  .camas__tabla td {
+    padding: 0.65rem 0.75rem 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .camas__tabla tbody th {
+    font-weight: 600;
+  }
+  .camas__lista {
+    columns: 18rem;
+    column-gap: 2rem;
+  }
+  .camas__lista li {
+    break-inside: avoid;
+  }
+</style>

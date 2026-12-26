@@ -22,6 +22,8 @@ interface Servicio {
   nombre: string;
   desc: string;
   img: string;
+  /** Encuadre de las fotos verticales: que no se corten caras ni manos. */
+  posicion?: string;
   enlace: Enlace;
 }
 
@@ -118,6 +120,7 @@ const servicios: Record<Locale, Servicio[]> = {
       nombre: 'Venta y distribución',
       desc: 'Asesoría técnica antes de comprar, instalación y puesta en marcha.',
       img: `${IMG}/venta-distribucion-equipos-biomedicos-opt.webp`,
+      posicion: '50% 42%',
       enlace: { href: '/es/servicios/', label: 'Ver servicios' },
     },
     {
@@ -130,6 +133,7 @@ const servicios: Record<Locale, Servicio[]> = {
       nombre: 'Financiamiento médico',
       desc: 'Cuotas flexibles y plazos adaptados a cada institución, sujetos a evaluación.',
       img: `${IMG}/asesoramiento-tecnico-especializado-opt.webp`,
+      posicion: '50% 60%',
       enlace: { href: '/es/financiacion/', label: 'Ver financiación' },
     },
     {
@@ -144,6 +148,7 @@ const servicios: Record<Locale, Servicio[]> = {
       nombre: 'Sales and distribution',
       desc: 'Technical advice before you buy, installation and commissioning.',
       img: `${IMG}/venta-distribucion-equipos-biomedicos-opt.webp`,
+      posicion: '50% 42%',
       enlace: { href: '/en/services/', label: 'View services' },
     },
     {
@@ -156,6 +161,7 @@ const servicios: Record<Locale, Servicio[]> = {
       nombre: 'Medical financing',
       desc: 'Flexible installments and terms adapted to each institution, subject to evaluation.',
       img: `${IMG}/asesoramiento-tecnico-especializado-opt.webp`,
+      posicion: '50% 60%',
       enlace: { href: '/en/financing/', label: 'View financing' },
     },
     {

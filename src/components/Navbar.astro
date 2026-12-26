@@ -44,7 +44,7 @@ const altHref = getLocalizedPath(currentPath, altLocale);
       onclick={`window.location.assign('${getLocalizedPath('/', locale)}'); return false;`}
     >
       <img
-        src="/assets/img/logo-ime-site.webp"
+        src="/assets/img/logo-ime-site-240.webp"
         alt="I-ME International Medical Enterprise"
         width="77"
         height="38"
@@ -689,7 +689,7 @@ const altHref = getLocalizedPath(currentPath, altLocale);
         const next = isDark ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
         try {
-          localStorage.setItem('ime-theme', next);
+          sessionStorage.setItem('ime-theme', next);
         } catch {
           /* ignore */
         }

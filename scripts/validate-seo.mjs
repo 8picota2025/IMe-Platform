@@ -198,7 +198,7 @@ async function checkFichasUnix() {
     if (DISPONIBILIDAD_SIN_STOCK.test(html)) {
       fail(`ficha UniX afirma disponibilidad sin stock documentado: ${etiqueta}`);
     }
-    const frase = locale === 'es' ? 'Disponibilidad bajo cotización' : 'Availability on request';
+    const frase = locale === 'es' ? 'Bajo pedido' : 'Available to order';
     if (!html.includes(frase)) fail(`ficha UniX sin «${frase}»: ${etiqueta}`);
 
     const titulo = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';

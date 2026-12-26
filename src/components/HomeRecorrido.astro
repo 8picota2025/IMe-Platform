@@ -6,6 +6,7 @@
 import type { Locale } from '../i18n/utils';
 import { getProductosBySlugs, getProductosDestacados } from '../lib/datos';
 import { EQUIPOS_PORTADA, contenidoPortada } from '../data/home-recorrido';
+import Imagen from './Imagen.astro';
 import QueEsIme from './QueEsIme.astro';
 import '../styles/home-recorrido.css';
 
@@ -28,19 +29,31 @@ const equipos = [...ordenados, ...suplentes].slice(0, EQUIPOS_PORTADA.length);
 
 const AREA_INICIAL = 1;
 const SERVICIO_INICIAL = 1;
+
+/* Ancho real de cada foto. La franja cerrada enseña una tira: home-recorrido.ts le da
+   el tamaño de abierta al desplegarla. */
+const SIZES_AREA_ABIERTA = '(min-width: 1100px) 930px, (min-width: 640px) 94vw, 600px';
+const SIZES_AREA_CERRADA = '(min-width: 1100px) 930px, 94vw';
 ---
 
 <div class="hr" data-home-recorrido>
   <section class="hr-hero" aria-labelledby="hero-h1">
     <div class="hr-hero__media" aria-hidden="true">
-      <img
+      <Imagen
         src="/assets/img/quirofano-claro.webp"
         alt=""
         width="1600"
         height="900"
+        sizes="100vw"
         fetchpriority="high"
         decoding="async"
-      />
+      >
+        <source
+          type="image/avif"
+          media="(max-width: 480px)"
+          srcset="/assets/r/img/quirofano-claro-movil.avif"
+        />
+      </Imagen>
       <video
         muted
         loop
@@ -75,15 +88,16 @@ const SERVICIO_INICIAL = 1;
 
   <section class="hr-areas" aria-labelledby="areas-h2">
     <div class="hr-w hr-rev"><h2 id="areas-h2">{t.areas}</h2></div>
-    <div class="hr-franjas hr-rev" data-acordeon>
+    <div class="hr-franjas hr-rev" data-acordeon data-sizes-abierta={SIZES_AREA_ABIERTA}>
       {
         areas.map((a, i) => (
           <article class:list={['hr-area', { 'is-on': i === AREA_INICIAL }]} data-panel>
-            <img
+            <Imagen
               src={a.img}
               alt=""
               width="1168"
               height="784"
+              sizes={i === AREA_INICIAL ? SIZES_AREA_ABIERTA : SIZES_AREA_CERRADA}
               loading="lazy"
               decoding="async"
               style={a.posicion ? `object-position:${a.posicion}` : undefined}
@@ -155,11 +169,12 @@ const SERVICIO_INICIAL = 1;
             equipos.map((p, i) => (
               <article class="hr-carta" data-pos={Math.min(i, 3)} inert={i > 0}>
                 <div class="hr-carta__i">
-                  <img
-                    src={p.imagen_principal}
+                  <Imagen
+                    src={p.imagen_principal ?? '/assets/img-placeholder.svg'}
                     alt={p.nombre}
                     width="1168"
                     height="784"
+                    sizes="(min-width: 1024px) 60vw, 92vw"
                     loading="lazy"
                     decoding="async"
                   />
@@ -207,13 +222,15 @@ const SERVICIO_INICIAL = 1;
                   <a class="hr-enlace" href={s.enlace.href}>
                     {s.enlace.label}
                   </a>
-                  <img
+                  <Imagen
                     src={s.img}
                     alt=""
                     width="880"
                     height="540"
+                    sizes="(min-width: 1024px) 440px, (min-width: 640px) 46vw, 92vw"
                     loading="lazy"
                     decoding="async"
+                    style={s.posicion ? `object-position:${s.posicion}` : undefined}
                   />
                 </div>
               </div>
@@ -226,11 +243,12 @@ const SERVICIO_INICIAL = 1;
 
   <section class="hr-robotica" aria-labelledby="robotica-h2">
     <div class="hr-robotica__i">
-      <img
+      <Imagen
         src="/assets/img/robotica-rehabilitacion-institucional-colombia.webp"
         alt={t.roboticaAlt}
         width="1600"
         height="850"
+        sizes="(min-width: 1024px) 1170px, (min-width: 640px) 100vw, 530px"
         loading="lazy"
         decoding="async"
       />

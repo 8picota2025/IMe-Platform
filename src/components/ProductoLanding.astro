@@ -3,6 +3,7 @@
  * ProductoLanding — PDP unificada (ES/EN).
  * Variantes commerce | quote vía getProductPurchaseMode. Sin hero turquesa.
  */
+import { grupoCama } from '../lib/camas-hospitalarias';
 import { t, type Locale } from '../i18n/utils';
 import ProductoCard from './ProductoCard.astro';
 import Resenas from './Resenas.astro';
@@ -13,6 +14,7 @@ import { getAccionComercial, getProductPurchaseMode } from '../lib/comercial';
 import { isPurchasable } from '../lib/commerce-policy';
 import { normalizarEspecificaciones } from '../lib/especificaciones';
 import { getOptimizedImageUrl, isSupabaseStorageImage } from '../lib/image';
+import { avifFicha, avifParaAncho } from '../lib/imagen-local';
 import { etiquetaDisponibilidad } from '../lib/disponibilidad-producto';
 import { familyCatalogHref } from '../lib/seo-urls';
 import { enlaceFamiliaTensiometro } from '../lib/tienda-catalogo';
@@ -86,9 +88,14 @@ const _certificaciones = especificaciones.filter(item => /normativ/i.test(item.g
 const galeria = producto.galeria.filter(url => url && url !== producto.imagen_principal);
 const imagenes = [producto.imagen_principal ?? '/assets/img-placeholder.svg', ...galeria];
 const imagenProducto = producto.imagen_principal ?? '/assets/img-placeholder.svg';
-const heroImageAvif = getOptimizedImageUrl(imagenes[0], 960, 'avif', 80);
+const heroImageAvif = avifFicha(imagenes[0]);
 const heroImageWebp = getOptimizedImageUrl(imagenes[0], 960, 'webp', 80);
-const heroImageTransformable = isSupabaseStorageImage(imagenes[0]);
+/** Miniatura de la galería; las locales comparten la variante de tarjeta. */
+const miniatura = (src: string) =>
+  isSupabaseStorageImage(src)
+    ? getOptimizedImageUrl(src, 160, 'webp')
+    : (avifParaAncho(src, 400) ?? src);
+const heroImageRemota = isSupabaseStorageImage(imagenes[0]);
 const monogramIniciales = (() => {
   const parts = producto.nombre
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
@@ -244,6 +251,13 @@ const imagenAlto = producto.imagen_alto ?? 480;
 const enlaceTensiometros = enlaceFamiliaTensiometro(locale, producto.slug);
 const serviciosHref = locale === 'en' ? '/en/services/' : '/es/servicios/';
 const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
+// En las camas, el enlace a la familia dice qué se encuentra allí.
+const verFamiliaLabel =
+  grupoCama(producto.slug) === null
+    ? t(locale, 'producto.ver_familia')
+    : locale === 'en'
+      ? 'Electric and manual hospital beds'
+      : 'Camas hospitalarias eléctricas y manuales';
 ---
 
 <article
@@ -291,10 +305,10 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
       <div class="pdp-gallery">
         <div class="pdp-gallery__main">
           {
-            heroImageTransformable ? (
-              <picture>
+            heroImageAvif ? (
+              <picture style={heroImageRemota ? undefined : 'display:contents'}>
                 <source srcset={heroImageAvif} type="image/avif" />
-                <source srcset={heroImageWebp} type="image/webp" />
+                {heroImageRemota && <source srcset={heroImageWebp} type="image/webp" />}
                 <img
                   src={imagenes[0]}
                   alt={altPrincipal}
@@ -350,6 +364,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
                     type="button"
                     class="pdp-gallery__thumb"
                     data-galeria-index={index}
+                    data-full={src}
                     data-pdp-thumb
                     aria-current={index === 0 ? 'true' : undefined}
                     aria-label={`${t(locale, 'producto.galeria_abrir')}: ${altPorIndice[index] || altPrincipal} ${index + 1}/${imagenes.length}`}
@@ -358,7 +373,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
                     data-height={index === 0 ? imagenAlto : undefined}
                   >
                     <img
-                      src={getOptimizedImageUrl(src, 160, 'webp')}
+                      src={miniatura(src)}
                       alt={
                         altPorIndice[index]?.trim() ||
                         `${h1Visible}, ${locale === 'en' ? 'view' : 'vista'} ${index + 1}`
@@ -1066,7 +1081,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
             <span class="sr-only">{t(locale, 'producto.galeria_cerrar')}</span>
           </button>
         </div>
-        <img id="lightbox-img" src={imagenes[0]} alt="" decoding="async" />
+        <img id="lightbox-img" src={imagenes[0]} alt="" loading="lazy" decoding="async" />
         <div class="lightbox__nav">
           <button type="button" data-lightbox-prev class="btn btn-secondary">
             {t(locale, 'producto.galeria_anterior')}
@@ -1152,7 +1167,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
             {t(locale, 'producto.relacionados_titulo')}
           </h2>
           <a href={familyCatalogHref(locale, familia.slug)} class="ver-familia-link">
-            {t(locale, 'producto.ver_familia')} →
+            {verFamiliaLabel} →
           </a>
         </div>
         <ul class="relacionados__grid" role="list">
@@ -2032,12 +2047,22 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     .quote-card {
       animation: pdp-rise 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
+    /* La foto sube sin fundido: si empieza en opacity 0, Chrome no la cuenta como LCP
+       hasta el siguiente repintado (la llegada de las fuentes). */
+    .pdp-gallery {
+      animation-name: pdp-sube;
+    }
     .pdp-identity {
       animation-delay: 40ms;
     }
     .product-purchase-panel,
     .quote-card {
       animation-delay: 80ms;
+    }
+  }
+  @keyframes pdp-sube {
+    from {
+      transform: translateY(10px);
     }
   }
   @keyframes pdp-rise {
@@ -3134,7 +3159,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
         const thumb = thumbs[indiceActual];
         const img = thumb?.querySelector('img');
         if (img) {
-          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.src = thumb?.dataset['full'] || img.currentSrc || img.src;
           lightboxImg.alt = mainImg?.alt || img.alt || '';
         }
         if (lightboxContador) {
@@ -3243,7 +3268,9 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
       btn.addEventListener('click', () => {
         const thumbImg = btn.querySelector('img');
         if (mainImg && thumbImg) {
-          mainImg.src = thumbImg.currentSrc || thumbImg.src;
+          // Los <source> mandan sobre src: sin quitarlos, la foto principal no cambiaría.
+          mainImg.parentElement?.querySelectorAll('source').forEach(source => source.remove());
+          mainImg.src = btn.dataset['full'] || thumbImg.currentSrc || thumbImg.src;
           const alt = btn.dataset['alt'];
           if (alt) mainImg.alt = alt;
           const ancho = Number(btn.dataset['width']);

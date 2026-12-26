@@ -33,6 +33,7 @@ const retraso = index % 3 === 1 ? 'd1' : index % 3 === 2 ? 'd2' : '';
       alt=""
       width={imagen.width}
       height={imagen.height}
+      class:list={{ 'foto-entera': Number(imagen.width) < Number(imagen.height) * 1.2 }}
       loading="lazy"
       decoding="async"
     />
@@ -86,6 +87,7 @@ const retraso = index % 3 === 1 ? 'd1' : index % 3 === 2 ? 'd2' : '';
     display: block;
     aspect-ratio: 16 / 10;
     overflow: hidden;
+    background: var(--off2);
   }
   .knowledge-card-img img {
     width: 100%;
