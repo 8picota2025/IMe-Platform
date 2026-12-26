@@ -4,6 +4,8 @@
 - Backend: Supabase alojado, Edge Functions, Postgres, Auth y Storage.
 - CI/CD: workflows para CI, preprod, preview, producción, funciones, migraciones,
   smoke y canary.
+- Deploy automático de Edge Functions en push a `main`: ver
+  `docs/supabase-edge-deploy-ci.md` (secretos filtrados, reintentos de bundle).
 - No Docker/systemd/nginx en repo.
 - No se confirmó entorno preprod accesible ni despliegue remoto en esta pasada.
 
