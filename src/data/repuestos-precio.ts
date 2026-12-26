@@ -12,7 +12,8 @@ export const REPUESTO_PRECIO_PUBLICO = {
 } as const;
 
 export const TEXTO_PLAZO_REPUESTO = 'Plazo de entrega sujeto a disponibilidad tras el pedido';
-export const TEXTO_COTIZACION_REPUESTO = 'Disponibilidad bajo cotización';
+/** Lo que se ve en un repuesto sin precio, igual que en el resto del catálogo. */
+export const TEXTO_COTIZACION_REPUESTO = 'Bajo pedido';
 
 export interface FilaPrecioRepuesto {
   codigo: string;

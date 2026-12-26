@@ -271,6 +271,16 @@ RewriteRule ^1old(/.*)?$ /es/ [R=301,L]
   </FilesMatch>
 </IfModule>
 
+# Caché del navegador. Lo de /_astro/ lleva hash en el nombre: si cambia, cambia la URL.
+# Los HTML se revalidan siempre (304 si no han cambiado): sin cabecera, el navegador
+# decide por su cuenta y puede enseñar una versión anterior a un despliegue.
+SetEnvIf Request_URI "/_astro/" CON_HASH
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable" env=CON_HASH
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
 # Security headers for static hosting.
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"

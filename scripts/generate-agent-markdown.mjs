@@ -9,7 +9,10 @@ const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 
 const SITE = 'https://i-me.com.co';
-const CONTACT_LINE = 'Contact: +57 313 724 7353 · https://i-me.com.co/es/contacto/';
+const CONTACT_LINES = {
+  es: `Contact: +57 313 724 7353 · ${SITE}/es/contacto/`,
+  en: `Contact: +57 313 724 7353 · ${SITE}/en/contact/`,
+};
 
 function extractMeta(html, name) {
   const patterns = [
@@ -36,13 +39,48 @@ function decodeEntities(value) {
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'");
+    .replace(/&apos;/g, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(Number.parseInt(code, 16)))
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
 }
 
 function inlineText(value) {
   return decodeEntities(value.replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/** URL absoluta y citable, o cadena vacía si el enlace no lleva a una página pública. */
+function publicHref(raw) {
+  const href = decodeEntities(raw).trim();
+  if (!href || href.startsWith('#') || /^(?:javascript|mailto|tel):/i.test(href)) return '';
+  let url;
+  try {
+    url = new URL(href, SITE);
+  } catch {
+    return '';
+  }
+  if (url.hostname === 'wa.me') return `${url.origin}${url.pathname}`;
+  if (url.origin !== SITE) return url.href;
+  if (
+    /^\/(?:admin|comercial|mkt|congreso|es\/(?:pago|checkout|carrito|cotizacion|cuenta)|en\/(?:payment|checkout|cart|quote|account))(?:\/|$)/.test(
+      url.pathname
+    )
+  )
+    return '';
+  return `${url.origin}${url.pathname}`;
+}
+
+/** Sin esto un agente lee los nombres de los productos pero no puede citar su página. */
+function linksToMarkdown(fragment) {
+  return fragment.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (whole, attrs, inner) => {
+    const href = publicHref(attrs.match(/\bhref=["']([^"']*)["']/i)?.[1] ?? '');
+    const text = inlineText(inner);
+    if (!href || !text) return inner;
+    if (/<(?:h[1-6]|p|div|li|ul|ol|table|section|article)\b/i.test(inner))
+      return `${inner}<p>${href}</p>`;
+    return ` [${text}](${href}) `;
+  });
 }
 
 export function extractMainHtml(html) {
@@ -90,8 +128,19 @@ export function htmlFragmentToMarkdown(fragment) {
     .replace(/<script\b[\s\S]*?<\/script>/gi, '')
     .replace(/<style\b[\s\S]*?<\/style>/gi, '')
     .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, '')
-    .replace(/<nav\b[\s\S]*?<\/nav>/gi, '');
+    .replace(/<nav\b[\s\S]*?<\/nav>/gi, '')
+    // En los acordeones el título está dentro de un botón: ese texto sí es contenido.
+    .replace(/<h([1-6])\b[^>]*>[\s\S]*?<\/h\1>/gi, heading =>
+      heading.replace(/<\/?button\b[^>]*>/gi, '')
+    )
+    // Controles de la página: prefijos telefónicos, cantidades y botones no son contenido.
+    .replace(/<(form|dialog|template|select|button|svg)\b[\s\S]*?<\/\1>/gi, ' ');
+  src = linksToMarkdown(src);
   src = src.replace(/<table\b[\s\S]*?<\/table>/gi, table => tableToMarkdown(table));
+  // Un título dentro de una tarjeta de lista va en la misma línea del elemento.
+  src = src.replace(/<li\b[^>]*>[\s\S]*?<\/li>/gi, item =>
+    item.replace(/<\/?(?:h[1-6]|p)\b[^>]*>/gi, ' ')
+  );
   src = src.replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_, level, text) => {
     const clean = inlineText(text);
     return clean ? `\n${'#'.repeat(Number(level))} ${clean}\n` : '';
@@ -111,7 +160,9 @@ export function htmlFragmentToMarkdown(fragment) {
   src = src.replace(/<br\s*\/?>/gi, '\n');
   src = decodeEntities(src.replace(/<[^>]+>/g, '\n'));
   return src
-    .replace(/[ \t]+\n/g, '\n')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\) ([.,;:)?!])/g, ')$1')
+    .replace(/^[ \t]+|[ \t]+$/gm, '')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
@@ -128,7 +179,7 @@ export function pageMarkdownFromHtml(html, fallbackPath) {
   if (description) lines.push(description, '');
   lines.push(`Canonical: ${canonical}`, `Language: ${language}`);
   if (updated) lines.push(`Updated: ${updated}`);
-  lines.push(CONTACT_LINE, '');
+  lines.push(CONTACT_LINES[language], '');
   if (body) lines.push(body, '');
   return `${lines.join('\n').trim()}\n`;
 }
@@ -178,7 +229,7 @@ The requested URL does not exist on I-ME International Medical Enterprise.
 
 ## About I-ME
 
-I-ME distributes certified biomedical equipment, technical support, and financing for hospitals and clinics in Colombia. Confirm specifications, availability, and pricing with I-ME before citing product details as commitments.
+I-ME distributes biomedical equipment, technical support, and financing for hospitals and clinics in Colombia. Confirm specifications, availability, and pricing with I-ME before citing product details as commitments.
 `;
 
   await writeFile(join(DIST, '404.md'), notFoundMd, 'utf8');

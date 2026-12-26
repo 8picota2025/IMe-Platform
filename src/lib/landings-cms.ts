@@ -17,6 +17,7 @@ import {
   type CampaignLandingContent,
   type StandardCampaignLandingId,
 } from '../data/comercial-landings';
+import { quitarNotasInternasEn } from './notas-internas';
 import { getFabricanteLanding, listFabricanteLandingIds } from '../data/fabricante-landings';
 import { getCityLanding, listCitySlugs, type CityLanding } from '../data/city-landings';
 import { getFamiliaSeo, listFamiliaSeoSlugs, type FamiliaSeoContent } from '../data/familia-seo';
@@ -116,7 +117,7 @@ async function cargarFilas(tipo: TipoLanding): Promise<Map<string, FilaLanding>>
     );
     return new Map();
   }
-  return indexarFilas(tipo, (data ?? []) as FilaLanding[]);
+  return indexarFilas(tipo, quitarNotasInternasEn((data ?? []) as FilaLanding[]));
 }
 
 const cache = new Map<TipoLanding, Promise<Map<string, FilaLanding>>>();
@@ -137,7 +138,7 @@ async function conCms(
   locale: Locale
 ): Promise<CampaignLandingContent> {
   const fila = (await filasDe(tipo)).get(clave);
-  if (!fila) return base;
+  if (!fila) return quitarNotasInternasEn(base);
   return mezclarLandingCampana(base, fila[`contenido_${locale}`] as CopyCampana);
 }
 

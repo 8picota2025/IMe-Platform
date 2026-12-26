@@ -30,6 +30,13 @@ function searchConsoleHtmlFileIntegration() {
 // (/admin/, /comercial/). En produccion el host sirve el estatico y funcionan.
 const i18nDisabled = process.env.ASTRO_NO_I18N === '1';
 
+/**
+ * Módulos que carga toda página pública (Layout, menú, carrito, cotización, consentimiento).
+ * Juntos viajan en una petición; sueltos eran 13 archivos de 1 KB encadenados.
+ */
+const MODULOS_COMUNES =
+  /vite[\\/]preload-helper|[\\/]src[\\/]lib[\\/](?:motion|consent|analytics|enlace-privado|carrito|cotizacion-equipos|cotizacion-submit|visitor-phone-field|format|contacto-oficial|commercial-attribution|comercial-leads)\.ts$/;
+
 export default defineConfig({
   site: 'https://i-me.com.co',
   output: 'static',
@@ -56,6 +63,15 @@ export default defineConfig({
   vite: {
     build: {
       chunkSizeWarningLimit: 2000,
+    },
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: { codeSplitting: { groups: [{ name: 'comun', test: MODULOS_COMUNES }] } },
+          },
+        },
+      },
     },
     plugins: [tailwindcss()],
     server: {

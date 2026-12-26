@@ -45,18 +45,16 @@ describe('nivelDisponibilidad', () => {
 });
 
 describe('etiquetas de disponibilidad', () => {
-  it('ES: UniX sin stock documentado muestra «Disponibilidad bajo cotización»', () => {
+  it('ES: UniX sin stock documentado muestra «Bajo pedido»', () => {
     const entrada = { disponible: true, stock: null, precio: null, fulfillment_mode: 'cotizacion' };
-    expect(etiquetaDisponibilidad(entrada, 'es', stockLimitado)).toBe(
-      'Disponibilidad bajo cotización'
-    );
-    expect(valorCortoDisponibilidad(entrada, 'es', stockLimitado)).toBe('Bajo cotización');
+    expect(etiquetaDisponibilidad(entrada, 'es', stockLimitado)).toBe('Bajo pedido');
+    expect(valorCortoDisponibilidad(entrada, 'es', stockLimitado)).toBe('Bajo pedido');
   });
 
-  it('EN: UniX sin stock documentado muestra «Availability on request»', () => {
+  it('EN: UniX sin stock documentado muestra «Available to order»', () => {
     const entrada = { disponible: true, stock: null, precio: null, fulfillment_mode: 'cotizacion' };
-    expect(etiquetaDisponibilidad(entrada, 'en', stockLimitado)).toBe('Availability on request');
-    expect(valorCortoDisponibilidad(entrada, 'en', stockLimitado)).toBe('On request');
+    expect(etiquetaDisponibilidad(entrada, 'en', stockLimitado)).toBe('Available to order');
+    expect(valorCortoDisponibilidad(entrada, 'en', stockLimitado)).toBe('Available to order');
   });
 
   it('nunca produce «Disponible» ni «Available» sin stock documentado', () => {

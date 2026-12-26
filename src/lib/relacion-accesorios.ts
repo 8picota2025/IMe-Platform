@@ -61,7 +61,7 @@ function porSlug(a: Producto, b: Producto): number {
 
 /**
  * Referencias por SKU primero (padre, hermanos de pieza, racimo huérfano),
- * luego productos de la misma familia hasta `limite`.
+ * luego productos de la misma familia (tipo, marca y turno) hasta `limite`.
  */
 export function seleccionarRelacionados(
   producto: Producto,
@@ -106,12 +106,23 @@ export function seleccionarRelacionados(
   }
 
   const referencias = [...elegidos.values()];
-  // Misma marca primero (p. ej. la línea UniX): ordenar solo por slug las dejaría fuera del límite.
+  // Mismo tipo y misma marca primero (p. ej. la línea UniX). Los empates se resuelven por turno,
+  // desde la referencia siguiente a la actual: por orden alfabético, las ocho primeras de cada
+  // familia recibían todos los enlaces y el resto ninguno.
   const marca = producto.marca?.trim().toLocaleLowerCase() ?? '';
   const esMismaMarca = (item: Producto): number =>
     marca && (item.marca?.trim().toLocaleLowerCase() ?? '') === marca ? 0 : 1;
+  const esMismoTipo = (item: Producto): number =>
+    producto.tipo_id && item.tipo_id === producto.tipo_id ? 0 : 1;
+  const vaAntes = (item: Producto): number => (porSlug(item, producto) < 0 ? 1 : 0);
   const familia = mismaFamilia
     .filter(item => item.slug !== producto.slug && !elegidos.has(item.slug))
-    .sort((a, b) => esMismaMarca(a) - esMismaMarca(b) || porSlug(a, b));
+    .sort(
+      (a, b) =>
+        esMismoTipo(a) - esMismoTipo(b) ||
+        esMismaMarca(a) - esMismaMarca(b) ||
+        vaAntes(a) - vaAntes(b) ||
+        porSlug(a, b)
+    );
   return [...referencias, ...familia].slice(0, limite);
 }

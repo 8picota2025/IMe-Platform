@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import ProductoCard from '../../../components/ProductoCard.astro';
 import PaginacionNumeros from '../../../components/PaginacionNumeros.astro';
+import IndiceFamilia from '../../../components/IndiceFamilia.astro';
 import {
   buildFamiliaSeo,
   buildCanonical,
@@ -164,7 +165,7 @@ const jsonLd = combineJsonLd(
                     electric hospital bed buying guide
                   </a>
                   {' · '}
-                  <a href="/en/hospital-beds/">Electric hospital beds</a>
+                  <a href="/en/hospital-beds/">compare load, size and height</a>
                 </p>
               </nav>
             )}
@@ -283,6 +284,7 @@ const jsonLd = combineJsonLd(
                 </a>
               </nav>
             )}
+            <IndiceFamilia locale={locale} productos={productos.slice(familyPage.items.length)} />
           </section>
         )}
 

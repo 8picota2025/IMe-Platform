@@ -9,6 +9,9 @@ import { resolveSearchConsoleVerification } from '../lib/analytics-config';
 import { ensureSingleOrganizationJsonLd, resolveRobotsContent } from '../lib/seo';
 import '../styles/globals.css';
 
+/** Imagen principal de la página: una ruta, o una por tamaño de pantalla. */
+export type ImagenLcp = string | Array<{ href: string; media?: string }>;
+
 interface Props {
   title: string;
   description: string;
@@ -25,7 +28,7 @@ interface Props {
   noindexFollow?: boolean;
   fontAwesome?: boolean;
   monolingual?: boolean;
-  lcpImage?: string;
+  lcpImage?: ImagenLcp;
 }
 
 const {
@@ -45,6 +48,7 @@ const {
   monolingual = false,
   lcpImage,
 } = Astro.props;
+const precargas = typeof lcpImage === 'string' ? [{ href: lcpImage }] : (lcpImage ?? []);
 const alternates = monolingual ? [] : getAlternateLinks(currentPath);
 const ogImageUrl = ogImage ?? 'https://i-me.com.co/assets/img/og-default-ime.png?v=20260629e';
 const ogImagePath = ogImageUrl.split('?')[0];
@@ -60,13 +64,23 @@ const ogHeight = String(ogImageHeight ?? 630);
 const robotsContent = resolveRobotsContent(noindex, undefined, noindexFollow);
 const jsonLdOut = ensureSingleOrganizationJsonLd(jsonLd);
 const searchConsoleVerification = resolveSearchConsoleVerification();
-const googleFontsHref =
-  'https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap';
 ---
 
 <meta charset="UTF-8" />
-{lcpImage && <link rel="preload" as="image" href={lcpImage} fetchpriority="high" />}
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Después del viewport: antes, un móvil se mide como 980 px y baja también la foto grande. -->
+{
+  precargas.map(({ href, media }: { href: string; media?: string }) => (
+    <link
+      rel="preload"
+      as="image"
+      href={href}
+      media={media}
+      type={/\.avif$|format=avif/.test(href) ? 'image/avif' : undefined}
+      fetchpriority="high"
+    />
+  ))
+}
 <meta name="generator" content={Astro.generator} />
 
 <script is:inline>
@@ -81,10 +95,6 @@ const googleFontsHref =
     true
   );
 </script>
-
-<!-- Carga fuentes sin bloquear el primer render; el navegador usa fallback mientras llegan. -->
-<link rel="stylesheet" href={googleFontsHref} media="print" data-deferred-stylesheet />
-<noscript><link rel="stylesheet" href={googleFontsHref} /></noscript>
 
 <!-- Primary Meta -->
 <title>{title}</title>
@@ -152,7 +162,6 @@ const googleFontsHref =
 
 <!-- Theme color -->
 <meta name="theme-color" content="#0F4C5C" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1b22" />
 
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
 <link rel="shortcut icon" href="/favicon.ico" sizes="64x64" />
@@ -162,15 +171,17 @@ const googleFontsHref =
 <!-- JSON-LD: un solo nodo de organización en cada página pública. -->
 <script is:inline type="application/ld+json" set:html={jsonLdOut} />
 
-<!-- Anti-FOUC: la web abre en claro; el oscuro se aplica solo si se eligió con el selector. -->
+<!-- Anti-FOUC: cada visita abre en claro; el oscuro elegido con el selector dura esa visita. -->
 <script is:inline>
   (function () {
     try {
-      if (localStorage.getItem('ime-theme') === 'dark') {
+      // Antes se guardaba para siempre: esa elección antigua ya no cuenta.
+      localStorage.removeItem('ime-theme');
+      if (sessionStorage.getItem('ime-theme') === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
     } catch {
-      // ignore localStorage errors
+      // almacenamiento bloqueado: se queda en claro
     }
   })();
 </script>

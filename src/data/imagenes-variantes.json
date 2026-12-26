@@ -1,0 +1,4416 @@
+{
+  "/assets/img/asesoramiento-integral-biomedico-recorte.webp": {
+    "original": 960,
+    "anchos": [
+      480,
+      800
+    ]
+  },
+  "/assets/img/asesoramiento-tecnico-especializado-opt.webp": {
+    "original": 1100,
+    "anchos": [
+      480,
+      800
+    ]
+  },
+  "/assets/img/central-monitoreo-multicama.webp": {
+    "original": 1168,
+    "anchos": [
+      800,
+      1168
+    ]
+  },
+  "/assets/img/esterilizacion-central-hospitalaria-colombia.webp": {
+    "original": 1600,
+    "anchos": [
+      800,
+      1168,
+      1600
+    ]
+  },
+  "/assets/img/imagenologia-radiologia-diagnostica-colombia.webp": {
+    "original": 1600,
+    "anchos": [
+      800,
+      1168,
+      1600
+    ]
+  },
+  "/assets/img/monitores-uci-adulto-pediatrica-neonatal.webp": {
+    "original": 1168,
+    "anchos": [
+      800,
+      1168
+    ]
+  },
+  "/assets/img/quirofano-claro.webp": {
+    "original": 1600,
+    "anchos": [
+      1600
+    ]
+  },
+  "/assets/img/robotica-rehabilitacion-institucional-colombia.webp": {
+    "original": 1600,
+    "anchos": [
+      800,
+      1168,
+      1600
+    ]
+  },
+  "/assets/img/soporte-tecnico-especializado-recorte.webp": {
+    "original": 960,
+    "anchos": [
+      480,
+      800
+    ]
+  },
+  "/assets/img/torre-laparoscopia-quirofano-colombia.webp": {
+    "original": 1600,
+    "anchos": [
+      800,
+      1168,
+      1600
+    ]
+  },
+  "/assets/img/venta-distribucion-equipos-biomedicos-opt.webp": {
+    "original": 1100,
+    "anchos": [
+      480,
+      800
+    ]
+  },
+  "/assets/productos/bioquimica/biobase-claire/hero-brochure.jpg": {
+    "original": 1258,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/bioquimica/biobase-claire/producto.jpg": {
+    "original": 1258,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/bioquimica/biobase-silver-plus/hero-brochure.jpg": {
+    "original": 1190,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/bioquimica/biobase-silver-plus/producto.jpg": {
+    "original": 905,
+    "anchos": [
+      400,
+      905
+    ]
+  },
+  "/assets/productos/bioquimica/biobase-silver/hero-brochure.jpg": {
+    "original": 1258,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/bioquimica/biobase-silver/producto.jpg": {
+    "original": 1258,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/bioquimica/rayto-rt-1904c/hero-brochure.jpg": {
+    "original": 1190,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/bioquimica/rayto-rt-1904c/producto.jpg": {
+    "original": 647,
+    "anchos": [
+      400,
+      647
+    ]
+  },
+  "/assets/productos/bioquimica/sunnymed-sy-b010/hero-brochure.jpg": {
+    "original": 1191,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/bioquimica/sunnymed-sy-b010/producto.jpg": {
+    "original": 1536,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/5075.png": {
+    "original": 1191,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/acuarius.jpg": {
+    "original": 1920,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/atlas-n3.jpg": {
+    "original": 1920,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/atlas-n5.jpg": {
+    "original": 1229,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/atlas-n7.jpg": {
+    "original": 957,
+    "anchos": [
+      400,
+      957
+    ]
+  },
+  "/assets/productos/cat/bme006.jpg": {
+    "original": 445,
+    "anchos": [
+      400,
+      445
+    ]
+  },
+  "/assets/productos/cat/bme007.png": {
+    "original": 640,
+    "anchos": [
+      400,
+      640
+    ]
+  },
+  "/assets/productos/cat/crius-v6.jpg": {
+    "original": 1000,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/dr-mobile.jpg": {
+    "original": 1875,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/dr-telecomand.jpg": {
+    "original": 1875,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/dr-uc-arm.jpg": {
+    "original": 1875,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/ebsa-20.jpg": {
+    "original": 640,
+    "anchos": [
+      400,
+      640
+    ]
+  },
+  "/assets/productos/cat/fm-9000-plus.jpg": {
+    "original": 1229,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/fm-9000.jpg": {
+    "original": 1229,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/gemini.png": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/cat/led-x3618.png": {
+    "original": 577,
+    "anchos": [
+      400,
+      577
+    ]
+  },
+  "/assets/productos/cat/pisces.jpg": {
+    "original": 1229,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/rgt-rt.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/cat/sk-c1-r000w.jpg": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/cat/sk-c1.jpg": {
+    "original": 768,
+    "anchos": [
+      400,
+      768
+    ]
+  },
+  "/assets/productos/cat/skb039-h.jpg": {
+    "original": 353,
+    "anchos": [
+      353
+    ]
+  },
+  "/assets/productos/cat/skd-a-z0n.jpg": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/cat/skd-c-cq8k.jpg": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/ske001-19.jpg": {
+    "original": 353,
+    "anchos": [
+      353
+    ]
+  },
+  "/assets/productos/cat/skm-b-skr054-et.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/cat/skm-b-skr054-mt.jpg": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/cat/skm-c-skb037b.jpg": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/cat/skm-g-skb037c.jpg": {
+    "original": 353,
+    "anchos": [
+      353
+    ]
+  },
+  "/assets/productos/cat/skp001.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/cat/taurus.png": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/cat/tcs-200-rt.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/cat/tcs-200b-rt.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/cat/venus.jpg": {
+    "original": 1920,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/virgo.jpg": {
+    "original": 1920,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/cat/yrbb-20.jpg": {
+    "original": 640,
+    "anchos": [
+      400,
+      640
+    ]
+  },
+  "/assets/productos/cat/zt-120.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/fabricante/advanced/logo.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/fabricante/angell-technology/logo.png": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/fabricante/gmd/logo.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/fabricante/ilumitec/led-rx18.png": {
+    "original": 960,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/fabricante/ilumitec/led-rx36.png": {
+    "original": 960,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/fabricante/konfort-plus/kbf-camp.jpg": {
+    "original": 1024,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/fabricante/konfort-plus/kp4202-22.jpg": {
+    "original": 400,
+    "anchos": [
+      400
+    ]
+  },
+  "/assets/productos/fotos/bm/silla-reclinable-bme006-bm-ref-bme006/1.jpg": {
+    "original": 445,
+    "anchos": [
+      400,
+      445
+    ]
+  },
+  "/assets/productos/fotos/bm/sillon-reclinable-bme007-bm-ref-bme007/1.png": {
+    "original": 640,
+    "anchos": [
+      400,
+      640
+    ]
+  },
+  "/assets/productos/fotos/ilumitec/lampara-cielitica-led-x3618-con-satelite-ref-led-x3618-ilumitec/1.png": {
+    "original": 577,
+    "anchos": [
+      400,
+      577
+    ]
+  },
+  "/assets/productos/fotos/perlong/balanza-corporal-electronica-ref-tcs-200b-rt-perlong/2.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/fotos/perlong/balanza-para-bebe-electronica-ref-ebsa-20-perlong/1.jpg": {
+    "original": 640,
+    "anchos": [
+      400,
+      640
+    ]
+  },
+  "/assets/productos/fotos/perlong/balanza-para-bebe-ref-yrbb-20-perlong/1.jpeg": {
+    "original": 640,
+    "anchos": [
+      400,
+      640
+    ]
+  },
+  "/assets/productos/fotos/perlong/balanza-para-bebe-ref-yrbb-20-perlong/2.jpg": {
+    "original": 640,
+    "anchos": [
+      400,
+      640
+    ]
+  },
+  "/assets/productos/fotos/perlong/bascula-corporal-electronica-ref-tcs-200-rt-perlong/2.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/fotos/perlong/bascula-corporal-ref-zt-120-perlong/1.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/fotos/perlong/bascula-corporal-ref-zt-150a-perlong/1.jpg": {
+    "original": 1446,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/fotos/saikang/cama-de-hospital-ref-sk-c1-saikang/1.jpg": {
+    "original": 768,
+    "anchos": [
+      400,
+      768
+    ]
+  },
+  "/assets/productos/fotos/saikang/colchon-ref-skp001-saikang/1.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/hematologia/mindray-bc-10/hero-brochure.png": {
+    "original": 612,
+    "anchos": [
+      400,
+      612
+    ]
+  },
+  "/assets/productos/hematologia/mindray-bc-10/software-mantenimiento.png": {
+    "original": 687,
+    "anchos": [
+      400,
+      687
+    ]
+  },
+  "/assets/productos/hematologia/mindray-bc-30s/detalle-flujo.png": {
+    "original": 639,
+    "anchos": [
+      400,
+      639
+    ]
+  },
+  "/assets/productos/hematologia/mindray-bc-30s/hero-laboratorio.jpg": {
+    "original": 1460,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/hematologia/mindray-bc-30s/producto.jpg": {
+    "original": 854,
+    "anchos": [
+      400,
+      854
+    ]
+  },
+  "/assets/productos/importados/5075/imagen-principal-autoclave-horizontal-5075.png": {
+    "original": 1191,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/a3158/legacy-img25-zoom.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/a3158/legacy-img25.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/a3186-plus/legacy-img13-zoom.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/a3186-plus/legacy-img13.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/a3186/legacy-img12.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/a4051/legacy-img14.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/acuarius/imagen-principal-acuarius.jpg": {
+    "original": 1920,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/am-6000-plus/manufacturer-01.png": {
+    "original": 431,
+    "anchos": [
+      400,
+      431
+    ]
+  },
+  "/assets/productos/importados/atlas-n3/imagen-principal-atlas-n3.jpg": {
+    "original": 1920,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/atlas-n3/imagen-secundaria-atlas-n3-1.jpg": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/atlas-n3/imagen-secundaria-atlas-n3-2.jpg": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/atlas-n3/imagen-secundaria-atlas-n3-3.jpg": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/atlas-n5/imagen-principal-atlas-n5.jpg": {
+    "original": 1229,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/atlas-n7/imagen-principal-atlas-n7.jpg": {
+    "original": 957,
+    "anchos": [
+      400,
+      957
+    ]
+  },
+  "/assets/productos/importados/b-1000-pro/legacy-img7.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/b-2000-plus/legacy-img9.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/b-2000/legacy-img8.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/blender-serie-bajo-flujo-con-doble-flujometro-de-0-a-15-ref-2003ff15-bio-med/galeria-blender-serie-bajo-flujo-con-doble-flujometro-de-0-a-15-ref-2003ff15-bio-med-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/blender-serie-bajo-flujo-con-doble-flujometro-de-0-a-15-ref-2003ff15-bio-med/galeria-blender-serie-bajo-flujo-con-doble-flujometro-de-0-a-15-ref-2003ff15-bio-med-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/blender-serie-bajo-flujo-con-doble-flujometro-de-0-a-15-ref-2003ff15-bio-med/galeria-blender-serie-bajo-flujo-con-doble-flujometro-de-0-a-15-ref-2003ff15-bio-med-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/blender-serie-bajo-flujo-con-doble-flujometro-de-0-a-15-ref-2003ff15-bio-med/galeria-blender-serie-bajo-flujo-con-doble-flujometro-de-0-a-15-ref-2003ff15-bio-med-05.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/blender-serie-bajo-flujo-con-doble-flujometro-de-0-a-15-ref-2003ff15-bio-med/imagen-principal-blender-serie-bajo-flujo-con-doble-flujometro-de-0-a-15-ref-2003ff15-bio-med.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/blender-serie-bajo-flujo-con-flujometro-de-0-a-15-lpm-ref-2003fl-bio-med/galeria-blender-serie-bajo-flujo-con-flujometro-de-0-a-15-lpm-ref-2003fl-bio-med-02.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/blender-serie-bajo-flujo-con-flujometro-de-0-a-15-lpm-ref-2003fl-bio-med/galeria-blender-serie-bajo-flujo-con-flujometro-de-0-a-15-lpm-ref-2003fl-bio-med-03.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/bme006/imagen-principal-bme006.jpg": {
+    "original": 445,
+    "anchos": [
+      400,
+      445
+    ]
+  },
+  "/assets/productos/importados/bme007/imagen-principal-bme007.png": {
+    "original": 640,
+    "anchos": [
+      400,
+      640
+    ]
+  },
+  "/assets/productos/importados/c3-robot-limpieza-autonoma/robot-galeria-robot-limpieza-industrial-hospitalaria-autonoma-c3-02.webp": {
+    "original": 1400,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/c3-robot-limpieza-autonoma/robot-galeria-robot-limpieza-industrial-hospitalaria-autonoma-c3-03.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/circuito-optiflow-junior-para-ventilador-ref-rt331-fisher-paykel/imagen-principal-circuito-optiflow-junior-para-ventilador-ref-rt331-fisher-paykel.png": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/importados/circuito-para-alto-flujo-optiflow-junior-ref-rt330-fisher-paykel/galeria-circuito-para-alto-flujo-optiflow-junior-ref-rt330-fisher-paykel-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/circuito-para-alto-flujo-optiflow-junior-ref-rt330-fisher-paykel/imagen-principal-circuito-para-alto-flujo-optiflow-junior-ref-rt330-fisher-paykel.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/crius-v6/imagen-principal-crius-v6.jpg": {
+    "original": 1000,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/cruzr-robot-comercial-inteligente-ahuman-future/robot-galeria-robot-asistencial-recepcion-hospitalaria-cruzr-ahuman-future-02.webp": {
+    "original": 1024,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/dm156/manufacturer-01.png": {
+    "original": 704,
+    "anchos": [
+      400,
+      704
+    ]
+  },
+  "/assets/productos/importados/dr-mobile/imagen-principal-dr-mobile.jpg": {
+    "original": 1875,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/dr-telecomand/imagen-principal-dr-telecomand.jpg": {
+    "original": 1875,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/dr-uc-arm/imagen-principal-dr-uc-arm.jpg": {
+    "original": 1875,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/dus-5000-plus/legacy-img26.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/dus-5000/legacy-img27.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/dus-6000/legacy-img28-zoom.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/dus-6000/legacy-img28.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/dus-7000/manufacturer-01.png": {
+    "original": 580,
+    "anchos": [
+      400,
+      580
+    ]
+  },
+  "/assets/productos/importados/ebsa-20/imagen-principal-ebsa-20.jpg": {
+    "original": 640,
+    "anchos": [
+      400,
+      640
+    ]
+  },
+  "/assets/productos/importados/ecg-12c/legacy-img6.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/ecg-3-plus/legacy-img5.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/electroencefalografia-ampliada-obm-eega/galeria-electroencefalografia-ampliada-obm-eega-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/electroencefalografia-ampliada-obm-eega/galeria-electroencefalografia-ampliada-obm-eega-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/electroencefalografia-ampliada-obm-eega/galeria-electroencefalografia-ampliada-obm-eega-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/electroencefalografia-ampliada-obm-eega/imagen-principal-electroencefalografia-ampliada-obm-eega.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/fm-9000/imagen-principal-fm-9000.jpg": {
+    "original": 1229,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/gemini/imagen-principal-gemini.png": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/importados/humidificador-o-base-calefactora-ref-mr850-fisher-paykel/galeria-humidificador-o-base-calefactora-ref-mr850-fisher-paykel-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/humidificador-o-base-calefactora-ref-mr850-fisher-paykel/galeria-humidificador-o-base-calefactora-ref-mr850-fisher-paykel-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/humidificador-o-base-calefactora-ref-mr850-fisher-paykel/galeria-humidificador-o-base-calefactora-ref-mr850-fisher-paykel-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/humidificador-o-base-calefactora-ref-mr850-fisher-paykel/imagen-principal-humidificador-o-base-calefactora-ref-mr850-fisher-paykel.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/humidificador-respiratorio-ref-950-fisher-paykel/galeria-humidificador-respiratorio-ref-950-fisher-paykel-02.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/humidificador-respiratorio-ref-950-fisher-paykel/galeria-humidificador-respiratorio-ref-950-fisher-paykel-03.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/humidificador-respiratorio-ref-950-fisher-paykel/galeria-humidificador-respiratorio-ref-950-fisher-paykel-04.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/humidificador-respiratorio-ref-950-fisher-paykel/imagen-principal-humidificador-respiratorio-ref-950-fisher-paykel.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/incubadora-abierta-o-servocuna-ref-bt550-bistos/galeria-incubadora-abierta-o-servocuna-ref-bt550-bistos-02.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/incubadora-abierta-o-servocuna-ref-bt550-bistos/galeria-incubadora-abierta-o-servocuna-ref-bt550-bistos-03.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/incubadora-abierta-o-servocuna-ref-bt550-bistos/galeria-incubadora-abierta-o-servocuna-ref-bt550-bistos-04.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/incubadora-abierta-o-servocuna-ref-bt550-bistos/galeria-incubadora-abierta-o-servocuna-ref-bt550-bistos-05.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/incubadora-abierta-o-servocuna-ref-bt550-bistos/imagen-principal-incubadora-abierta-o-servocuna-ref-bt550-bistos.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/incubadora-de-cuidado-intensivo-ref-bt-500-bistos/galeria-incubadora-de-cuidado-intensivo-ref-bt-500-bistos-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/incubadora-de-cuidado-intensivo-ref-bt-500-bistos/galeria-incubadora-de-cuidado-intensivo-ref-bt-500-bistos-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/incubadora-de-cuidado-intensivo-ref-bt-500-bistos/galeria-incubadora-de-cuidado-intensivo-ref-bt-500-bistos-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/incubadora-de-cuidado-intensivo-ref-bt-500-bistos/imagen-principal-incubadora-de-cuidado-intensivo-ref-bt-500-bistos.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/ip-200/legacy-img2-zoom.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/ip-200/legacy-img2.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/lampara-auxiliar-tipo-led-ref-110-dr-mach/galeria-lampara-auxiliar-tipo-led-ref-110-dr-mach-02.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/lampara-auxiliar-tipo-led-ref-110-dr-mach/galeria-lampara-auxiliar-tipo-led-ref-110-dr-mach-03.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/lampara-auxiliar-tipo-led-ref-110-dr-mach/galeria-lampara-auxiliar-tipo-led-ref-110-dr-mach-05.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/lampara-auxiliar-tipo-led-ref-110-dr-mach/imagen-principal-lampara-auxiliar-tipo-led-ref-110-dr-mach.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/lampara-de-fototerapia-ref-bt-400-bistos/galeria-lampara-de-fototerapia-ref-bt-400-bistos-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/lampara-de-fototerapia-ref-bt-400-bistos/galeria-lampara-de-fototerapia-ref-bt-400-bistos-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/lampara-de-fototerapia-ref-bt-400-bistos/galeria-lampara-de-fototerapia-ref-bt-400-bistos-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/lampara-de-fototerapia-ref-bt-400-bistos/imagen-principal-lampara-de-fototerapia-ref-bt-400-bistos.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/lampara-pielitica-tipo-led-mach-led-ref-150fp-dr-mach/galeria-lampara-pielitica-tipo-led-mach-led-ref-150fp-dr-mach-03.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/lampara-pielitica-tipo-led-mach-led-ref-150fp-dr-mach/galeria-lampara-pielitica-tipo-led-mach-led-ref-150fp-dr-mach-04.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/lampara-pielitica-tipo-led-mach-led-ref-150fp-dr-mach/galeria-lampara-pielitica-tipo-led-mach-led-ref-150fp-dr-mach-05.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/lampara-pielitica-tipo-led-mach-led-ref-150fp-dr-mach/imagen-principal-lampara-pielitica-tipo-led-mach-led-ref-150fp-dr-mach.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/lampara-quirurgica-tipo-led-mach-led-ref-300mc-dr-mach/galeria-lampara-quirurgica-tipo-led-mach-led-ref-300mc-dr-mach-03.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/lampara-quirurgica-tipo-led-mach-led-ref-300mc-dr-mach/galeria-lampara-quirurgica-tipo-led-mach-led-ref-300mc-dr-mach-04.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/lampara-quirurgica-tipo-led-mach-led-ref-300mc-dr-mach/galeria-lampara-quirurgica-tipo-led-mach-led-ref-300mc-dr-mach-05.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/lampara-quirurgica-tipo-led-mach-led-ref-300mc-dr-mach/imagen-principal-lampara-quirurgica-tipo-led-mach-led-ref-300mc-dr-mach.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/led-x3618/imagen-principal-led-x3618.png": {
+    "original": 577,
+    "anchos": [
+      400,
+      577
+    ]
+  },
+  "/assets/productos/importados/maquina-de-anestesia-prima-ref-460-penlon/galeria-maquina-de-anestesia-prima-ref-460-penlon-02.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/maquina-de-anestesia-prima-ref-460-penlon/galeria-maquina-de-anestesia-prima-ref-460-penlon-03.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/maquina-de-anestesia-prima-ref-460-penlon/imagen-principal-maquina-de-anestesia-prima-ref-460-penlon.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/mesa-de-cirugia-con-elevacion-de-rinon-ref-7000sk-benq/galeria-mesa-de-cirugia-con-elevacion-de-rinon-ref-7000sk-benq-04.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/mesa-de-cirugia-con-elevacion-de-rinon-ref-7000sk-benq/galeria-mesa-de-cirugia-con-elevacion-de-rinon-ref-7000sk-benq-05.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/mesa-de-cirugia-para-neurologia-y-laparoscopia-ref-7000sn-benq/galeria-mesa-de-cirugia-para-neurologia-y-laparoscopia-ref-7000sn-benq-02.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/mesa-de-cirugia-para-neurologia-y-laparoscopia-ref-7000sn-benq/galeria-mesa-de-cirugia-para-neurologia-y-laparoscopia-ref-7000sn-benq-05.png": {
+    "original": 400,
+    "anchos": [
+      400
+    ]
+  },
+  "/assets/productos/importados/mesa-de-cirugia-ref-7000s-benq/galeria-mesa-de-cirugia-ref-7000s-benq-02.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/mesa-de-cirugia-ref-7000s-benq/galeria-mesa-de-cirugia-ref-7000s-benq-04.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/mesa-de-cirugia-ref-7000s-benq/galeria-mesa-de-cirugia-ref-7000s-benq-05.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/mesa-de-cirugia-ref-7000s-benq/imagen-principal-mesa-de-cirugia-ref-7000s-benq.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-m12-biolight/galeria-monitor-de-paciente-m12-biolight-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-m12-biolight/galeria-monitor-de-paciente-m12-biolight-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-m12-biolight/galeria-monitor-de-paciente-m12-biolight-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-m12-biolight/imagen-principal-monitor-de-paciente-m12-biolight.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-modular-serie-p-ref-p15-biolight/galeria-monitor-de-paciente-modular-serie-p-ref-p15-biolight-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-modular-serie-p-ref-p15-biolight/galeria-monitor-de-paciente-modular-serie-p-ref-p15-biolight-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-modular-serie-p-ref-p15-biolight/galeria-monitor-de-paciente-modular-serie-p-ref-p15-biolight-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-modular-serie-p-ref-p15-biolight/imagen-principal-monitor-de-paciente-modular-serie-p-ref-p15-biolight.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-modular-serie-p-ref-p18-biolight/galeria-monitor-de-paciente-modular-serie-p-ref-p18-biolight-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-modular-serie-p-ref-p18-biolight/galeria-monitor-de-paciente-modular-serie-p-ref-p18-biolight-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-modular-serie-p-ref-p18-biolight/galeria-monitor-de-paciente-modular-serie-p-ref-p18-biolight-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-modular-serie-p-ref-p18-biolight/imagen-principal-monitor-de-paciente-modular-serie-p-ref-p18-biolight.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-p1-biolight/galeria-monitor-de-paciente-p1-biolight-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-p1-biolight/galeria-monitor-de-paciente-p1-biolight-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-p1-biolight/galeria-monitor-de-paciente-p1-biolight-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-p1-biolight/imagen-principal-monitor-de-paciente-p1-biolight.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-p12-biolight/galeria-monitor-de-paciente-p12-biolight-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-p12-biolight/galeria-monitor-de-paciente-p12-biolight-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-p12-biolight/galeria-monitor-de-paciente-p12-biolight-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-p12-biolight/imagen-principal-monitor-de-paciente-p12-biolight.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-p22-biolight/galeria-monitor-de-paciente-p22-biolight-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-p22-biolight/galeria-monitor-de-paciente-p22-biolight-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-p22-biolight/galeria-monitor-de-paciente-p22-biolight-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-p22-biolight/imagen-principal-monitor-de-paciente-p22-biolight.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-s12-biolight/galeria-monitor-de-paciente-s12-biolight-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-s12-biolight/galeria-monitor-de-paciente-s12-biolight-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-s12-biolight/galeria-monitor-de-paciente-s12-biolight-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-paciente-s12-biolight/imagen-principal-monitor-de-paciente-s12-biolight.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-signos-vitales-m10-biolight/galeria-monitor-de-signos-vitales-m10-biolight-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-signos-vitales-m10-biolight/galeria-monitor-de-signos-vitales-m10-biolight-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-signos-vitales-m10-biolight/galeria-monitor-de-signos-vitales-m10-biolight-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-signos-vitales-m10-biolight/imagen-principal-monitor-de-signos-vitales-m10-biolight.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-signos-vitales-portatil-m860-biolight/galeria-monitor-de-signos-vitales-portatil-m860-biolight-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-signos-vitales-portatil-m860-biolight/galeria-monitor-de-signos-vitales-portatil-m860-biolight-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-signos-vitales-portatil-m860-biolight/galeria-monitor-de-signos-vitales-portatil-m860-biolight-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/monitor-de-signos-vitales-portatil-m860-biolight/imagen-principal-monitor-de-signos-vitales-portatil-m860-biolight.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/onitor-de-paciente-p22-biolight/galeria-onitor-de-paciente-p22-biolight-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/onitor-de-paciente-p22-biolight/galeria-onitor-de-paciente-p22-biolight-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/onitor-de-paciente-p22-biolight/galeria-onitor-de-paciente-p22-biolight-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/onitor-de-paciente-p22-biolight/imagen-principal-onitor-de-paciente-p22-biolight.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/ot-30/legacy-img10.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/ot-300c/manufacturer-01.png": {
+    "original": 568,
+    "anchos": [
+      400,
+      568
+    ]
+  },
+  "/assets/productos/importados/ot-500/legacy-img24-zoom.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/ot-500/legacy-img24.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/ot-500/legacy-img4.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/padbot-p2-robot-comunicacion/robot-galeria-padbot-p2-02.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/padbot-t2-robot-educativo-social/robot-galeria-robot-educativo-social-tercera-edad-padbot-t2-03.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/padbot-t2-robot-educativo-social/robot-producto-robot-educativo-social-tercera-edad-padbot-t2.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/padbot-w2-robot-delivery-institucional/robot-galeria-robot-delivery-hospitalario-industrial-logistica-padbot-w2-03.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/padbot-w2-robot-delivery-institucional/robot-producto-robot-delivery-hospitalario-industrial-logistica-padbot-w2.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/padbot-w3s-robot-delivery-alimentos/robot-galeria-robot-delivery-alimentos-restaurantes-hospitales-padbot-w3s-03.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/padbot-w3s-robot-delivery-alimentos/robot-producto-robot-delivery-alimentos-restaurantes-hospitales-padbot-w3s.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/padbot-x2-robot-servicio-interactivo/robot-galeria-robot-asistencial-servicio-interactivo-clinicas-hospitales-padbot-x2-02.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/padbot-x2-robot-servicio-interactivo/robot-galeria-robot-asistencial-servicio-interactivo-clinicas-hospitales-padbot-x2-03.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/padbot-x2-robot-servicio-interactivo/robot-producto-robot-asistencial-servicio-interactivo-clinicas-hospitales-padbot-x2.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/padbot-x3-robot-recepcion/robot-producto-robot-asistencial-recepcion-clinicas-hospitales-padbot-x3.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/pisces/imagen-principal-pisces.jpg": {
+    "original": 1229,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/pm-2000a-pro/legacy-img17.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/pm-2000m/legacy-img18.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/pm-2000xl-pro/legacy-img11.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/pm-2000xl/legacy-img19.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/pm-200m/legacy-img16.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/pt-2000/legacy-img21.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/resucitador-neonatal-neopuff-fisher-paykel/galeria-resucitador-neonatal-neopuff-fisher-paykel-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/resucitador-neonatal-neopuff-fisher-paykel/galeria-resucitador-neonatal-neopuff-fisher-paykel-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/resucitador-neonatal-neopuff-fisher-paykel/imagen-principal-resucitador-neonatal-neopuff-fisher-paykel.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/rgt-rt/imagen-principal-rgt-rt.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/saikang-a045-1/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a048/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-a100-4/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a100-4a/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a105/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a106-5/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a2000/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a202/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a301/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a302/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-a306/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a307/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-a501/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a98-3/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a98-4/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a99-13/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-a99-5/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-a99-7/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-a99-8/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ainno-l21/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-ainno-light-m/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-ainno-light10/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-ainno-light20/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-ainno-x22/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-ainno-x71/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-am052c-1/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-am061t-1/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-am061t-2/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-c8c/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-cd3q/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-cq2k/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-cr0q/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-cr2q/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-cr2q5s/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-cx2x/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-d8d-cpr/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-d8d/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-gb8e/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-k3k/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-k3k5s/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-k6k/imagen-principal.png": {
+    "original": 659,
+    "anchos": [
+      400,
+      659
+    ]
+  },
+  "/assets/productos/importados/saikang-q5k/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sdl-d0313/imagen-principal.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/saikang-se802/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-a2/imagen-principal.webp": {
+    "original": 1530,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-a3/imagen-principal.webp": {
+    "original": 1530,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-at75077a2/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-chd01/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-eh303/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-em001/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-em005/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-em006/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-em103/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-em201/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-em211/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-em401/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-em403/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-et75077a/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-ex124/imagen-principal.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-hd01/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-hd02/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-hd03/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-hd04/imagen-principal.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-hd05/imagen-principal.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-lld700z/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-lld7050z/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-pb018/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-pb021/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-pb023/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-pb025/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sk-tl011/imagen-principal.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/saikang-skb037/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skb038-2/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skb038-4/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skb039/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skb041-1/imagen-principal.jpg": {
+    "original": 1500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-skb041-10/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skb041-2/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skb041-3-backrest-x-ray/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-skb041-3-whole-body-x-ray/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-skb041-3s/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skb041-6/imagen-principal.jpg": {
+    "original": 1500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-skb041-7-backrest-x-ray/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-skb041-7-whole-body-x-ray/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-skb041/imagen-principal.webp": {
+    "original": 1028,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-skb1a04/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skb1c10/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skb2a14/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skb2b01/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skb2d009/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skd-a/imagen-principal.webp": {
+    "original": 1532,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-skd-b/imagen-principal.webp": {
+    "original": 1532,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-ske-133/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske-134/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske-135/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske-136/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-ske-188a/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske001-10/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske001-16/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske001-5/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske011-2/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske011-6/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske013-10/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske015-5/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske030/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske052/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske055-8/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske087/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske088/imagen-principal.png": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske090/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske091/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-ske180/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske691/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske697/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske801-2/imagen-principal.jpg": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/importados/saikang-ske801/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-ske802/imagen-principal.jpg": {
+    "original": 1534,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-ske943/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skeo52/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh002/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh005/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh006c/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh012/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh013/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh027/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh034-5/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh034/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh036/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh040-1g/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh040/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh046-1/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh046-14/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-skh046-26/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-skh048/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh049-7p/imagen-principal.jpg": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/importados/saikang-skh049/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh070/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skh091/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skk-b/imagen-principal.webp": {
+    "original": 1500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-skl-c/imagen-principal.webp": {
+    "original": 1727,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-skl-d/imagen-principal.webp": {
+    "original": 1727,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-skl-e/imagen-principal.webp": {
+    "original": 1530,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-skn001/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skn002-gauze/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skn031-stainless-steel-kidney-dish/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skno31/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skp003/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skp006/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skp012/imagen-principal.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/saikang-skp013/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skp015/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skp028/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skp041/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skr-ct232/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skr-ct600/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skr-ct625-1/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skr-et625/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skr-mt606/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skr-r01/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skr021-5/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skr054-et77a/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skr054-mt01/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skr058-et/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skr058-mt/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-skr058-nt/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sks013-1/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-sks02-w/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-sks03-w/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-v3k/imagen-principal.webp": {
+    "original": 1500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/saikang-v3v5c/imagen-principal.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/saikang-v4w/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-v6k/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-v6v/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-v8v/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-x01-5/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-x01/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-x07a/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-x09/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-x14/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-x20/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-x26/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-x35/imagen-principal.jpg": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/importados/saikang-x36/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-x41/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-x9x/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-y8t/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/saikang-y8y8c/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-y8y8t/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/saikang-z7z/imagen-principal.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/sensor-de-flujo-reusable-ref-n5402-sle/galeria-sensor-de-flujo-reusable-ref-n5402-sle-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/sensor-de-flujo-reusable-ref-n5402-sle/imagen-principal-sensor-de-flujo-reusable-ref-n5402-sle.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/sistema-de-alto-flujo-airvo-2-fisher-paykel/galeria-sistema-de-alto-flujo-airvo-2-fisher-paykel-02.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-de-alto-flujo-airvo-2-fisher-paykel/galeria-sistema-de-alto-flujo-airvo-2-fisher-paykel-03.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/sistema-de-alto-flujo-airvo-2-fisher-paykel/galeria-sistema-de-alto-flujo-airvo-2-fisher-paykel-04.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/sistema-de-alto-flujo-airvo-2-fisher-paykel/galeria-sistema-de-alto-flujo-airvo-2-fisher-paykel-05.png": {
+    "original": 400,
+    "anchos": [
+      400
+    ]
+  },
+  "/assets/productos/importados/sistema-de-alto-flujo-airvo-2-fisher-paykel/imagen-principal-sistema-de-alto-flujo-airvo-2-fisher-paykel.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-de-alto-flujo-ref-airvo-3-fisher-paykel/galeria-sistema-de-alto-flujo-ref-airvo-3-fisher-paykel-02.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-de-alto-flujo-ref-airvo-3-fisher-paykel/galeria-sistema-de-alto-flujo-ref-airvo-3-fisher-paykel-03.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-de-alto-flujo-ref-airvo-3-fisher-paykel/galeria-sistema-de-alto-flujo-ref-airvo-3-fisher-paykel-04.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/sistema-de-alto-flujo-ref-airvo-3-fisher-paykel/galeria-sistema-de-alto-flujo-ref-airvo-3-fisher-paykel-05.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/sistema-de-alto-flujo-ref-airvo-3-fisher-paykel/imagen-principal-sistema-de-alto-flujo-ref-airvo-3-fisher-paykel.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-de-hipotermia-criticool-belmont/galeria-sistema-de-hipotermia-criticool-belmont-02.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/sistema-de-hipotermia-criticool-belmont/galeria-sistema-de-hipotermia-criticool-belmont-03.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/sistema-de-hipotermia-criticool-belmont/galeria-sistema-de-hipotermia-criticool-belmont-04.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-de-hipotermia-criticool-belmont/galeria-sistema-de-hipotermia-criticool-belmont-05.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-de-hipotermia-criticool-belmont/imagen-principal-sistema-de-hipotermia-criticool-belmont.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-de-hipotermia-criticool-mini-belmont/galeria-sistema-de-hipotermia-criticool-mini-belmont-02.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-de-hipotermia-criticool-mini-belmont/galeria-sistema-de-hipotermia-criticool-mini-belmont-04.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/sistema-de-hipotermia-criticool-mini-belmont/galeria-sistema-de-hipotermia-criticool-mini-belmont-05.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/sistema-de-hipotermia-criticool-mini-belmont/imagen-principal-sistema-de-hipotermia-criticool-mini-belmont.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-de-normotermia-ref-allon-belmont/galeria-sistema-de-normotermia-ref-allon-belmont-02.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/sistema-de-normotermia-ref-allon-belmont/galeria-sistema-de-normotermia-ref-allon-belmont-03.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/sistema-de-normotermia-ref-allon-belmont/galeria-sistema-de-normotermia-ref-allon-belmont-04.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-de-normotermia-ref-allon-belmont/galeria-sistema-de-normotermia-ref-allon-belmont-05.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-de-normotermia-ref-allon-belmont/imagen-principal-sistema-de-normotermia-ref-allon-belmont.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sistema-miniflow-desechable-ref-4000-medin-medical/galeria-sistema-miniflow-desechable-ref-4000-medin-medical-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/sistema-resusa-tee-ref-10-51504-mercury/imagen-principal-sistema-resusa-tee-ref-10-51504-mercury.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/sk-c1-r000w/imagen-principal-sk-c1-r000w.jpg": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/importados/sk-c1-v2k/manufacturer-01.jpg": {
+    "original": 1500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/sk-c1-v2k/manufacturer-02.jpg": {
+    "original": 1500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/sk-c1-v2k/manufacturer-03.jpg": {
+    "original": 1500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/sk-c1/imagen-principal-sk-c1.jpg": {
+    "original": 768,
+    "anchos": [
+      400,
+      768
+    ]
+  },
+  "/assets/productos/importados/sk-cd1-v4w/manufacturer-01.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/skb-4a-skb2a12/imagen-principal-skb-4a-skb2a12.png": {
+    "original": 1040,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/skb039-h/imagen-principal-skb039-h.jpg": {
+    "original": 353,
+    "anchos": [
+      353
+    ]
+  },
+  "/assets/productos/importados/skb3a104/manufacturer-01.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/skd-a-z0n/imagen-principal-skd-a-z0n.jpg": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/importados/skd-c-cq8k/imagen-principal-skd-c-cq8k.jpg": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/skd-c-cq8k/imagen-secundaria-skd-c-cq8k-1.jpg": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/skd-c-cq8k/imagen-secundaria-skd-c-cq8k-2.jpg": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/skd-c-cq8k/imagen-secundaria-skd-c-cq8k-3.jpg": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/skd-c-cq8k/imagen-secundaria-skd-c-cq8k-4.jpg": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/skd-d-h6k/imagen-principal-skd-d-h6k.jpg": {
+    "original": 700,
+    "anchos": [
+      400,
+      700
+    ]
+  },
+  "/assets/productos/importados/ske001-19/imagen-principal-ske001-19.jpg": {
+    "original": 353,
+    "anchos": [
+      353
+    ]
+  },
+  "/assets/productos/importados/ske001/manufacturer-01.png": {
+    "original": 910,
+    "anchos": [
+      400,
+      910
+    ]
+  },
+  "/assets/productos/importados/ske011-1/manufacturer-01.jpg": {
+    "original": 1500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/ske011/manufacturer-01.jpg": {
+    "original": 1500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/ske020-1/manufacturer-01.jpg": {
+    "original": 1500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/skh042/manufacturer-01.jpg": {
+    "original": 2500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/skh046-11/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/skh046-11/manufacturer-01.jpg": {
+    "original": 1500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/skh046-2/manufacturer-01.jpg": {
+    "original": 1000,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/skm-a-skr-ib00/manufacturer-01.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/skm-a-skr-ib00/manufacturer-02.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/skm-a-skr-ib00/manufacturer-03.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/skm-b-sk-ct75077c2/manufacturer-01.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/skm-b-skh004/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/skm-b-skh006-1/imagen-principal-ficha-tecnica.png": {
+    "original": 815,
+    "anchos": [
+      400,
+      815
+    ]
+  },
+  "/assets/productos/importados/skm-b-skh006-1/manufacturer-01.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/skm-b-skr054-at/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/skm-b-skr054-et/imagen-principal-skr054-et.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/skm-b-skr054-mt/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/skm-b-skr054-mt/imagen-principal-skm-b-skr054-mt.jpg": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/importados/skm-b-skr054-mt/imagen-principal-skr054-mt.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/skm-c-skb037b/imagen-principal-skb037b.jpg": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/importados/skm-g-skb037c/imagen-principal-skm-g-skb037c.jpg": {
+    "original": 353,
+    "anchos": [
+      353
+    ]
+  },
+  "/assets/productos/importados/skp001/imagen-principal-skp001.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/skp011/manufacturer-01.jpg": {
+    "original": 450,
+    "anchos": [
+      400,
+      450
+    ]
+  },
+  "/assets/productos/importados/skr-at625-1/manufacturer-01.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/skr-at625-1/manufacturer-02.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/skr058-ct/manufacturer-01.jpg": {
+    "original": 750,
+    "anchos": [
+      400,
+      750
+    ]
+  },
+  "/assets/productos/importados/sks008/manufacturer-01.png": {
+    "original": 928,
+    "anchos": [
+      400,
+      928
+    ]
+  },
+  "/assets/productos/importados/sks009-2/manufacturer-01.jpg": {
+    "original": 730,
+    "anchos": [
+      400,
+      730
+    ]
+  },
+  "/assets/productos/importados/sks009-2/manufacturer-02.jpg": {
+    "original": 730,
+    "anchos": [
+      400,
+      730
+    ]
+  },
+  "/assets/productos/importados/sks025/imagen-principal-ficha-tecnica.png": {
+    "original": 745,
+    "anchos": [
+      400,
+      745
+    ]
+  },
+  "/assets/productos/importados/sks036/manufacturer-01.jpg": {
+    "original": 1500,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/sl-series/legacy-img22.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/st-100/legacy-img15-zoom.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/st-100/legacy-img15.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/st-2000/legacy-img20-zoom.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/st-2000/legacy-img20.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/taurus/imagen-principal-taurus.png": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/importados/tcs-200-rt/imagen-principal-tcs-200-rt.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/tcs-200b-rt/imagen-principal-tcs-200b-rt.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/torre-laparoscopia-fhd-sonoscape-x2600/galeria-torre-laparoscopia-fhd-sonoscape-x2600-03.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/torre-laparoscopia-fhd-sonoscape-x2600/imagen-principal-torre-laparoscopia-fhd-sonoscape-x2600.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/unix-panther-pro/robot-galeria-unix-panther-pro-02.webp": {
+    "original": 1600,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/unix-panther-pro/robot-galeria-unix-panther-pro-03.webp": {
+    "original": 1600,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/unix-panther-pro/robot-producto-unix-panther-pro.webp": {
+    "original": 1600,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/unix-pioneer-h/robot-producto-unix-pioneer-h.webp": {
+    "original": 836,
+    "anchos": [
+      400,
+      836
+    ]
+  },
+  "/assets/productos/importados/unix-wanda-2-0-pro/robot-galeria-unix-wanda-2-0-pro-02.webp": {
+    "original": 1600,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/unix-wanda-2-0-pro/robot-galeria-unix-wanda-2-0-pro-03.webp": {
+    "original": 1600,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/unix-wanda-2-0-pro/robot-producto-unix-wanda-2-0-pro.webp": {
+    "original": 1600,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/ventilador-mecanico-neonatal-pediatrico-adulto-ref-tv-100-bio-med/galeria-ventilador-mecanico-neonatal-pediatrico-adulto-ref-tv-100-bio-med-02.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/ventilador-mecanico-neonatal-pediatrico-adulto-ref-tv-100-bio-med/galeria-ventilador-mecanico-neonatal-pediatrico-adulto-ref-tv-100-bio-med-03.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/ventilador-mecanico-neonatal-pediatrico-adulto-ref-tv-100-bio-med/galeria-ventilador-mecanico-neonatal-pediatrico-adulto-ref-tv-100-bio-med-04.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/ventilador-mecanico-neonatal-pediatrico-adulto-ref-tv-100-bio-med/imagen-principal-ventilador-mecanico-neonatal-pediatrico-adulto-ref-tv-100-bio-med.jpg": {
+    "original": 940,
+    "anchos": [
+      400,
+      940
+    ]
+  },
+  "/assets/productos/importados/ventilador-neonatal-no-invasivo-ref-nc3-medin/galeria-ventilador-neonatal-no-invasivo-ref-nc3-medin-03.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/ventilador-neonatal-pedriatrico-alta-frecuencia-convencional-ref-6000-sle/galeria-ventilador-neonatal-pedriatrico-alta-frecuencia-convencional-ref-6000-sle-02.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/ventilador-neonatal-pedriatrico-alta-frecuencia-convencional-ref-6000-sle/galeria-ventilador-neonatal-pedriatrico-alta-frecuencia-convencional-ref-6000-sle-03.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/ventilador-neonatal-pedriatrico-alta-frecuencia-convencional-ref-6000-sle/galeria-ventilador-neonatal-pedriatrico-alta-frecuencia-convencional-ref-6000-sle-04.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/ventilador-neonatal-pedriatrico-alta-frecuencia-convencional-ref-6000-sle/galeria-ventilador-neonatal-pedriatrico-alta-frecuencia-convencional-ref-6000-sle-05.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/ventilador-neonatal-pedriatrico-alta-frecuencia-convencional-ref-6000-sle/imagen-principal-ventilador-neonatal-pedriatrico-alta-frecuencia-convencional-ref-6000-sle.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/ventilador-neonatal-pedriatrico-convencional-ref-6000-sle/galeria-ventilador-neonatal-pedriatrico-convencional-ref-6000-sle-02.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/ventilador-neonatal-pedriatrico-convencional-ref-6000-sle/galeria-ventilador-neonatal-pedriatrico-convencional-ref-6000-sle-03.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/ventilador-neonatal-pedriatrico-convencional-ref-6000-sle/galeria-ventilador-neonatal-pedriatrico-convencional-ref-6000-sle-05.png": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/ventilador-neonatal-pedriatrico-convencional-ref-6000-sle/galeria-ventilador-neonatal-pedriatrico-convencional-ref-6000-sle-06.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/ventilador-neonatal-pedriatrico-convencional-ref-6000-sle/imagen-principal-ventilador-neonatal-pedriatrico-convencional-ref-6000-sle.png": {
+    "original": 560,
+    "anchos": [
+      400,
+      560
+    ]
+  },
+  "/assets/productos/importados/venus/imagen-principal-venus.jpg": {
+    "original": 1920,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/virgo/imagen-principal-virgo.jpg": {
+    "original": 1920,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/virgo/imagen-secundaria-virgo-1.jpg": {
+    "original": 1200,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/vsm-300/legacy-img1.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/wr-3d/imagen-secundaria-wr-3d-1.webp": {
+    "original": 1600,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/importados/yrbb-20/imagen-principal-yrbb-20.jpeg": {
+    "original": 640,
+    "anchos": [
+      400,
+      640
+    ]
+  },
+  "/assets/productos/importados/yrbb-20/imagen-principal-yrbb-20.jpg": {
+    "original": 640,
+    "anchos": [
+      400,
+      640
+    ]
+  },
+  "/assets/productos/importados/zt-120/imagen-principal-zt-120.jpg": {
+    "original": 600,
+    "anchos": [
+      400,
+      600
+    ]
+  },
+  "/assets/productos/importados/zt-150a/imagen-principal-zt-150a.jpg": {
+    "original": 1446,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/radiologia/hua-ii-series.jpg": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/seo/arnes-para-cpap-de-burbuja-fisher-paykel.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/cama-de-atencion-domiciliaria-ref-hb424-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/cama-de-atencion-domiciliaria-vip-h6k-ref-skd-d-h6k-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/cama-de-atencion-pediatrica-ref-cq8k-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/cama-de-atencion-pediatrica-z0n-ref-skd-a-z0n-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/cama-hospitalaria-electrica-ref-b-1000-pro-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/cama-hospitalaria-electrica-ref-b-2000-plus-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/cama-hospitalaria-manual-ref-b-2000-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/cama-hospitalaria-manual-v3k-ref-sk-cd1-v3k-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/cama-manual-k3k-ref-sk-cd1-k3k-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/cama-manual-v3v-ref-sk-cd1-v3v-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/cama-manual-v4w-ref-sk-cd1-v4w-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/camilla-blanda-ref-skb3a104-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/camilla-de-hospital-skb037-b-ref-skb037b-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/camilla-manual-ref-st-100-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/camilla-manual-v2k-ref-sk-c1-v2k-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/camilla-para-ambulancia-skb039-d-ref-skb039d-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/camilla-para-pacientes-ref-st-2000-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/camilla-para-pacientes-skb037-c-ref-skb037c-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/camilla-plegable-ref-skb1a01-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/camilla-transportadora-ref-skb039-h-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/camilla-transportadora-ref-skb1a02-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/carrito-de-infusion-ref-skh032-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/carro-de-anestesia-skr-ref-at625-1-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/carro-de-emergencias-ref-skr054-et-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/carro-de-enfermeria-ref-skr058-ct-saikang.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/cuna-de-calor-radiante-ref-a4051-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/desfibrilador-bifasico-con-monitor.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/electrocardiografo-ref-ecg-12c-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/electrocardiografo-ref-ecg-3-plus-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/incubadora-neonatal-de-transporte-ref-a3158-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/incubadora-neonatal-ref-a3186-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/incubadora-neonatal-ref-a3186-plus-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/maquina-de-anestesia-prima-ref-460-penlon.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/monitor-central-uci-multicama.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/monitor-de-paciente-modular-serie-p-ref-p15-biolight.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/monitor-de-paciente-modular-serie-p-ref-p18-biolight.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/monitor-de-paciente-ref-m12-biolight.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/monitor-de-paciente-ref-pm-2000a-pro-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/monitor-de-signos-vitales-ref-m10-biolight.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/monitor-modular-de-paciente-ref-pm-200m-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/monitor-modular-ref-pm-2000m-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/padbot-t2-robot-educativo-social-ref-padbot-t2-padbot.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/padbot-w2-robot-delivery-institucional-ref-padbot-w2-padbot.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/padbot-w3s-robot-delivery-alimentos-ref-padbot-w3s-padbot.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/padbot-x2-robot-servicio-interactivo-ref-padbot-x2-padbot.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/padbot-x3-robot-recepcion-ref-padbot-x3-padbot.webp": {
+    "original": 1200,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/prong-nasal-para-cpap-burbuja-fisher-paykel.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/sistema-de-monitorizacion-ref-pm-2000xl-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/sistema-de-monitorizacion-ref-pm-2000xl-pro-advanced.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/sistema-de-normotermia-ref-allon-belmont.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/seo/ventilador-mecanico-neonatal-pediatrico-adulto-ref-tv-100-bio-med.webp": {
+    "original": 1168,
+    "anchos": [
+      400,
+      800,
+      1168
+    ]
+  },
+  "/assets/productos/zuowei/exoesqueleto-portatil-ultraligero-marcha-zuowei-zw598/principal-zuowei-zw598-exoesqueleto-portatil-ultraligero-cadera-colombia.webp": {
+    "original": 1031,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/zuowei/exoesqueleto-rehabilitacion-marcha-zuowei-zw568/galeria-zuowei-zw568-exoesqueleto-rehabilitacion-marcha-colombia-02.webp": {
+    "original": 1253,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/zuowei/maquina-ducha-portatil-pacientes-encamados-zuowei-zw186/galeria-zuowei-zw186-maquina-ducha-portatil-pacientes-encamados-colombia-03.webp": {
+    "original": 1400,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/zuowei/scooter-electrico-4-ruedas-plegable-ultraligero-zuowei-zw502/galeria-zuowei-zw502-scooter-electrico-4-ruedas-plegable-ultraligero-colombia-01.webp": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/zuowei/scooter-electrico-4-ruedas-plegable-ultraligero-zuowei-zw502/galeria-zuowei-zw502-scooter-electrico-4-ruedas-plegable-ultraligero-colombia-02.webp": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/zuowei/scooter-electrico-4-ruedas-plegable-ultraligero-zuowei-zw502/galeria-zuowei-zw502-scooter-electrico-4-ruedas-plegable-ultraligero-colombia-03.webp": {
+    "original": 1269,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/zuowei/scooter-electrico-4-ruedas-plegable-ultraligero-zuowei-zw502/principal-zuowei-zw502-scooter-electrico-4-ruedas-plegable-ultraligero-colombia.webp": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/zuowei/scooter-electrico-movilidad-plegable-zuowei-zw501/galeria-zuowei-zw501-scooter-electrico-movilidad-plegable-colombia-02.webp": {
+    "original": 1355,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/zuowei/scooter-electrico-movilidad-plegable-zuowei-zw501/principal-zuowei-zw501-scooter-electrico-movilidad-plegable-colombia.webp": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/zuowei/silla-ruedas-electrica-bipedestacion-entrenamiento-marcha-zuowei-zw518/galeria-zuowei-zw518-silla-ruedas-electrica-entrenamiento-marcha-colombia-01.webp": {
+    "original": 826,
+    "anchos": [
+      400,
+      826
+    ]
+  },
+  "/assets/productos/zuowei/silla-ruedas-electrica-bipedestacion-entrenamiento-marcha-zuowei-zw518/galeria-zuowei-zw518-silla-ruedas-electrica-entrenamiento-marcha-colombia-03.webp": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/zuowei/silla-ruedas-electrica-bipedestacion-entrenamiento-marcha-zuowei-zw518/principal-zuowei-zw518-silla-ruedas-electrica-entrenamiento-marcha-colombia.webp": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/zuowei/silla-transferencia-electrica-pacientes-asiento-ancho-zuowei-zw365d-2/galeria-zuowei-zw365d-2-silla-transferencia-electrica-pacientes-colombia-01.webp": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/zuowei/silla-transferencia-electrica-pacientes-asiento-ancho-zuowei-zw365d-2/galeria-zuowei-zw365d-2-silla-transferencia-electrica-pacientes-colombia-02.webp": {
+    "original": 1110,
+    "anchos": [
+      400,
+      960
+    ]
+  },
+  "/assets/productos/zuowei/silla-transferencia-hidraulica-pacientes-zuowei-zw302/galeria-zuowei-zw302-silla-transferencia-hidraulica-pacientes-colombia-01.webp": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/zuowei/silla-transferencia-hidraulica-pacientes-zuowei-zw302/galeria-zuowei-zw302-silla-transferencia-hidraulica-pacientes-colombia-02.webp": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  },
+  "/assets/productos/zuowei/silla-transferencia-manual-manivela-pacientes-zuowei-zw366s/principal-zuowei-zw366s-silla-transferencia-manual-manivela-pacientes-colombia.webp": {
+    "original": 800,
+    "anchos": [
+      400,
+      800
+    ]
+  }
+}

@@ -7,6 +7,11 @@ function escapeHtml(value: string): string {
     .replaceAll("'", '&#039;');
 }
 
+/** Barra final en rutas internas sin extensión: sin ella, cada clic pasa por una redirección 301. */
+function conBarraFinal(ruta: string): string {
+  return ruta.replace(/^(\/[\w/-]*[\w-])((?:[?#].*)?)$/, '$1/$2');
+}
+
 function inlineMarkdown(text: string): string {
   const escaped = escapeHtml(text);
   return (
@@ -18,7 +23,10 @@ function inlineMarkdown(text: string): string {
       // Enlaces internos del sitio (/es/..., /en/...): misma pestaña. Sólo rutas
       // que empiezan por una única "/" (no "//host", que sería externo); el texto
       // ya viene escapado, así que no puede cerrar el atributo href.
-      .replace(/\[([^\]]+)\]\((\/(?!\/)[^\s)]*)\)/g, '<a href="$2">$1</a>')
+      .replace(
+        /\[([^\]]+)\]\((\/(?!\/)[^\s)]*)\)/g,
+        (_, texto: string, ruta: string) => `<a href="${conBarraFinal(ruta)}">${texto}</a>`
+      )
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>')
       .replace(/`([^`]+)`/g, '<code>$1</code>')

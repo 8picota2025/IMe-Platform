@@ -14,6 +14,15 @@ describe('renderMarkdown · enlaces', () => {
     );
   });
 
+  it('añade la barra final a las rutas internas y respeta ancla, consulta y archivos', () => {
+    const href = (ruta: string) => renderMarkdown(`[x](${ruta})`).match(/href="([^"]*)"/)?.[1];
+    expect(href('/es/contacto')).toBe('/es/contacto/');
+    expect(href('/es/contacto?tema=uci')).toBe('/es/contacto/?tema=uci');
+    expect(href('/es/servicios#soporte')).toBe('/es/servicios/#soporte');
+    expect(href('/fichas/monitor.pdf')).toBe('/fichas/monitor.pdf');
+    expect(href('/es/')).toBe('/es/');
+  });
+
   it('no trata "//host" como enlace interno', () => {
     expect(renderMarkdown('[x](//evil.example)')).toBe('<p>[x](//evil.example)</p>');
   });

@@ -9,7 +9,7 @@
 
 .site-faithful {
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
   line-height: 1.65;
 }
 .site-faithful *,
@@ -118,7 +118,7 @@
   color: white;
 }
 .site-faithful .hero-badge-overlay .hbo-n {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 32px;
   font-weight: 800;
   color: var(--green);
@@ -153,7 +153,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -185,7 +185,7 @@
   }
 }
 .site-faithful .hero-title {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(40px, 5vw, 78px);
   font-weight: 800;
   line-height: 1.03;
@@ -238,7 +238,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 .site-faithful .stat-n {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 34px;
   font-weight: 800;
   color: var(--green);
@@ -288,7 +288,7 @@
   max-width: 600px;
 }
 .site-faithful .img-band-text h3 {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(22px, 3vw, 38px);
   font-weight: 800;
   letter-spacing: -1px;
@@ -331,7 +331,7 @@
   margin-bottom: 14px;
 }
 .site-faithful .feature-row-content h3 {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(22px, 2.8vw, 36px);
   font-weight: 800;
   letter-spacing: -1px;
@@ -389,7 +389,7 @@
   align-items: center;
   gap: 10px;
   padding: 0 44px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2.5px;
@@ -415,7 +415,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -437,7 +437,7 @@
   background: var(--green);
 }
 .site-faithful .s-title {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(28px, 3.8vw, 54px);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -584,7 +584,7 @@
   transform: scaleX(1);
 }
 .site-faithful .mv-card h3 {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 13px;
   font-weight: 700;
   color: var(--t900);
@@ -637,7 +637,7 @@
   transition: all 0.35s;
 }
 .site-faithful .val-card h3 {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 15px;
   font-weight: 700;
   color: var(--ink);
@@ -705,7 +705,7 @@
   transform: scale(1.15);
 }
 .site-faithful .cat-name {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 16px;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.82);
@@ -799,7 +799,7 @@
   color: var(--t900);
   padding: 5px 12px;
   border-radius: var(--radius);
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -812,7 +812,7 @@
   flex-direction: column;
 }
 .site-faithful .product-name {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 16px;
   font-weight: 700;
   color: var(--ink);
@@ -854,7 +854,7 @@
   color: var(--t900);
 }
 .site-faithful .svc-num {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 12px;
   font-weight: 700;
   color: var(--text-muted);
@@ -883,7 +883,7 @@
   color: var(--white);
 }
 .site-faithful .svc-title {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 22px;
   font-weight: 800;
   color: var(--ink);
@@ -964,7 +964,7 @@
   background: linear-gradient(0deg, var(--off) 34%, color-mix(in srgb, var(--off) 0%, transparent));
 }
 .site-faithful .env-card-label span {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--ink);
@@ -1008,7 +1008,7 @@
   cursor: pointer;
   color: var(--ink);
   text-align: left;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 15px;
   font-weight: 600;
 }
@@ -1067,7 +1067,7 @@
   margin-bottom: 14px;
 }
 .site-faithful .cta-title {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(26px, 4.2vw, 58px);
   font-weight: 700;
   color: var(--ink);
@@ -1141,7 +1141,7 @@
   padding: 40px;
 }
 .site-faithful .modal-cat {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2.5px;
@@ -1150,7 +1150,7 @@
   margin-bottom: 10px;
 }
 .site-faithful .modal-name {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-display);
   font-size: 26px;
   font-weight: 800;
   color: var(--ink);

@@ -283,7 +283,6 @@ const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-da
     captureCommercialAttribution,
     rememberCommercialLead,
   } from '../lib/commercial-attribution';
-  import { getSupabaseClient } from '../lib/supabase';
   import { collectVisitorPhone } from '../lib/visitor-phone-field';
 
   interface LeadResponse {
@@ -336,8 +335,12 @@ const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-da
         form.reportValidity();
         return;
       }
-      const supabase = getSupabaseClient();
+      if (submit) submit.disabled = true;
+      const supabase = await import('../lib/supabase')
+        .then(modulo => modulo.getSupabaseClient())
+        .catch(() => null);
       if (!supabase) {
+        if (submit) submit.disabled = false;
         setStatus(
           locale === 'en'
             ? 'The download service is temporarily unavailable.'
@@ -349,7 +352,6 @@ const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-da
       const attribution = captureCommercialAttribution(campaign);
       const originalText = submit?.textContent ?? '';
       if (submit) {
-        submit.disabled = true;
         submit.textContent = locale === 'en' ? 'Registering…' : 'Registrando…';
       }
       setStatus(locale === 'en' ? 'Registering your request…' : 'Registrando tu solicitud…');

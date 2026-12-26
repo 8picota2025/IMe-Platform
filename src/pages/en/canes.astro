@@ -1,22 +1,26 @@
 ---
 import TiendaCategoria from '../../components/TiendaCategoria.astro';
-import { productosTienda, textoSeoTienda } from '../../lib/tienda-catalogo';
+import { muletasTienda, productosTienda, textoSeoTienda } from '../../lib/tienda-catalogo';
+import { formatMoneda, tienePrecioPublico } from '../../lib/format';
 
 const locale = 'en' as const;
 const { productos, rango } = await productosTienda(locale, 'bastones');
 if (!rango) throw new Error('Canes without a catalog price');
+const muletas = await muletasTienda(locale);
 const seo = textoSeoTienda(locale, 'bastones', rango);
 ---
 
 <TiendaCategoria
   locale={locale}
+  familia={{ slug: 'movilidad-rehabilitacion', nombre: 'Mobility and rehabilitation' }}
   currentPath="/en/canes/"
   title={seo.title}
   description={seo.description}
   h1={seo.h1}
   lead={seo.lead}
   intro={[
-    'This list is published canes with a price. Ferrules, handles, crutches and axillary canes are outside the range.',
+    'A single-tip cane helps spread the load while walking. A four-prong cane stands on its own and has a wider base. The folding cane fits in a bag, and the white cane has reflective bands.',
+    'Compare the height range and weight capacity on each sheet. The price range covers the canes that already publish one; the others are quoted. Crutches are listed at the end.',
   ]}
   productos={productos}
   faqs={[
@@ -29,4 +33,21 @@ const seo = textoSeoTienda(locale, 'bastones', rango);
       a: 'Yes. The published price includes VAT. Shipping is quoted separately.',
     },
   ]}
-/>
+>
+  <h2 id="crutches">Crutches</h2>
+  <p>
+    A conventional crutch goes under the arm and comes in sizes. A Canadian crutch holds the forearm
+    and is height adjustable.
+  </p>
+  <ul>
+    {
+      muletas.map(muleta => (
+        <li>
+          <a href={`/en/products/${muleta.slug}/`}>{muleta.nombre}</a>
+          {tienePrecioPublico(muleta.precio) &&
+            `: ${formatMoneda(muleta.precio, muleta.moneda, locale)}`}
+        </li>
+      ))
+    }
+  </ul>
+</TiendaCategoria>

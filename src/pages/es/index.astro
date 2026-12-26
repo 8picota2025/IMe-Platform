@@ -26,7 +26,10 @@ const jsonLd = combineJsonLd(buildOrganizationJsonLd(), buildWebSiteJsonLd(), bu
   currentPath="/es/"
   ogImage={seo.ogImage}
   jsonLd={jsonLd}
-  lcpImage="/assets/img/quirofano-claro.webp"
+  lcpImage={[
+    { href: '/assets/r/img/quirofano-claro-movil.avif', media: '(max-width: 480px)' },
+    { href: '/assets/r/img/quirofano-claro-1600.avif', media: '(min-width: 480.02px)' },
+  ]}
 >
   <HomeRecorrido locale={locale} faq={faq} />
 </Layout>

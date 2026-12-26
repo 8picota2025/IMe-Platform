@@ -2,6 +2,8 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { pageMarkdownFromHtml } from '../../scripts/generate-agent-markdown.mjs';
+import { productLine } from '../../scripts/generate-llms-full.mjs';
+import { QUE_ES_IME } from '../data/identidad-publica';
 
 const html = `<!doctype html>
 <html lang="es">
@@ -27,6 +29,49 @@ const html = `<!doctype html>
 </html>`;
 
 describe('markdown for agents', () => {
+  it('keeps citable links and drops page controls', () => {
+    const page = `<html lang="en"><head><link rel="canonical" href="https://i-me.com.co/en/families/monitores/" /></head><main>
+      <h1>Monitors</h1>
+      <h3><button type="button">Intensive care</button></h3>
+      <p>See <a href="/en/products/m12/?utm=x">Biolight M12</a>.</p>
+      <li class="card"><a href="/en/products/s12/"><h3>Biolight S12</h3></a><p>12.1 inch</p><button>Add to quote</button></li>
+      <a href="/en/cart/">Cart</a><a href="#top">Top</a>
+      <form><select><option>Germany (+49)</option></select></form>
+      <p>It doesn&#39;t replace the manual.</p>
+    </main></html>`;
+    const md = pageMarkdownFromHtml(page, '/en/families/monitores/');
+    expect(md).toContain('Contact: +57 313 724 7353 · https://i-me.com.co/en/contact/');
+    expect(md).toContain('### Intensive care');
+    expect(md).toContain('See [Biolight M12](https://i-me.com.co/en/products/m12/).');
+    expect(md).toMatch(
+      /^- Biolight S12 .*https:\/\/i-me\.com\.co\/en\/products\/s12\/ 12\.1 inch$/m
+    );
+    expect(md).toContain("It doesn't replace the manual.");
+    expect(md).not.toMatch(/Germany|Add to quote|\/en\/cart\/|#top|utm/);
+  });
+
+  it('describes a product with its published structured data only', () => {
+    const ld = (product: object) =>
+      `<script type="application/ld+json">${JSON.stringify({ '@graph': [{ '@type': 'Organization' }, { '@type': 'Product', ...product }] })}</script>`;
+    const url = 'https://i-me.com.co/es/productos/x/';
+    expect(
+      productLine(
+        ld({
+          name: 'Silla X',
+          brand: { name: 'KP' },
+          category: 'Movilidad',
+          offers: { price: 119000, priceCurrency: 'COP' },
+        }),
+        url,
+        'es'
+      )
+    ).toBe(`- [Silla X](${url}) · marca KP; Movilidad; precio publicado 119000 COP`);
+    expect(productLine(ld({ name: 'Lamp' }), url, 'en')).toBe(
+      `- [Lamp](${url}) · price on request`
+    );
+    expect(productLine('<html></html>', url, 'es')).toBe('');
+  });
+
   it('keeps the main content and drops chrome', () => {
     const md = pageMarkdownFromHtml(html, '/es/nosotros/');
     expect(md.startsWith('# Quiénes somos')).toBe(true);
@@ -45,6 +90,21 @@ describe('markdown for agents', () => {
   });
 });
 
+describe('llms.txt matches the published identity', () => {
+  const llms = readFileSync(join(process.cwd(), 'public', 'llms.txt'), 'utf8');
+
+  it('uses the same description as the site', () => {
+    expect(llms).toContain(QUE_ES_IME.es);
+    expect(llms).toContain(QUE_ES_IME.en.replace(/, with its operating office.*$/, ''));
+  });
+
+  it('labels each address once and claims no certification', () => {
+    expect(llms.match(/^- Domicilio registrado:.*$/gm)).toHaveLength(1);
+    expect(llms).not.toMatch(/^- Registered address/m);
+    expect(llms).not.toMatch(/certified (?:devices|biomedical)/i);
+  });
+});
+
 const dist = join(process.cwd(), 'dist');
 const corpus = join(dist, 'llms-full.txt');
 const must = process.env.REQUIRE_DIST === '1';
@@ -60,6 +120,17 @@ describe('built agent corpus', () => {
     expect(facts).toContain('+57 313 724 7353');
     expect(facts).toContain('Calle 28 Sur 29 83');
     expect(facts).toContain('info@i-me.com.co');
+
+    // Todas las fichas del sitemap, y ninguna otra, salen en el corpus.
+    const listed = new Set(
+      [...full.matchAll(/^- \[[^\n]+\]\((https:[^)]+)\) · /gm)].map(match => match[1])
+    );
+    const productUrls = [
+      ...full.matchAll(/^- (https:\S+\/(?:es\/productos|en\/products)\/[^/\s]+\/)$/gm),
+    ].map(match => match[1]);
+    expect(productUrls.length).toBeGreaterThan(100);
+    expect(productUrls.filter(url => !listed.has(url))).toEqual([]);
+    expect(full).not.toMatch(/cielítica[^\n]*precio publicado/i);
     const phones = facts.match(/\+\d[\d ]{8,}\d/g) ?? [];
     expect(new Set(phones)).toEqual(new Set(['+57 313 724 7353']));
     expect(full).not.toMatch(/\+57(?! 313 724 7353)\s*\d/);
@@ -87,7 +158,7 @@ describe('built agent corpus', () => {
     }
     expect(lastmods.size).toBeGreaterThanOrEqual(5);
     expect([...sitemapUrls].some(url => url.includes('/evento/'))).toBe(false);
-    for (const line of full.match(/https:\/\/i-me\.com\.co\S+/g) ?? []) {
+    for (const line of full.match(/https:\/\/i-me\.com\.co[^\s)]+/g) ?? []) {
       const url = line.replace(/[)>.,]+$/, '');
       if (url.endsWith('.xml') || url.endsWith('llms-full.txt') || url.endsWith('llms.txt'))
         continue;

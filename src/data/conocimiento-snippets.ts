@@ -82,7 +82,7 @@ const TENSIOMETRO_EN: ConocimientoSnippet = {
   title: 'How to choose a blood pressure monitor | I-ME',
   h1: 'How to choose a blood pressure monitor',
   description:
-    'How to choose a blood pressure monitor: wrist or upper arm. Pulse, Vital and Smart publish a VAT price. Power is quoted.',
+    'Wrist or upper arm? See where each blood pressure monitor is worn, its intended setting and its price in Colombia, side by side in one short table.',
   faq: [
     {
       q: 'How do I choose a wrist or an upper-arm monitor?',
@@ -215,6 +215,115 @@ const CAMA_EN: ConocimientoSnippet = {
     'Guide to quoting an electric hospital bed in Colombia. What to ask for on the sheet. No clinical instruction.',
 };
 
+const AVANCES_ES: ConocimientoSnippet = {
+  title: 'Avances en diagnóstico y tratamiento para IPS | I-ME',
+  h1: 'Avances tecnológicos en diagnóstico y tratamiento: qué cambia para la institución de salud',
+  description:
+    'Qué cambia para una clínica o IPS al renovar imagen, monitoreo, quirófano, terapia respiratoria y esterilización, y cómo priorizar la compra.',
+};
+const AVANCES_EN: ConocimientoSnippet = {
+  title: 'Advances in diagnosis and treatment for clinics | I-ME',
+  h1: 'Technological advances in diagnosis and treatment: what changes for health institutions',
+  description:
+    'What changes for a clinic or hospital when it renews imaging, monitoring, OR, respiratory therapy and sterilization equipment, and what to buy first.',
+};
+const CENTRAL_ES: ConocimientoSnippet = {
+  title: 'Central de monitoreo o monitores independientes | I-ME',
+  h1: 'Central de monitoreo multicama o monitores independientes: cuándo conviene cada opción',
+  description:
+    'Qué hace una central de monitoreo multicama, qué no mide y qué revisar antes de decidir entre una central y monitores de cabecera independientes.',
+};
+const ROBOTS_CARGA_ES: ConocimientoSnippet = {
+  title: 'Robots de servicio para aliviar la carga de personal | I-ME',
+  h1: 'Robots de servicio en la operación: apoyo operativo y alivio de carga de personal',
+  description:
+    'Qué tareas repetitivas de recepción, orientación y circulación puede asumir un robot de servicio en una institución, y qué revisar antes de comprarlo.',
+};
+const ROBOTS_CARGA_EN: ConocimientoSnippet = {
+  title: 'Service robots to relieve staff workload | I-ME',
+  h1: 'Service robots in operations: operational support and staff workload relief',
+  description:
+    'Which repetitive reception, guidance and corridor tasks a service robot can take on in an institution, and what to check before buying one.',
+};
+const MONITORES_UCI_ES: ConocimientoSnippet = {
+  title: 'Monitores para UCI adulto, pediátrica y neonatal | I-ME',
+  h1: 'Monitores para UCI adulto, pediátrica y neonatal: qué cambia al elegir',
+  description:
+    'Un mismo monitor puede atender adultos, niños y neonatos. Cambian los accesorios, los rangos de alarma y la configuración: qué pedir en la compra.',
+};
+const MONITORES_UCI_EN: ConocimientoSnippet = {
+  title: 'Monitors for adult, pediatric and neonatal ICUs | I-ME',
+  h1: 'Monitors for adult, pediatric and neonatal ICUs: what changes when choosing',
+  description:
+    'One monitor can serve adults, children and neonates. Accessories, alarm ranges and configuration change: what to ask for when you buy.',
+};
+const FINANCIAMIENTO_ES: ConocimientoSnippet = {
+  title: 'Financiamiento de equipos médicos en Colombia | I-ME',
+  h1: 'Financiamiento de equipos médicos en Colombia: qué aclarar antes de firmar',
+  description:
+    'Qué debe aclarar una clínica o IPS antes de financiar equipos médicos: necesidad del servicio, alcance de la propuesta y condiciones financieras.',
+};
+const FINANCIAMIENTO_EN: ConocimientoSnippet = {
+  title: 'Medical equipment financing in Colombia | I-ME',
+  h1: 'Medical equipment financing in Colombia: what to clarify before signing',
+  description:
+    'What a clinic or hospital should clarify before financing medical equipment: service need, scope of the proposal and financial terms.',
+};
+const GUIA_MONITORES_ES: ConocimientoSnippet = {
+  title: 'Monitores multiparamétricos en Colombia: guía | I-ME',
+  h1: 'Guía completa de monitores multiparamétricos hospitalarios en Colombia',
+  description:
+    'Qué mide cada monitor de paciente, cómo elegir entre uno básico y uno de UCI, cuándo conviene una central y qué cuesta mantenerlo en el tiempo.',
+};
+const GUIA_MONITORES_EN: ConocimientoSnippet = {
+  title: 'Hospital multiparameter monitors: buying guide | I-ME',
+  h1: 'Complete guide to hospital multiparameter monitors in Colombia',
+  description:
+    'What each patient monitor measures, how to choose between a basic and an ICU model, when a central station makes sense and what upkeep involves.',
+};
+const CAMINADORES_GUIA_ES: ConocimientoSnippet = {
+  title: 'Cómo elegir un caminador para adulto en Colombia | I-ME',
+  h1: 'Caminadores para adultos en Colombia: guía de compra institucional',
+  description:
+    'Caminador fijo, con ruedas o rollator con asiento: qué definir antes de comprar un caminador para adulto y qué datos revisar en la ficha.',
+};
+const CAMINADORES_GUIA_EN: ConocimientoSnippet = {
+  title: 'How to choose an adult walker in Colombia | I-ME',
+  h1: 'Adult walkers in Colombia: institutional buying guide',
+  description:
+    'Fixed walker, wheeled walker or rollator with a seat: what to define before buying an adult walker and what to check on the sheet.',
+};
+const CHECKLIST_MONITOR_ES: ConocimientoSnippet = {
+  title: 'Cómo recibir e instalar un monitor hospitalario | I-ME',
+  h1: 'Checklist de recepción e instalación de un monitor hospitalario',
+  description:
+    'Qué preparar, verificar y dejar firmado desde que se confirma la compra de un monitor hospitalario hasta que se usa con pacientes.',
+};
+const CHECKLIST_MONITOR_EN: ConocimientoSnippet = {
+  title: 'How to receive and install a patient monitor | I-ME',
+  h1: 'Checklist for receiving and installing a hospital patient monitor',
+  description:
+    'What to prepare, check and sign off from the moment a hospital monitor purchase is confirmed until it is used on patients.',
+};
+const CHECKLIST_DESFIBRILADOR_ES: ConocimientoSnippet = {
+  title: 'Checklist para comprar un desfibrilador | I-ME',
+  h1: 'Checklist de compra: desfibrilador con respaldo documental',
+  description:
+    'Qué revisar antes de comprar un desfibrilador para una clínica: uso previsto, documentación, capacitación, consumibles y soporte.',
+};
+const CHECKLIST_DESFIBRILADOR_EN: ConocimientoSnippet = {
+  title: 'Checklist for buying a defibrillator | I-ME',
+  h1: 'Purchase checklist: defibrillator with documentary backing',
+  description:
+    'What to check before buying a defibrillator for a clinic: intended use, documentation, training, consumables and support.',
+};
+const AUTOCLAVE_GUIA_EN: ConocimientoSnippet = {
+  title: 'Autoclave and sterile processing in Colombia | I-ME',
+  h1: 'Guide: hospital autoclave and sterile processing in Colombia',
+  description:
+    'Guide to quoting an autoclave and sizing the sterile processing area in Colombia: load, space, cycle type, installation and support.',
+};
+
 const SNIPPETS: Record<string, Partial<Record<Locale, ConocimientoSnippet>>> = {
   'robots-en-colombia': { es: ROBOTS_ES },
   'robots-in-colombia': { en: ROBOTS_EN },
@@ -225,10 +334,36 @@ const SNIPPETS: Record<string, Partial<Record<Locale, ConocimientoSnippet>>> = {
   'cama-manual-electrica-o-uci': { es: CAMA_TIPO_ES, en: CAMA_TIPO_EN },
   'dimensionar-autoclave-central-esterilizacion': { es: AUTOCLAVE_DIM_ES, en: AUTOCLAVE_DIM_EN },
   'monitor-signos-vitales-por-servicio': { es: MONITOR_SERVICIO_ES, en: MONITOR_SERVICIO_EN },
-  'guia-autoclave-central-esterilizacion-colombia': { es: AUTOCLAVE_GUIA_ES },
+  'guia-autoclave-central-esterilizacion-colombia': {
+    es: AUTOCLAVE_GUIA_ES,
+    en: AUTOCLAVE_GUIA_EN,
+  },
   'registro-sanitario-invima-equipos-biomedicos': { es: REGISTRO_ES, en: REGISTRO_EN },
   'como-elegir-tensiometro-digital': { es: TENSIOMETRO_ES, en: TENSIOMETRO_EN },
-  'central-monitoreo-multicama-o-monitores-independientes': { en: CENTRAL_EN },
+  'central-monitoreo-multicama-o-monitores-independientes': { en: CENTRAL_EN, es: CENTRAL_ES },
+  'avances-tecnologicos-diagnostico-tratamiento-institucional': { es: AVANCES_ES, en: AVANCES_EN },
+  'robots-asistenciales-atencion-reduccion-carga-personal': {
+    es: ROBOTS_CARGA_ES,
+    en: ROBOTS_CARGA_EN,
+  },
+  'monitores-uci-adulto-pediatrica-neonatal': { es: MONITORES_UCI_ES, en: MONITORES_UCI_EN },
+  'financiamiento-equipos-medicos-colombia': { es: FINANCIAMIENTO_ES, en: FINANCIAMIENTO_EN },
+  'guia-monitores-multiparametricos-hospitalarios-colombia': {
+    es: GUIA_MONITORES_ES,
+    en: GUIA_MONITORES_EN,
+  },
+  'caminadores-para-adultos-guia-compra-colombia': {
+    es: CAMINADORES_GUIA_ES,
+    en: CAMINADORES_GUIA_EN,
+  },
+  'checklist-recepcion-instalacion-monitor-hospitalario': {
+    es: CHECKLIST_MONITOR_ES,
+    en: CHECKLIST_MONITOR_EN,
+  },
+  'checklist-compra-desfibrilador-documentacion': {
+    es: CHECKLIST_DESFIBRILADOR_ES,
+    en: CHECKLIST_DESFIBRILADOR_EN,
+  },
 };
 
 export function snippetConocimiento(slug: string, locale: Locale): ConocimientoSnippet | undefined {

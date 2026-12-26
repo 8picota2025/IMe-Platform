@@ -11,6 +11,7 @@ import { nivelDisponibilidad, valorCortoDisponibilidad } from '../lib/disponibil
 import { fichaZuoweiSinVenta } from '../lib/zuowei-sin-venta';
 import { fichaSinMencionPrecio } from '../lib/ficha-sin-precio';
 import { getOptimizedImageUrl, isSupabaseStorageImage } from '../lib/image';
+import { avifParaAncho } from '../lib/imagen-local';
 
 interface ProductoCardData {
   slug: string;
@@ -58,9 +59,9 @@ const precioFormateado = tienePrecio
   : null;
 const accionComercial = getAccionComercial(producto, locale);
 const imagenProducto = producto.imagen_principal ?? '/assets/img-placeholder.svg';
-const imagenProductoAvif = getOptimizedImageUrl(imagenProducto, 400, 'avif');
+const imagenProductoAvif = avifParaAncho(imagenProducto, 400);
 const imagenProductoWebp = getOptimizedImageUrl(imagenProducto, 400, 'webp');
-const imagenProductoTransformable = isSupabaseStorageImage(imagenProducto);
+const imagenProductoWebpRemota = isSupabaseStorageImage(imagenProducto);
 const imagenFallback =
   'data:image/svg+xml;charset=UTF-8,' +
   encodeURIComponent(
@@ -102,18 +103,20 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
   <a href={href} class="producto-card__link">
     <div class="producto-card__img-wrapper">
       {
-        imagenProductoTransformable ? (
-          <picture>
+        imagenProductoAvif ? (
+          <picture style={imagenProductoWebpRemota ? undefined : 'display:contents'}>
             <source
               srcset={deferImageLoad ? undefined : imagenProductoAvif}
               data-lazy-srcset={deferImageLoad ? imagenProductoAvif : undefined}
               type="image/avif"
             />
-            <source
-              srcset={deferImageLoad ? undefined : imagenProductoWebp}
-              data-lazy-srcset={deferImageLoad ? imagenProductoWebp : undefined}
-              type="image/webp"
-            />
+            {imagenProductoWebpRemota && (
+              <source
+                srcset={deferImageLoad ? undefined : imagenProductoWebp}
+                data-lazy-srcset={deferImageLoad ? imagenProductoWebp : undefined}
+                type="image/webp"
+              />
+            )}
             <img
               src={
                 deferImageLoad
@@ -128,6 +131,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
               decoding="async"
               sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px"
               class="producto-card__img"
+              onload="this.classList.toggle('foto-entera',this.naturalWidth<this.naturalHeight*1.2)"
               onerror={`this.onerror=null;this.src='${imagenFallback}'`}
             />
           </picture>
@@ -146,6 +150,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
             decoding="async"
             sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px"
             class="producto-card__img"
+            onload="this.classList.toggle('foto-entera',this.naturalWidth<this.naturalHeight*1.2)"
             onerror={`this.onerror=null;this.src='${imagenFallback}'`}
           />
         )
@@ -293,7 +298,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
     overflow: hidden;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     aspect-ratio: 4/3;
-    background: var(--off2);
+    background: var(--white);
   }
   .producto-card__img {
     width: 100%;

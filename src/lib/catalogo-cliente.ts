@@ -4,11 +4,13 @@
  * por CatalogoExplorer.astro (progressive enhancement, sin SPA).
  */
 import { t, type Locale } from '../i18n/utils';
-import { normalizarTexto, type CatalogoIndexItem } from './catalogo';
+import type { CatalogoIndexItem } from './catalogo';
+import { normalizarTexto } from './normalizar-texto';
 import { getAccionComercial } from './comercial';
 import { etiquetaDisponibilidad, valorCortoDisponibilidad } from './disponibilidad-producto';
 import { fichaSinMencionPrecio } from './ficha-sin-precio';
 import { normalizarMoneda, tienePrecioPublico } from './format';
+import { getOptimizedImageUrl, isSupabaseStorageImage, rutaVarianteLocal } from './image';
 import { resetTransientUiState } from './motion';
 import {
   getComparador,
@@ -573,6 +575,9 @@ export function initCatalogo(locale: Locale): () => void {
     link.href = href;
     const image = document.createElement('img');
     image.className = 'producto-card__img';
+    image.addEventListener('load', () =>
+      image.classList.toggle('foto-entera', image.naturalWidth < image.naturalHeight * 1.2)
+    );
     image.src = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
     image.dataset['lazySrc'] = imagen;
     image.alt = item.nombre;
@@ -582,7 +587,22 @@ export function initCatalogo(locale: Locale): () => void {
     image.decoding = 'async';
     const media = document.createElement('div');
     media.className = 'producto-card__img-wrapper';
-    media.appendChild(image);
+    const avif = item.imagen_avif
+      ? rutaVarianteLocal(imagen, 400)
+      : isSupabaseStorageImage(imagen)
+        ? getOptimizedImageUrl(imagen, 400, 'avif')
+        : '';
+    if (avif) {
+      const picture = document.createElement('picture');
+      const source = document.createElement('source');
+      source.type = 'image/avif';
+      source.dataset['lazySrcset'] = avif;
+      picture.style.display = 'contents';
+      picture.append(source, image);
+      media.appendChild(picture);
+    } else {
+      media.appendChild(image);
+    }
     const body = document.createElement('div');
     body.className = 'producto-card__body';
     const family = document.createElement('p');
@@ -1026,8 +1046,10 @@ export function initCatalogo(locale: Locale): () => void {
     }
 
     if (grid) {
-      const resto = cards.filter(card => !visibles.includes(card));
-      [...visibles, ...resto].forEach(card => grid.appendChild(card));
+      const enVista = new Set(visibles);
+      const orden = [...visibles, ...cards.filter(card => !enVista.has(card))];
+      // Mover las tarjetas obliga a recalcular toda la página: solo si el orden cambia.
+      if (orden.some((card, i) => grid.children[i] !== card)) grid.append(...orden);
     }
 
     const totalPaginas = Math.max(1, Math.ceil(visibles.length / PAGE_SIZE));

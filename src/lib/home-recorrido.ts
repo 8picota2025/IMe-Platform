@@ -12,6 +12,9 @@ export function posicionCarta(indice: number, activa: number): number {
 function initAcordeon(raiz: HTMLElement): void {
   const paneles = Array.from(raiz.querySelectorAll<HTMLElement>('[data-panel]'));
   const abrir = (elegido: HTMLElement) => {
+    // La foto de una franja cerrada llega pequeña; al abrirla se pide a su tamaño.
+    const sizes = raiz.dataset['sizesAbierta'];
+    if (sizes) elegido.querySelector('source')?.setAttribute('sizes', sizes);
     for (const panel of paneles) {
       const abierto = panel === elegido;
       panel.classList.toggle('is-on', abierto);
@@ -113,11 +116,18 @@ function initVideo(video: HTMLVideoElement): void {
   if (sinVideo || !video.dataset['src']) return;
 
   video.addEventListener('playing', () => video.classList.add('is-on'), { once: true });
-  video.src = video.dataset['src'];
-  new IntersectionObserver(([entrada]) => {
-    if (entrada?.isIntersecting) void video.play().catch(() => undefined);
-    else video.pause();
-  }).observe(video);
+  const src = video.dataset['src'];
+  const arrancar = () => {
+    if (!video.isConnected) return;
+    video.src = src;
+    new IntersectionObserver(([entrada]) => {
+      if (entrada?.isIntersecting) void video.play().catch(() => undefined);
+      else video.pause();
+    }).observe(video);
+  };
+  // El vídeo pesa más que toda la página: espera a que lo demás haya cargado.
+  if (document.readyState === 'complete') arrancar();
+  else window.addEventListener('load', arrancar, { once: true });
 }
 
 function initEntradas(raiz: HTMLElement): void {

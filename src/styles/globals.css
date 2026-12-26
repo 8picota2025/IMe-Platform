@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './fuentes.css';
 
 /* ============================================================
    I-ME Design System — CSS Custom Properties
@@ -6,6 +7,9 @@
    ============================================================ */
 
 :root {
+  /* «only»: sin esto, algunos navegadores de móvil oscurecen la web por su cuenta. */
+  color-scheme: only light;
+
   /* === Paleta de marca (extraída del sitio real) === */
   --white: #ffffff;
   --off: #f7f9fb;
@@ -62,8 +66,8 @@
   --container-inner: 1320px;
 
   /* Tipografía fluida */
-  --font-display: 'Sora', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'Sora', 'Sora reserva', 'Sora reserva Android', sans-serif;
+  --font-body: 'Inter', 'Inter reserva', 'Inter reserva Android', sans-serif;
 
   /* Escala fluida clamp */
   --step--1: clamp(0.8rem, 0.77rem + 0.14vw, 0.875rem);

@@ -580,8 +580,8 @@ export function buildCatalogoSeo(locale: Locale): SeoPageMeta {
   return {
     title:
       locale === 'es'
-        ? 'Catálogo de equipos biomédicos certificados | Monitores, UCI y cirugía | I-ME'
-        : 'Certified biomedical equipment catalog | Monitors, ICU and surgery | I-ME',
+        ? 'Catálogo de equipos biomédicos en Colombia | I-ME'
+        : 'Biomedical equipment catalog in Colombia | I-ME',
     description:
       locale === 'es'
         ? 'Explora equipos biomédicos certificados para monitores UCI, cardiología, sala de cirugía, neonatología, ultrasonido, anestesia, bombas y cuidados críticos.'
@@ -595,7 +595,7 @@ export function buildServiciosSeo(locale: Locale): SeoPageMeta {
   return {
     title:
       locale === 'es'
-        ? 'Servicios biomédicos en Colombia | venta, soporte técnico y financiamiento | I-ME'
+        ? 'Servicios biomédicos en Colombia: soporte y venta | I-ME'
         : 'Health sector equipment renewal services | I-ME',
     description: truncateMetaDescription(
       locale === 'es'

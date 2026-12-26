@@ -62,6 +62,7 @@ const canonical = buildCanonical('/en/projects');
                     height="360"
                     loading="lazy"
                     decoding="async"
+                    onload="this.classList.toggle('foto-entera',this.naturalWidth<this.naturalHeight*1.2)"
                   />
                 </div>
                 <div class="proy-card__body">
@@ -123,9 +124,9 @@ const canonical = buildCanonical('/en/projects');
     outline: none;
   }
   .proy-card__media {
-    height: 11rem;
+    aspect-ratio: 3 / 2;
     overflow: hidden;
-    background: var(--t900);
+    background: var(--off2);
     flex-shrink: 0;
   }
   .proy-card__media img {
