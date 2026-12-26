@@ -79483,8 +79483,8 @@
     "nombre_en": "Tabletop Sterilizer SDL-D0450 Saikang",
     "descripcion_corta_es": "Esterilizador de mesa SDL-D0450 Saikang para central de esterilización. La ficha del fabricante lo identifica como tabletop sterilizer. Precio bajo cotización.",
     "descripcion_corta_en": "Tabletop Sterilizer SDL-D0450 Saikang for sterile processing. Price on quotation. Specifications stay on the manufacturer datasheet.",
-    "descripcion_larga_es": "Esterilizador de mesa SDL-D0450 Saikang está en la familia de esterilización. El nombre en inglés publicado en la ficha y el PDF del fabricante lo identifican como tabletop sterilizer (esterilizador de mesa). No se publica volumen de cámara en esta corrección: los parámetros se confirman en la ficha del fabricante antes de cotizar. Precio bajo cotización.",
-    "descripcion_larga_en": "Tabletop Sterilizer SDL-D0450 Saikang is in the sterilization family. The published English name and the manufacturer PDF identify it as a tabletop sterilizer. Chamber volume is not stated in this correction: confirm parameters on the manufacturer datasheet before quoting. Price on quotation.",
+    "descripcion_larga_es": "Esterilizador de mesa SDL-D0450 Saikang está en la familia de esterilización. El nombre en inglés publicado en la ficha y el PDF del fabricante lo identifican como tabletop sterilizer (esterilizador de mesa). El volumen de cámara se confirma en la ficha del fabricante antes de cotizar. Precio bajo cotización.",
+    "descripcion_larga_en": "Tabletop Sterilizer SDL-D0450 Saikang is in the sterilization family. The published English name and the manufacturer PDF identify it as a tabletop sterilizer. Chamber volume is confirmed on the manufacturer datasheet before quoting. Price on quotation.",
     "especificaciones": [
       {
         "clave": "Modelo",
@@ -79535,7 +79535,7 @@
       },
       {
         "q": "¿Dónde consulto las especificaciones de SDL-D0450?",
-        "a": "En la ficha técnica del fabricante enlazada en esta página. Esta corrección no copia litros ni clase de esterilizador."
+        "a": "En la ficha técnica del fabricante enlazada en esta página. El volumen en litros y la clase se confirman en esa ficha."
       }
     ],
     "preguntas_frecuentes_en": [
@@ -79545,7 +79545,7 @@
       },
       {
         "q": "Where are the SDL-D0450 specifications?",
-        "a": "On the manufacturer datasheet linked from this page. This correction does not copy liters or a sterilizer class."
+        "a": "On the manufacturer datasheet linked from this page. Volume in liters and the sterilizer class are confirmed on that datasheet."
       }
     ],
     "marca": "Saikang",
@@ -79594,7 +79594,7 @@
         },
         {
           "q": "¿Dónde consulto las especificaciones de SDL-D0450?",
-          "a": "En la ficha técnica del fabricante enlazada en esta página. Esta corrección no copia litros ni clase de esterilizador."
+          "a": "En la ficha técnica del fabricante enlazada en esta página. El volumen en litros y la clase se confirman en esa ficha."
         }
       ],
       "preguntas_frecuentes_en": [
@@ -79604,7 +79604,7 @@
         },
         {
           "q": "Where are the SDL-D0450 specifications?",
-          "a": "On the manufacturer datasheet linked from this page. This correction does not copy liters or a sterilizer class."
+          "a": "On the manufacturer datasheet linked from this page. Volume in liters and the sterilizer class are confirmed on that datasheet."
         }
       ]
     }
