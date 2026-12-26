@@ -3,6 +3,7 @@
  * Solo datos reales — nunca inventa specs, precios ni testimonios.
  */
 
+import { describirFicha, type DatoFicha } from './descripcion-ficha';
 import type { Locale } from '../i18n/utils';
 import {
   IME_EMAIL,
@@ -54,17 +55,6 @@ export function truncateMetaDescription(value: string, maxLength = 155): string 
     .trim()
     .replace(/[,;:]+$/u, '')
     .trim();
-}
-
-function compactMetaLead(value: string, maxLength: number): string {
-  const clean = value.replace(/\s+/g, ' ').trim();
-  if (clean.length <= maxLength) return clean;
-  const punctuationBoundaries = ['.', ';', ':', ','].map(char =>
-    clean.lastIndexOf(char, maxLength)
-  );
-  const boundary = Math.max(...punctuationBoundaries);
-  if (boundary > 56) return clean.slice(0, boundary).trim();
-  return truncateMetaDescription(clean, maxLength);
 }
 
 const DEFAULT_OG_IMAGE = buildVersionedOgImage('/assets/img/og-default-ime.png');
@@ -179,25 +169,6 @@ function shortenProductName(name: string, maxLen: number): string {
 
   const head = shortenTitlePart(tokens.slice(0, codeIndex).join(' '), headBudget);
   return head ? `${head} ${code}` : code;
-}
-
-/**
- * Shortest fragment of the product name that separates it from its siblings:
- * the model code when there is one, otherwise the trailing qualifier
- * ("Talla L/XL", "Color Bronce").
- */
-function productDiscriminator(nombre: string, marca?: string | null): string {
-  const clean = stripTrailingBrand(nombre)
-    .replace(marca ? new RegExp(`\\s*${escapeRegExp(marca)}\\s*$`, 'i') : /$^/, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  const tokens = clean.split(' ').filter(Boolean);
-  if (tokens.length === 0) return '';
-
-  const codeIndex = findModelCodeIndex(tokens);
-  if (codeIndex >= 0) return tokens[codeIndex]!;
-
-  return tokens.slice(-2).join(' ');
 }
 
 function escapeRegExp(value: string): string {
@@ -384,6 +355,8 @@ export function buildProductoSeo(
     /** Precio ya visible en la ficha, con IVA incluido. No se recalcula. */
     precio?: number | null;
     moneda?: string | null;
+    /** Especificaciones publicadas; de aquí salen las cifras de la descripción. */
+    datos?: DatoFicha[];
     /** Modelo o referencia tal como figura en la ficha. */
     referencia?: string | null;
   },
@@ -414,7 +387,6 @@ export function buildProductoSeo(
     (categoria && !includesLoose(producto.nombre, categoria, locale)
       ? categoria.trim()
       : undefined);
-  const quoteCta = locale === 'en' ? 'Request a quote from I-ME.' : 'Solicite cotización a I-ME.';
   const precioTexto = tienePrecioPublico(producto.precio)
     ? formatMoneda(producto.precio, producto.moneda, locale)
     : null;
@@ -431,29 +403,17 @@ export function buildProductoSeo(
       ? `${precioTexto} with 19% VAT included. ${plazo}`
       : `${precioTexto} con IVA 19% incluido. ${plazo}`
     : '';
-  // Sibling products frequently share one generic `descripcion_corta` (the same
-  // paragraph for four belt sizes). Leading with the product name is what keeps
-  // each meta description distinct.
-  const rawDescription = producto.descripcion_corta?.trim() || producto.nombre.trim();
-  const discriminator = productDiscriminator(producto.nombre, marca);
-  const descriptionIsDistinct =
-    !discriminator ||
-    rawDescription.toLocaleLowerCase(locale).includes(discriminator.toLocaleLowerCase(locale));
-  const baseDescription = descriptionIsDistinct
-    ? rawDescription
-    : `${producto.nombre.trim()}. ${rawDescription}`;
-  const contacto = 'WhatsApp +57 313 724 7353.';
-  const description = precioFrase
-    ? metaConCola(
-        baseDescription,
-        precioFrase,
-        [primaryIntent ? `${primaryIntent}.` : '', contacto].filter(Boolean).join(' ')
-      )
-    : metaConCola(
-        baseDescription,
-        primaryIntent ? `${primaryIntent}.` : quoteCta,
-        primaryIntent ? quoteCta : ''
-      );
+  const description = describirFicha(
+    {
+      slug: producto.slug,
+      nombre: producto.nombre,
+      descripcion_corta: producto.descripcion_corta,
+      ...(producto.datos ? { datos: producto.datos } : {}),
+      ...(producto.referencia ? { referencia: producto.referencia } : {}),
+      ...(precioFrase ? { precioFrase } : {}),
+    },
+    locale
+  );
   const ogImage = producto.imagen_principal
     ? producto.imagen_principal.startsWith('http')
       ? producto.imagen_principal
@@ -473,38 +433,6 @@ export function buildProductoSeo(
     canonical: buildCanonical(`/${locale}/${segment}/${producto.slug}`),
     ogImage,
   };
-}
-
-/**
- * Reserva la cola (precio publicado o CTA) y recorta el lead si no cabe en 155.
- * La cifra no se corta: es lo que el resultado de búsqueda tiene que mostrar.
- */
-function metaConCola(lead: string, obligatoria: string, opcional: string): string {
-  const cierre = (value: string) => {
-    const trimmed = value.trim();
-    if (!trimmed) return '';
-    return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
-  };
-  const juntar = (cuerpo: string, cola: string) => {
-    const cabeza = cierre(cuerpo);
-    if (!cabeza) return cola.length <= 155 ? cola : null;
-    const texto = cola ? `${cabeza} ${cola}` : cabeza;
-    return texto.length <= 155 ? texto : null;
-  };
-  // Margen de 2: el punto que cierra el lead y el espacio antes de la cola.
-  const recortar = (cola: string) =>
-    stripDangling(compactMetaLead(lead, Math.max(24, 153 - cola.length)));
-  const abreConFunciones = /^\s*.{0,80}?\bfunciones?\b/i.test(lead);
-  const juntaSiConserva = (cuerpo: string, cola: string) => {
-    if (abreConFunciones && cuerpo && !/\bfunciones?\b/i.test(cuerpo)) return null;
-    return juntar(cuerpo, cola);
-  };
-  const colaCompleta = [obligatoria, opcional].filter(Boolean).join(' ');
-  return (
-    juntaSiConserva(recortar(colaCompleta), colaCompleta) ??
-    juntaSiConserva(recortar(obligatoria), obligatoria) ??
-    truncateMetaDescription(obligatoria || lead)
-  );
 }
 
 /**

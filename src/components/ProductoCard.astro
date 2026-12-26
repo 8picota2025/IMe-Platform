@@ -155,6 +155,8 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
           />
         )
       }
+    </div>
+    <div class="producto-card__body">
       {
         (producto.destacado || producto.nuevo || noDisponible) && (
           <div class="producto-card__badges" aria-hidden="true">
@@ -174,8 +176,6 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
           </div>
         )
       }
-    </div>
-    <div class="producto-card__body">
       <p class="producto-card__familia">
         {
           producto.tipo?.nombre
@@ -310,10 +310,6 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
     transform: scale(1.04);
   }
   .producto-card__badges {
-    position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
-    right: 0.75rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;

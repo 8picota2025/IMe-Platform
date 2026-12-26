@@ -93,6 +93,7 @@ const seoBase = buildProductoSeo(
     seo_keywords: producto.seo_keywords,
     precio: producto.precio,
     moneda: producto.moneda,
+    datos: especificacionesSeo,
     ...(modelo ? { referencia: modelo } : {}),
   },
   locale,
