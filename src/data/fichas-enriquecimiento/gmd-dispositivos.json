@@ -1,17 +1,17 @@
 [
   {
     "sku": "CDK-195",
-    "descripcion_larga_es": "El compresor nebulizador Carditek Zen administra de forma eficaz medicamentos inhalados en afecciones respiratorias, con nebulización eficiente de partículas finas (inferiores a 3 micras) que favorecen la absorción pulmonar. Es un compresor de trabajo continuo para uso domiciliario de niños y adultos y también en entornos clínicos, con garantía de 5 años o 2000 horas de uso.",
-    "descripcion_larga_en": "The Carditek Zen nebulizer compressor delivers inhaled medication effectively for respiratory conditions, with efficient nebulization of fine particles (below 3 microns) that favour lung absorption. It is a continuous-duty compressor for home use by children and adults and also in clinical settings, with a 5-year or 2000-hour warranty.",
+    "descripcion_larga_es": "El compresor nebulizador Carditek Zen administra de forma eficaz medicamentos inhalados en afecciones respiratorias, con nebulización eficiente de partículas finas (inferiores a 3 micras) que favorecen la absorción pulmonar. Es un compresor de trabajo continuo para uso domiciliario de niños y adultos y también en entornos clínicos, con garantía de 1 año.",
+    "descripcion_larga_en": "The Carditek Zen nebulizer compressor delivers inhaled medication effectively for respiratory conditions, with efficient nebulization of fine particles (below 3 microns) that favour lung absorption. It is a continuous-duty compressor for home use by children and adults and also in clinical settings, with a 1-year warranty.",
     "beneficios_es": [
       "Partículas inferiores a 3 micras para una mejor absorción pulmonar.",
       "Compresor de trabajo continuo, apto para casa y entornos clínicos.",
-      "Garantía de 5 años o 2000 horas de uso; compacto de 9,0 x 14,5 x 14,2 cm y 1,16 kg."
+      "Garantía de 1 año; compacto de 9,0 x 14,5 x 14,2 cm y 1,16 kg."
     ],
     "beneficios_en": [
       "Particles below 3 microns for better lung absorption.",
       "Continuous-duty compressor suitable for home and clinical settings.",
-      "5-year or 2000-hour warranty; compact 9.0 x 14.5 x 14.2 cm and 1.16 kg."
+      "1-year warranty; compact 9.0 x 14.5 x 14.2 cm and 1.16 kg."
     ],
     "valor_es": "Un compresor nebulizador colombiano para terapia respiratoria en casa o en entornos clínicos, con ficha técnica oficial descargable.",
     "valor_en": "A Colombian nebulizer compressor for respiratory therapy at home or in clinical settings, with an official downloadable datasheet.",
@@ -22,7 +22,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "5 años o 2000 horas de uso."
+        "a": "1 año."
       },
       {
         "q": "¿Qué tamaño de partícula genera?",
@@ -36,7 +36,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "5 years or 2000 hours of use."
+        "a": "1 year."
       },
       {
         "q": "What particle size does it generate?",
@@ -83,7 +83,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "5 años o 2000 h"
+        "valor": "1 año"
       },
       {
         "grupo": "Ambiente",
@@ -95,17 +95,17 @@
   },
   {
     "sku": "CDK-222",
-    "descripcion_larga_es": "El compresor nebulizador Carditek Bubu tiene figura de búho y un kit de accesorios pensados para hacer más amable la terapia inhalada en niños y adultos. Ofrece nebulización constante con partículas inferiores a 3 micras, trabaja de forma continua para uso doméstico o clínico y cuenta con garantía de 5 años o 2000 horas de uso.",
-    "descripcion_larga_en": "The Carditek Bubu nebulizer compressor has an owl figure and an accessory kit designed to make inhaled therapy friendlier for children and adults. It offers constant nebulization with particles below 3 microns, runs continuously for home or clinical use and has a 5-year or 2000-hour warranty.",
+    "descripcion_larga_es": "El compresor nebulizador Carditek Bubu tiene figura de búho y un kit de accesorios pensados para hacer más amable la terapia inhalada en niños y adultos. Ofrece nebulización constante con partículas inferiores a 3 micras, trabaja de forma continua para uso doméstico o clínico y cuenta con garantía de 1 año.",
+    "descripcion_larga_en": "The Carditek Bubu nebulizer compressor has an owl figure and an accessory kit designed to make inhaled therapy friendlier for children and adults. It offers constant nebulization with particles below 3 microns, runs continuously for home or clinical use and has a 1-year warranty.",
     "beneficios_es": [
       "Diseño de búho que hace la terapia más amable para los niños.",
       "Nebulización constante con partículas inferiores a 3 micras.",
-      "Trabajo continuo y garantía de 5 años o 2000 horas."
+      "Trabajo continuo y garantía de 1 año."
     ],
     "beneficios_en": [
       "Owl design that makes therapy friendlier for children.",
       "Constant nebulization with particles below 3 microns.",
-      "Continuous duty and 5-year or 2000-hour warranty."
+      "Continuous duty and 1-year warranty."
     ],
     "valor_es": "Un compresor nebulizador colombiano para terapia respiratoria en casa o en entornos clínicos, con ficha técnica oficial descargable.",
     "valor_en": "A Colombian nebulizer compressor for respiratory therapy at home or in clinical settings, with an official downloadable datasheet.",
@@ -116,7 +116,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "5 años o 2000 horas de uso."
+        "a": "1 año."
       },
       {
         "q": "¿Incluye accesorios?",
@@ -130,7 +130,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "5 years or 2000 hours of use."
+        "a": "1 year."
       },
       {
         "q": "Does it include accessories?",
@@ -172,7 +172,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "5 años o 2000 h"
+        "valor": "1 año"
       },
       {
         "grupo": "Ambiente",
@@ -184,17 +184,17 @@
   },
   {
     "sku": "GMRN-211",
-    "descripcion_larga_es": "El compresor nebulizador Nube 3000+ incorpora un micronebulizador de flujo graduable que permite ajustar la cantidad de medicamento y evitar desperdicios, además de un lavador nasal para limpiar las vías respiratorias. Está diseñado para uso continuo en el hogar o en entornos clínicos, mide 9,5 x 17 x 15 cm, pesa 1,4 kg y tiene garantía de 5 años o 2000 horas.",
-    "descripcion_larga_en": "The Nube 3000+ nebulizer compressor includes an adjustable-flow micronebulizer that lets you adjust the amount of medication and avoid waste, plus a nasal washer to clean the airways. It is designed for continuous use at home or in clinical settings, measures 9.5 x 17 x 15 cm, weighs 1.4 kg and has a 5-year or 2000-hour warranty.",
+    "descripcion_larga_es": "El compresor nebulizador Nube 3000+ incorpora un micronebulizador de flujo graduable que permite ajustar la cantidad de medicamento y evitar desperdicios, además de un lavador nasal para limpiar las vías respiratorias. Está diseñado para uso continuo en el hogar o en entornos clínicos, mide 9,5 x 17 x 15 cm, pesa 1,4 kg y tiene garantía de 1 año.",
+    "descripcion_larga_en": "The Nube 3000+ nebulizer compressor includes an adjustable-flow micronebulizer that lets you adjust the amount of medication and avoid waste, plus a nasal washer to clean the airways. It is designed for continuous use at home or in clinical settings, measures 9.5 x 17 x 15 cm, weighs 1.4 kg and has a 1-year warranty.",
     "beneficios_es": [
       "Micronebulizador de flujo graduable para ajustar la dosis y evitar desperdicio.",
       "Lavador nasal incluido para un tratamiento más completo.",
-      "Uso continuo en casa o entornos clínicos; garantía de 5 años o 2000 horas."
+      "Uso continuo en casa o entornos clínicos; garantía de 1 año."
     ],
     "beneficios_en": [
       "Adjustable-flow micronebulizer to adjust the dose and avoid waste.",
       "Nasal washer included for a more complete treatment.",
-      "Continuous use at home or clinical settings; 5-year or 2000-hour warranty."
+      "Continuous use at home or clinical settings; 1-year warranty."
     ],
     "valor_es": "Un compresor nebulizador colombiano para terapia respiratoria en casa o en entornos clínicos, con ficha técnica oficial descargable.",
     "valor_en": "A Colombian nebulizer compressor for respiratory therapy at home or in clinical settings, with an official downloadable datasheet.",
@@ -209,7 +209,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "5 años o 2000 horas de uso."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -223,7 +223,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "5 years or 2000 hours of use."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -261,7 +261,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "5 años o 2000 h"
+        "valor": "1 año"
       },
       {
         "grupo": "Ambiente",
@@ -273,17 +273,17 @@
   },
   {
     "sku": "GMRN-222",
-    "descripcion_larga_es": "El compresor nebulizador Nube 1000 con figura de búho está pensado para que los tratamientos respiratorios sean más agradables y menos intimidantes para los niños. Incluye un micronebulizador de flujo graduable y un lavador nasal, trabaja de forma continua en el hogar o en entornos clínicos y tiene garantía de 5 años o 2000 horas de uso.",
-    "descripcion_larga_en": "The Nube 1000 nebulizer compressor with a owl design is meant to make respiratory treatments more pleasant and less intimidating for children. It includes an adjustable-flow micronebulizer and a nasal washer, runs continuously at home or in clinical settings and has a 5-year or 2000-hour warranty.",
+    "descripcion_larga_es": "El compresor nebulizador Nube 1000 con figura de búho está pensado para que los tratamientos respiratorios sean más agradables y menos intimidantes para los niños. Incluye un micronebulizador de flujo graduable y un lavador nasal, trabaja de forma continua en el hogar o en entornos clínicos y tiene garantía de 1 año.",
+    "descripcion_larga_en": "The Nube 1000 nebulizer compressor with a owl design is meant to make respiratory treatments more pleasant and less intimidating for children. It includes an adjustable-flow micronebulizer and a nasal washer, runs continuously at home or in clinical settings and has a 1-year warranty.",
     "beneficios_es": [
       "Diseño de búho que hace la terapia más llevadera para los niños.",
       "Micronebulizador de flujo graduable y lavador nasal incluidos.",
-      "Uso continuo y garantía de 5 años o 2000 horas."
+      "Uso continuo y garantía de 1 año."
     ],
     "beneficios_en": [
       "Owl design that makes therapy easier for children.",
       "Adjustable-flow micronebulizer and nasal washer included.",
-      "Continuous use and 5-year or 2000-hour warranty."
+      "Continuous use and 1-year warranty."
     ],
     "valor_es": "Un compresor nebulizador colombiano para terapia respiratoria en casa o en entornos clínicos, con ficha técnica oficial descargable.",
     "valor_en": "A Colombian nebulizer compressor for respiratory therapy at home or in clinical settings, with an official downloadable datasheet.",
@@ -298,7 +298,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "5 años o 2000 horas de uso."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -312,7 +312,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "5 years or 2000 hours of use."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -350,24 +350,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "5 años o 2000 h"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "GMRN-235",
-    "descripcion_larga_es": "El compresor nebulizador Nube 1000 con figura de balón de fútbol está pensado para que los tratamientos respiratorios sean más agradables y menos intimidantes para los niños. Incluye un micronebulizador de flujo graduable y un lavador nasal, trabaja de forma continua en el hogar o en entornos clínicos y tiene garantía de 5 años o 2000 horas de uso.",
-    "descripcion_larga_en": "The Nube 1000 nebulizer compressor with a football design is meant to make respiratory treatments more pleasant and less intimidating for children. It includes an adjustable-flow micronebulizer and a nasal washer, runs continuously at home or in clinical settings and has a 5-year or 2000-hour warranty.",
+    "descripcion_larga_es": "El compresor nebulizador Nube 1000 con figura de balón de fútbol está pensado para que los tratamientos respiratorios sean más agradables y menos intimidantes para los niños. Incluye un micronebulizador de flujo graduable y un lavador nasal, trabaja de forma continua en el hogar o en entornos clínicos y tiene garantía de 1 año.",
+    "descripcion_larga_en": "The Nube 1000 nebulizer compressor with a football design is meant to make respiratory treatments more pleasant and less intimidating for children. It includes an adjustable-flow micronebulizer and a nasal washer, runs continuously at home or in clinical settings and has a 1-year warranty.",
     "beneficios_es": [
       "Diseño de balón de fútbol que hace la terapia más llevadera para los niños.",
       "Micronebulizador de flujo graduable y lavador nasal incluidos.",
-      "Uso continuo y garantía de 5 años o 2000 horas."
+      "Uso continuo y garantía de 1 año."
     ],
     "beneficios_en": [
       "Football design that makes therapy easier for children.",
       "Adjustable-flow micronebulizer and nasal washer included.",
-      "Continuous use and 5-year or 2000-hour warranty."
+      "Continuous use and 1-year warranty."
     ],
     "valor_es": "Un compresor nebulizador colombiano para terapia respiratoria en casa o en entornos clínicos, con ficha técnica oficial descargable.",
     "valor_en": "A Colombian nebulizer compressor for respiratory therapy at home or in clinical settings, with an official downloadable datasheet.",
@@ -382,7 +382,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "5 años o 2000 horas de uso."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -396,7 +396,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "5 years or 2000 hours of use."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -434,24 +434,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "5 años o 2000 h"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "GMRN457-171",
-    "descripcion_larga_es": "El compresor nebulizador Nube 1000 con diseño de perro está orientado al tratamiento de asma, EPOC y otras enfermedades respiratorias en las que la medicación durante la terapia es indispensable, con vida útil extendida y enfoque pediátrico. Ofrece nebulización ininterrumpida, carcasa fácil de limpiar y sanitizar, accesorios (tubo de aire, micronebulizador, máscaras adulto y pediátrica, pieza bucal, 5 filtros y estuche) y 3 años de garantía.",
-    "descripcion_larga_en": "The Nube 1000 nebulizer compressor with a dog design is aimed at the treatment of asthma, COPD and other respiratory diseases where medication during therapy is essential, with extended service life and a paediatric focus. It offers uninterrupted nebulization, an easy-to-clean and sanitise housing, accessories (air tube, micronebulizer, adult and paediatric masks, mouthpiece, 5 filters and case) and a 3-year warranty.",
+    "descripcion_larga_es": "El compresor nebulizador Nube 1000 con diseño de perro está orientado al tratamiento de asma, EPOC y otras enfermedades respiratorias en las que la medicación durante la terapia es indispensable, con vida útil extendida y enfoque pediátrico. Ofrece nebulización ininterrumpida, carcasa fácil de limpiar y sanitizar, accesorios (tubo de aire, micronebulizador, máscaras adulto y pediátrica, pieza bucal, 5 filtros y estuche) y 1 año de garantía.",
+    "descripcion_larga_en": "The Nube 1000 nebulizer compressor with a dog design is aimed at the treatment of asthma, COPD and other respiratory diseases where medication during therapy is essential, with extended service life and a paediatric focus. It offers uninterrupted nebulization, an easy-to-clean and sanitise housing, accessories (air tube, micronebulizer, adult and paediatric masks, mouthpiece, 5 filters and case) and a 1-year warranty.",
     "beneficios_es": [
       "Orientado a asma, EPOC y otras enfermedades respiratorias, con enfoque pediátrico.",
       "Incluye tubo de aire, micronebulizador, máscaras (adulto y pediátrica), pieza bucal, 5 filtros y estuche.",
-      "Carcasa fácil de limpiar y sanitizar; 3 años de garantía."
+      "Carcasa fácil de limpiar y sanitizar; 1 año de garantía."
     ],
     "beneficios_en": [
       "Aimed at asthma, COPD and other respiratory diseases, with a paediatric focus.",
       "Includes air tube, micronebulizer, masks (adult and paediatric), mouthpiece, 5 filters and case.",
-      "Easy-to-clean and sanitise housing; 3-year warranty."
+      "Easy-to-clean and sanitise housing; 1-year warranty."
     ],
     "valor_es": "Un compresor nebulizador colombiano para terapia respiratoria en casa o en entornos clínicos, con ficha técnica oficial descargable.",
     "valor_en": "A Colombian nebulizer compressor for respiratory therapy at home or in clinical settings, with an official downloadable datasheet.",
@@ -466,7 +466,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "3 años."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -480,7 +480,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "3 years."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -513,7 +513,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "3 años"
+        "valor": "1 año"
       },
       {
         "grupo": "Accesorios",
@@ -604,8 +604,8 @@
   },
   {
     "sku": "GMRN457-12",
-    "descripcion_larga_es": "El compresor nebulizador Nube 3000 sirve para el tratamiento de asma, EPOC y otras enfermedades respiratorias en las que se requiere medicación durante la terapia, con vida útil extendida para uso doméstico. Es de diseño simple, compacto y portátil, con carcasa fácil de limpiar y sanitizar, trabajo continuo, 3 años de garantía y accesorios completos (tubo de aire, micronebulizador, máscaras adulto y pediátrica, pieza bucal, 5 filtros y estuche).",
-    "descripcion_larga_en": "The Nube 3000 nebulizer compressor is used to treat asthma, COPD and other respiratory diseases requiring medication during therapy, with extended service life for home use. It has a simple, compact, portable design, an easy-to-clean and sanitise housing, continuous duty, a 3-year warranty and complete accessories (air tube, micronebulizer, adult and paediatric masks, mouthpiece, 5 filters and case).",
+    "descripcion_larga_es": "El compresor nebulizador Nube 3000 sirve para el tratamiento de asma, EPOC y otras enfermedades respiratorias en las que se requiere medicación durante la terapia, con vida útil extendida para uso doméstico. Es de diseño simple, compacto y portátil, con carcasa fácil de limpiar y sanitizar, trabajo continuo, 1 año de garantía y accesorios completos (tubo de aire, micronebulizador, máscaras adulto y pediátrica, pieza bucal, 5 filtros y estuche).",
+    "descripcion_larga_en": "The Nube 3000 nebulizer compressor is used to treat asthma, COPD and other respiratory diseases requiring medication during therapy, with extended service life for home use. It has a simple, compact, portable design, an easy-to-clean and sanitise housing, continuous duty, a 1-year warranty and complete accessories (air tube, micronebulizer, adult and paediatric masks, mouthpiece, 5 filters and case).",
     "beneficios_es": [
       "Diseño simple, compacto y portátil, fácil de transportar y guardar.",
       "Para adultos y niños, con máscaras de ambas tallas incluidas.",
@@ -629,7 +629,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "3 años."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -643,7 +643,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "3 years."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -691,7 +691,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "3 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
@@ -822,7 +822,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "La ficha de Carditek indica hasta 5 años de garantía."
+        "a": "Un año de garantía."
       }
     ],
     "faq_en": [
@@ -836,7 +836,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "The Carditek datasheet states up to 5 years of warranty."
+        "a": "One-year warranty."
       }
     ],
     "seo_keywords_es": [
@@ -1168,17 +1168,17 @@
   },
   {
     "sku": "CDK-BD-2317W",
-    "descripcion_larga_es": "La balanza digital de peso corporal Carditek mide de 5 a 180 kg con división de 0,1 kg, plataforma de vidrio templado con estructura HIPS y pantalla LCD de fácil lectura. Se enciende con tecnología SENSE ON, funciona con 2 pilas AAA (3 V), mide 26 x 26 x 2,4 cm, pesa 0,99 kg y tiene hasta 5 años de garantía.",
-    "descripcion_larga_en": "The Carditek digital body weight scale measures from 5 to 180 kg with 0.1 kg division, a tempered glass platform with HIPS structure and an easy-to-read LCD. It switches on with SENSE ON technology, runs on 2 AAA batteries (3 V), measures 26 x 26 x 2.4 cm, weighs 0.99 kg and has up to 5 years of warranty.",
+    "descripcion_larga_es": "La balanza digital de peso corporal Carditek mide de 5 a 180 kg con división de 0,1 kg, plataforma de vidrio templado con estructura HIPS y pantalla LCD de fácil lectura. Se enciende con tecnología SENSE ON, funciona con 2 pilas AAA (3 V), mide 26 x 26 x 2,4 cm, pesa 0,99 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Carditek digital body weight scale measures from 5 to 180 kg with 0.1 kg division, a tempered glass platform with HIPS structure and an easy-to-read LCD. It switches on with SENSE ON technology, runs on 2 AAA batteries (3 V), measures 26 x 26 x 2.4 cm, weighs 0.99 kg and has a 1-year warranty.",
     "beneficios_es": [
       "Rango de 5 a 180 kg con división de 0,1 kg.",
       "Vidrio templado, pantalla LCD fácil de leer y encendido SENSE ON.",
-      "Compacta de 26 x 26 cm y hasta 5 años de garantía."
+      "Compacta de 26 x 26 cm y 1 año de garantía."
     ],
     "beneficios_en": [
       "5 to 180 kg range with 0.1 kg division.",
       "Tempered glass, easy-to-read LCD and SENSE ON start-up.",
-      "Compact 26 x 26 cm and up to 5 years of warranty."
+      "Compact 26 x 26 cm and a 1-year warranty."
     ],
     "valor_es": "Una balanza digital de vidrio templado para control de peso en casa o tamizajes, con ficha oficial de Carditek.",
     "valor_en": "A tempered-glass digital scale for weight control at home or screenings, with official Carditek datasheet.",
@@ -1255,7 +1255,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "Hasta 5 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
@@ -1356,17 +1356,17 @@
   },
   {
     "sku": "LTD-B10",
-    "descripcion_larga_es": "El glucómetro Latidos LTD-B10 mide la glucosa en sangre capilar de 20 a 600 mg/dL en 5 segundos con solo 0,8 µL de muestra. Guarda 512 mediciones, calcula promedios de 7, 14 y 28 días y permite marcar si la medición fue antes o después de comer. Mide 90,3 x 61 x 24 mm, pesa 47,1 g sin pilas (2 x AAA) y cumple exactitud ISO 15197:2015; tiene 5 años de garantía.",
-    "descripcion_larga_en": "The Latidos LTD-B10 glucometer measures capillary blood glucose from 20 to 600 mg/dL in 5 seconds with only 0.8 µL of sample. It stores 512 measurements, calculates 7-, 14- and 28-day averages and lets you mark whether the reading was before or after a meal. It measures 90.3 x 61 x 24 mm, weighs 47.1 g without batteries (2 x AAA) and meets ISO 15197:2015 accuracy; it has a 5-year warranty.",
+    "descripcion_larga_es": "El glucómetro Latidos LTD-B10 mide la glucosa en sangre capilar de 20 a 600 mg/dL en 5 segundos con solo 0,8 µL de muestra. Guarda 512 mediciones, calcula promedios de 7, 14 y 28 días y permite marcar si la medición fue antes o después de comer. Mide 90,3 x 61 x 24 mm, pesa 47,1 g sin pilas (2 x AAA) y cumple exactitud ISO 15197:2015; tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Latidos LTD-B10 glucometer measures capillary blood glucose from 20 to 600 mg/dL in 5 seconds with only 0.8 µL of sample. It stores 512 measurements, calculates 7-, 14- and 28-day averages and lets you mark whether the reading was before or after a meal. It measures 90.3 x 61 x 24 mm, weighs 47.1 g without batteries (2 x AAA) and meets ISO 15197:2015 accuracy; it has a 1-year warranty.",
     "beneficios_es": [
       "Resultado en 5 segundos con solo 0,8 µL de sangre.",
       "Memoria de 512 mediciones, promedios de 7, 14 y 28 días y marcación antes/después de comer.",
-      "Exactitud según ISO 15197:2015; 5 años de garantía."
+      "Exactitud según ISO 15197:2015; 1 año de garantía."
     ],
     "beneficios_en": [
       "Result in 5 seconds with only 0.8 µL of blood.",
       "512-measurement memory, 7-, 14- and 28-day averages and before/after-meal marking.",
-      "ISO 15197:2015 accuracy; 5-year warranty."
+      "ISO 15197:2015 accuracy; 1-year warranty."
     ],
     "valor_es": "Un glucómetro compacto de 47 g con memoria de 512 mediciones, con ficha técnica oficial y registro sanitario.",
     "valor_en": "A compact 47 g glucometer with 512-measurement memory, with official datasheet and health registration.",
@@ -1455,17 +1455,17 @@
   },
   {
     "sku": "LTD-B10-K",
-    "descripcion_larga_es": "El kit de glucometría Basic Latidos reúne en un paquete el glucómetro LTD-B10, 50 tirillas reactivas y 100 lancetas estériles para un monitoreo rápido y confiable. El glucómetro mide de 20 a 600 mg/dL en 5 segundos con 0,8 µL de muestra, guarda 512 mediciones y tiene 5 años de garantía.",
-    "descripcion_larga_en": "The Latidos Basic glucometry kit brings together in one package the LTD-B10 glucometer, 50 test strips and 100 sterile lancets for fast and reliable monitoring. The glucometer measures from 20 to 600 mg/dL in 5 seconds with 0.8 µL of sample, stores 512 measurements and has a 5-year warranty.",
+    "descripcion_larga_es": "El kit de glucometría Basic Latidos reúne en un paquete el glucómetro LTD-B10, 50 tirillas reactivas y 100 lancetas estériles para un monitoreo rápido y confiable. El glucómetro mide de 20 a 600 mg/dL en 5 segundos con 0,8 µL de muestra, guarda 512 mediciones y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Latidos Basic glucometry kit brings together in one package the LTD-B10 glucometer, 50 test strips and 100 sterile lancets for fast and reliable monitoring. The glucometer measures from 20 to 600 mg/dL in 5 seconds with 0.8 µL of sample, stores 512 measurements and has a 1-year warranty.",
     "beneficios_es": [
       "Todo en un paquete: glucómetro, 50 tirillas y 100 lancetas.",
       "Resultado en 5 segundos con 0,8 µL y memoria de 512 mediciones.",
-      "Glucómetro con 5 años de garantía y ficha técnica oficial."
+      "Glucómetro con 1 año de garantía y ficha técnica oficial."
     ],
     "beneficios_en": [
       "All in one package: glucometer, 50 strips and 100 lancets.",
       "Result in 5 seconds with 0.8 µL and 512-measurement memory.",
-      "Glucometer with 5-year warranty and official datasheet."
+      "Glucometer with 1-year warranty and official datasheet."
     ],
     "valor_es": "Un kit de inicio para empezar a controlar la glucosa en casa, con documentación oficial de Latidos.",
     "valor_en": "A starter kit to begin controlling glucose at home, with official Latidos documentation.",
@@ -1537,7 +1537,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del glucómetro",
-        "valor": "5 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
@@ -1732,17 +1732,17 @@
   },
   {
     "sku": "GMR-SM181",
-    "descripcion_larga_es": "El aspirador de secreciones portátil ADS100 es una unidad de succión para eliminar fluidos de las vías respiratorias y material infeccioso de heridas, utilizable en quirófano o en la habitación del paciente, en adultos y niños. Genera presión de vacío de ≥ 0,07 MPa (525 mmHg), caudal ≥ 16 l/min y ruido ≤ 60 dB(A) a 1 m; funciona a 120 V (60 Hz), con válvula antidesborde y uso intermitente de máximo 30 minutos continuos. Tiene 3 años de garantía.",
-    "descripcion_larga_en": "The ADS100 portable suction unit is used to remove fluids from the airways and infectious material from wounds, usable in the operating room or the patient's room, for adults and children. It generates vacuum pressure of ≥ 0.07 MPa (525 mmHg), flow ≥ 16 l/min and noise ≤ 60 dB(A) at 1 m; it runs at 120 V (60 Hz), with an overflow valve and intermittent use of up to 30 continuous minutes. It has a 3-year warranty.",
+    "descripcion_larga_es": "El aspirador de secreciones portátil ADS100 es una unidad de succión para eliminar fluidos de las vías respiratorias y material infeccioso de heridas, utilizable en quirófano o en la habitación del paciente, en adultos y niños. Genera presión de vacío de ≥ 0,07 MPa (525 mmHg), caudal ≥ 16 l/min y ruido ≤ 60 dB(A) a 1 m; funciona a 120 V (60 Hz), con válvula antidesborde y uso intermitente de máximo 30 minutos continuos. Tiene 1 año de garantía.",
+    "descripcion_larga_en": "The ADS100 portable suction unit is used to remove fluids from the airways and infectious material from wounds, usable in the operating room or the patient's room, for adults and children. It generates vacuum pressure of ≥ 0.07 MPa (525 mmHg), flow ≥ 16 l/min and noise ≤ 60 dB(A) at 1 m; it runs at 120 V (60 Hz), with an overflow valve and intermittent use of up to 30 continuous minutes. It has a 1-year warranty.",
     "beneficios_es": [
       "Vacío de ≥ 0,07 MPa (525 mmHg) y caudal de ≥ 16 l/min.",
       "Portátil, con válvula antidesborde, para uso hospitalario y doméstico.",
-      "Ruido ≤ 60 dB(A) a 1 metro y 3 años de garantía."
+      "Ruido ≤ 60 dB(A) a 1 metro y 1 año de garantía."
     ],
     "beneficios_en": [
       "Vacuum of ≥ 0.07 MPa (525 mmHg) and flow of ≥ 16 l/min.",
       "Portable, with overflow valve, for hospital and home use.",
-      "Noise ≤ 60 dB(A) at 1 metre and 3-year warranty."
+      "Noise ≤ 60 dB(A) at 1 metre and 1-year warranty."
     ],
     "valor_es": "Un aspirador de secreciones portátil con 525 mmHg de vacío para uso hospitalario y domiciliario, con ficha oficial.",
     "valor_en": "A portable suction unit with 525 mmHg vacuum for hospital and home use, with official datasheet.",
@@ -1829,7 +1829,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "3 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
