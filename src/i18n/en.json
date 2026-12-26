@@ -234,6 +234,8 @@
     "enviar": "Send",
     "bienvenida": "Hello, I'm IMEIA, from the I-ME team — a pleasure to greet you.\nWhich equipment or specialty can we help you with?",
     "buscando": "IMEIA is preparing your answer…",
+    "acuse_espera": "Got it, I'm checking our catalog to answer you…",
+    "espera_progreso": "Still checking the catalog; I'll reply in a moment.",
     "limite": "You've reached the message limit for now. Try again in a few minutes or message us on WhatsApp.",
     "degradado": "Keyword-based results (simplified mode).",
     "error": "We couldn't process your message. Try again or contact us on WhatsApp.",
