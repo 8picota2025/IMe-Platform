@@ -225,6 +225,19 @@ export function isRetryableAsesorPollError(error: ErrorAsesor): boolean {
   );
 }
 
+/**
+ * Mientras un `turn_id` sigue pendiente, 5xx / 504 / cortes de red son
+ * transitorios: el turno puede seguir `pending` aunque el poll falle.
+ * 403, rate-limit y verificación siguen siendo terminales.
+ */
+export function isRetryableAsesorTurnPollError(error: ErrorAsesor): boolean {
+  return (
+    isRetryableAsesorPollError(error) ||
+    error.clase === 'agent_timeout' ||
+    error.clase === 'agent_unavailable'
+  );
+}
+
 function attachTurnId(error: ErrorAsesor, turnId: string | undefined): ErrorAsesor {
   if (!turnId || error.turnId) return error;
   return { ...error, turnId };
@@ -358,26 +371,41 @@ async function waitForAsesorTurn(params: {
     });
 
     if (!polled.ok) {
-      if (isRetryableAsesorPollError(polled.error) && Date.now() < deadline) {
-        console.warn('[asesor] poll transitorio, se reintenta', {
-          turnId,
-          clase: polled.error.clase,
-        });
-        continue;
+      if (isRetryableAsesorTurnPollError(polled.error)) {
+        if (Date.now() < deadline) {
+          console.warn('[asesor] poll transitorio, se reintenta', {
+            turnId,
+            clase: polled.error.clase,
+          });
+          continue;
+        }
+        break;
       }
       return { ok: false, error: attachTurnId(polled.error, turnId) };
     }
 
     if (!isPendingPayload(polled.data)) {
-      return decodeAsesorPayload(polled.data, locale, turnId);
+      const decoded = decodeAsesorPayload(polled.data, locale, turnId);
+      if (!decoded.ok && isRetryableAsesorTurnPollError(decoded.error)) {
+        if (Date.now() < deadline) {
+          console.warn('[asesor] poll con payload transitorio, se reintenta', {
+            turnId,
+            clase: decoded.error.clase,
+          });
+          continue;
+        }
+        break;
+      }
+      return decoded;
     }
   }
 
   const lastChance = await invokeAsesorEdge(supabase, { turnId, sessionId, locale });
   if (lastChance.ok && !isPendingPayload(lastChance.data)) {
-    return decodeAsesorPayload(lastChance.data, locale, turnId);
+    const decoded = decodeAsesorPayload(lastChance.data, locale, turnId);
+    if (decoded.ok || !isRetryableAsesorTurnPollError(decoded.error)) return decoded;
   }
-  if (!lastChance.ok && !isRetryableAsesorPollError(lastChance.error)) {
+  if (!lastChance.ok && !isRetryableAsesorTurnPollError(lastChance.error)) {
     return { ok: false, error: attachTurnId(lastChance.error, turnId) };
   }
 
@@ -453,7 +481,18 @@ async function invokeAsesorEdge(
   supabase: NonNullable<ReturnType<typeof getSupabaseClient>>,
   body: InvokeAsesorBody
 ): Promise<{ ok: true; data: unknown } | { ok: false; error: ErrorAsesor }> {
-  const { data, error } = await supabase.functions.invoke('asesor', { body });
+  let data: unknown;
+  let error: unknown;
+  try {
+    ({ data, error } = await supabase.functions.invoke('asesor', { body }));
+  } catch (err) {
+    const mapped = mapAsesorWidgetException(err);
+    console.warn('[asesor] Edge asesor invoke lanzó', {
+      clase: mapped.clase,
+      poll: Boolean(body.turnId),
+    });
+    return { ok: false, error: mapped };
+  }
 
   if (error) {
     const payload = coerceAsesorEdgePayload(data);

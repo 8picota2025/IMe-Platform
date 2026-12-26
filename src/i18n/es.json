@@ -234,6 +234,8 @@
     "enviar": "Enviar",
     "bienvenida": "Hola, soy IMEIA, del equipo de I-ME, un gusto saludarte.\n¿En qué equipo o especialidad te podemos orientar?",
     "buscando": "IMEIA está preparando su respuesta…",
+    "acuse_espera": "Recibido, estoy revisando nuestro catálogo para responderte…",
+    "espera_progreso": "Sigo revisando el catálogo; en un momento te respondo.",
     "limite": "Has alcanzado el límite de mensajes por ahora. Intenta de nuevo en unos minutos o escríbenos por WhatsApp.",
     "degradado": "Resultados por palabra clave (modo simplificado).",
     "error": "No pudimos procesar tu mensaje. Intenta de nuevo o contáctanos por WhatsApp.",
