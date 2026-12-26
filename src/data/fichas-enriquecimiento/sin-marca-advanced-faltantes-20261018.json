@@ -21,8 +21,8 @@
       "12-lead ECG, defibrillation and electrosurgical protection.",
       "Options for cardiac output, anaesthetic agent, N2O and FiO2; WiFi, HL7 and SD slot."
     ],
-    "valor_es": "Un monitor todo en uno con pantalla táctil de 15\" para UCI, recuperación y quirófano, con dos años de garantía.",
-    "valor_en": "An all-in-one monitor with a 15\" touchscreen for ICU, recovery and operating rooms, with a two-year warranty.",
+    "valor_es": "Un monitor todo en uno con pantalla táctil de 15\" para UCI, recuperación y quirófano, con un año de garantía.",
+    "valor_en": "An all-in-one monitor with a 15\" touchscreen for ICU, recovery and operating rooms, with a one-year warranty.",
     "aplicaciones_es": [
       "Atención ambulatoria",
       "Cuidados de emergencia",
@@ -144,7 +144,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "atributos": {
@@ -174,8 +174,8 @@
       "Two-way wired or wireless network communication and compatible barcode reader.",
       "Lightweight and portable: 3.5 kg with battery."
     ],
-    "valor_es": "Un monitor de signos vitales portátil con conectividad a estación central, con dos años de garantía.",
-    "valor_en": "A portable vital signs monitor with central station connectivity, with a two-year warranty.",
+    "valor_es": "Un monitor de signos vitales portátil con conectividad a estación central, con un año de garantía.",
+    "valor_en": "A portable vital signs monitor with central station connectivity, with a one-year warranty.",
     "aplicaciones_es": [
       "Toma de decisiones clínicas",
       "Seguridad del paciente"
@@ -293,7 +293,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "atributos": {
@@ -323,8 +323,8 @@
       "120 h trends and review of 1200 NIBP measurements.",
       "Optional sidestream or mainstream CO2; HL7 communication with CMS-2000 by cable or WiFi."
     ],
-    "valor_es": "Un monitor portátil multifuncional con CMS-2000/HL7 y CO2 opcional, con dos años de garantía.",
-    "valor_en": "A portable multifunction monitor with CMS-2000/HL7 and optional CO2, with a two-year warranty.",
+    "valor_es": "Un monitor portátil multifuncional con CMS-2000/HL7 y CO2 opcional, con un año de garantía.",
+    "valor_en": "A portable multifunction monitor with CMS-2000/HL7 and optional CO2, with a one-year warranty.",
     "aplicaciones_es": [
       "Atención ambulatoria",
       "Cuidados de emergencia",
@@ -441,7 +441,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "atributos": {
@@ -471,8 +471,8 @@
       "Advanced options: ICG, RM and BIS.",
       "PM-2000TM neonatal module, lightweight and quiet, with OxyCRG display."
     ],
-    "valor_es": "Un monitor modular plug-and-play para cuidados críticos y anestesia con opcionales avanzados, con dos años de garantía.",
-    "valor_en": "A plug-and-play modular monitor for critical care and anaesthesia with advanced options, with a two-year warranty.",
+    "valor_es": "Un monitor modular plug-and-play para cuidados críticos y anestesia con opcionales avanzados, con un año de garantía.",
+    "valor_en": "A plug-and-play modular monitor for critical care and anaesthesia with advanced options, with a one-year warranty.",
     "aplicaciones_es": [
       "Cuidados críticos",
       "Monitorización en anestesia"
@@ -492,7 +492,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "Dos años de garantía del fabricante."
+        "a": "Un año de garantía."
       },
       {
         "q": "¿Dónde obtengo la ficha técnica?",
@@ -514,7 +514,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "Two-year manufacturer warranty."
+        "a": "One-year warranty."
       },
       {
         "q": "Where is the datasheet?",
@@ -585,7 +585,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "atributos": {
@@ -615,8 +615,8 @@
       "Pacemaker and lead-off detection, with integrated thermal recorder.",
       "DAT and PDF files; optional WiFi and barcode scanner; Ethernet and RS232 ports."
     ],
-    "valor_es": "Un electrocardiógrafo de 12 canales con interpretación, pantalla a color y batería de respaldo, con dos años de garantía.",
-    "valor_en": "A 12-channel electrocardiograph with interpretation, colour display and backup battery, with a two-year warranty.",
+    "valor_es": "Un electrocardiógrafo de 12 canales con interpretación, pantalla a color y batería de respaldo, con un año de garantía.",
+    "valor_en": "A 12-channel electrocardiograph with interpretation, colour display and backup battery, with a one-year warranty.",
     "aplicaciones_es": [
       "Cardiología"
     ],
@@ -732,7 +732,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "atributos": {
@@ -762,8 +762,8 @@
       "Longitudinal slide to ease intraoperative imaging.",
       "Options: kidney elevator, orthopaedic extension and neurosurgery frame."
     ],
-    "valor_es": "Una mesa quirúrgica eléctrica multipropósito con opcionales por especialidad y dos años de garantía.",
-    "valor_en": "A multipurpose electric operating table with specialty options and a two-year warranty.",
+    "valor_es": "Una mesa quirúrgica eléctrica multipropósito con opcionales por especialidad y un año de garantía.",
+    "valor_en": "A multipurpose electric operating table with specialty options and a one-year warranty.",
     "aplicaciones_es": [
       "Cirugía general",
       "Urología",
@@ -884,7 +884,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "atributos": {
@@ -902,8 +902,8 @@
       "Catálogo IME #1 2025 (PDF)",
       "metadata.txt: /home/shoky/Desktop/MDs/CAT/Productos/A3158_Incubadora_Neonatal_de_Transporte_A3158/metadata.txt"
     ],
-    "descripcion_larga_es": "El Incubadora neonatal de transporte A3158 de Advanced Instrumentations está en el catálogo IME Colombia con ficha técnica PDF oficial descargable en esta landing.\n\nLa incubadora de transporte neonatal Advanced A3158 está pensada para trasladar recién nacidos por tierra o aire con un equipo compacto y fácil de manejar. Combina doble pared de acrílico de alta calidad óptica, distribución precisa del calor en toda la campana y un nivel de ruido interno inferior a 60 dB. Controla la temperatura del aire y de la piel del paciente, incorpora un completo sistema de alarmas y puede funcionar con alimentación AC 100/240 V o con voltaje DC. La ficha del fabricante la presenta como una incubadora de transporte de nueva generación con dos años de garantía, cumplimiento de la directiva CE 93/42/EEC y estándar de calidad ISO 13485.\n\nSegún la ficha técnica Advanced (a3158-spa.pdf): Control: Modo aire y modo piel; monitoreo de temperatura del aire y del paciente; Nivel de ruido interno: < 60 dB; Alimentación: AC 100/240 V, 50/60 Hz; DC 12 V; Alarmas: Falla de calefacción, sensor de piel, sensor de aire, circulación de aire, fuente de alimentación, sistema, batería baja.\n\nModelo / SKU: A3158. Use la ficha PDF del fabricante para validar parámetros, accesorios y normativa antes de cotizar; IME apoya compras de equipos médicos en Colombia.",
-    "descripcion_larga_en": "The A3158 neonatal transport incubator from Advanced Instrumentations is listed in the IME Colombia catalog with an official manufacturer PDF datasheet available on this page.\n\nThe Advanced A3158 transport incubator is designed to move newborns by ground or air using a compact, easy-to-handle unit. It combines a double acrylic wall of high optical quality, precise heat distribution across the hood and an internal noise level below 60 dB. It monitors air and patient skin temperature, includes a comprehensive alarm system and runs on AC 100/240 V or DC power. The manufacturer datasheet presents it as a next-generation transport incubator with a two-year warranty, compliance with Directive CE 93/42/EEC and the ISO 13485 quality standard.\n\nModel / SKU: A3158. Use the manufacturer PDF to validate parameters, accessories and compliance before quoting; IME supports medical equipment procurement in Colombia.",
+    "descripcion_larga_es": "El Incubadora neonatal de transporte A3158 de Advanced Instrumentations está en el catálogo IME Colombia con ficha técnica PDF oficial descargable en esta landing.\n\nLa incubadora de transporte neonatal Advanced A3158 está pensada para trasladar recién nacidos por tierra o aire con un equipo compacto y fácil de manejar. Combina doble pared de acrílico de alta calidad óptica, distribución precisa del calor en toda la campana y un nivel de ruido interno inferior a 60 dB. Controla la temperatura del aire y de la piel del paciente, incorpora un completo sistema de alarmas y puede funcionar con alimentación AC 100/240 V o con voltaje DC. La ficha del fabricante la presenta como una incubadora de transporte de nueva generación con cumplimiento de la directiva CE 93/42/EEC y estándar de calidad ISO 13485. Tiene un año de garantía.\n\nSegún la ficha técnica Advanced (a3158-spa.pdf): Control: Modo aire y modo piel; monitoreo de temperatura del aire y del paciente; Nivel de ruido interno: < 60 dB; Alimentación: AC 100/240 V, 50/60 Hz; DC 12 V; Alarmas: Falla de calefacción, sensor de piel, sensor de aire, circulación de aire, fuente de alimentación, sistema, batería baja.\n\nModelo / SKU: A3158. Use la ficha PDF del fabricante para validar parámetros, accesorios y normativa antes de cotizar; IME apoya compras de equipos médicos en Colombia.",
+    "descripcion_larga_en": "The A3158 neonatal transport incubator from Advanced Instrumentations is listed in the IME Colombia catalog with an official manufacturer PDF datasheet available on this page.\n\nThe Advanced A3158 transport incubator is designed to move newborns by ground or air using a compact, easy-to-handle unit. It combines a double acrylic wall of high optical quality, precise heat distribution across the hood and an internal noise level below 60 dB. It monitors air and patient skin temperature, includes a comprehensive alarm system and runs on AC 100/240 V or DC power. The manufacturer datasheet presents it as a next-generation transport incubator compliant with Directive CE 93/42/EEC and the ISO 13485 quality standard. It has a one-year warranty.\n\nModel / SKU: A3158. Use the manufacturer PDF to validate parameters, accessories and compliance before quoting; IME supports medical equipment procurement in Colombia.",
     "beneficios_es": [
       "Diseño compacto que facilita su manipulación en traslados terrestres y aéreos de recién nacidos.",
       "Doble pared de acrílico con visibilidad total y ruido interno inferior a 60 dB para un entorno más tranquilo.",
@@ -916,8 +916,8 @@
       "Alarms for heater failure, skin sensor, air sensor, air circulation, power supply, system and low battery.",
       "Wheels with brakes, IV pole and oval access ports to work with the patient without opening the hood."
     ],
-    "valor_es": "Una incubadora de transporte con control de temperatura de aire y piel, alarmas integrales y alimentación AC/DC, respaldada por dos años de garantía del fabricante.",
-    "valor_en": "A transport incubator with air and skin temperature control, comprehensive alarms and AC/DC power, backed by the manufacturer's two-year warranty.",
+    "valor_es": "Una incubadora de transporte con control de temperatura de aire y piel, alarmas integrales y alimentación AC/DC, respaldada por un año de garantía.",
+    "valor_en": "A transport incubator with air and skin temperature control, comprehensive alarms and AC/DC power, backed by a one-year warranty.",
     "aplicaciones_es": [
       "Transporte neonatal"
     ],
@@ -935,7 +935,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "El fabricante declara dos años de garantía y cumplimiento de la norma de calidad ISO 13485."
+        "a": "Un año de garantía. El fabricante declara cumplimiento de la norma de calidad ISO 13485."
       },
       {
         "q": "¿Dónde obtengo la ficha técnica?",
@@ -957,7 +957,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "The manufacturer declares a two-year warranty and compliance with the ISO 13485 quality standard."
+        "a": "One-year warranty. The manufacturer declares compliance with the ISO 13485 quality standard."
       },
       {
         "q": "Where is the datasheet?",
@@ -1033,7 +1033,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "atributos": {
@@ -1065,8 +1065,8 @@
       "Time and Apgar counters, oxygen and air flowmeters and a gas panel with suction and resuscitator.",
       "Two phototherapy options: 5-LED lamp or reverse phototherapy."
     ],
-    "valor_es": "Una cuna de calor radiante con servocontrol, acceso a rayos X y fototerapia integrable, con dos años de garantía del fabricante.",
-    "valor_en": "A radiant warmer with servo control, X-ray access and integrable phototherapy, with a two-year manufacturer warranty.",
+    "valor_es": "Una cuna de calor radiante con servocontrol, acceso a rayos X y fototerapia integrable, con un año de garantía.",
+    "valor_en": "A radiant warmer with servo control, X-ray access and integrable phototherapy, with a one-year warranty.",
     "aplicaciones_es": [
       "Neonatología",
       "Cuidados intensivos neonatales"
@@ -1184,7 +1184,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "atributos": {
@@ -1361,8 +1361,8 @@
       "Real-time panoramic imaging, spatial compound imaging and automatic IMT measurement.",
       "Biopsy guide with needle visualization enhancement and DICOM 3.0 with WiFi."
     ],
-    "valor_es": "Un ecógrafo compacto con Doppler completo y herramientas avanzadas de imagen, respaldado por dos años de garantía.",
-    "valor_en": "A compact ultrasound with full Doppler and advanced imaging tools, backed by a two-year warranty.",
+    "valor_es": "Un ecógrafo compacto con Doppler completo y herramientas avanzadas de imagen, respaldado por un año de garantía.",
+    "valor_en": "A compact ultrasound with full Doppler and advanced imaging tools, backed by a one-year warranty.",
     "aplicaciones_es": [
       "Diagnóstico por imagen"
     ],
@@ -1380,7 +1380,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "Dos años de garantía del fabricante."
+        "a": "Un año de garantía."
       },
       {
         "q": "¿Dónde obtengo la ficha técnica?",
@@ -1402,7 +1402,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "Two-year manufacturer warranty."
+        "a": "One-year warranty."
       },
       {
         "q": "Where is the datasheet?",
@@ -1473,7 +1473,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "atributos": {
@@ -1503,8 +1503,8 @@
       "Tissue harmonic imaging and pulsed Doppler, with measurement and calculation packages.",
       "Convex, linear, transvaginal, endorectal and micro-convex transducers; DICOM 3.0."
     ],
-    "valor_es": "Un ecógrafo portátil versátil con Doppler pulsado y conectividad DICOM, con dos años de garantía.",
-    "valor_en": "A versatile portable ultrasound with pulsed Doppler and DICOM connectivity, with a two-year warranty.",
+    "valor_es": "Un ecógrafo portátil versátil con Doppler pulsado y conectividad DICOM, con un año de garantía.",
+    "valor_en": "A versatile portable ultrasound with pulsed Doppler and DICOM connectivity, with a one-year warranty.",
     "aplicaciones_es": [
       "Diagnóstico por imagen"
     ],
@@ -1615,7 +1615,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "atributos": {
@@ -1645,8 +1645,8 @@
       "Flow rate 0.01 - 1200 ml/h, VTBI up to 9999 ml, manual and automatic bolus.",
       "Drug library, 4000+ record history and four-level occlusion alarm."
     ],
-    "valor_es": "Una bomba de infusión compacta con biblioteca de fármacos, historial y batería de unas 9 horas, con dos años de garantía.",
-    "valor_en": "A compact infusion pump with drug library, history log and a battery of about 9 hours, with a two-year warranty.",
+    "valor_es": "Una bomba de infusión compacta con biblioteca de fármacos, historial y batería de unas 9 horas, con un año de garantía.",
+    "valor_en": "A compact infusion pump with drug library, history log and a battery of about 9 hours, with a one-year warranty.",
     "aplicaciones_es": [
       "Medicina",
       "Pediatría",
@@ -1774,7 +1774,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "atributos": {
@@ -1804,8 +1804,8 @@
       "Patient controls on both front rails and nurse control on the foot panel.",
       "Built-in backup battery, central brake and four IV pole receptacles."
     ],
-    "valor_es": "Una cama eléctrica de ocho funciones con batería de respaldo y control dual para paciente y personal, con dos años de garantía.",
-    "valor_en": "An eight-function electric bed with backup battery and dual patient/staff control, with a two-year warranty.",
+    "valor_es": "Una cama eléctrica de ocho funciones con batería de respaldo y control dual para paciente y personal, con un año de garantía.",
+    "valor_en": "An eight-function electric bed with backup battery and dual patient/staff control, with a one-year warranty.",
     "aplicaciones_es": [
       "Hospitalización",
       "Cuidados médicos"
@@ -1918,7 +1918,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía del fabricante",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "atributos": {

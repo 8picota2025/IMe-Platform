@@ -1,17 +1,17 @@
 [
   {
     "sku": "KBE-622",
-    "descripcion_larga_es": "La silla de ruedas estándar en acero con rin estrella Konfort Plus (KBE-622) es resistente y funcional, con recubrimiento electrostático para mayor durabilidad, pensada como solución confiable de asistencia en entornos de alta afluencia como centros comerciales y aeropuertos o en uso domiciliario. Pesa 14,5 kg, tiene asiento de 46 cm de ancho, capacidad de 100 kg, 62 cm de ancho total (26 cm plegada), tapicería de nailon ignífugo acolchado y 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus standard steel wheelchair with star rims (KBE-622) is sturdy and functional, with electrostatic coating for durability, designed as a reliable assistance solution in high-traffic settings such as shopping centres and airports or for home use. It weighs 14.5 kg, has a 46 cm wide seat, 100 kg capacity, 62 cm overall width (26 cm folded), flame-retardant padded nylon upholstery and a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas estándar en acero con rin estrella Konfort Plus (KBE-622) es resistente y funcional, con recubrimiento electrostático para mayor durabilidad, pensada como solución confiable de asistencia en entornos de alta afluencia como centros comerciales y aeropuertos o en uso domiciliario. Pesa 14,5 kg, tiene asiento de 46 cm de ancho, capacidad de 100 kg, 62 cm de ancho total (26 cm plegada), tapicería de nailon ignífugo acolchado y 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus standard steel wheelchair with star rims (KBE-622) is sturdy and functional, with electrostatic coating for durability, designed as a reliable assistance solution in high-traffic settings such as shopping centres and airports or for home use. It weighs 14.5 kg, has a 46 cm wide seat, 100 kg capacity, 62 cm overall width (26 cm folded), flame-retardant padded nylon upholstery and a 1-year warranty.",
     "beneficios_es": [
       "Acero con recubrimiento electrostático para mayor durabilidad.",
       "Asiento de 46 cm, capacidad de 100 kg y solo 26 cm de ancho plegada.",
-      "2 años de garantía y tapicería ignífuga acolchada."
+      "1 año de garantía y tapicería ignífuga acolchada."
     ],
     "beneficios_en": [
       "Electrostatic-coated steel for durability.",
       "46 cm seat, 100 kg capacity and only 26 cm wide when folded.",
-      "2-year warranty and flame-retardant padded upholstery."
+      "1-year warranty and flame-retardant padded upholstery."
     ],
     "valor_es": "Una silla de ruedas estándar de acero, resistente y plegable.",
     "valor_en": "A sturdy, foldable standard steel wheelchair.",
@@ -26,7 +26,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -40,7 +40,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -88,7 +88,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       },
       {
         "grupo": "Regulatorio",
@@ -100,17 +100,17 @@
   },
   {
     "sku": "KBE-622FR",
-    "descripcion_larga_es": "La silla de ruedas estándar en acero con freno de cuidador Konfort Plus (KBE-622FR) incorpora un freno de asistencia que permite al acompañante controlarla. Pesa 14,5 kg, tiene asiento de 46 cm de ancho, capacidad de 100 kg, 62 cm de ancho total (26 cm plegada), color verde oscuro y 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus standard steel wheelchair with caregiver brake (KBE-622FR) includes an assistance brake that lets the companion control it. It weighs 14.5 kg, has a 46 cm wide seat, 100 kg capacity, 62 cm overall width (26 cm folded), dark green colour and a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas estándar en acero con freno de cuidador Konfort Plus (KBE-622FR) incorpora un freno de asistencia que permite al acompañante controlarla. Pesa 14,5 kg, tiene asiento de 46 cm de ancho, capacidad de 100 kg, 62 cm de ancho total (26 cm plegada), color verde oscuro y 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus standard steel wheelchair with caregiver brake (KBE-622FR) includes an assistance brake that lets the companion control it. It weighs 14.5 kg, has a 46 cm wide seat, 100 kg capacity, 62 cm overall width (26 cm folded), dark green colour and a 1-year warranty.",
     "beneficios_es": [
       "Freno de cuidador para que el acompañante controle la silla.",
       "Asiento de 46 cm y capacidad de 100 kg.",
-      "Estructura de acero plegable (26 cm) con 2 años de garantía."
+      "Estructura de acero plegable (26 cm) con 1 año de garantía."
     ],
     "beneficios_en": [
       "Caregiver brake so the companion can control the chair.",
       "46 cm seat and 100 kg capacity.",
-      "Foldable steel structure (26 cm) with 2-year warranty."
+      "Foldable steel structure (26 cm) with 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas de acero con freno de cuidador.",
     "valor_en": "A steel wheelchair with caregiver brake.",
@@ -192,7 +192,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
@@ -1975,17 +1975,17 @@
   },
   {
     "sku": "KP9031-18",
-    "descripcion_larga_es": "La silla de ruedas Iron Move (estándar plus, rin estrella) Konfort Plus de 45,7 cm está diseñada para dar soporte, estabilidad y comodidad a personas con sobrepeso, con capacidad de hasta 135 kg. Sus apoyabrazos abatibles tipo escritorio facilitan la adaptación a las actividades cotidianas, y su estructura reforzada de acero con pintura electrostática y ruedas macizas favorece un uso seguro y funcional. Tiene frenos de cuidador y 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus Iron Move wheelchair (standard plus, star rim) in 45.7 cm is designed to provide support, stability and comfort to people with overweight, with capacity up to 135 kg. Its desk-type folding armrests make it easy to adapt to daily activities, and its reinforced electrostatic-painted steel structure and solid wheels favour safe, functional use. It has caregiver brakes and a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas Iron Move (estándar plus, rin estrella) Konfort Plus de 45,7 cm está diseñada para dar soporte, estabilidad y comodidad a personas con sobrepeso, con capacidad de hasta 135 kg. Sus apoyabrazos abatibles tipo escritorio facilitan la adaptación a las actividades cotidianas, y su estructura reforzada de acero con pintura electrostática y ruedas macizas favorece un uso seguro y funcional. Tiene frenos de cuidador y 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus Iron Move wheelchair (standard plus, star rim) in 45.7 cm is designed to provide support, stability and comfort to people with overweight, with capacity up to 135 kg. Its desk-type folding armrests make it easy to adapt to daily activities, and its reinforced electrostatic-painted steel structure and solid wheels favour safe, functional use. It has caregiver brakes and a 1-year warranty.",
     "beneficios_es": [
       "Capacidad de hasta 135 kg con estructura de acero reforzada.",
       "Apoyabrazos abatibles tipo escritorio y ruedas macizas.",
-      "Frenos de cuidador y 2 años de garantía."
+      "Frenos de cuidador y 1 año de garantía."
     ],
     "beneficios_en": [
       "Capacity up to 135 kg with reinforced steel structure.",
       "Desk-type folding armrests and solid wheels.",
-      "Caregiver brakes and 2-year warranty."
+      "Caregiver brakes and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas reforzada de hasta 135 kg.",
     "valor_en": "A reinforced wheelchair up to 135 kg.",
@@ -2000,7 +2000,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -2014,7 +2014,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -2062,24 +2062,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "KP9031-20",
-    "descripcion_larga_es": "La silla de ruedas Iron Move (estándar plus, rin estrella) Konfort Plus de 50 cm está diseñada para dar soporte, estabilidad y comodidad a personas con sobrepeso, con capacidad de hasta 135 kg. Sus apoyabrazos abatibles tipo escritorio facilitan la adaptación a las actividades cotidianas, y su estructura reforzada de acero con pintura electrostática y ruedas macizas favorece un uso seguro y funcional. Tiene frenos de cuidador y 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus Iron Move wheelchair (standard plus, star rim) in 50 cm is designed to provide support, stability and comfort to people with overweight, with capacity up to 135 kg. Its desk-type folding armrests make it easy to adapt to daily activities, and its reinforced electrostatic-painted steel structure and solid wheels favour safe, functional use. It has caregiver brakes and a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas Iron Move (estándar plus, rin estrella) Konfort Plus de 50 cm está diseñada para dar soporte, estabilidad y comodidad a personas con sobrepeso, con capacidad de hasta 135 kg. Sus apoyabrazos abatibles tipo escritorio facilitan la adaptación a las actividades cotidianas, y su estructura reforzada de acero con pintura electrostática y ruedas macizas favorece un uso seguro y funcional. Tiene frenos de cuidador y 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus Iron Move wheelchair (standard plus, star rim) in 50 cm is designed to provide support, stability and comfort to people with overweight, with capacity up to 135 kg. Its desk-type folding armrests make it easy to adapt to daily activities, and its reinforced electrostatic-painted steel structure and solid wheels favour safe, functional use. It has caregiver brakes and a 1-year warranty.",
     "beneficios_es": [
       "Capacidad de hasta 135 kg con estructura de acero reforzada.",
       "Apoyabrazos abatibles tipo escritorio y ruedas macizas.",
-      "Frenos de cuidador y 2 años de garantía."
+      "Frenos de cuidador y 1 año de garantía."
     ],
     "beneficios_en": [
       "Capacity up to 135 kg with reinforced steel structure.",
       "Desk-type folding armrests and solid wheels.",
-      "Caregiver brakes and 2-year warranty."
+      "Caregiver brakes and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas reforzada de hasta 135 kg.",
     "valor_en": "A reinforced wheelchair up to 135 kg.",
@@ -2094,7 +2094,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -2108,7 +2108,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -2156,24 +2156,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "KP9031-12",
-    "descripcion_larga_es": "La silla de ruedas pediátrica en acero Lima Konfort Plus (asiento de 30,5 cm) ofrece movilidad segura y confortable a niños gracias a sus dimensiones, estructura compacta y estable. Su espaldar con tensión ajustable permite adaptar el soporte a la postura y la anatomía del usuario. Incluye frenos de cuidador, cinturón de seguridad, ruedas traseras de 20\" con aros de propulsión y bomba de aire con kit para pinchaduras; tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus Lima paediatric steel wheelchair (30.5 cm seat) offers safe, comfortable mobility to children thanks to its dimensions and compact, stable structure. Its adjustable-tension backrest lets you adapt the support to the user's posture and anatomy. It includes caregiver brakes, a safety belt, 20\" rear wheels with propulsion rims and an air pump with puncture repair kit; it has a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas pediátrica en acero Lima Konfort Plus (asiento de 30,5 cm) ofrece movilidad segura y confortable a niños gracias a sus dimensiones, estructura compacta y estable. Su espaldar con tensión ajustable permite adaptar el soporte a la postura y la anatomía del usuario. Incluye frenos de cuidador, cinturón de seguridad, ruedas traseras de 20\" con aros de propulsión y bomba de aire con kit para pinchaduras; tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus Lima paediatric steel wheelchair (30.5 cm seat) offers safe, comfortable mobility to children thanks to its dimensions and compact, stable structure. Its adjustable-tension backrest lets you adapt the support to the user's posture and anatomy. It includes caregiver brakes, a safety belt, 20\" rear wheels with propulsion rims and an air pump with puncture repair kit; it has a 1-year warranty.",
     "beneficios_es": [
       "Espaldar con tensión ajustable para adaptar el soporte a la postura.",
       "Frenos de cuidador, cinturón de seguridad y aros de propulsión.",
-      "Incluye bomba de aire y kit para pinchaduras; 2 años de garantía."
+      "Incluye bomba de aire y kit para pinchaduras; 1 año de garantía."
     ],
     "beneficios_en": [
       "Adjustable-tension backrest to adapt support to posture.",
       "Caregiver brakes, safety belt and propulsion rims.",
-      "Air pump and puncture kit included; 2-year warranty."
+      "Air pump and puncture kit included; 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas pediátrica de acero con espaldar ajustable.",
     "valor_en": "A paediatric steel wheelchair with adjustable backrest.",
@@ -2188,7 +2188,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -2202,7 +2202,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -2250,24 +2250,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "KP9031-14",
-    "descripcion_larga_es": "La silla de ruedas pediátrica en acero Lima Konfort Plus (asiento de 35,5 cm) ofrece movilidad segura y confortable a niños gracias a sus dimensiones, estructura compacta y estable. Su espaldar con tensión ajustable permite adaptar el soporte a la postura y la anatomía del usuario. Incluye frenos de cuidador, cinturón de seguridad, ruedas traseras de 20\" con aros de propulsión y bomba de aire con kit para pinchaduras; tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus Lima paediatric steel wheelchair (35.5 cm seat) offers safe, comfortable mobility to children thanks to its dimensions and compact, stable structure. Its adjustable-tension backrest lets you adapt the support to the user's posture and anatomy. It includes caregiver brakes, a safety belt, 20\" rear wheels with propulsion rims and an air pump with puncture repair kit; it has a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas pediátrica en acero Lima Konfort Plus (asiento de 35,5 cm) ofrece movilidad segura y confortable a niños gracias a sus dimensiones, estructura compacta y estable. Su espaldar con tensión ajustable permite adaptar el soporte a la postura y la anatomía del usuario. Incluye frenos de cuidador, cinturón de seguridad, ruedas traseras de 20\" con aros de propulsión y bomba de aire con kit para pinchaduras; tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus Lima paediatric steel wheelchair (35.5 cm seat) offers safe, comfortable mobility to children thanks to its dimensions and compact, stable structure. Its adjustable-tension backrest lets you adapt the support to the user's posture and anatomy. It includes caregiver brakes, a safety belt, 20\" rear wheels with propulsion rims and an air pump with puncture repair kit; it has a 1-year warranty.",
     "beneficios_es": [
       "Espaldar con tensión ajustable para adaptar el soporte a la postura.",
       "Frenos de cuidador, cinturón de seguridad y aros de propulsión.",
-      "Incluye bomba de aire y kit para pinchaduras; 2 años de garantía."
+      "Incluye bomba de aire y kit para pinchaduras; 1 año de garantía."
     ],
     "beneficios_en": [
       "Adjustable-tension backrest to adapt support to posture.",
       "Caregiver brakes, safety belt and propulsion rims.",
-      "Air pump and puncture kit included; 2-year warranty."
+      "Air pump and puncture kit included; 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas pediátrica de acero con espaldar ajustable.",
     "valor_en": "A paediatric steel wheelchair with adjustable backrest.",
@@ -2282,7 +2282,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -2296,7 +2296,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -2344,24 +2344,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "KP9065-12",
-    "descripcion_larga_es": "La silla de ruedas pediátrica Uva Konfort Plus (asiento de 30,4 cm) está fabricada en aluminio ligero con pintura electrostática morada y está diseñada para brindar movilidad segura y cómoda a niños y jóvenes. Su estructura compacta y plegable se combina con ruedas de coraza maciza en PU, apoyabrazos y reposapiés abatibles, cinturón de seguridad y tapicería ignífuga; la ficha indica capacidad de 100 kg y 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus Uva paediatric wheelchair (30.4 cm seat) is made of lightweight aluminium with purple electrostatic paint and is designed to provide safe, comfortable mobility to children and young people. Its compact, foldable structure combines PU solid-tyre wheels, folding armrests and footrests, a safety belt and flame-retardant upholstery; the datasheet states a 100 kg capacity and a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas pediátrica Uva Konfort Plus (asiento de 30,4 cm) está fabricada en aluminio ligero con pintura electrostática morada y está diseñada para brindar movilidad segura y cómoda a niños y jóvenes. Su estructura compacta y plegable se combina con ruedas de coraza maciza en PU, apoyabrazos y reposapiés abatibles, cinturón de seguridad y tapicería ignífuga; la ficha indica capacidad de 100 kg. Tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus Uva paediatric wheelchair (30.4 cm seat) is made of lightweight aluminium with purple electrostatic paint and is designed to provide safe, comfortable mobility to children and young people. Its compact, foldable structure combines PU solid-tyre wheels, folding armrests and footrests, a safety belt and flame-retardant upholstery; the datasheet states a 100 kg capacity. It has a 1-year warranty.",
     "beneficios_es": [
       "Aluminio ligero con pintura morada y estructura plegable.",
       "Cinturón de seguridad, apoyabrazos y reposapiés abatibles, tapicería ignífuga.",
-      "Capacidad de 100 kg y 2 años de garantía."
+      "Capacidad de 100 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Lightweight aluminium with purple paint and foldable structure.",
       "Safety belt, folding armrests and footrests, flame-retardant upholstery.",
-      "100 kg capacity and 2-year warranty."
+      "100 kg capacity and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas pediátrica de aluminio, plegable y con cinturón.",
     "valor_en": "A foldable paediatric aluminium wheelchair with belt.",
@@ -2438,24 +2438,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "KP9065-14",
-    "descripcion_larga_es": "La silla de ruedas pediátrica Uva Konfort Plus (asiento de 35,5 cm) está fabricada en aluminio ligero con pintura electrostática morada y está diseñada para brindar movilidad segura y cómoda a niños y jóvenes. Su estructura compacta y plegable se combina con ruedas de coraza maciza en PU, apoyabrazos y reposapiés abatibles, cinturón de seguridad y tapicería ignífuga; la ficha indica capacidad de 100 kg y 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus Uva paediatric wheelchair (35.5 cm seat) is made of lightweight aluminium with purple electrostatic paint and is designed to provide safe, comfortable mobility to children and young people. Its compact, foldable structure combines PU solid-tyre wheels, folding armrests and footrests, a safety belt and flame-retardant upholstery; the datasheet states a 100 kg capacity and a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas pediátrica Uva Konfort Plus (asiento de 35,5 cm) está fabricada en aluminio ligero con pintura electrostática morada y está diseñada para brindar movilidad segura y cómoda a niños y jóvenes. Su estructura compacta y plegable se combina con ruedas de coraza maciza en PU, apoyabrazos y reposapiés abatibles, cinturón de seguridad y tapicería ignífuga; la ficha indica capacidad de 100 kg. Tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus Uva paediatric wheelchair (35.5 cm seat) is made of lightweight aluminium with purple electrostatic paint and is designed to provide safe, comfortable mobility to children and young people. Its compact, foldable structure combines PU solid-tyre wheels, folding armrests and footrests, a safety belt and flame-retardant upholstery; the datasheet states a 100 kg capacity. It has a 1-year warranty.",
     "beneficios_es": [
       "Aluminio ligero con pintura morada y estructura plegable.",
       "Cinturón de seguridad, apoyabrazos y reposapiés abatibles, tapicería ignífuga.",
-      "Capacidad de 100 kg y 2 años de garantía."
+      "Capacidad de 100 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Lightweight aluminium with purple paint and foldable structure.",
       "Safety belt, folding armrests and footrests, flame-retardant upholstery.",
-      "100 kg capacity and 2-year warranty."
+      "100 kg capacity and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas pediátrica de aluminio, plegable y con cinturón.",
     "valor_en": "A foldable paediatric aluminium wheelchair with belt.",
@@ -2532,24 +2532,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "KP140-14",
-    "descripcion_larga_es": "La silla de ruedas pediátrica basculante Énova Konfort Plus (KP140-14) brinda soporte postural avanzado, confort y seguridad a niños con necesidades neurológicas o limitaciones motoras. Su estructura de aluminio liviano, con sistema basculante y respaldo reclinable, permite ajustar la postura; incluye soporte cefálico, apoyos laterales, taco abductor y bandeja, además de frenos de cuidador y cinturón de seguridad. Soporta 90 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus Énova paediatric tilt-in-space wheelchair (KP140-14) provides advanced postural support, comfort and safety to children with neurological needs or motor limitations. Its lightweight aluminium structure, with tilt system and reclining backrest, lets you adjust posture; it includes a headrest, lateral supports, abductor wedge and tray, plus caregiver brakes and a safety belt. It supports 90 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas pediátrica basculante Énova Konfort Plus (KP140-14) brinda soporte postural avanzado, confort y seguridad a niños con necesidades neurológicas o limitaciones motoras. Su estructura de aluminio liviano, con sistema basculante y respaldo reclinable, permite ajustar la postura; incluye soporte cefálico, apoyos laterales, taco abductor y bandeja, además de frenos de cuidador y cinturón de seguridad. Soporta 90 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus Énova paediatric tilt-in-space wheelchair (KP140-14) provides advanced postural support, comfort and safety to children with neurological needs or motor limitations. Its lightweight aluminium structure, with tilt system and reclining backrest, lets you adjust posture; it includes a headrest, lateral supports, abductor wedge and tray, plus caregiver brakes and a safety belt. It supports 90 kg and has a 1-year warranty.",
     "beneficios_es": [
       "Sistema basculante y respaldo reclinable para ajustar la postura.",
       "Soporte cefálico, apoyos laterales, taco abductor y bandeja.",
-      "Aluminio liviano, frenos de cuidador y cinturón; 2 años de garantía."
+      "Aluminio liviano, frenos de cuidador y cinturón; 1 año de garantía."
     ],
     "beneficios_en": [
       "Tilt system and reclining backrest to adjust posture.",
       "Headrest, lateral supports, abductor wedge and tray.",
-      "Lightweight aluminium, caregiver brakes and belt; 2-year warranty."
+      "Lightweight aluminium, caregiver brakes and belt; 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas pediátrica basculante y reclinable con soporte postural.",
     "valor_en": "A paediatric tilt-in-space reclining wheelchair with postural support.",
@@ -2626,24 +2626,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "KP140-16",
-    "descripcion_larga_es": "La silla de ruedas de adulto basculante y reclinable Konfort Plus (KP140-16, ancho de asiento de 40,6 cm) brinda soporte postural avanzado, confort y seguridad a usuarios con necesidades neurológicas o limitaciones motoras. Su estructura de aluminio liviano, con sistema basculante y respaldo reclinable, permite ajustar la postura; incluye soporte cefálico, apoyos laterales, taco abductor y bandeja, además de frenos de cuidador y cinturón de seguridad. Soporta 90 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus adult tilt-in-space reclining wheelchair (KP140-16, 40.6 cm seat width) provides advanced postural support, comfort and safety to users with neurological needs or motor limitations. Its lightweight aluminium structure, with tilt system and reclining backrest, lets you adjust posture; it includes a headrest, lateral supports, abductor wedge and tray, plus caregiver brakes and a safety belt. It supports 90 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas de adulto basculante y reclinable Konfort Plus (KP140-16, ancho de asiento de 40,6 cm) brinda soporte postural avanzado, confort y seguridad a usuarios con necesidades neurológicas o limitaciones motoras. Su estructura de aluminio liviano, con sistema basculante y respaldo reclinable, permite ajustar la postura; incluye soporte cefálico, apoyos laterales, taco abductor y bandeja, además de frenos de cuidador y cinturón de seguridad. Soporta 90 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus adult tilt-in-space reclining wheelchair (KP140-16, 40.6 cm seat width) provides advanced postural support, comfort and safety to users with neurological needs or motor limitations. Its lightweight aluminium structure, with tilt system and reclining backrest, lets you adjust posture; it includes a headrest, lateral supports, abductor wedge and tray, plus caregiver brakes and a safety belt. It supports 90 kg and has a 1-year warranty.",
     "beneficios_es": [
       "Basculante y reclinable para ajustar la postura del usuario adulto.",
       "Soporte cefálico, apoyos laterales, taco abductor y bandeja.",
-      "Aluminio liviano, frenos de cuidador y cinturón; 2 años de garantía."
+      "Aluminio liviano, frenos de cuidador y cinturón; 1 año de garantía."
     ],
     "beneficios_en": [
       "Tilt and recline to adjust the adult user's posture.",
       "Headrest, lateral supports, abductor wedge and tray.",
-      "Lightweight aluminium, caregiver brakes and belt; 2-year warranty."
+      "Lightweight aluminium, caregiver brakes and belt; 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas basculante y reclinable para adultos con soporte postural.",
     "valor_en": "A tilt-in-space reclining wheelchair for adults with postural support.",
@@ -2720,7 +2720,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
@@ -3009,17 +3009,17 @@
   },
   {
     "sku": "KP9071-16L",
-    "descripcion_larga_es": "La silla de ruedas Estándar Plus en aluminio con rin radio Konfort Plus (16\") está fabricada en aluminio con tijera de acero y pintura electrostática gris, para usuarios activos que buscan independencia y control. Sus llantas traseras de 24\" en PU con desmonte rápido, apoyabrazos abatibles de altura ajustable, reposapiés removibles y ruedas antivuelco la convierten en una silla compacta y segura para el uso diario. Soporta 130 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus Standard Plus aluminium spoked-rim wheelchair (16\") is made of aluminium with a steel cross-brace and grey electrostatic paint, for active users seeking independence and control. Its 24\" quick-release PU rear wheels, height-adjustable folding armrests, removable footrests and anti-tip wheels make it a compact, safe chair for daily use. It supports 130 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas Estándar Plus en aluminio con rin radio Konfort Plus (16\") está fabricada en aluminio con tijera de acero y pintura electrostática gris, para usuarios activos que buscan independencia y control. Sus llantas traseras de 24\" en PU con desmonte rápido, apoyabrazos abatibles de altura ajustable, reposapiés removibles y ruedas antivuelco la convierten en una silla compacta y segura para el uso diario. Soporta 130 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus Standard Plus aluminium spoked-rim wheelchair (16\") is made of aluminium with a steel cross-brace and grey electrostatic paint, for active users seeking independence and control. Its 24\" quick-release PU rear wheels, height-adjustable folding armrests, removable footrests and anti-tip wheels make it a compact, safe chair for daily use. It supports 130 kg and has a 1-year warranty.",
     "beneficios_es": [
       "Aluminio con tijera de acero y llantas traseras de PU de 24\" con desmonte rápido.",
       "Apoyabrazos abatibles ajustables y ruedas antivuelco.",
-      "Capacidad de 130 kg y 2 años de garantía."
+      "Capacidad de 130 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Aluminium with steel cross-brace and 24\" quick-release PU rear wheels.",
       "Adjustable folding armrests and anti-tip wheels.",
-      "130 kg capacity and 2-year warranty."
+      "130 kg capacity and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas de aluminio Estándar Plus para 130 kg.",
     "valor_en": "A Standard Plus aluminium wheelchair for 130 kg.",
@@ -3030,7 +3030,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       },
       {
         "q": "¿Qué llantas traseras tiene?",
@@ -3044,7 +3044,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       },
       {
         "q": "Which rear wheels does it have?",
@@ -3096,24 +3096,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "KP9071-18L",
-    "descripcion_larga_es": "La silla de ruedas Estándar Plus en aluminio con rin radio Konfort Plus (18\") está fabricada en aluminio con tijera de acero y pintura electrostática gris, para usuarios activos que buscan independencia y control. Sus llantas traseras de 24\" en PU con desmonte rápido, apoyabrazos abatibles de altura ajustable, reposapiés removibles y ruedas antivuelco la convierten en una silla compacta y segura para el uso diario. Soporta 130 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus Standard Plus aluminium spoked-rim wheelchair (18\") is made of aluminium with a steel cross-brace and grey electrostatic paint, for active users seeking independence and control. Its 24\" quick-release PU rear wheels, height-adjustable folding armrests, removable footrests and anti-tip wheels make it a compact, safe chair for daily use. It supports 130 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas Estándar Plus en aluminio con rin radio Konfort Plus (18\") está fabricada en aluminio con tijera de acero y pintura electrostática gris, para usuarios activos que buscan independencia y control. Sus llantas traseras de 24\" en PU con desmonte rápido, apoyabrazos abatibles de altura ajustable, reposapiés removibles y ruedas antivuelco la convierten en una silla compacta y segura para el uso diario. Soporta 130 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus Standard Plus aluminium spoked-rim wheelchair (18\") is made of aluminium with a steel cross-brace and grey electrostatic paint, for active users seeking independence and control. Its 24\" quick-release PU rear wheels, height-adjustable folding armrests, removable footrests and anti-tip wheels make it a compact, safe chair for daily use. It supports 130 kg and has a 1-year warranty.",
     "beneficios_es": [
       "Aluminio con tijera de acero y llantas traseras de PU de 24\" con desmonte rápido.",
       "Apoyabrazos abatibles ajustables y ruedas antivuelco.",
-      "Capacidad de 130 kg y 2 años de garantía."
+      "Capacidad de 130 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Aluminium with steel cross-brace and 24\" quick-release PU rear wheels.",
       "Adjustable folding armrests and anti-tip wheels.",
-      "130 kg capacity and 2-year warranty."
+      "130 kg capacity and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas de aluminio Estándar Plus para 130 kg.",
     "valor_en": "A Standard Plus aluminium wheelchair for 130 kg.",
@@ -3124,7 +3124,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       },
       {
         "q": "¿Qué llantas traseras tiene?",
@@ -3138,7 +3138,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       },
       {
         "q": "Which rear wheels does it have?",
@@ -3190,7 +3190,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true

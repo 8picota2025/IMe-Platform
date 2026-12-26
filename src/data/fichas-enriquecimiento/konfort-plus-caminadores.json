@@ -1,17 +1,17 @@
 [
   {
     "sku": "KP1-8120L",
-    "descripcion_larga_es": "El caminador de doble función Konfort Plus en aluminio anodizado con manilares de PVC gris puede usarse paso a paso o como caminador estándar de un solo botón. Es plegable, graduable en altura con pines (77 a 96,5 cm), tiene tapones antideslizantes para mayor tracción, soporta 113 kg y ofrece 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus dual-function walker in anodised aluminium with grey PVC handles can be used step-by-step or as a standard one-button walker. It is foldable, height-adjustable with pins (77 to 96.5 cm), has anti-slip tips for greater traction, supports 113 kg and offers a 2-year warranty.",
+    "descripcion_larga_es": "El caminador de doble función Konfort Plus en aluminio anodizado con manilares de PVC gris puede usarse paso a paso o como caminador estándar de un solo botón. Es plegable, graduable en altura con pines (77 a 96,5 cm), tiene tapones antideslizantes para mayor tracción, soporta 113 kg y ofrece 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus dual-function walker in anodised aluminium with grey PVC handles can be used step-by-step or as a standard one-button walker. It is foldable, height-adjustable with pins (77 to 96.5 cm), has anti-slip tips for greater traction, supports 113 kg and offers a 1-year warranty.",
     "beneficios_es": [
       "Doble función: paso a paso o estándar de un solo botón.",
       "Plegable y graduable de 77 a 96,5 cm con pines.",
-      "Soporta 113 kg y tiene 2 años de garantía."
+      "Soporta 113 kg y tiene 1 año de garantía."
     ],
     "beneficios_en": [
       "Dual function: step-by-step or standard one-button.",
       "Foldable and adjustable from 77 to 96.5 cm with pins.",
-      "Supports 113 kg and has a 2-year warranty."
+      "Supports 113 kg and has a 1-year warranty."
     ],
     "valor_es": "Un caminador plegable de aluminio con doble función, según la ficha oficial de Konfort Plus.",
     "valor_en": "A foldable aluminium walker with dual function, per the official Konfort Plus datasheet.",
@@ -88,7 +88,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
@@ -545,17 +545,17 @@
   },
   {
     "sku": "KP153-AL-12",
-    "descripcion_larga_es": "El caminador con ruedas de 5\" en aluminio anodizado Konfort Plus (azul) es una ayuda de movilidad estable y cómoda para personas con movilidad reducida. Su estructura de aluminio con barras laterales reforzadas ofrece dos funciones (fijo y paso a paso), es plegable con un solo botón, graduable en altura (78 a 96 cm), con ruedas macizas de rin estrella y empuñaduras ergonómicas; soporta 113 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus 5\" wheeled walker in anodised aluminium (blue) is a stable, comfortable mobility aid for people with reduced mobility. Its aluminium structure with reinforced side bars offers two functions (fixed and step-by-step), folds with a single button, is height-adjustable (78 to 96 cm), with solid star-rim wheels and ergonomic handles; it supports 113 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "El caminador con ruedas de 5\" en aluminio anodizado Konfort Plus (azul) es una ayuda de movilidad estable y cómoda para personas con movilidad reducida. Su estructura de aluminio con barras laterales reforzadas ofrece dos funciones (fijo y paso a paso), es plegable con un solo botón, graduable en altura (78 a 96 cm), con ruedas macizas de rin estrella y empuñaduras ergonómicas; soporta 113 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus 5\" wheeled walker in anodised aluminium (blue) is a stable, comfortable mobility aid for people with reduced mobility. Its aluminium structure with reinforced side bars offers two functions (fixed and step-by-step), folds with a single button, is height-adjustable (78 to 96 cm), with solid star-rim wheels and ergonomic handles; it supports 113 kg and has a 1-year warranty.",
     "beneficios_es": [
       "Dos funciones (fijo y paso a paso) y plegado con un solo botón.",
       "Ruedas macizas de 5\" con rin estrella y altura de 78 a 96 cm.",
-      "Capacidad de 113 kg y 2 años de garantía."
+      "Capacidad de 113 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Two functions (fixed and step-by-step) and one-button folding.",
       "Solid 5\" star-rim wheels and 78 to 96 cm height.",
-      "113 kg capacity and 2-year warranty."
+      "113 kg capacity and 1-year warranty."
     ],
     "valor_es": "Un caminador de aluminio con ruedas de 5\" y plegado de un botón, con ficha oficial de Konfort Plus.",
     "valor_en": "An aluminium walker with 5\" wheels and one-button folding, with official Konfort Plus datasheet.",
@@ -637,24 +637,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "KP153-AL-19",
-    "descripcion_larga_es": "El caminador con ruedas de 5\" en aluminio anodizado Konfort Plus (gris) es una ayuda de movilidad estable y cómoda para personas con movilidad reducida. Su estructura de aluminio con barras laterales reforzadas ofrece dos funciones (fijo y paso a paso), es plegable con un solo botón, graduable en altura (78 a 96 cm), con ruedas macizas de rin estrella y empuñaduras ergonómicas; soporta 113 kg y tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus 5\" wheeled walker in anodised aluminium (grey) is a stable, comfortable mobility aid for people with reduced mobility. Its aluminium structure with reinforced side bars offers two functions (fixed and step-by-step), folds with a single button, is height-adjustable (78 to 96 cm), with solid star-rim wheels and ergonomic handles; it supports 113 kg and has a 2-year warranty.",
+    "descripcion_larga_es": "El caminador con ruedas de 5\" en aluminio anodizado Konfort Plus (gris) es una ayuda de movilidad estable y cómoda para personas con movilidad reducida. Su estructura de aluminio con barras laterales reforzadas ofrece dos funciones (fijo y paso a paso), es plegable con un solo botón, graduable en altura (78 a 96 cm), con ruedas macizas de rin estrella y empuñaduras ergonómicas; soporta 113 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus 5\" wheeled walker in anodised aluminium (grey) is a stable, comfortable mobility aid for people with reduced mobility. Its aluminium structure with reinforced side bars offers two functions (fixed and step-by-step), folds with a single button, is height-adjustable (78 to 96 cm), with solid star-rim wheels and ergonomic handles; it supports 113 kg and has a 1-year warranty.",
     "beneficios_es": [
       "Dos funciones (fijo y paso a paso) y plegado con un solo botón.",
       "Ruedas macizas de 5\" con rin estrella y altura de 78 a 96 cm.",
-      "Capacidad de 113 kg y 2 años de garantía."
+      "Capacidad de 113 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Two functions (fixed and step-by-step) and one-button folding.",
       "Solid 5\" star-rim wheels and 78 to 96 cm height.",
-      "113 kg capacity and 2-year warranty."
+      "113 kg capacity and 1-year warranty."
     ],
     "valor_es": "Un caminador de aluminio con ruedas de 5\" y plegado de un botón, con ficha oficial de Konfort Plus.",
     "valor_en": "An aluminium walker with 5\" wheels and one-button folding, with official Konfort Plus datasheet.",
@@ -736,7 +736,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
