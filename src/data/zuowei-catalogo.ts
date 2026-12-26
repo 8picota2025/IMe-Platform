@@ -980,7 +980,7 @@ export const ZUOWEI_PRODUCTOS: readonly ZuoweiProducto[] = [
     imagenes: [
       img(
         S366,
-        'principal-zuowei-zw366s-silla-transferencia-manual-manivela-pacientes-colombia.webp',
+        'principal-zuowei-zw366s-silla-transferencia-manual-equipo-completo-colombia.webp',
         {
           es: 'Silla de transferencia manual con manivela Zuowei ZW366S',
           en: 'Zuowei ZW366S manual crank transfer chair',
