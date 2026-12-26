@@ -2727,17 +2727,17 @@
   },
   {
     "sku": "KP-II",
-    "descripcion_larga_es": "La silla de ruedas activa de marco rígido Konfort Plus color verde oliva de 16\" está diseñada para usuarios que requieren mayor independencia, eficiencia de movimiento y confort. Fabricada en aluminio liviano de alta resistencia, ofrece un marco rígido y estable que mejora la transferencia de energía en cada impulso. Pesa 12 kg, soporta 110 kg, tiene ruedas traseras de 24\" con rin de radios y desmonte rápido, eje trasero ajustable, ruedas antivuelco y 3 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus olive green 16\" rigid-frame active wheelchair is designed for users who need greater independence, movement efficiency and comfort. Made of lightweight high-strength aluminium, it offers a rigid, stable frame that improves energy transfer with each push. It weighs 12 kg, supports 110 kg, has 24\" spoked rear wheels with quick release, adjustable rear axle, anti-tip wheels and a 3-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas activa de marco rígido Konfort Plus color verde oliva de 16\" está diseñada para usuarios que requieren mayor independencia, eficiencia de movimiento y confort. Fabricada en aluminio liviano de alta resistencia, ofrece un marco rígido y estable que mejora la transferencia de energía en cada impulso. Pesa 12 kg, soporta 110 kg, tiene ruedas traseras de 24\" con rin de radios y desmonte rápido, eje trasero ajustable, ruedas antivuelco y 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus olive green 16\" rigid-frame active wheelchair is designed for users who need greater independence, movement efficiency and comfort. Made of lightweight high-strength aluminium, it offers a rigid, stable frame that improves energy transfer with each push. It weighs 12 kg, supports 110 kg, has 24\" spoked rear wheels with quick release, adjustable rear axle, anti-tip wheels and a 1-year warranty.",
     "beneficios_es": [
       "Marco rígido de aluminio de solo 12 kg que mejora la eficiencia de cada impulso.",
       "Eje trasero ajustable, ruedas antivuelco y ruedas traseras de 24\" de desmonte rápido.",
-      "Capacidad de 110 kg y 3 años de garantía."
+      "Capacidad de 110 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Rigid aluminium frame of only 12 kg that improves the efficiency of each push.",
       "Adjustable rear axle, anti-tip wheels and 24\" quick-release rear wheels.",
-      "110 kg capacity and 3-year warranty."
+      "110 kg capacity and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas activa de marco rígido, ligera y ajustable.",
     "valor_en": "A light, adjustable rigid-frame active wheelchair.",
@@ -2752,7 +2752,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "3 años."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -2766,7 +2766,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "3 years."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -2814,24 +2814,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "3 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "KP9071-16",
-    "descripcion_larga_es": "La silla de ruedas activa plegable Luna 40,6 cm de Konfort Plus está fabricada en aluminio con tijera de acero y pintura electrostática, y está diseñada para usuarios activos que buscan independencia y control. Sus llantas traseras neumáticas de 24\" con desmonte rápido, apoyabrazos abatibles de altura ajustable, reposapiés removibles y ruedas antivuelco la hacen compacta, segura y de alto desempeño. Soporta 130 kg y tiene 3 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus Luna 40.6 cm folding active wheelchair is made of aluminium with a steel cross-brace and electrostatic paint, and is designed for active users seeking independence and control. Its 24\" quick-release pneumatic rear tyres, height-adjustable folding armrests, removable footrests and anti-tip wheels make it compact, safe and high-performing. It supports 130 kg and has a 3-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas activa plegable Luna 40,6 cm de Konfort Plus está fabricada en aluminio con tijera de acero y pintura electrostática, y está diseñada para usuarios activos que buscan independencia y control. Sus llantas traseras neumáticas de 24\" con desmonte rápido, apoyabrazos abatibles de altura ajustable, reposapiés removibles y ruedas antivuelco la hacen compacta, segura y de alto desempeño. Soporta 130 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus Luna 40.6 cm folding active wheelchair is made of aluminium with a steel cross-brace and electrostatic paint, and is designed for active users seeking independence and control. Its 24\" quick-release pneumatic rear tyres, height-adjustable folding armrests, removable footrests and anti-tip wheels make it compact, safe and high-performing. It supports 130 kg and has a 1-year warranty.",
     "beneficios_es": [
       "Aluminio con tijera de acero, llantas traseras neumáticas de 24\" con desmonte rápido.",
       "Apoyabrazos abatibles de altura ajustable y ruedas antivuelco.",
-      "Capacidad de 130 kg y 3 años de garantía."
+      "Capacidad de 130 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Aluminium with steel cross-brace, 24\" quick-release pneumatic rear tyres.",
       "Height-adjustable folding armrests and anti-tip wheels.",
-      "130 kg capacity and 3-year warranty."
+      "130 kg capacity and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas activa plegable de aluminio para 130 kg.",
     "valor_en": "A foldable active aluminium wheelchair for 130 kg.",
@@ -2846,7 +2846,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "3 años."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -2860,7 +2860,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "3 years."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -2908,24 +2908,24 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "3 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
   },
   {
     "sku": "KP9071-18",
-    "descripcion_larga_es": "La silla de ruedas activa plegable Luna 45,7 cm de Konfort Plus está fabricada en aluminio con tijera de acero y pintura electrostática, y está diseñada para usuarios activos que buscan independencia y control. Sus llantas traseras neumáticas de 24\" con desmonte rápido, apoyabrazos abatibles de altura ajustable, reposapiés removibles y ruedas antivuelco la hacen compacta, segura y de alto desempeño. Soporta 130 kg y tiene 3 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus Luna 45.7 cm folding active wheelchair is made of aluminium with a steel cross-brace and electrostatic paint, and is designed for active users seeking independence and control. Its 24\" quick-release pneumatic rear tyres, height-adjustable folding armrests, removable footrests and anti-tip wheels make it compact, safe and high-performing. It supports 130 kg and has a 3-year warranty.",
+    "descripcion_larga_es": "La silla de ruedas activa plegable Luna 45,7 cm de Konfort Plus está fabricada en aluminio con tijera de acero y pintura electrostática, y está diseñada para usuarios activos que buscan independencia y control. Sus llantas traseras neumáticas de 24\" con desmonte rápido, apoyabrazos abatibles de altura ajustable, reposapiés removibles y ruedas antivuelco la hacen compacta, segura y de alto desempeño. Soporta 130 kg y tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus Luna 45.7 cm folding active wheelchair is made of aluminium with a steel cross-brace and electrostatic paint, and is designed for active users seeking independence and control. Its 24\" quick-release pneumatic rear tyres, height-adjustable folding armrests, removable footrests and anti-tip wheels make it compact, safe and high-performing. It supports 130 kg and has a 1-year warranty.",
     "beneficios_es": [
       "Aluminio con tijera de acero, llantas traseras neumáticas de 24\" con desmonte rápido.",
       "Apoyabrazos abatibles de altura ajustable y ruedas antivuelco.",
-      "Capacidad de 130 kg y 3 años de garantía."
+      "Capacidad de 130 kg y 1 año de garantía."
     ],
     "beneficios_en": [
       "Aluminium with steel cross-brace, 24\" quick-release pneumatic rear tyres.",
       "Height-adjustable folding armrests and anti-tip wheels.",
-      "130 kg capacity and 3-year warranty."
+      "130 kg capacity and 1-year warranty."
     ],
     "valor_es": "Una silla de ruedas activa plegable de aluminio para 130 kg.",
     "valor_en": "A foldable active aluminium wheelchair for 130 kg.",
@@ -2940,7 +2940,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "3 años."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -2954,7 +2954,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "3 years."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -3002,7 +3002,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "3 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
