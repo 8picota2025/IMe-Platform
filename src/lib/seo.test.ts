@@ -753,9 +753,13 @@ describe('buildProductoSeo · meta description sin cortes a mitad de palabra', (
       'Sillas de ruedas',
       'Konfort Plus'
     );
-    const lead = seo.description.split(' silla de ruedas')[0].replace(/\.$/, '');
-    expect(source.startsWith(lead)).toBe(true);
-    expect(' .,;:'.includes(source.charAt(lead.length))).toBe(true);
+    // Cada palabra del texto existe entera en la ficha o en la frase final.
+    const conocidas = new Set(
+      `${source} Cotice sillas de ruedas en Colombia con I-ME`.toLowerCase().match(/[\p{L}-]+/gu)
+    );
+    const palabras = seo.description.toLowerCase().match(/[\p{L}-]+/gu) ?? [];
+    expect(palabras.filter(palabra => !conocidas.has(palabra))).toEqual([]);
+    expect(seo.description).toMatch(/^Silla de Ruedas Estándar con Rin Estrella KP\. /);
   });
 
   it('orienta la meta a cotización sin poner precio ni la palabra quote en el title', () => {

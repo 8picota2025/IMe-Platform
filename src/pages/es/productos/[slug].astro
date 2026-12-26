@@ -110,6 +110,7 @@ const ficha =
             seo_keywords: producto.seo_keywords,
             precio: producto.precio,
             moneda: producto.moneda,
+            datos: especificaciones,
             ...(modelo ? { referencia: modelo } : {}),
           },
           locale,
