@@ -7,6 +7,7 @@
 import { lineasDeResumen } from '../../../src/lib/quote-specs-summary.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { resultadoPlantillaInactiva } from '../../../src/lib/cotizacion-oferta.ts';
+import { bloqueCondicionesPlantilla } from '../../../src/lib/condiciones-generales-oferta.ts';
 import { construirPayloadResend } from '../../../src/lib/email-payload.ts';
 import { inyectarNotaCorreoHtml } from '../../../src/lib/nota-correo.ts';
 
@@ -157,15 +158,24 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
   },
   cotizacion_oferta_cliente: {
     asunto: 'Tu cotizacion I-ME — pago por transferencia {{referencia}}',
-    html: '<h2>Hola {{cliente_nombre}}</h2>{{nota_correo_html}}<p>Hemos preparado tu cotizacion. Puedes pagar por transferencia bancaria o con Wompi por el total ofertado.</p><p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Total a pagar:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul><p><strong>Observaciones / condiciones:</strong></p><pre>{{condiciones}}</pre><p><strong>Datos bancarios:</strong></p><pre>{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pagar por transferencia</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p>',
+    html:
+      '<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#14201f;font-size:16px;line-height:1.5">{{cuerpo_juridico}}{{nota_correo_html}}<p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Cliente:</strong> {{cliente_nombre}}</p><p><strong>Total a pagar:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul>' +
+      bloqueCondicionesPlantilla('Condiciones') +
+      '<p><strong>Datos bancarios:</strong></p><pre style="font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;white-space:pre-wrap">{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pagar por transferencia</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p></div>',
   },
   cotizacion_oferta_cliente_es: {
     asunto: 'Tu cotizacion I-ME — pago por transferencia {{referencia}}',
-    html: '<h2>Hola {{cliente_nombre}}</h2>{{nota_correo_html}}<p>Hemos preparado tu cotizacion. Puedes pagar por transferencia bancaria o con Wompi por el total ofertado.</p><p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Total a pagar:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul><p><strong>Observaciones / condiciones:</strong></p><pre>{{condiciones}}</pre><p><strong>Datos bancarios:</strong></p><pre>{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pagar por transferencia</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p>',
+    html:
+      '<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#14201f;font-size:16px;line-height:1.5">{{cuerpo_juridico}}{{nota_correo_html}}<p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Cliente:</strong> {{cliente_nombre}}</p><p><strong>Total a pagar:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul>' +
+      bloqueCondicionesPlantilla('Condiciones') +
+      '<p><strong>Datos bancarios:</strong></p><pre style="font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;white-space:pre-wrap">{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pagar por transferencia</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p></div>',
   },
   cotizacion_oferta_cliente_en: {
     asunto: 'Your I-ME quote — pay by bank transfer {{referencia}}',
-    html: '<h2>Hello {{cliente_nombre}}</h2>{{nota_correo_html}}<p>We prepared your quote. You can pay by bank transfer or with Wompi for the quoted total.</p><p><strong>Reference:</strong> {{referencia}}</p><p><strong>Amount due:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Valid until:</strong> {{validez}}</p><p><strong>Products:</strong></p><ul>{{items_html}}</ul><p><strong>Notes / terms:</strong></p><pre>{{condiciones}}</pre><p><strong>Bank details:</strong></p><pre>{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pay by bank transfer</a></p><p>If the button does not work, copy this link:<br>{{formalizar_url}}</p><p>I-ME Team<br>comercial1@i-me.com.co</p>',
+    html:
+      '<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#14201f;font-size:16px;line-height:1.5">{{cuerpo_juridico}}{{nota_correo_html}}<p><strong>Reference:</strong> {{referencia}}</p><p><strong>Customer:</strong> {{cliente_nombre}}</p><p><strong>Amount due:</strong> {{total}} {{moneda}}</p><p>{{iva_resumen}}</p><p><strong>Valid until:</strong> {{validez}}</p><p><strong>Products:</strong></p><ul>{{items_html}}</ul>' +
+      bloqueCondicionesPlantilla('Terms') +
+      '<p><strong>Bank details:</strong></p><pre style="font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;white-space:pre-wrap">{{datos_bancarios}}</pre>{{pago_wompi_html}}<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Pay by bank transfer</a></p><p>If the button does not work, copy this link:<br>{{formalizar_url}}</p><p>I-ME Team<br>comercial1@i-me.com.co</p></div>',
   },
   presupuesto: {
     asunto: 'Presupuesto I-ME {{referencia}} — {{cliente_nombre}}',
@@ -175,17 +185,16 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
       '<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85">I-ME International Medical Enterprise</div>' +
       '<div style="font-size:22px;font-weight:700;margin-top:4px">Presupuesto</div>' +
       '<div style="margin-top:6px;font-size:13px">Ref. {{referencia}}</div></div>' +
-      '<div style="border:1px solid #d7e3e2;border-top:0;padding:18px 20px;border-radius:0 0 10px 10px">' +
-      '<p>Hola <strong>{{cliente_nombre}}</strong>,</p>' +
+      '<div style="border:1px solid #d7e3e2;border-top:0;padding:18px 20px;border-radius:0 0 10px 10px;font-size:16px;line-height:1.5">' +
+      '{{cuerpo_juridico}}' +
       '{{nota_correo_html}}' +
-      '<p>Soy <strong>{{nombre_comercial}}</strong>, asesor(a) comercial de I-ME. Te envío el presupuesto con el detalle completo.</p>' +
       '<p><strong>Datos del cliente</strong><br>Nombre: {{cliente_nombre}}<br>Empresa: {{cliente_empresa}}<br>Email: {{cliente_email}}<br>Teléfono: {{cliente_telefono}}</p>' +
       '<p><strong>Asesor comercial</strong><br>{{nombre_comercial}}<br>{{correo_comercial}} · {{telefono_comercial}}</p>' +
       '<p><strong>Total a pagar:</strong> {{total}} {{moneda}} · <strong>Validez:</strong> {{validez}}</p>' +
       '<p>{{iva_resumen}}</p>' +
       '<p><strong>Productos</strong></p><ul>{{items_html}}</ul>' +
-      '<p><strong>Condiciones</strong></p><pre>{{condiciones}}</pre>' +
-      '<p><strong>Datos bancarios</strong></p><pre>{{datos_bancarios}}</pre>' +
+      bloqueCondicionesPlantilla('Condiciones') +
+      '<p><strong>Datos bancarios</strong></p><pre style="font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;white-space:pre-wrap">{{datos_bancarios}}</pre>' +
       '{{pago_wompi_html}}' +
       '<p>Puedes pagar por transferencia bancaria o con Wompi.</p>' +
       '<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#005e60;color:#fff;text-decoration:none;border-radius:8px">Formalizar / pagar por transferencia</a></p>' +
@@ -200,18 +209,16 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
       '<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85">I-ME International Medical Enterprise</div>' +
       '<div style="font-size:22px;font-weight:700;margin-top:4px">Presupuesto / Quotation</div>' +
       '<div style="margin-top:6px;font-size:13px">Ref. {{referencia}}</div></div>' +
-      '<div style="border:1px solid #d7e3e2;border-top:0;padding:18px 20px;border-radius:0 0 10px 10px">' +
-      '<p>Hola <strong>{{cliente_nombre}}</strong>,<br>Hello <strong>{{cliente_nombre}}</strong>,</p>' +
+      '<div style="border:1px solid #d7e3e2;border-top:0;padding:18px 20px;border-radius:0 0 10px 10px;font-size:16px;line-height:1.5">' +
+      '{{cuerpo_juridico}}' +
       '{{nota_correo_html}}' +
-      '<p>Soy <strong>{{nombre_comercial}}</strong>, asesor(a) comercial de I-ME. Te envío el presupuesto con el detalle completo.<br>' +
-      'I am <strong>{{nombre_comercial}}</strong>, I-ME commercial advisor. Please find the full quotation attached.</p>' +
       '<p><strong>Datos del cliente / Client</strong><br>Razón social / Company: {{cliente_empresa}}<br>NIT / Tax ID: {{cliente_nit}}<br>Contacto / Contact: {{cliente_nombre}}<br>Correo / Email: {{cliente_email}}<br>Teléfono / Phone: {{cliente_telefono}}<br>Dirección / Address: {{cliente_direccion}}<br>Ciudad / City: {{cliente_ciudad}}<br>País / Country: {{cliente_pais}}</p>' +
       '<p><strong>Emisor / Issuer</strong><br>International Medical Enterprise IME S.A.S.<br>NIT 901871720<br>{{correo_comercial}} · {{telefono_comercial}}<br>i-me.com.co</p>' +
       '<p><strong>Total a pagar / Amount due:</strong> {{total}} {{moneda}} · <strong>Validez / Valid until:</strong> {{validez}}</p>' +
       '<p>{{iva_resumen}}</p>' +
       '<p><strong>Productos / Products</strong></p><ul>{{items_html}}</ul>' +
-      '<p><strong>Condiciones / Terms</strong></p><pre>{{condiciones}}</pre>' +
-      '<p><strong>Datos bancarios / Bank details</strong></p><pre>{{datos_bancarios}}</pre>' +
+      bloqueCondicionesPlantilla('Condiciones / Terms') +
+      '<p><strong>Datos bancarios / Bank details</strong></p><pre style="font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;white-space:pre-wrap">{{datos_bancarios}}</pre>' +
       '{{pago_wompi_html}}' +
       '<p>Puedes pagar por transferencia bancaria. Wompi aplica solo a pesos colombianos (COP).<br>You can pay by bank transfer. Wompi applies to Colombian pesos (COP) only.</p>' +
       '<p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#005e60;color:#fff;text-decoration:none;border-radius:8px">Formalizar / Accept and pay</a></p>' +
@@ -232,15 +239,15 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
   },
   transferencia_comprobante_rechazado: {
     asunto: 'Comprobante no valido — reintenta la formalizacion {{referencia}}',
-    html: '<h2>Hola {{cliente_nombre}}</h2><p>Revisamos el comprobante de transferencia asociado a tu presupuesto <strong>{{referencia}}</strong> y <strong>no pudo ser validado</strong>.</p><p><strong>Motivo:</strong> {{motivo}}</p><p>Por favor vuelve a realizar el pago (si aplica) y carga un comprobante valido para completar la formalizacion.</p><p><strong>Total ofertado:</strong> {{total}} {{moneda}}</p><p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Reintentar validacion del presupuesto</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Si tienes dudas, responde a este correo o escribenos a comercial1@i-me.com.co.</p><p>Equipo I-ME</p>',
+    html: '<h2>Hola {{cliente_nombre}}</h2><p>Revisamos el comprobante de transferencia asociado a tu presupuesto <strong>{{referencia}}</strong> y <strong>no pudo ser validado</strong>.</p><p><strong>Motivo:</strong> {{motivo}}</p><p>Por favor vuelve a realizar el pago (si aplica) y carga un comprobante valido para completar la formalizacion.</p><p><strong>Total ofertado:</strong> {{total}} {{moneda}}</p><p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Reintentar validacion del presupuesto</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Si tienes dudas, responde a este correo o escribenos a comercial1@i-me.com.co.</p>{{nota_condiciones}}<p>Equipo I-ME</p>',
   },
   transferencia_comprobante_rechazado_es: {
     asunto: 'Comprobante no valido — reintenta la formalizacion {{referencia}}',
-    html: '<h2>Hola {{cliente_nombre}}</h2><p>Revisamos el comprobante de transferencia asociado a tu presupuesto <strong>{{referencia}}</strong> y <strong>no pudo ser validado</strong>.</p><p><strong>Motivo:</strong> {{motivo}}</p><p>Por favor vuelve a realizar el pago (si aplica) y carga un comprobante valido para completar la formalizacion.</p><p><strong>Total ofertado:</strong> {{total}} {{moneda}}</p><p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Reintentar validacion del presupuesto</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Si tienes dudas, responde a este correo o escribenos a comercial1@i-me.com.co.</p><p>Equipo I-ME</p>',
+    html: '<h2>Hola {{cliente_nombre}}</h2><p>Revisamos el comprobante de transferencia asociado a tu presupuesto <strong>{{referencia}}</strong> y <strong>no pudo ser validado</strong>.</p><p><strong>Motivo:</strong> {{motivo}}</p><p>Por favor vuelve a realizar el pago (si aplica) y carga un comprobante valido para completar la formalizacion.</p><p><strong>Total ofertado:</strong> {{total}} {{moneda}}</p><p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Reintentar validacion del presupuesto</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Si tienes dudas, responde a este correo o escribenos a comercial1@i-me.com.co.</p>{{nota_condiciones}}<p>Equipo I-ME</p>',
   },
   transferencia_comprobante_rechazado_en: {
     asunto: 'Payment receipt not valid — retry formalization {{referencia}}',
-    html: '<h2>Hello {{cliente_nombre}}</h2><p>We reviewed the bank transfer receipt for your quote <strong>{{referencia}}</strong> and it <strong>could not be validated</strong>.</p><p><strong>Reason:</strong> {{motivo}}</p><p>Please transfer again if needed and upload a valid receipt to complete formalization.</p><p><strong>Quoted total:</strong> {{total}} {{moneda}}</p><p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Retry quote validation</a></p><p>If the button does not work, copy this link:<br>{{formalizar_url}}</p><p>Questions? Reply to this email or write to comercial1@i-me.com.co.</p><p>I-ME Team</p>',
+    html: '<h2>Hello {{cliente_nombre}}</h2><p>We reviewed the bank transfer receipt for your quote <strong>{{referencia}}</strong> and it <strong>could not be validated</strong>.</p><p><strong>Reason:</strong> {{motivo}}</p><p>Please transfer again if needed and upload a valid receipt to complete formalization.</p><p><strong>Quoted total:</strong> {{total}} {{moneda}}</p><p><a href="{{formalizar_url_href}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Retry quote validation</a></p><p>If the button does not work, copy this link:<br>{{formalizar_url}}</p><p>Questions? Reply to this email or write to comercial1@i-me.com.co.</p>{{nota_condiciones}}<p>I-ME Team</p>',
   },
   compra_valorar_interna: {
     asunto: 'Compra a valorar {{referencia}} - {{total}} {{moneda}}',
@@ -425,7 +432,24 @@ export async function enviarEmailPlantilla(
 
   const from = Deno.env.get('MAILER_FROM') ?? 'comercial1@i-me.com.co';
   const subject = render(options.subjectOverride ?? asunto, vars);
-  let body = render(html, vars);
+  let plantillaHtml = html;
+  if (
+    vars.condiciones_generales_html &&
+    !plantillaHtml.includes('condiciones_generales_html') &&
+    /<pre>\{\{condiciones\}\}<\/pre>/.test(plantillaHtml)
+  ) {
+    plantillaHtml = plantillaHtml.replace(
+      /(<p><strong>(?:Condiciones(?:\s*\/\s*Terms)?|Observaciones\s*\/\s*condiciones|Notes\s*\/\s*terms|Terms)<\/strong><\/p>\s*)<pre>\{\{condiciones\}\}<\/pre>/,
+      `{{condiciones_cotizacion_html}}$1{{condiciones_generales_html}}`
+    );
+  }
+  let body = render(plantillaHtml, vars);
+  if (vars.cuerpo_juridico && !plantillaHtml.includes('cuerpo_juridico')) {
+    body = `${vars.cuerpo_juridico}${body}`;
+  }
+  if (vars.nota_condiciones && !plantillaHtml.includes('nota_condiciones')) {
+    body += vars.nota_condiciones;
+  }
   if (vars.pago_wompi_html && !html.includes('pago_wompi_html')) body += vars.pago_wompi_html;
   if (vars.iva_resumen && !html.includes('iva_resumen')) body += `<p>${vars.iva_resumen}</p>`;
   body = inyectarNotaCorreoHtml(html, body, vars.nota_correo_html ?? '');

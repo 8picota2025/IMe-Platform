@@ -21,6 +21,7 @@ import { desgloseCotizacion, etiquetaIvaTotales, roundMoney } from './cotizacion
 
 import { lineasDeResumen } from './quote-specs-summary';
 import { quoteAnnexHasSpecContent } from './quote-pdf-annex';
+import { bloquesCondiciones } from './condiciones-generales-oferta';
 import {
   aplicarNotaImportesUsd,
   notaImportesUsd,
@@ -1504,12 +1505,153 @@ export const renderQuotePdf: QuotePdfRenderer = async snapshot => {
     drawFooterBar(page, font, whatsappIcon);
   }
 
+  dibujarCondicionesGenerales(doc, font, bold, idioma, whatsappIcon);
+
   const bytes = await doc.save();
   if (bytes.byteLength > MAX_BYTES) {
     throw new Error('PDF_RENDER_FAILED: PDF exceeds 8MB');
   }
   return bytes;
 };
+
+interface EnlaceCondicion {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  url: string;
+}
+
+function aplicarEnlacesCondicion(page: PDFPage, enlaces: EnlaceCondicion[]): void {
+  if (enlaces.length === 0) return;
+  const annots = enlaces.map(enlace =>
+    page.doc.context.register(
+      page.doc.context.obj({
+        Type: 'Annot',
+        Subtype: 'Link',
+        Rect: [enlace.x, enlace.y, enlace.x + enlace.w, enlace.y + enlace.h],
+        Border: [0, 0, 0],
+        A: {
+          Type: 'Action',
+          S: 'URI',
+          URI: PDFString.of(enlace.url),
+        },
+      })
+    )
+  );
+  page.node.set(PDFName.of('Annots'), page.doc.context.obj(annots));
+}
+
+function marcarFraseEnlace(
+  palabras: string[],
+  frase: string | undefined,
+  url: string | undefined
+): Array<{ text: string; href?: string }> {
+  const tokens = palabras.map(text => ({ text }) as { text: string; href?: string });
+  if (!frase || !url) return tokens;
+  const objetivo = frase.split(/\s+/).filter(Boolean);
+  const limpia = (palabra: string) => palabra.replace(/[.,;:]+$/g, '');
+  for (let i = 0; i <= palabras.length - objetivo.length; i += 1) {
+    const coincide = objetivo.every((parte, k) => limpia(palabras[i + k] ?? '') === parte);
+    if (!coincide) continue;
+    for (let k = 0; k < objetivo.length; k += 1) {
+      const token = tokens[i + k];
+      if (token) token.href = url;
+    }
+    break;
+  }
+  return tokens;
+}
+
+/** (B) al final del PDF, en cuerpo pequeño, sin tocar la caja de totales. */
+function dibujarCondicionesGenerales(
+  doc: PDFDocument,
+  font: PDFFont,
+  bold: PDFFont,
+  idioma: 'es' | 'en' | 'es-en',
+  whatsappIcon: PDFImage | null
+): void {
+  const locales: Array<'es' | 'en'> =
+    idioma === 'en' ? ['en'] : idioma === 'es-en' ? ['es', 'en'] : ['es'];
+  const maxTop = 786;
+  const left = CONTENT_LEFT;
+  const maxWidth = CONTENT_RIGHT - CONTENT_LEFT;
+  let page = doc.addPage([PAGE_W, PAGE_H]);
+  page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: WHITE });
+  let enlaces: EnlaceCondicion[] = [];
+  let top = 46;
+
+  const cerrar = () => {
+    aplicarEnlacesCondicion(page, enlaces);
+    enlaces = [];
+    drawFooterBar(page, font, whatsappIcon);
+  };
+  const saltar = () => {
+    cerrar();
+    page = doc.addPage([PAGE_W, PAGE_H]);
+    page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: WHITE });
+    top = 46;
+  };
+
+  locales.forEach((locale, indiceLocale) => {
+    if (indiceLocale > 0) top += 8;
+    for (const bloque of bloquesCondiciones(locale)) {
+      const size = bloque.destacado ? 9 : 8;
+      const fuente = bloque.destacado ? bold : font;
+      const color = bloque.destacado ? BLUE : INK;
+      const lh = size + 2.6;
+      const palabras = bloque.texto.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+      const tokens = marcarFraseEnlace(palabras, bloque.fraseEnlace, bloque.urlEnlace);
+      const space = fuente.widthOfTextAtSize(' ', size);
+      const anchoDe = (texto: string) => fuente.widthOfTextAtSize(winAnsi(texto), size);
+      const lineas: Array<typeof tokens> = [];
+      let linea: typeof tokens = [];
+      let ancho = 0;
+      for (const token of tokens) {
+        const w = anchoDe(token.text);
+        const extra = linea.length > 0 ? space : 0;
+        if (linea.length > 0 && ancho + extra + w > maxWidth) {
+          lineas.push(linea);
+          linea = [token];
+          ancho = w;
+        } else {
+          linea.push(token);
+          ancho += extra + w;
+        }
+      }
+      if (linea.length > 0) lineas.push(linea);
+      for (const fila of lineas) {
+        if (top + lh > maxTop) saltar();
+        let x = left;
+        const baseline = topY(top + size * 0.78);
+        fila.forEach((token, i) => {
+          const shown = winAnsi(token.text);
+          const w = fuente.widthOfTextAtSize(shown, size);
+          page.drawText(shown, {
+            x,
+            y: baseline,
+            size,
+            font: fuente,
+            color: token.href ? BLUE : color,
+          });
+          if (token.href) {
+            page.drawLine({
+              start: { x, y: baseline - 1 },
+              end: { x: x + w, y: baseline - 1 },
+              thickness: 0.4,
+              color: BLUE,
+            });
+            enlaces.push({ x, y: baseline - 1, w, h: size + 2, url: token.href });
+          }
+          x += w + (i < fila.length - 1 ? space : 0);
+        });
+        top += lh;
+      }
+      top += bloque.destacado ? 6 : 3;
+    }
+  });
+  cerrar();
+}
 
 function anotarEnlace(
   page: PDFPage,

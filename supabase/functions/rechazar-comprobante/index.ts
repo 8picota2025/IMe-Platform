@@ -19,6 +19,7 @@ import { replyToDeCotizacion } from '../_shared/asesor.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { requireAdmin } from '../_shared/admin-auth.ts';
 import { enviarEmailPlantilla, escapeHtml } from '../_shared/email.ts';
+import { htmlNotaCondiciones } from '../../../src/lib/condiciones-generales-oferta.ts';
 import {
   expiryFromValidez,
   formalizarPath,
@@ -219,6 +220,7 @@ Deno.serve(async req => {
       motivo: escapeHtml(
         motivo || (locale === 'en' ? 'Receipt not valid' : 'Comprobante no valido')
       ),
+      nota_condiciones: htmlNotaCondiciones(locale === 'en' ? 'en' : 'es'),
     },
     pedidoId,
     [],

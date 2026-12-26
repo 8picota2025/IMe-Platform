@@ -157,7 +157,11 @@ describe('migración nota_correo', () => {
 
   it('schema.sql deja el placeholder después del saludo sin recortar el párrafo siguiente', () => {
     const schema = readFileSync(join(process.cwd(), 'supabase/schema.sql'), 'utf8');
-    expect(schema).toContain(`</h2>${PLACEHOLDER}<p>Hemos preparado tu cotizacion.`);
-    expect(schema).toContain(`</h2>${PLACEHOLDER}<p>We prepared your quote.`);
+    expect(schema).toContain(
+      `</h2>{{cuerpo_juridico}}${PLACEHOLDER}<p><strong>Referencia:</strong>`
+    );
+    expect(schema).toContain(
+      `</h2>{{cuerpo_juridico}}${PLACEHOLDER}<p><strong>Reference:</strong>`
+    );
   });
 });

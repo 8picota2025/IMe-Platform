@@ -6,6 +6,11 @@
 
 - [ ] BLOQUEANTE_BACKEND: aplicar `supabase/migrations/20261219183000_nota_correo_search_path.sql` en la base real. `20261219163000` ya está aplicada; el seguimiento solo restaura `SET search_path` en `tg_bloquear_envio_sin_aprobacion()`. No reescribe `email_templates`. En producción las tres plantillas dañadas y el `search_path` se restauraron a mano.
 
+## Condiciones generales de la oferta (2026-12-18)
+
+- [ ] TODO_CLIENTE: aplicar la migración `20261218120000_condiciones_generales_oferta` al desplegar, después del OK de Shoky. Actualiza las plantillas de correo ya guardadas. El envío también sustituye el bloque monoespaciado si esa migración aún no corrió.
+- [ ] COPY_CLIENTE_REVISAR: el castellano de la página, el PDF y el correo es el texto de Jurídico del 17-12-2026. La versión en inglés es traducción fiel y no viene firmada por Jurídico.
+
 ## CTR de las 5 familias (2026-12-17)
 
 - [ ] TODO_CLIENTE: aplicar las migraciones `20261217150000` a `20261217151600` y `20261217150200` solo con OK de Shoky. El build ya publica los artículos desde el repo; la tabla `articulos` y el CMS de landings no cambian hasta aplicar el SQL.

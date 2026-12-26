@@ -127,6 +127,7 @@ const LEGAL_SLUG_PAIRS: Array<{ es: string; en: string }> = [
   { es: 'devoluciones', en: 'returns' },
   { es: 'garantias', en: 'warranty' },
   { es: 'copyright', en: 'copyright' },
+  { es: 'condiciones-generales', en: 'general-conditions' },
 ];
 
 const PATH_SEGMENT_LOOKUP = new Map<string, { es: string; en: string }>();
