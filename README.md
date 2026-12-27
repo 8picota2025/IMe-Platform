@@ -98,6 +98,10 @@ cada sesión. Estado de fases en AGENTS.md sección "Estado de fases".
 - `BACKLOG_V2.md` — fuera de alcance V1
 - `docs/prompts/` — prompts de fase versionados
 - `docs/mcp-ime-comercio-cotizaciones.md` — herramientas MCP `ime-comercio` para buscar, editar y enviar cotizaciones (envío oficial con asesor y Reply-To)
+- `docs/imeia-asesor-path.md` — widget web IMEIA, poll y acuses de espera
+- `docs/WHATSAPP_CLOUD_API.md` — webhook WhatsApp Cloud API e IMEIA outbound
+- `docs/contenido-garantia-anticipo.md` — copy de garantía de fábrica y respaldo de anticipo (`identidad-publica.ts`)
+- `docs/supabase-edge-deploy-ci.md` — workflow de deploy de Edge Functions y secretos
 
 ## MCP de comercio para agentes remotos
 

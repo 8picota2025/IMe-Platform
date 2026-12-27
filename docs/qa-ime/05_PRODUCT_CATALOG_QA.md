@@ -17,3 +17,11 @@
 
 Validar en preprod: productos sin imagen/fabricante/referencia, duplicados,
 familias incorrectas, PDFs 404, filtros URL, paginación final y CTA por fulfillment.
+
+## UI de disponibilidad y precio (2026-12)
+
+Código: `src/components/ProductoCard.astro`, `ProductoLanding.astro`, `src/lib/disponibilidad-producto.ts`.
+
+- `disponible === false` en tarjeta: badge gris; en fichas de **solo cotización** (`sinVenta`) el copy es «consultar» (`producto.catalogo_consulta`), no «No disponible» — el CTA de cotizar sigue visible.
+- Ficha: sin stock documentado no se afirma «Disponible»; equipos sin precio publicado muestran consulta de disponibilidad (`producto.catalogo_consulta_disponibilidad`).
+- SEO/descripciones largas para buscadores: generadas en build (commits `feat(catalogo): mejores descripciones…`); validar `audit:seo-build` tras cambios de plantilla.

@@ -22,7 +22,16 @@ Tope de espera del widget: **180 s** de poll corto (cada 2 s). Cada HTTP individ
 6. Poll del cliente recibe texto, genera tarjetas solo desde enlaces I-ME existentes y cierra el turno en UI.
 7. Wake fallido → HTTP 503 `AGENT_UNAVAILABLE`. Poll que ve `timeout`/`failed` → 504/503. El widget muestra reintento + WhatsApp; nunca shortlist de catálogo ni copy consultiva.
 
-Mientras espera, el widget muestra «…», no la frase fija «IMEIA está preparando su respuesta…». Si el turno sigue abierto a los 60 s, rota una frase corta (la misma lista que WhatsApp, `src/lib/whatsapp-espera.ts`): una por turno, no en acuses (`ok`, `gracias`, `listo`, solo emoji) y no más de una cada 3 minutos. El compositor sigue bloqueado hasta que llega la respuesta o el error, así que no se apilan avisos.
+Mientras espera, el globo muestra copy de **acuse web** (`src/lib/asesor-espera.ts`), independiente de WhatsApp (`whatsapp-espera.ts`):
+
+| Tiempo desde el envío | ES (resumen) |
+| --------------------- | ------------ |
+| 0–28 s | «Recibido, estoy revisando nuestro catálogo…» |
+| ≥ 28 s y turno aún `pending` | «Sigo revisando el catálogo; en un momento te respondo.» |
+
+Constantes: `ASESOR_WEB_ACK_DELAY_MS` (0) y `ASESOR_WEB_PROGRESS_AFTER_MS` (28_000). Tests: `src/lib/asesor-espera.test.ts`.
+
+Durante el poll, errores **transitorios** no cancelan el turno: el cliente reintenta el mismo `turn_id` ante `invoke_abort`, `invoke_timeout`, `generic`, `agent_timeout` y `agent_unavailable` (`isRetryableAsesorTurnPollError` en `src/lib/asesor.ts`). Rate-limit, 403 y fallos de verificación siguen siendo terminales.
 
 ## Secretos y despliegue
 

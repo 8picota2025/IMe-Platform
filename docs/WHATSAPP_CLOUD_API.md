@@ -29,6 +29,17 @@ La respuesta al cliente la escribe el agente externo (no esta función, no Herme
 
 Idempotencia: tabla `whatsapp_inbound_events` (PK `wamid`). Salidas: `whatsapp_outbound_messages`. Rate-limit: `asesor_rate_limit` con identificador `whatsapp:wa:<from>`.
 
+### Documentos e imágenes en el lote del agente
+
+Si el usuario envía un adjunto con pie de foto, el `body` encolado en el webhook puede quedar **solo con el pie**. Antes del wake, `whatsapp-imeia-dispatch` (`supabase/functions/_shared/whatsapp-dispatch.ts`) lee `kind` y `raw` de `whatsapp_inbound_events` con service role y concatena una marca que el lector del agente ya entiende:
+
+| `kind` Meta | Marca típica |
+| ----------- | ------------- |
+| `document` con `filename` | `[documento adjunto: <nombre>]` |
+| `image` / `audio` / `video` sin nombre | `[image]`, `[audio]`, `[video]` |
+
+La marca se aplica solo al texto que va al agente (`messages/text` del lote); acuses, locale y mensajes `holding` no cambian. Si la consulta SQL falla, el despacho continúa sin marca (mismo comportamiento que antes). Tests: `scripts/whatsapp-pipeline.test.ts`.
+
 `verify_jwt = false` (Meta no envía JWT). La autenticación es el token de verificación (GET) y la firma HMAC (POST).
 
 ## Secretos (nombres; nunca commitear valores)
