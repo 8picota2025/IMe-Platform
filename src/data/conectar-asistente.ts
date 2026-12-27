@@ -110,6 +110,14 @@ export const CONECTAR_ASISTENTE = {
       'Ver información interna de I-ME ni datos de otros clientes.',
       'Dar diagnósticos o consejos clínicos.',
     ],
+    apiTitulo: 'Para programas y automatizaciones',
+    apiTexto:
+      'El catálogo completo también está en archivos JSON, en español e inglés. No necesitan clave ni registro y solo sirven para leer. Se actualizan cada vez que se publica la web.',
+    apiProductos: 'Todos los productos',
+    apiFamilias: 'Familias',
+    apiSpec: 'Especificación OpenAPI',
+    apiNota:
+      'Si el precio aparece como «null», el producto se cotiza. Para no descargar el archivo sin cambios, envíe la cabecera If-None-Match con el último ETag recibido.',
     datosTitulo: 'Sus datos',
     datos:
       'Para descargar fichas o pedir una cotización, el asistente registra su nombre, correo, empresa y teléfono. Solo debe hacerlo después de que usted acepte la',
@@ -168,6 +176,14 @@ export const CONECTAR_ASISTENTE = {
       'See I-ME internal information or other customers’ data.',
       'Give diagnoses or clinical advice.',
     ],
+    apiTitulo: 'For programs and automations',
+    apiTexto:
+      'The full catalog is also available as JSON files, in Spanish and English. They need no key or registration and are read-only. They are updated each time the website is published.',
+    apiProductos: 'All products',
+    apiFamilias: 'Families',
+    apiSpec: 'OpenAPI specification',
+    apiNota:
+      'A price of “null” means the product needs a quote. To avoid downloading an unchanged file, send the If-None-Match header with the last ETag you received.',
     datosTitulo: 'Your data',
     datos:
       'To download datasheets or request a quote, the assistant registers your name, email, company and phone. It should only do so after you accept the',

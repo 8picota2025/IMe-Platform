@@ -82,6 +82,8 @@ RewriteRule ^clear-sw/?$ /clear-sw.html [L]
 # /ia/ mostraba la página por defecto de Hostinger (default.php). Las instrucciones del MCP
 # público viven en la página bilingüe; /ia/server-card.json no entra en esta regla.
 RewriteRule ^ia(?:/(?:default\.php)?)?$ /es/conectar-asistente-ia/ [R=301,L]
+# La raíz de la API no tiene archivo: lleva a su documentación. Los .json no entran en esta regla.
+RewriteRule ^api(?:/v1)?/?$ /es/conectar-asistente-ia/ [R=301,L]
 # Rutas de descubrimiento MCP anteriores a ai-catalog.json: algunos clientes aún las prueban.
 RewriteRule ^\.well-known/mcp(?:\.json|/server-card\.json)?$ /ia/server-card.json [L]
 RewriteRule ^77/?$ /es/ [R=301,L]
@@ -268,6 +270,20 @@ RewriteRule ^1old(/.*)?$ /es/ [R=301,L]
   </FilesMatch>
   <FilesMatch "^server-card\.json$">
     Header set Content-Type "application/mcp-server-card+json"
+  </FilesMatch>
+  # API pública de lectura (/api/v1/<idioma>/) y su descubrimiento (RFC 9727).
+  <FilesMatch "^(?:products\.json|families\.json|openapi\.json|api-catalog)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET"
+    Header set Access-Control-Allow-Headers "Content-Type, If-None-Match"
+    Header set Access-Control-Expose-Headers "ETag"
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "^api-catalog$">
+    Header set Content-Type "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\""
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Link "</.well-known/api-catalog>; rel=\"api-catalog\""
   </FilesMatch>
 </IfModule>
 
