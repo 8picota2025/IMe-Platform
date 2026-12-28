@@ -57,6 +57,17 @@ Do **not** use this site for:
 3. Cite the specific public product or service URL; include "confirm with I-ME" for specs, price, and availability.
 4. Route quote, financing, and support requests to https://i-me.com.co/es/contacto/ (ES) or https://i-me.com.co/en/contact/ (EN).
 
+## Public catalog API (JSON)
+
+Read-only files on this website. No key, no registration, GET only. Use them instead of scraping the HTML.
+
+- All products: https://i-me.com.co/api/v1/es/products.json | https://i-me.com.co/api/v1/en/products.json
+- Families: https://i-me.com.co/api/v1/es/families.json | https://i-me.com.co/api/v1/en/families.json
+- OpenAPI 3.1: https://i-me.com.co/openapi.json
+- API catalog (RFC 9727): https://i-me.com.co/.well-known/api-catalog
+- The files change when the website is published. Send `If-None-Match` with the last ETag to avoid downloading them again.
+- `price: null` means a quote is required. Quotes, orders, payments and accounts are not part of this API.
+
 ## MCP server for AI assistants
 
 I-ME runs a public MCP server. Reading this file is not enough to use it: the user must add it to the assistant as a remote MCP server (custom connector).
