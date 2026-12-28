@@ -133,4 +133,10 @@ describe('API pública de lectura', () => {
       expect(ruta).toMatch(new RegExp(patron));
     expect('api/v1/es/products.json').not.toMatch(new RegExp(patron));
   });
+
+  it('.htaccess no escapa comillas en las cabeceras: LiteSpeed publica la barra', () => {
+    const cabeceras = leer('public', '.htaccess').match(/^\s*Header .+$/gm) ?? [];
+    expect(cabeceras.length).toBeGreaterThan(0);
+    expect(cabeceras.filter(linea => linea.includes('\\"'))).toEqual([]);
+  });
 });

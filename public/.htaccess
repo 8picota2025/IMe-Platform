@@ -280,10 +280,11 @@ RewriteRule ^1old(/.*)?$ /es/ [R=301,L]
     Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
   <FilesMatch "^api-catalog$">
-    Header set Content-Type "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\""
+    # Sin comillas dentro del valor: LiteSpeed publica también las barras que las escapan.
+    Header set Content-Type "application/linkset+json"
   </FilesMatch>
   <FilesMatch "\.html$">
-    Header set Link "</.well-known/api-catalog>; rel=\"api-catalog\""
+    Header set Link "</.well-known/api-catalog>; rel=api-catalog"
   </FilesMatch>
 </IfModule>
 
