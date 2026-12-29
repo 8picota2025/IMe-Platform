@@ -139,7 +139,6 @@ const HIGH_PRIORITY_ES_PATHS = new Set([
   '/es/desfibriladores-hospitalarios/',
   '/es/dotacion-monitoreo-uci/',
   '/es/dotacion-consultorio-ips/',
-  '/es/ciudades/medellin/',
   '/es/caminadores-para-adultos/',
   '/es/sillas-de-ruedas/',
   '/es/torres-laparoscopia/',

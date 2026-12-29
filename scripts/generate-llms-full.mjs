@@ -39,10 +39,7 @@ La dirección de Medellín y el teléfono +57 313 724 7353 son los datos de cont
 
 - I-ME (International Medical Enterprise IME S.A.S.) is a distributor and importer of biomedical equipment in Colombia. Operating office: CR 43 A 1 50, Medellín. It serves hospitals, clinics, IPS, laboratories and practices.
 - Imaging: https://i-me.com.co/es/imagenologia/ | https://i-me.com.co/en/imaging/
-- Digital X-ray project: https://i-me.com.co/es/imagenologia/rayos-x-digital/ | https://i-me.com.co/en/imaging/rayos-x-digital/
-- Digital mammography: https://i-me.com.co/es/imagenologia/mamografia-digital/ | https://i-me.com.co/en/imaging/mamografia-digital/
 - Clinic equipment checklist: https://i-me.com.co/es/dotacion-consultorio-ips/ | https://i-me.com.co/en/clinic-equipment-checklist/
-- Medical equipment sales in Medellín: https://i-me.com.co/es/ciudades/medellin/ | https://i-me.com.co/en/cities/medellin/
 - Sterilization: https://i-me.com.co/es/esterilizacion/ | https://i-me.com.co/en/sterilization/
 - Operating room: https://i-me.com.co/es/familias/sala-cirugia/ | https://i-me.com.co/en/families/sala-cirugia/
 - Biomedical equipment catalog: https://i-me.com.co/es/catalogo/ | https://i-me.com.co/en/catalog/

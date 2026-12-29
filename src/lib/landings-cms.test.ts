@@ -303,22 +303,14 @@ describe('tanda 3: ciudades', () => {
   });
 
   it('el NAP de Medellín coincide con el copy del código', () => {
-    const nap = readFileSync(
+    const sql = readFileSync(
       new URL(
         '../../supabase/migrations/20261122191000_ciudades_nap_medellin.sql',
         import.meta.url
       ),
       'utf8'
     );
-    const venta = readFileSync(
-      new URL(
-        '../../supabase/migrations/20261229183000_ciudad_medellin_venta_equipos.sql',
-        import.meta.url
-      ),
-      'utf8'
-    );
     for (const slug of CIUDADES_NAP_POR_MIGRACION.keys()) {
-      const sql = slug === 'medellin' ? venta : nap;
       const re = new RegExp(
         `clave = '${slug}'[\\s\\S]*?contenido_es = \\$ime_landing\\$(.*?)\\$ime_landing\\$::jsonb,\\s*contenido_en = \\$ime_landing\\$(.*?)\\$ime_landing\\$::jsonb`
       );

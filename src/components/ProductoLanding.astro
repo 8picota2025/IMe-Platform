@@ -30,7 +30,6 @@ import {
 import { fichaSinMencionPrecio } from '../lib/ficha-sin-precio';
 import { muestraPromoPadbot } from '../data/promo-padbot';
 import NotaPromoPadbot from './NotaPromoPadbot.astro';
-import FichaDm166Proyecto from './FichaDm166Proyecto.astro';
 import ResumenLinea from './ResumenLinea.astro';
 
 interface Props {
@@ -782,14 +781,6 @@ const verFamiliaLabel =
       </div>
     </div>
   </section>
-
-  {
-    producto.slug === 'mamografo-digital-dm166-series-ref-dm166-angell' && (
-      <div class="container">
-        <FichaDm166Proyecto locale={locale} producto={producto} />
-      </div>
-    )
-  }
 
   <!-- Contenido tabulado + asistencia -->
   <section class="pdp-lower container" data-pdp-tabs>

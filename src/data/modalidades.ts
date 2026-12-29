@@ -17,13 +17,6 @@ export interface EnlaceModalidad {
   label_en: string;
 }
 
-export interface SeccionModalidad {
-  titulo_es: string;
-  titulo_en: string;
-  parrafos_es: string[];
-  parrafos_en: string[];
-}
-
 export interface PaginaModalidad {
   slug: string;
   title_es: string;
@@ -43,16 +36,6 @@ export interface PaginaModalidad {
   todo_en?: string;
   enlaces?: EnlaceModalidad[];
   faq?: Array<{ q_es: string; a_es: string; q_en: string; a_en: string }>;
-  secciones?: SeccionModalidad[];
-  ctaPrimario_es?: string;
-  ctaPrimario_en?: string;
-  notaCta_es?: string;
-  notaCta_en?: string;
-  mostrarGarantia?: boolean;
-  mostrarGarantiaAnticipo?: boolean;
-  mostrarPadbotImagen?: boolean;
-  /** Slug cuya tabla de especificaciones se copia de la ficha, sin añadir datos. */
-  tablaFichaSlug?: string;
 }
 
 const DR_FIJO: GrupoModalidad = {
@@ -85,60 +68,23 @@ const DR_MOVIL: GrupoModalidad = {
 export const MODALIDADES_IMAGEN: PaginaModalidad[] = [
   {
     slug: 'rayos-x-digital',
-    title_es: 'Rayos X digital y proyecto de sala en Colombia | I-ME',
-    title_en: 'Digital X-ray and room project in Colombia | I-ME',
+    title_es: 'Rayos X digital DR fijos y móviles en Colombia | I-ME',
+    title_en: 'Fixed and mobile digital DR X-ray in Colombia | I-ME',
     description_es:
-      'Rayos X digital DR de sala y móvil en Colombia. Proyecto llave en mano: equipo, instalación, capacitación y acompañamiento en la licencia. Bajo cotización.',
+      'Sistemas de rayos X móviles y DR de sala en Colombia. Compare el DR móvil, el de piso y el de techo del catálogo I-ME. Precio bajo cotización.',
     description_en:
-      'Room and mobile digital DR X-ray in Colombia. Turnkey project: equipment, installation, training and license support. Price on quotation.',
-    h1_es: 'Rayos X digital: sala, equipo y licencia',
-    h1_en: 'Digital X-ray: room, equipment and license',
+      'Mobile X-ray systems and room DR in Colombia. Compare the mobile, floor and ceiling DR units in the I-ME catalog. Price on quotation.',
+    h1_es: 'Sistemas de rayos X móviles y DR de sala',
+    h1_en: 'Mobile X-ray systems and room DR',
     intro_es:
-      'Un sistema de rayos X no se cierra con la ficha del tubo. La sala, la instalación y la licencia van en el mismo proyecto. Aquí están las referencias activas del catálogo, separadas por instalación. El precio de estos equipos va bajo cotización.',
+      'Si busca un sistema de rayos X móvil o un DR de sala, aquí están las referencias activas, separadas por instalación. El precio va bajo cotización, por equipo, con instalación y documentos en la propuesta.',
     intro_en:
-      'An X-ray system is not closed by the tube sheet alone. The room, the installation and the license belong in the same project. The active catalog references are here, split by how they are installed. These units are priced on quotation.',
+      'If you need a mobile X-ray system or a room DR, the active references are here, split by how they are installed. The price is on quotation, per unit, with installation and documents in the proposal.',
     body_es: [
       'El grupo de equipos móviles reúne el DR móvil y el Lingxi. El de sala reúne techo, piso y mesa. dr-mobile y dr-uc-arm son alias que redirigen a la ficha canónica.',
     ],
     body_en: [
       'The mobile group lists the mobile DR and the Lingxi unit. The room group lists ceiling, floor and table systems. dr-mobile and dr-uc-arm redirect to the canonical sheet.',
-    ],
-    ctaPrimario_es: 'Solicite cotización de proyecto',
-    ctaPrimario_en: 'Request a project quotation',
-    notaCta_es: 'La visita técnica se agenda solo a solicitud.',
-    notaCta_en: 'A technical site visit is scheduled only on request.',
-    mostrarGarantia: true,
-    mostrarGarantiaAnticipo: true,
-    mostrarPadbotImagen: true,
-    secciones: [
-      {
-        titulo_es: 'Qué cambia con la Resolución 1811 de 2025',
-        titulo_en: 'What Resolution 1811 of 2025 changes',
-        parrafos_es: [
-          'La Resolución 1811 de 2025 del Ministerio de Salud y Protección Social, del 4 de septiembre de 2025, reglamenta el uso de equipos generadores de radiación ionizante, el control de calidad, las licencias y la prestación de servicios de protección radiológica. El texto oficial está en el PDF del Ministerio.',
-          'El artículo 16 exige licencia de práctica médica ante la secretaría departamental o distrital de salud de la jurisdicción de la instalación, para equipos fijos, portátiles, móviles o unidades móviles. El artículo 17 clasifica el radiodiagnóstico de alta, media y baja complejidad en la categoría II. El artículo 20 pide, entre otros documentos, el cálculo de blindaje elaborado por quien tenga la licencia de protección radiológica y control de calidad, y el informe de control de calidad.',
-          'El artículo 47 dispone que la resolución rige seis meses después de su publicación en el Diario Oficial y que, desde esa fecha, deroga la Resolución 482 de 2018. La página de radiaciones ionizantes del Ministerio anuncia la entrada en vigencia el 6 de marzo de 2026. La Superintendencia Nacional de Salud, en su compilación jurídica, registra la publicación en el Diario Oficial No. 53.234 del 5 de septiembre de 2025.',
-          'Las licencias vigentes de categoría I o II se mantienen hasta su vencimiento, según el artículo 46. Las solicitudes nuevas o de renovación se adelantan con la 1811. I-ME no expide la licencia: acompaña el expediente del equipo y de la instalación. El detalle del trámite está en la guía de licencia, blindaje y documentos de la sala.',
-        ],
-        parrafos_en: [
-          'Resolution 1811 of 2025 of the Ministry of Health, dated 4 September 2025, regulates ionizing-radiation equipment, quality control, licenses and radiological-protection services. The official text is the Ministry PDF.',
-          'Article 16 requires a medical-practice license from the departmental or district health secretariat of the installation, for fixed, portable, mobile or mobile-unit equipment. Article 17 places high-, medium- and low-complexity radiodiagnosis in category II. Article 20 asks, among other documents, for a shielding calculation prepared by a holder of the radiological-protection and quality-control license, and for the quality-control report.',
-          'Article 47 states that the resolution takes effect six months after publication in the Diario Oficial and, from that date, repeals Resolution 482 of 2018. The Ministry ionizing-radiation page announces entry into force on 6 March 2026. The Superintendencia Nacional de Salud legal compilation records publication in Diario Oficial No. 53.234 of 5 September 2025.',
-          'Category I or II licenses already issued remain valid until they expire, under article 46. New or renewal applications follow Resolution 1811. I-ME does not issue the license: it supports the equipment and installation file. The procedure is set out in the room-license guide.',
-        ],
-      },
-      {
-        titulo_es: 'Qué incluye un proyecto llave en mano',
-        titulo_en: 'What a turnkey project includes',
-        parrafos_es: [
-          'La cotización de proyecto cubre cuatro piezas, y cada una se deja por escrito: el equipo de la referencia elegida, la instalación en la sala o en el punto de uso, la capacitación del personal que operará el sistema, y el acompañamiento en la licencia. Ese acompañamiento reúne la documentación del equipo y el alcance de instalación que la secretaría pueda pedir. No sustituye al físico, al cálculo de blindaje ni al acto administrativo de la secretaría.',
-          'La habilitación del servicio sigue el estándar de habilitación vigente. La licencia de radiación y la habilitación del prestador son trámites distintos. Confirme ambos con su área regulatoria antes de firmar la orden.',
-        ],
-        parrafos_en: [
-          'The project quotation covers four items, each in writing: the chosen reference, installation in the room or at the point of use, training for the staff who will operate the system, and support during the license file. That support gathers the equipment documents and the installation scope the secretariat may ask for. It does not replace the physicist, the shielding calculation or the secretariat’s administrative act.',
-          'Service habilitation still follows the habilitation standard in force. The radiation license and provider habilitation are different procedures. Confirm both with your regulatory team before signing the order.',
-        ],
-      },
     ],
     enlaces: [
       {
@@ -172,12 +118,6 @@ export const MODALIDADES_IMAGEN: PaginaModalidad[] = [
         a_es: 'Bajo cotización, por referencia. La propuesta incluye la instalación y el soporte que el servicio pida.',
         q_en: 'How is the mobile DR quoted?',
         a_en: 'On quotation, by reference. The proposal includes the installation and support the service asks for.',
-      },
-      {
-        q_es: '¿I-ME expide la licencia de la sala?',
-        a_es: 'No. La licencia la expide la secretaría de salud. I-ME cotiza el equipo, la instalación, la capacitación y el acompañamiento documental del proyecto.',
-        q_en: 'Does I-ME issue the room license?',
-        a_en: 'No. The health secretariat issues the license. I-ME quotes the equipment, installation, training and documentary support for the project.',
       },
     ],
     grupos: [DR_FIJO, DR_BRAZO, DR_MOVIL],
@@ -236,46 +176,20 @@ export const MODALIDADES_IMAGEN: PaginaModalidad[] = [
   },
   {
     slug: 'mamografia-digital',
-    title_es: 'Mamografía digital y proyecto DM166 en Colombia | I-ME',
-    title_en: 'Digital mammography and DM166 project in Colombia | I-ME',
+    title_es: 'Mamografía digital para clínicas en Colombia | I-ME',
+    title_en: 'Digital mammography for clinics in Colombia | I-ME',
     description_es:
-      'Mamógrafo digital para clínicas en Colombia: DM156, DM166 y Fanghua. La tabla del DM166 copia solo la ficha. Precio bajo cotización.',
+      'Mamógrafo digital para clínicas en Colombia: DM156, DM166 y Fanghua. Cada ficha es una referencia. Precio bajo cotización.',
     description_en:
-      'Digital mammography for clinics in Colombia: DM156, DM166 and Fanghua. The DM166 table copies only the sheet. Price on quotation.',
-    h1_es: 'Mamografía digital: referencias y proyecto',
-    h1_en: 'Digital mammography: references and project',
+      'Digital mammography for clinics in Colombia: DM156, DM166 and Fanghua. Each sheet is its own reference. Price on quotation.',
+    h1_es: 'Mamografía digital en el catálogo I-ME',
+    h1_en: 'Digital mammography in the I-ME catalog',
     intro_es:
-      'Tres sistemas de mamografía digital están activos en el catálogo. Las opciones de cada uno están solo en su ficha. El DM166 se cotiza como proyecto: equipo, instalación y capacitación según la propuesta. El precio va bajo cotización.',
+      'Tres sistemas de mamografía digital están activos en el catálogo. Las opciones de cada uno (tomosíntesis, detector u otras) están solo en su ficha, no se copian de un modelo a otro.',
     intro_en:
-      'Three digital mammography systems are active in the catalog. Options on each one stay on its own sheet. The DM166 is quoted as a project: equipment, installation and training as set out in the proposal. The price is on quotation.',
-    body_es: [
-      'La tabla siguiente copia únicamente las especificaciones publicadas en la ficha del DM166. Si una configuración cambia detector, software o accesorios, esa diferencia se confirma en la cotización, no se completa aquí.',
-    ],
-    body_en: [
-      'The table below copies only the specifications published on the DM166 sheet. If a configuration changes detector, software or accessories, that difference is confirmed in the quotation and is not filled in here.',
-    ],
-    ctaPrimario_es: 'Solicite cotización de proyecto',
-    ctaPrimario_en: 'Request a project quotation',
-    notaCta_es: 'La videollamada técnica se agenda solo a solicitud.',
-    notaCta_en: 'A technical video call is scheduled only on request.',
-    mostrarGarantia: true,
-    mostrarGarantiaAnticipo: true,
-    mostrarPadbotImagen: true,
-    tablaFichaSlug: 'mamografo-digital-dm166-series-ref-dm166-angell',
-    secciones: [
-      {
-        titulo_es: 'Cómo se arma el proyecto de mamografía',
-        titulo_en: 'How the mammography project is scoped',
-        parrafos_es: [
-          'DM156, DM166 y Fanghua se cotizan por separado. Abra la ficha de la referencia y pida la configuración que el servicio va a instalar. I-ME no publica un precio de lista para estos equipos.',
-          'La propuesta de proyecto deja por escrito el equipo, la instalación y la capacitación. La visita o la videollamada técnica no se dan por hechas: se agendan solo si usted las solicita.',
-        ],
-        parrafos_en: [
-          'DM156, DM166 and Fanghua are quoted separately. Open the sheet for the reference and ask for the configuration the service will install. I-ME does not publish a list price for these units.',
-          'The project proposal sets out the equipment, installation and training in writing. A site visit or a technical video call is not assumed: it is scheduled only if you request it.',
-        ],
-      },
-    ],
+      'Three digital mammography systems are active in the catalog. Options on each one stay on its own page and are not copied from another model.',
+    body_es: [],
+    body_en: [],
     grupos: [
       {
         titulo_es: 'Sistemas publicados',
@@ -300,12 +214,6 @@ export const MODALIDADES_IMAGEN: PaginaModalidad[] = [
         label_es: 'Familia de imagenología',
         label_en: 'Imaging family',
       },
-      {
-        href_es: '/es/productos/mamografo-digital-dm166-series-ref-dm166-angell/',
-        href_en: '/en/products/mamografo-digital-dm166-series-ref-dm166-angell/',
-        label_es: 'Ficha del mamógrafo DM166',
-        label_en: 'DM166 mammography sheet',
-      },
     ],
     faq: [
       {
@@ -313,12 +221,6 @@ export const MODALIDADES_IMAGEN: PaginaModalidad[] = [
         a_es: 'No. DM156, DM166 y Fanghua se cotizan por separado. Las opciones de cada uno están solo en su ficha.',
         q_en: 'Is there a single mammography price?',
         a_en: 'No. DM156, DM166 and Fanghua are quoted separately. Options on each one stay on its own sheet.',
-      },
-      {
-        q_es: '¿La tabla del DM166 añade datos que la ficha no trae?',
-        a_es: 'No. La tabla copia las especificaciones publicadas en la ficha. La configuración final se confirma en la cotización.',
-        q_en: 'Does the DM166 table add data the sheet does not state?',
-        a_en: 'No. The table copies the specifications published on the sheet. The final configuration is confirmed in the quotation.',
       },
     ],
   },

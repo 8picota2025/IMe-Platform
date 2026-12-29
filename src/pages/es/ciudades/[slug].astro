@@ -13,8 +13,6 @@ import { familiaDisplayName } from '../../../data/familia-seo';
 import { getCityLandingCms, getFamiliaSeoCms } from '../../../lib/landings-cms';
 import { t } from '../../../i18n/utils';
 import BloqueUltrasonidoCiudad from '../../../components/BloqueUltrasonidoCiudad.astro';
-import { buildWhatsAppHref, IME_WHATSAPP_DISPLAY } from '../../../lib/contacto-oficial';
-import { ORGANIZATION_ID } from '../../../lib/seo';
 
 export function getStaticPaths() {
   return listCitySlugs().map(slug => ({ params: { slug } }));
@@ -38,27 +36,6 @@ const focus = (await Promise.all(city.focusFamilias.map(s => getFamiliaSeoCms(s)
 const jsonLd = combineJsonLd(
   buildOrganizationJsonLd(),
   buildCityServiceJsonLd(locale, { name: city.name_es, slug }),
-  ...(slug === 'medellin'
-    ? [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'LocalBusiness',
-          '@id': `${seo.canonical}#localbusiness`,
-          name: 'I-ME International Medical Enterprise S.A.S.',
-          url: seo.canonical,
-          telephone: '+57-313-724-7353',
-          email: 'info@i-me.com.co',
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: 'CR 43 A 1 50',
-            addressLocality: 'Medellín',
-            addressRegion: 'Antioquia',
-            addressCountry: 'CO',
-          },
-          parentOrganization: { '@id': ORGANIZATION_ID },
-        },
-      ]
-    : []),
   buildBreadcrumbJsonLd([
     { name: t(locale, 'catalogo.migas_inicio'), url: buildCanonical('/es/') },
     { name: 'Ciudades', url: buildCanonical('/es/ciudades/bogota') },
@@ -82,20 +59,7 @@ const jsonLd = combineJsonLd(
       <h1>{city.h1_es}</h1>
       <p>{city.lead_es}</p>
       <p style="margin-top:1.25rem">
-        {
-          slug === 'medellin' ? (
-            <a
-              class="btn btn-primary"
-              href={buildWhatsAppHref('Hola, quiero cotizar equipos médicos en Medellín.')}
-            >
-              Escribir por WhatsApp {IME_WHATSAPP_DISPLAY}
-            </a>
-          ) : (
-            <a class="btn btn-primary" href="/es/contacto/">
-              Solicitar cotización
-            </a>
-          )
-        }
+        <a class="btn btn-primary" href="/es/contacto/">Solicitar cotización</a>
         <a class="btn btn-ghost" href="/es/catalogo/" style="margin-left:0.5rem">Ver catálogo</a>
       </p>
     </div>
