@@ -100,9 +100,13 @@ describe('agent-ready', () => {
     expect(llms).toContain('19% VAT (IVA)');
     expect(llms).not.toMatch(/19% VAT(?! \(IVA\))/);
     expect(llms).toContain('## Datos legales y de contacto');
-    expect(llms).toContain('Matrícula mercantil: 277293, Cámara de Comercio Aburrá Sur (desde 18-sep-2024)');
-    expect(llms).toContain('Calle 28 Sur 29 83, Envigado');
-    expect(llms).toContain('datos de contacto actuales');
+    expect(llms).toContain(
+      'Matrícula mercantil: 277293, Cámara de Comercio Aburrá Sur (desde 18-sep-2024)'
+    );
+    expect(llms).toContain('CR 43 A 1 50, Medellín');
+    expect(llms).not.toContain('Envigado');
+    expect(llms).not.toContain('Calle 28 Sur 29 83');
+    expect(llms).toContain('datos de contacto publicados');
     expect(llms).toContain('info@i-me.com.co');
     const phones = llms.match(/\+\d[\d ]{8,}\d/g) ?? [];
     expect(new Set(phones)).toEqual(new Set(['+57 313 724 7353']));
