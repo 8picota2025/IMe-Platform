@@ -77,6 +77,17 @@ const LEGAL_SLUG_PAIRS = [
   { es: 'copyright', en: 'copyright' },
 ];
 
+const FULL_PATH_PAIRS = [
+  {
+    es: '/es/conocimiento/clasificacion-riesgo-dispositivos-medicos/',
+    en: '/en/medical-device-classification-colombia/',
+  },
+  {
+    es: '/es/conocimiento/renovacion-modificacion-registro-invima/',
+    en: '/en/invima-registration-timelines-renewals/',
+  },
+];
+
 const PATH_SEGMENT_LOOKUP = new Map();
 for (const pair of PATH_SEGMENT_PAIRS) {
   PATH_SEGMENT_LOOKUP.set(pair.es, pair);
@@ -167,6 +178,8 @@ const HIGH_PRIORITY_ES_PATHS = new Set([
   '/es/conocimiento/monitor-signos-vitales-por-servicio/',
   '/es/conocimiento/sisdis-reporte-precios-dispositivos-medicos/',
   '/es/registro-sanitario-invima-fabricantes/',
+  '/es/conocimiento/clasificacion-riesgo-dispositivos-medicos/',
+  '/es/conocimiento/renovacion-modificacion-registro-invima/',
   '/es/conocimiento/caminadores-para-adultos-guia-compra-colombia/',
   '/es/conocimiento/guia-monitores-multiparametricos-uci/',
   '/es/proyectos/',
@@ -185,6 +198,10 @@ function withTrailingSlash(path) {
 }
 
 function getLocalizedPath(path, targetLocale) {
+  const normalized = withTrailingSlash(path.startsWith('/') ? path : `/${path}`);
+  const fullPair = FULL_PATH_PAIRS.find(pair => pair.es === normalized || pair.en === normalized);
+  if (fullPair) return fullPair[targetLocale];
+
   const stripped = path.replace(/^\/(es|en)(?=\/|$)/, '');
   if (!stripped || stripped === '/') return `/${targetLocale}/`;
 

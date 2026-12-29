@@ -11,6 +11,7 @@ import { getArticulosConocimiento } from '../../lib/conocimiento-borradores';
 import { agruparPorTema } from '../../lib/conocimiento-clusters';
 import TarjetaArticulo from '../../components/conocimiento/TarjetaArticulo.astro';
 import NavTemas from '../../components/conocimiento/NavTemas.astro';
+import InvimaClusterIndex from '../../components/conocimiento/InvimaClusterIndex.astro';
 import { t } from '../../i18n/utils';
 import '../../styles/site-faithful.css';
 
@@ -77,6 +78,7 @@ const jsonLd = combineJsonLd(
     <section class="section" aria-label={t(locale, 'conocimiento.listado_titulo')}>
       <div class="container">
         <NavTemas temas={temas} locale={locale} total={articulos.length} />
+        <InvimaClusterIndex locale={locale} />
         <div class="s-header fade-in">
           <div class="s-label">
             {
