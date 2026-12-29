@@ -5,7 +5,12 @@ import {
   readAnalyticsLanding,
   rememberAnalyticsLanding,
 } from './analytics-landing';
-import { INVIMA_CHECKLIST_EN, INVIMA_REGISTRATION_EN, INVIMA_TOPIC_EN } from '../data/invima-seo';
+import {
+  INVIMA_CHECKLIST_EN,
+  INVIMA_REGISTRATION_EN,
+  INVIMA_TOPIC_EN,
+  INVIMA_TOPIC_ES,
+} from '../data/invima-seo';
 
 describe('buildGa4EventParams', () => {
   it('siempre incluye page_location y descarta PII', () => {
@@ -83,5 +88,16 @@ describe('snippets INVIMA EN', () => {
     expect(INVIMA_REGISTRATION_EN.title.toLowerCase()).toContain('medical device registration');
     expect(INVIMA_CHECKLIST_EN.description.toLowerCase()).toContain('request a quote');
     expect(INVIMA_TOPIC_EN.description).not.toMatch(/\d{4,}/);
+  });
+
+  it('el tema INVIMA en español abre con la consulta y nombra Colombia', () => {
+    expect(INVIMA_TOPIC_ES.title).toBe('INVIMA: registro sanitario en Colombia | I-ME');
+    expect(INVIMA_TOPIC_ES.title.length).toBeLessThanOrEqual(60);
+    expect(INVIMA_TOPIC_ES.h1.startsWith('INVIMA')).toBe(true);
+    expect(INVIMA_TOPIC_ES.description.startsWith('INVIMA')).toBe(true);
+    expect(INVIMA_TOPIC_ES.description).toContain('Colombia');
+    expect(INVIMA_TOPIC_ES.description).toContain('Decreto 4725');
+    expect(INVIMA_TOPIC_ES.description.length).toBeLessThanOrEqual(155);
+    expect(INVIMA_TOPIC_ES.description).not.toMatch(/registro\s+sanitario\s+n[.ºo]/i);
   });
 });

@@ -2,6 +2,10 @@
 
 > Actualizar en cada fase. Usar exactamente las etiquetas definidas.
 
+## SEO INVIMA, CTR y fichas Saikang (2026-12-29)
+
+- [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229200000_seo_fichas_saikang_invima.sql` en la base real solo con OK de Shoky. El SQL corrige nombres y descripciones; no cambia slugs. No hay ficha SKB04 que fusionar: SKB041-3 de respaldo y de cuerpo completo son PDF distintos.
+
 ## Nota del correo de cotización (2026-12-19)
 
 - [ ] BLOQUEANTE_BACKEND: aplicar `supabase/migrations/20261219183000_nota_correo_search_path.sql` en la base real. `20261219163000` ya está aplicada; el seguimiento solo restaura `SET search_path` en `tg_bloquear_envio_sin_aprobacion()`. No reescribe `email_templates`. En producción las tres plantillas dañadas y el `search_path` se restauraron a mano.

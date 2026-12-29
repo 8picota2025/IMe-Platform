@@ -124,12 +124,12 @@ export const MODALIDADES_IMAGEN: PaginaModalidad[] = [
   },
   {
     slug: 'arco-en-c',
-    title_es: 'Arco en C para quirófano en Colombia | I-ME',
-    title_en: 'C-arm systems for the operating room in Colombia | I-ME',
+    title_es: 'Arco en C ALC-280 y HUA II en Colombia | I-ME',
+    title_en: 'C-arm ALC-280 and HUA II in Colombia | I-ME',
     description_es:
-      'Arco en C para quirófano en Colombia: ALC-280 Series y HUA II, dos referencias distintas. Precio bajo cotización, según el servicio.',
+      'Arco en C para quirófano en Colombia: ALC-280 Series y HUA II. Precio bajo cotización. WhatsApp +57 313 724 7353.',
     description_en:
-      'C-arm for the operating room in Colombia: ALC-280 Series and HUA II, two different references. Price on quotation, by service.',
+      'C-arm for the operating room in Colombia: ALC-280 Series and HUA II. Price on quotation. WhatsApp +57 313 724 7353.',
     h1_es: 'Arco en C: ALC-280 Series y HUA II',
     h1_en: 'C-arm: ALC-280 Series and HUA II',
     intro_es:

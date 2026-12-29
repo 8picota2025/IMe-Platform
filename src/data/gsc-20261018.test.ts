@@ -4,27 +4,26 @@ import { getFamiliaSeo } from './familia-seo';
 import { getProductoSeoCopy } from './producto-seo-copy';
 import { TEMAS_CONOCIMIENTO } from './temas-conocimiento';
 import { buildPageTitle } from '../lib/seo';
+import { getAlternateLinks } from '../i18n/utils';
 
 describe('GSC 10–16 oct 2026', () => {
   it('la guía INVIMA abre con la consulta y no inventa registros', () => {
     const tema = TEMAS_CONOCIMIENTO['invima-regulacion'];
     expect(tema).toBeDefined();
     expect(tema!.es).toEqual({
-      nombre: 'INVIMA: registro sanitario de dispositivos médicos',
+      nombre: 'INVIMA: registro sanitario en Colombia',
       intro:
-        'Cómo consultar registros INVIMA y planificar el registro sanitario de dispositivos médicos en Colombia (Decreto 4725 de 2005): requisitos y tarifas. I-ME.',
+        'INVIMA en Colombia: consulte registros y planifique el registro sanitario de dispositivos médicos (Decreto 4725 de 2005). I-ME.',
     });
     expect(tema!.en).toEqual({
       nombre: 'INVIMA: Medical Device Registration in Colombia',
       intro:
         'How to check INVIMA registrations and plan medical device registration in Colombia (Decree 4725 of 2005): requirements, fees and phases. Contact I-ME.',
     });
-    expect(tema!.es.intro).toHaveLength(154);
+    expect(tema!.es.intro).toHaveLength(127);
     expect(tema!.en.intro).toHaveLength(150);
-    expect(buildPageTitle(tema!.es.nombre)).toBe(
-      'INVIMA: registro sanitario de dispositivos médicos | I-ME'
-    );
-    expect(buildPageTitle(tema!.es.nombre)).toHaveLength(57);
+    expect(buildPageTitle(tema!.es.nombre)).toBe('INVIMA: registro sanitario en Colombia | I-ME');
+    expect(buildPageTitle(tema!.es.nombre)).toHaveLength(45);
     expect(buildPageTitle(tema!.en.nombre)).toBe(
       'INVIMA: Medical Device Registration in Colombia | I-ME'
     );
@@ -99,5 +98,33 @@ describe('GSC 10–16 oct 2026', () => {
       'RewriteRule ^es/conocimiento/tema/invima-regulacion$ /es/conocimiento/tema/invima-regulacion/ [R=301,L]'
     );
     expect(htaccess).toContain('RewriteRule ^es$ /es/ [R=301,L]');
+  });
+
+  it('el hreflang de INVIMA es recíproco y x-default apunta al español', () => {
+    const es = getAlternateLinks('/es/conocimiento/tema/invima-regulacion/');
+    const en = getAlternateLinks('/en/knowledge/topic/invima-regulacion/');
+    expect(es).toEqual(en);
+    expect(es).toEqual([
+      {
+        locale: 'es',
+        hreflang: 'es',
+        href: 'https://i-me.com.co/es/conocimiento/tema/invima-regulacion/',
+      },
+      {
+        locale: 'es',
+        hreflang: 'es-CO',
+        href: 'https://i-me.com.co/es/conocimiento/tema/invima-regulacion/',
+      },
+      {
+        locale: 'en',
+        hreflang: 'en',
+        href: 'https://i-me.com.co/en/knowledge/topic/invima-regulacion/',
+      },
+      {
+        locale: 'x-default',
+        hreflang: 'x-default',
+        href: 'https://i-me.com.co/es/conocimiento/tema/invima-regulacion/',
+      },
+    ]);
   });
 });

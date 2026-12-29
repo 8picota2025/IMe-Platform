@@ -22,6 +22,15 @@ describe('nombre descriptivo', () => {
         'es'
       )
     ).toBe('Mesa de terapia espinal eléctrica SK-PB021 Saikang');
+    expect(
+      nombreDescriptivo(
+        {
+          slug: 'esterilizador-de-vapor-ref-sdl-d0313-saikang',
+          nombre: 'Equipo de esterilización Ref. SDL-D0313 Saikang',
+        },
+        'es'
+      )
+    ).toBe('Esterilizador de vapor SDL-D0313 Saikang');
   });
 
   it('respeta los nombres propios, el inglés y las fichas sin tipo conocido', () => {
