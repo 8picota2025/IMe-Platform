@@ -1,5 +1,13 @@
 import type { Locale } from '../i18n/utils';
-import { GARANTIA_ANTICIPO_PARRAFOS, GARANTIA_ANTICIPO_TITULO } from '../data/identidad-publica';
+import {
+  GARANTIA_ANTICIPO_PARRAFOS,
+  GARANTIA_ANTICIPO_TITULO,
+  GARANTIA_PROPIETARIO,
+} from '../data/identidad-publica';
+
+/** Traducción fiel del texto de garantía de fábrica aprobado para la política legal. */
+const GARANTIA_FABRICA_EN =
+  'The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty expires.';
 
 export type LegalKind =
   | 'privacidad'
@@ -634,6 +642,10 @@ const esPages: LegalPage[] = [
           'La garantía de cada producto se rige por la cotización formal, factura, documentación del fabricante y normativa colombiana aplicable. El alcance puede variar por equipo, marca, modelo, serial, repuesto, accesorio o consumible.',
           'Cuando aplique, I-ME coordina diagnóstico, soporte técnico, gestión con fabricante, repuestos, instalación, capacitación o mantenimiento según el alcance contratado.',
         ],
+      },
+      {
+        heading: 'Garantía de fábrica',
+        body: [GARANTIA_PROPIETARIO.es],
       },
       {
         heading: 'Exclusiones habituales',
@@ -1381,6 +1393,10 @@ const enPages: LegalPage[] = [
           'Each product warranty is governed by the formal quote, invoice, manufacturer documentation and applicable Colombian law. Scope may vary by equipment, brand, model, serial number, spare part, accessory or consumable.',
           'Where applicable, I-ME coordinates diagnosis, technical support, manufacturer management, spare parts, installation, training or maintenance according to the contracted scope.',
         ],
+      },
+      {
+        heading: 'Factory warranty',
+        body: [GARANTIA_FABRICA_EN],
       },
       {
         heading: 'Common exclusions',
