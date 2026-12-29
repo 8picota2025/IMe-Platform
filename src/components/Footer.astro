@@ -153,7 +153,7 @@ const gruposFooterBase: Array<{
       { href: es ? '/es/recursos/' : '/en/resources/', label: L('Recursos', 'Resources') },
       {
         href: path('/conectar-asistente-ia'),
-        label: L('Conectar un asistente de IA', 'Connect an AI assistant'),
+        label: L('API y MCP para asistentes de IA', 'API & MCP for AI assistants'),
       },
     ],
   },
@@ -367,6 +367,9 @@ const gruposFooter = (
             <a href={`/${locale}/legal/${getLegalSlug(link.kind, locale)}/`}>{link.label}</a>
           ))
         }
+        <a href={path('/conectar-asistente-ia')}>
+          {L('API y MCP para asistentes de IA', 'API & MCP for AI assistants')}
+        </a>
         <button type="button" id="ime-footer-consent-preferences" class="footer__legal-btn">
           {t(locale, 'consent.personalizar')}
         </button>

@@ -76,19 +76,15 @@ describe('buildOrganizationJsonLd', () => {
     const address = org.address as { streetAddress: string; addressLocality: string };
     expect(address.streetAddress).toBe('CR 43 A 1 50');
     expect(address.addressLocality).toBe('Medellín');
-    const locations = org.location as Array<{
+    const location = org.location as {
       name: string;
       address: { streetAddress: string; addressLocality: string };
-    }>;
-    expect(locations.map(place => place.name)).toEqual([
-      'Sede operativa',
-      'Domicilio registrado (Cámara de Comercio Aburrá Sur)',
-    ]);
-    expect(locations[0]?.address.streetAddress).toBe('CR 43 A 1 50');
-    expect(locations[1]?.address).toMatchObject({
-      streetAddress: 'Calle 28 Sur 29 83',
-      addressLocality: 'Envigado',
-    });
+    };
+    expect(location.name).toBe('Sede operativa');
+    expect(location.address.streetAddress).toBe('CR 43 A 1 50');
+    expect(location.address.addressLocality).toBe('Medellín');
+    expect(JSON.stringify(org)).not.toContain('Envigado');
+    expect(JSON.stringify(org)).not.toContain('Calle 28 Sur 29 83');
     const contacts = org.contactPoint as Array<{
       telephone?: string;
       email?: string;
