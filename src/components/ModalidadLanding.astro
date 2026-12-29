@@ -1,15 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import GarantiaAnticipo from './GarantiaAnticipo.astro';
 import {
   buildBreadcrumbJsonLd,
   buildCanonical,
   buildFaqJsonLd,
   buildOrganizationJsonLd,
   buildPageTitle,
+  buildUrlItemList,
   combineJsonLd,
 } from '../lib/seo';
 import { normalizarEspecificaciones } from '../lib/especificaciones';
 import { capacidadesPublicadas } from '../lib/producto-confianza';
+import { GARANTIA_PROPIETARIO } from '../data/identidad-publica';
+import { textoPromoImagenPadbot } from '../data/promo-imagen-padbot';
 import type { Locale } from '../i18n/utils';
 import type { Producto } from '../lib/datos';
 import type { PaginaModalidad } from '../data/modalidades';
@@ -36,6 +40,10 @@ const canonical = buildCanonical(currentPath);
 const homeHref = es ? '/es/' : '/en/';
 const productBase = es ? '/es/productos/' : '/en/products/';
 const contactoHref = es ? '/es/contacto/' : '/en/contact/';
+const ctaPrimario = es
+  ? (pagina.ctaPrimario_es ?? 'Solicitar cotización')
+  : (pagina.ctaPrimario_en ?? 'Request a quote');
+const notaCta = es ? pagina.notaCta_es : pagina.notaCta_en;
 const porSlug = new Map(productos.map(producto => [producto.slug, producto]));
 
 const enlaces = (pagina.enlaces ?? []).map(enlace => ({
@@ -45,6 +53,10 @@ const enlaces = (pagina.enlaces ?? []).map(enlace => ({
 const faqs = (pagina.faq ?? []).map(item => ({
   q: es ? item.q_es : item.q_en,
   a: es ? item.a_es : item.a_en,
+}));
+const secciones = (pagina.secciones ?? []).map(seccion => ({
+  titulo: es ? seccion.titulo_es : seccion.titulo_en,
+  parrafos: es ? seccion.parrafos_es : seccion.parrafos_en,
 }));
 const filasCapacidad = pagina.tablaCapacidad
   ? productos.flatMap(producto =>
@@ -56,6 +68,14 @@ const filasCapacidad = pagina.tablaCapacidad
       }))
     )
   : [];
+const fichaTabla = pagina.tablaFichaSlug ? porSlug.get(pagina.tablaFichaSlug) : undefined;
+const filasFicha = fichaTabla
+  ? normalizarEspecificaciones(
+      locale === 'en' && fichaTabla.especificaciones_en && fichaTabla.especificaciones_en.length > 0
+        ? fichaTabla.especificaciones_en
+        : fichaTabla.especificaciones
+    )
+  : [];
 
 const jsonLd = combineJsonLd(
   buildOrganizationJsonLd(),
@@ -64,6 +84,13 @@ const jsonLd = combineJsonLd(
     { name: parentLabel, url: buildCanonical(parentHref) },
     { name: h1, url: canonical },
   ]),
+  buildUrlItemList({
+    name: h1,
+    items: productos.map(producto => ({
+      name: producto.nombre,
+      url: buildCanonical(`${productBase}${producto.slug}`),
+    })),
+  }),
   buildFaqJsonLd(
     faqs.length > 0
       ? faqs
@@ -99,16 +126,43 @@ const jsonLd = combineJsonLd(
       <h1>{h1}</h1>
       <p class="modalidad-intro">{intro}</p>
       <p>
-        <a class="btn btn-primary" href={contactoHref}
-          >{es ? 'Solicitar cotización' : 'Request a quote'}</a
-        >
+        <a class="btn btn-primary" href={contactoHref}>{ctaPrimario}</a>
         <a class="btn btn-ghost" href="tel:+573137247353">+57 313 724 7353</a>
       </p>
+      {notaCta && <p class="modalidad-nota">{notaCta}</p>}
     </div>
   </div>
 
   <section class="container modalidad-wrap">
     {body.map(parrafo => <p>{parrafo}</p>)}
+    {
+      secciones.map(seccion => (
+        <section class="modalidad-seccion">
+          <h2>{seccion.titulo}</h2>
+          {seccion.parrafos.map(parrafo => (
+            <p>{parrafo}</p>
+          ))}
+        </section>
+      ))
+    }
+    {
+      pagina.slug === 'rayos-x-digital' && (
+        <p>
+          Fuente:{' '}
+          <a href="https://www.minsalud.gov.co/Normatividad_Nuevo/Resolucion%20No%201811%20de%202025.pdf">
+            Resolución 1811 de 2025 (PDF del Ministerio de Salud)
+          </a>
+          {' · '}
+          <a href="https://www.minsalud.gov.co/salud/medicamentos-y-tecnologias/Paginas/radiaciones-ionizantes.aspx">
+            Radiaciones ionizantes, Ministerio de Salud
+          </a>
+          {' · '}
+          <a href="https://normograma.supersalud.gov.co/compilacion/docs/resolucion_minsaludps_1811_2025.htm">
+            Compilación SuperSalud, Diario Oficial 53.234
+          </a>
+        </p>
+      )
+    }
     {
       enlaces.length > 0 && (
         <nav class="modalidad-enlaces" aria-label={es ? 'Guías relacionadas' : 'Related guides'}>
@@ -123,6 +177,38 @@ const jsonLd = combineJsonLd(
         <p class="modalidad-todo" role="note">
           {todo}
         </p>
+      )
+    }
+    {
+      filasFicha.length > 0 && fichaTabla && (
+        <div class="modalidad-tabla-wrap">
+          <h2>
+            {es
+              ? `Especificaciones publicadas en la ficha: ${fichaTabla.nombre}`
+              : `Specifications published on the sheet: ${fichaTabla.nombre}`}
+          </h2>
+          <p>
+            <a href={`${productBase}${fichaTabla.slug}/`}>
+              {es ? 'Abrir la ficha del DM166' : 'Open the DM166 sheet'}
+            </a>
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>{es ? 'Parámetro' : 'Parameter'}</th>
+                <th>{es ? 'Dato de la ficha' : 'Sheet data'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filasFicha.map(fila => (
+                <tr>
+                  <th scope="row">{fila.clave}</th>
+                  <td>{fila.valor}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )
     }
     {
@@ -167,6 +253,7 @@ const jsonLd = combineJsonLd(
                 <li>
                   <a href={`${productBase}${producto.slug}/`}>{producto.nombre}</a>
                   {producto.descripcion_corta && <p>{producto.descripcion_corta}</p>}
+                  <p>{es ? 'Precio bajo cotización.' : 'Price on quotation.'}</p>
                 </li>
               ))}
             </ul>
@@ -174,6 +261,22 @@ const jsonLd = combineJsonLd(
         );
       })
     }
+    {
+      pagina.mostrarGarantia && (
+        <section class="modalidad-seccion">
+          <h2>{es ? 'Garantía de fábrica' : 'Factory warranty'}</h2>
+          <p>{GARANTIA_PROPIETARIO[locale]}</p>
+        </section>
+      )
+    }
+    {
+      pagina.mostrarGarantiaAnticipo && (
+        <div class="modalidad-seccion">
+          <GarantiaAnticipo locale={locale} headingId={`garantia-anticipo-${pagina.slug}`} />
+        </div>
+      )
+    }
+    {pagina.mostrarPadbotImagen && <p>{textoPromoImagenPadbot(locale)}</p>}
     {
       faqs.length > 0 && (
         <section>
@@ -187,6 +290,9 @@ const jsonLd = combineJsonLd(
         </section>
       )
     }
+    <p>
+      <a class="btn btn-primary" href={contactoHref}>{ctaPrimario}</a>
+    </p>
   </section>
 </Layout>
 
@@ -198,9 +304,13 @@ const jsonLd = combineJsonLd(
     max-width: 760px;
   }
   .modalidad-intro,
-  .modalidad-wrap p {
+  .modalidad-wrap p,
+  .modalidad-nota {
     color: var(--text-mid);
     line-height: 1.6;
+  }
+  .modalidad-seccion {
+    margin: 1.5rem 0;
   }
   .modalidad-todo {
     padding: 0.9rem 1rem;
@@ -242,7 +352,8 @@ const jsonLd = combineJsonLd(
     vertical-align: top;
   }
   a:focus-visible,
-  .btn:focus-visible {
+  .btn:focus-visible,
+  summary:focus-visible {
     outline: 2px solid var(--t900);
     outline-offset: 2px;
   }

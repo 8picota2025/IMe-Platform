@@ -40,6 +40,13 @@ const GUIAS: readonly GuiaFicha[] = [
     label_en: 'X-ray room license, shielding and documents',
   },
   {
+    slugs: ['mamografo-digital-dm166-series-ref-dm166-angell'],
+    href_es: '/es/imagenologia/mamografia-digital/',
+    href_en: '/en/imaging/mamografia-digital/',
+    label_es: 'Mamografía digital y cotización de proyecto',
+    label_en: 'Digital mammography and project quotation',
+  },
+  {
     slugs: [
       'cama-electrica-3-funciones-ref-kpc-bd02',
       'cama-uci-electrica-ref-y8t-saikang',

@@ -12,6 +12,8 @@
 - [ ] TODO_CLIENTE: confirmar el precio vigente de KPC-BD02 con Gestor Presupuestos. El snippet usa el precio público que ya resuelve el catálogo (IVA incluido). No está escrito en los artículos.
 - [x] TODO_CLIENTE: SDL-D0450 pasa al slug `esterilizador-de-mesa-ref-sdl-d0450-saikang`. 301 de un solo salto desde `carro-informatico-clinico-ref-sdl-d0450-saikang` y desde `saikang-sdl-d0450`, en español y en inglés. El nombre visible es «Esterilizador de mesa SDL-D0450 Saikang» / «Tabletop Sterilizer SDL-D0450 Saikang». No hay litros, clase ni precio inventados. La migración `20261217150200` no escribió la fila (`sku` es NULL); la corrige `20261217160000`, que se aplica al desplegar tras el OK de Shoky.
 - [ ] BLOQUEANTE_LEGAL: no publicar estado INVIMA de estas familias hasta que IMvima lo verifique. La fecha del Diario Oficial de la Resolución 1811 de 2025 no se afirma; el artículo cita el artículo 47 y la página del Ministerio.
+- [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229183000_ciudad_medellin_venta_equipos.sql` para que el CMS de Medellín coincida con el copy del código. Hasta aplicarla, la build con Supabase sigue publicando el copy anterior de la tabla `landings`.
+- [ ] BLOQUEANTE_CONTENIDO: biombo, atril suelto y oxímetro no están en el catálogo publicado. La lista de dotación no los enlaza.
 
 ## Repuestos de equipos biomédicos (2026-12-10)
 

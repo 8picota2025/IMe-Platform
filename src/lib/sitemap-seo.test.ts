@@ -20,6 +20,8 @@ describe('sitemap-seo', () => {
       '/en/resources/monitor-receiving-checklist/',
       '/es/dotacion-monitoreo-uci/',
       '/en/icu-monitoring-projects/',
+      '/es/dotacion-consultorio-ips/',
+      '/en/clinic-equipment-checklist/',
       '/es/conocimiento/publicar/',
       '/es/monitores-biolight-uci/',
       '/es/bastones/',

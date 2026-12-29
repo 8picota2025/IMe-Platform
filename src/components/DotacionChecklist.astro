@@ -1,0 +1,256 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonical,
+  buildFaqJsonLd,
+  buildOrganizationJsonLd,
+  buildPageTitle,
+  buildUrlItemList,
+  combineJsonLd,
+} from '../lib/seo';
+import { formatMoneda, tienePrecioPublico } from '../lib/format';
+import { GRUPOS_DOTACION, slugsDotacion } from '../data/dotacion-consultorio';
+import { getProductosBySlugs } from '../lib/datos';
+import type { Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const es = locale === 'es';
+const currentPath = es ? '/es/dotacion-consultorio-ips/' : '/en/clinic-equipment-checklist/';
+const title = buildPageTitle(
+  es
+    ? 'Dotación de consultorio, urgencias y hospitalización | I-ME'
+    : 'Clinic, emergency and ward equipment checklist | I-ME'
+);
+const description = es
+  ? 'Lista de dotación para IPS con productos reales del catálogo I-ME. Cada línea se agrega a cotización. El oxímetro no está publicado.'
+  : 'IPS equipment checklist with real I-ME catalog products. Each line can be added to a quotation. The oximeter is not published.';
+const h1 = es
+  ? 'Lista de dotación para consultorio, urgencias y hospitalización'
+  : 'Equipment checklist for consulting rooms, emergency and wards';
+const canonical = buildCanonical(currentPath);
+const productos = await getProductosBySlugs(slugsDotacion(), locale);
+const porSlug = new Map(productos.map(producto => [producto.slug, producto]));
+const productBase = es ? '/es/productos/' : '/en/products/';
+const contactoHref = es ? '/es/contacto/' : '/en/contact/';
+
+const faqs = es
+  ? [
+      {
+        q: '¿Esta lista habilita el servicio?',
+        a: 'No. La habilitación se rige por la Resolución 3100 de 2019 y su manual. Esta página solo reúne productos del catálogo para cotizar.',
+      },
+      {
+        q: '¿Puedo cotizar un oxímetro desde esta lista?',
+        a: 'Hoy el oxímetro no está en el catálogo publicado. No se enlaza como producto. Si lo necesita, indíquelo en la cotización para confirmar disponibilidad.',
+      },
+    ]
+  : [
+      {
+        q: 'Does this list license the service?',
+        a: 'No. Habilitation follows Resolution 3100 of 2019 and its manual. This page only gathers catalog products for quotation.',
+      },
+      {
+        q: 'Can I quote an oximeter from this list?',
+        a: 'The oximeter is not in the published catalog today. It is not linked as a product. If you need one, say so in the quotation so availability can be confirmed.',
+      },
+    ];
+
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  buildBreadcrumbJsonLd([
+    { name: es ? 'Inicio' : 'Home', url: buildCanonical(es ? '/es/' : '/en/') },
+    { name: h1, url: canonical },
+  ]),
+  buildUrlItemList({
+    name: h1,
+    items: productos.map(producto => ({
+      name: producto.nombre,
+      url: buildCanonical(`${productBase}${producto.slug}`),
+    })),
+  }),
+  buildFaqJsonLd(faqs)
+);
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical={canonical}
+  locale={locale}
+  currentPath={currentPath}
+  jsonLd={jsonLd}
+>
+  <div class="page-hero">
+    <div class="container container--lectura">
+      <h1>{h1}</h1>
+      <p>
+        {
+          es
+            ? 'Arme la dotación por servicio con referencias que ya están en el catálogo. Cada línea se puede agregar a la cotización. El botón final cotiza la lista completa.'
+            : 'Build the equipment list by service with references already in the catalog. Each line can be added to the quotation. The final button quotes the full list.'
+        }
+      </p>
+      <p>
+        <button type="button" class="btn btn-primary" data-cotizar-lista>
+          {es ? 'Cotizar la lista completa' : 'Quote the full list'}
+        </button>
+        <a class="btn btn-ghost" href={contactoHref}>{es ? 'Hablar con I-ME' : 'Talk to I-ME'}</a>
+      </p>
+    </div>
+  </div>
+
+  <section class="container container--lectura dotacion">
+    <p>
+      {
+        es
+          ? 'La inscripción del prestador y la habilitación de servicios en Colombia se apoyan en la Resolución 3100 de 2019 del Ministerio de Salud y Protección Social, que adopta el Manual de Inscripción de Prestadores y Habilitación de Servicios de Salud. Esta lista no copia requisitos de ese manual ni declara que un producto baste para habilitar un servicio. Confirme el estándar aplicable con su área de habilitación.'
+          : 'Provider registration and service habilitation in Colombia rest on Resolution 3100 of 2019 of the Ministry of Health, which adopts the Provider Registration and Service Habilitation Manual. This list does not copy requirements from that manual and does not state that a product is enough to habilitate a service. Confirm the applicable standard with your habilitation team.'
+      }
+    </p>
+    <p>
+      <a
+        href="https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/DIJ/resolucion-3100-de-2019.pdf"
+      >
+        {es ? 'Resolución 3100 de 2019 (Ministerio de Salud)' : 'Resolution 3100 of 2019 (Ministry of Health)'}
+      </a>
+    </p>
+    <p>
+      {
+        es
+          ? 'El biombo y el atril suelto no aparecen como productos del catálogo: no se enlazan. El oxímetro tampoco está publicado hoy.'
+          : 'A privacy screen and a standalone IV pole are not catalog products: they are not linked. The oximeter is not published today either.'
+      }
+    </p>
+
+    {
+      GRUPOS_DOTACION.map(grupo => (
+        <section>
+          <h2>{es ? grupo.titulo_es : grupo.titulo_en}</h2>
+          <p>{es ? grupo.intro_es : grupo.intro_en}</p>
+          <ul class="dotacion-lista">
+            {grupo.lineas.map(linea => {
+              const producto = porSlug.get(linea.slug);
+              if (!producto) return null;
+              const href = `${productBase}${producto.slug}/`;
+              const conPrecio = tienePrecioPublico(producto.precio);
+              const precio = conPrecio
+                ? formatMoneda(producto.precio, producto.moneda ?? 'COP', locale)
+                : null;
+              return (
+                <li>
+                  <a href={href}>{producto.nombre}</a>
+                  <p>{es ? linea.uso_es : linea.uso_en}</p>
+                  {conPrecio && precio ? (
+                    <p>
+                      {precio}. {es ? 'IVA 19 %' : 'VAT 19%'}.{' '}
+                      {es
+                        ? 'Entrega en menos de 10 días hábiles'
+                        : 'Delivery in less than 10 business days'}
+                      .
+                    </p>
+                  ) : (
+                    <p>{es ? 'Bajo cotización' : 'On quotation'}</p>
+                  )}
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    data-add-cotizacion={producto.slug}
+                    data-nombre={producto.nombre}
+                    data-imagen={producto.imagen_principal ?? '/assets/img-placeholder.svg'}
+                    data-url={href}
+                    data-no-abrir
+                    data-label-agregar={es ? 'Agregar a cotización' : 'Add to quotation'}
+                    data-label-agregado={es ? 'Agregado' : 'Added'}
+                  >
+                    {es ? 'Agregar a cotización' : 'Add to quotation'}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+
+    <p>
+      <button type="button" class="btn btn-primary" data-cotizar-lista>
+        {es ? 'Cotizar la lista completa' : 'Quote the full list'}
+      </button>
+    </p>
+
+    <section>
+      <h2>{es ? 'Preguntas de compra' : 'Buying questions'}</h2>
+      {
+        faqs.map(item => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </section>
+  </section>
+</Layout>
+
+<script>
+  import { agregarACotizacion, abrirCotizacion } from '../lib/cotizacion-equipos';
+
+  function cotizarLista(): void {
+    const botones = document.querySelectorAll<HTMLButtonElement>('[data-add-cotizacion]');
+    const vistos = new Set<string>();
+    for (const boton of botones) {
+      const slug = boton.dataset['addCotizacion'];
+      const nombre = boton.dataset['nombre'];
+      const imagen = boton.dataset['imagen'];
+      const url = boton.dataset['url'];
+      if (!slug || !nombre || !imagen || vistos.has(slug)) continue;
+      vistos.add(slug);
+      agregarACotizacion({ slug, nombre, imagen, url }, 1, { abrir: false });
+    }
+    abrirCotizacion();
+  }
+
+  function enlazar(): void {
+    document.querySelectorAll<HTMLButtonElement>('[data-cotizar-lista]').forEach(boton => {
+      boton.addEventListener('click', cotizarLista);
+    });
+  }
+
+  document.addEventListener('astro:page-load', enlazar);
+  enlazar();
+</script>
+
+<style>
+  .dotacion {
+    padding-block: var(--space-xl);
+  }
+  .dotacion p {
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+  .dotacion-lista {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .dotacion-lista li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .dotacion-lista a {
+    font-weight: 650;
+  }
+  a:focus-visible,
+  .btn:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--t900);
+    outline-offset: 2px;
+  }
+</style>
