@@ -1,0 +1,60 @@
+---
+/**
+ * Bloque «Guía relacionada» / «Related guide».
+ * El href y el ancla salen del mapa de src/data/guias-relacionadas.ts.
+ */
+import type { Locale } from '../i18n/utils';
+import type { GuiaRelacionada as Guia } from '../data/guias-relacionadas';
+
+interface Props {
+  locale: Locale;
+  guias: Guia[];
+}
+
+const { locale, guias } = Astro.props;
+const titulo = locale === 'en' ? 'Related guide' : 'Guía relacionada';
+---
+
+{
+  guias.length > 0 && (
+    <nav class="guia-relacionada" aria-label={titulo}>
+      <p class="guia-relacionada__titulo">{titulo}</p>
+      <ul>
+        {guias.map(guia => (
+          <li>
+            <a href={guia.href}>{guia.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .guia-relacionada {
+    margin: 1.25rem 0 0;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--t50);
+  }
+  .guia-relacionada__titulo {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .guia-relacionada ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    line-height: 1.6;
+  }
+  .guia-relacionada a {
+    color: var(--t900);
+    font-weight: 600;
+  }
+  .guia-relacionada a:focus-visible {
+    outline: 2px solid var(--t900);
+    outline-offset: 2px;
+  }
+</style>
