@@ -286,6 +286,23 @@ export async function recipientForContact(
   return whatsAppRecipient(candidate) ? candidate : null;
 }
 
+/**
+ * Barrera final justo antes del POST a Graph (t_ec343686). Falla cerrado: si la RPC
+ * no responde, no se envía. Toma el mismo lock que ingest_whatsapp_event.
+ */
+export async function gateOutboundSend(
+  supabase: SupabaseClient,
+  toWa: string,
+  reservationId?: string | null
+): Promise<boolean> {
+  const { data, error } = await supabase.rpc('whatsapp_gate_outbound_send', {
+    p_to: toWa,
+    p_id: reservationId ?? null,
+  });
+  if (error) return false;
+  return data === true;
+}
+
 export async function canDispatch(supabase: SupabaseClient, sender: string): Promise<boolean> {
   const { data: reason, error } = await supabase.rpc('whatsapp_dispatch_drop_reason', {
     p_sender: sender,
@@ -683,6 +700,13 @@ async function enviarEspera(
   if (!id) return false;
 
   if (!(await canDispatch(supabase, plan.fromWa))) return false;
+  if (!(await gateOutboundSend(supabase, plan.fromWa, id))) {
+    await supabase
+      .from('whatsapp_outbound_messages')
+      .update({ send_status: 'failed', turn_key: null, wamid: null })
+      .eq('id', id);
+    return false;
+  }
   const enviado = await sendWhatsAppText({
     to: recipient,
     body: plan.body,
@@ -762,6 +786,10 @@ async function secondHoldings(
       .select('id');
     if (reserved.error) throw new Error('whatsapp_alert_reservation_failed');
     if (!reserved.data?.length) continue;
+    if (!(await gateOutboundSend(supabase, alert.sender_id))) {
+      await supabase.from('whatsapp_alerts').update({ second_holding_status: 'failed' }).eq('id', alert.id);
+      continue;
+    }
     const body =
       'Seguimos revisando tu consulta. La respuesta está tardando más de lo previsto; nuestro equipo te atenderá lo antes posible.';
     const sent = await sendWhatsAppText({ to: recipient, body, ...graph, fetchImpl }).catch(() => ({

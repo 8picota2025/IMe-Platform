@@ -13,7 +13,7 @@ DO $$ DECLARE result jsonb; token uuid; n integer; t timestamptz; BEGIN
   IF whatsapp_dispatch_drop_reason('573001112233') <> 'paused' THEN RAISE EXCEPTION 'automatic takeover'; END IF;
   IF (SELECT reason FROM whatsapp_contact_pauses WHERE wa_id = '573001112233') <> 'human_takeover' THEN RAISE EXCEPTION 'pause reason'; END IF;
   IF EXISTS(SELECT 1 FROM claim_whatsapp_agent_batch('573001112233',0,30)) THEN RAISE EXCEPTION 'paused claim'; END IF;
-  result := ingest_whatsapp_event('{"wamid":"fixture.resume","sender_id":"CO.TestBsuid42","sender_type":"bsuid","bsuid":"CO.TestBsuid42","kind":"echo","body":"#activa","echo_action":"resume"}');
+  result := ingest_whatsapp_event('{"wamid":"fixture.resume","sender_id":"CO.TestBsuid42","sender_type":"bsuid","bsuid":"CO.TestBsuid42","kind":"echo","body":"#activa","echo_action":"resume","owner_echo":true}');
   IF whatsapp_dispatch_drop_reason('573001112233') IS NOT NULL THEN RAISE EXCEPTION 'resume'; END IF;
   result := ingest_whatsapp_event('{"wamid":"fixture.excluded","sender_id":"573156425021","sender_type":"phone","phone":"573156425021","kind":"text","body":"Hola"}');
   IF result->>'status' <> 'ignored' OR whatsapp_dispatch_drop_reason('573156425021') <> 'excluded' THEN RAISE EXCEPTION 'excluded'; END IF;
@@ -91,5 +91,20 @@ DO $$ DECLARE result jsonb; token uuid; n integer; t timestamptz; BEGIN
   IF EXISTS(SELECT 1 FROM whatsapp_watcher_flags WHERE wa_id = '573009990066') THEN RAISE EXCEPTION 'owner echo flagged'; END IF;
   result := ingest_whatsapp_event('{"wamid":"fixture.external","sender_id":"573009990066","sender_type":"phone","phone":"573009990066","kind":"echo","body":"otro canal","echo_action":"pause","owner_echo":false}');
   IF NOT EXISTS(SELECT 1 FROM whatsapp_watcher_flags WHERE wa_id = '573009990066' AND wamid = 'fixture.external' AND reason = 'paused_unmatched_outbound') THEN RAISE EXCEPTION 'watcher flag'; END IF;
+  -- t_ec343686: #pausa/#continua solo del dueño. Eco no-dueño #pausa => pausa (toma humana), #continua no reanuda.
+  result := ingest_whatsapp_event('{"wamid":"fx.pz.A","sender_id":"573000000101","sender_type":"phone","phone":"573000000101","kind":"echo","body":"#pausa","echo_action":"pause","owner_echo":false}');
+  IF whatsapp_dispatch_drop_reason('573000000101') IS DISTINCT FROM 'paused' THEN RAISE EXCEPTION 'pz A pausa'; END IF;
+  IF (SELECT origin FROM whatsapp_outbound_messages WHERE wamid='fx.pz.A') <> 'external' THEN RAISE EXCEPTION 'pz A origin'; END IF;
+  result := ingest_whatsapp_event('{"wamid":"fx.pz.B1","sender_id":"573000000102","sender_type":"phone","phone":"573000000102","kind":"echo","body":"#pausa","echo_action":"pause","owner_echo":true}');
+  result := ingest_whatsapp_event('{"wamid":"fx.pz.B2","sender_id":"573000000102","sender_type":"phone","phone":"573000000102","kind":"echo","body":"#continua","echo_action":"resume","owner_echo":false}');
+  IF whatsapp_dispatch_drop_reason('573000000102') IS DISTINCT FROM 'paused' THEN RAISE EXCEPTION 'pz B no reanuda por no-dueño'; END IF;
+  -- Cliente: #continua no reanuda; #pausa del cliente sí pausa.
+  result := ingest_whatsapp_event('{"wamid":"fx.pz.C1","sender_id":"573000000102","sender_type":"phone","phone":"573000000102","kind":"text","body":"#continua"}');
+  IF whatsapp_dispatch_drop_reason('573000000102') IS DISTINCT FROM 'paused' THEN RAISE EXCEPTION 'pz C cliente reanuda'; END IF;
+  -- Dueño #continua reanuda; la barrera de envío cierra con pausa y abre sin ella.
+  result := ingest_whatsapp_event('{"wamid":"fx.pz.D1","sender_id":"573000000102","sender_type":"phone","phone":"573000000102","kind":"echo","body":"#continua","echo_action":"resume","owner_echo":true}');
+  IF whatsapp_dispatch_drop_reason('573000000102') IS NOT NULL THEN RAISE EXCEPTION 'pz D dueño continua'; END IF;
+  IF NOT whatsapp_gate_outbound_send('573000000102', NULL::uuid) THEN RAISE EXCEPTION 'pz gate abierta'; END IF;
+  IF whatsapp_gate_outbound_send('573000000101', NULL::uuid) THEN RAISE EXCEPTION 'pz gate pausada'; END IF;
 END $$;
 ROLLBACK;

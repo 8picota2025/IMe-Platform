@@ -31,7 +31,8 @@ SQL
     20260925143000_whatsapp_outbound_dispatch.sql \
     20260925160000_whatsapp_human_takeover.sql \
     20261002120500_whatsapp_identity_resilience.sql \
-    20261014170000_whatsapp_pausa_debounce_prioridad.sql; do
+    20261014170000_whatsapp_pausa_debounce_prioridad.sql \
+    20261222130000_whatsapp_pausa_solo_dueno_y_gate_envio.sql; do
     cat "supabase/migrations/$migration"
     echo
   done
