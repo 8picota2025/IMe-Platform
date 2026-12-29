@@ -31,6 +31,7 @@ describe('API y MCP visibles para agentes', () => {
       expect(archivo).not.toContain('Envigado');
       expect(archivo).not.toContain('Calle 28 Sur 29 83');
       expect(archivo).toContain('## API and MCP access for agents');
+      expect(archivo).toContain('https://www.wikidata.org/wiki/Q143297189');
       expect(archivo).toContain('CR 43 A 1 50, Medellín');
       expect(archivo).toContain('901871720-1');
       expect(archivo).toContain('info@i-me.com.co');

@@ -49,8 +49,15 @@ export const IME_SOCIAL_PROFILES = [
   },
 ] as const;
 
-/** WhatsApp Business más los perfiles públicos. Mismo orden en schema y pie. */
-export const IME_SAME_AS = [IME_WHATSAPP_URL, ...IME_SOCIAL_PROFILES.map(profile => profile.href)];
+/** Ítem Wikidata de la empresa. Identidad pública, no red social. */
+export const IME_WIKIDATA_URL = 'https://www.wikidata.org/wiki/Q143297189';
+
+/** WhatsApp Business, perfiles públicos y Wikidata. El pie usa solo IME_SOCIAL_PROFILES. */
+export const IME_SAME_AS = [
+  IME_WHATSAPP_URL,
+  ...IME_SOCIAL_PROFILES.map(profile => profile.href),
+  IME_WIKIDATA_URL,
+];
 
 export const IME_EMAIL = 'info@i-me.com.co';
 

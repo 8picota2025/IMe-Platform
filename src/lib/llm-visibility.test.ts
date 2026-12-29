@@ -157,6 +157,7 @@ describe('llm visibility guards', () => {
       'https://www.linkedin.com/company/ime-international-medical-enterprise/'
     );
     expect(profiles).toContain('https://www.youtube.com/@IMEbiomed');
+    expect(llms).toContain('https://www.wikidata.org/wiki/Q143297189');
   });
 
   it.skipIf(!distReady && !mustScanDist)(

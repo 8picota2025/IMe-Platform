@@ -105,6 +105,7 @@ describe('llms.txt matches the published identity', () => {
     expect(llms).not.toMatch(/^- Domicilio registrado:/m);
     expect(llms).not.toMatch(/certified (?:devices|biomedical)/i);
     expect(llms).toContain('## API and MCP access for agents');
+    expect(llms).toContain('https://www.wikidata.org/wiki/Q143297189');
   });
 });
 
@@ -122,6 +123,7 @@ describe('built agent corpus', () => {
     expect(facts).toContain('CR 43 A 1 50');
     expect(facts).toContain('+57 313 724 7353');
     expect(facts).toContain('info@i-me.com.co');
+    expect(facts).toContain('https://www.wikidata.org/wiki/Q143297189');
     expect(facts).not.toContain('Envigado');
     expect(facts).not.toContain('Calle 28 Sur 29 83');
     expect(full).toContain('## API and MCP access for agents');

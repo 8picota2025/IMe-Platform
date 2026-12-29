@@ -21,6 +21,7 @@ const FACTS = `## Facts
 - Coverage: Colombia
 - Languages: Spanish (es), English (en)
 - Profiles: https://www.instagram.com/imebiomed/ · https://x.com/IMEbiomed · https://www.linkedin.com/company/ime-international-medical-enterprise/ · https://www.youtube.com/@IMEbiomed · https://www.facebook.com/profile.php?id=61592213295039
+- Wikidata: https://www.wikidata.org/wiki/Q143297189
 
 ## Datos legales y de contacto
 
