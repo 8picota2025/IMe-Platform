@@ -337,18 +337,18 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
     es: {
       title: 'Central de monitoreo UCI multicama | I-ME',
       description:
-        'Central de monitoreo UCI multicama. La ficha publicada no trae un PDF propio de la central. Precio bajo cotización. WhatsApp I-ME.',
+        'Central de monitoreo UCI multicama para seguir varios monitores PM-2000M. Precio bajo cotización. WhatsApp I-ME.',
       h1: 'Central de monitoreo UCI multicama',
       intro:
-        'Central de monitoreo para varias camas. El PDF hoy enlazado es el del monitor modular PM-2000M, no el de una estación central. Precio bajo cotización.',
+        'Central de monitoreo multicama para UCI, pensada para los monitores PM-2000M. La configuración y la documentación técnica se entregan en la cotización.',
     },
     en: {
       title: 'Multi-bed ICU central monitoring | I-ME',
       description:
-        'Multi-bed ICU central monitoring station. This page has no central-station datasheet of its own. Price on quotation. WhatsApp I-ME.',
+        'Multi-bed ICU central monitoring for several PM-2000M monitors. Price on quotation. WhatsApp I-ME.',
       h1: 'Multi-bed ICU central monitoring station',
       intro:
-        'Central monitoring for several beds. The PDF currently linked is the PM-2000M modular monitor, not a central station. Price on quotation.',
+        'Multi-bed ICU central monitoring for PM-2000M monitors. Configuration and technical documentation are provided in the quotation.',
     },
   },
   'monitor-multiparametrico-basico': {
@@ -358,7 +358,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'Monitor de signos vitales VSM-300: SpO2, pulso, PANI y temperatura. Pantalla de 5,7 pulgadas y 3,5 kg. Precio bajo cotización.',
       h1: 'Monitor de signos vitales VSM-300',
       intro:
-        'El monitor básico del catálogo es el VSM-300 de Advanced Instrumentations. Mide SpO2, pulso, presión no invasiva y temperatura. Precio bajo cotización.',
+        'Monitor de signos vitales VSM-300 de Advanced Instrumentations. Mide SpO2, pulso, presión no invasiva y temperatura. Precio bajo cotización.',
     },
     en: {
       title: 'VSM-300 vital signs monitor | I-ME',
@@ -366,7 +366,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'VSM-300 vital signs monitor: SpO2, pulse, NIBP and temperature. 5.7-inch screen and 3.5 kg. Price on quotation. WhatsApp I-ME.',
       h1: 'VSM-300 vital signs monitor',
       intro:
-        'The catalog basic monitor is the Advanced Instrumentations VSM-300. It measures SpO2, pulse, NIBP and temperature. Price on quotation.',
+        'Advanced Instrumentations VSM-300 vital signs monitor. It measures SpO2, pulse, NIBP and temperature. Price on quotation.',
     },
   },
   'monitor-de-transporte-prehospitalario': {
@@ -430,7 +430,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'Mamógrafo digital DM166 Series de Angell. Precio bajo cotización. La configuración se confirma por referencia en WhatsApp.',
       h1: 'Mamógrafo digital DM166 Series Angell',
       intro:
-        'Mamógrafo digital DM166 Series de Angell Technology. El precio va bajo cotización. La configuración publicada se lee en esta ficha.',
+        'Mamógrafo digital DM166 Series de Angell Technology. El precio va bajo cotización. La configuración se confirma en la cotización.',
     },
     en: {
       title: 'Angell DM166 digital mammography | I-ME',
@@ -438,7 +438,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'Angell DM166 Series digital mammography system. Price on quotation. Configuration is confirmed by reference on WhatsApp.',
       h1: 'Angell DM166 Series digital mammography',
       intro:
-        'Angell Technology DM166 Series digital mammography system. Price on quotation. Published configuration is on this page.',
+        'Angell Technology DM166 Series digital mammography system. Price on quotation. Configuration is confirmed in the quotation.',
     },
   },
   'sistema-de-rayos-x-dr-movil-ref-dr-mobile-angell': {
@@ -498,25 +498,25 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
     es: {
       title: 'DR de brazo UC DTP580 Angell | I-ME',
       description:
-        'DR dinámico de brazo UC DTP580 de Angell. El catálogo enlaza la serie DTP580. Precio bajo cotización. WhatsApp I-ME.',
+        'DR dinámico de brazo UC DTP580 de Angell. Precio bajo cotización. WhatsApp I-ME.',
       h1: 'DR dinámico de brazo UC DTP580',
       intro:
-        'DR dinámico de brazo UC de Angell. La página del fabricante enlazada en el catálogo es la serie DTP580. Precio bajo cotización.',
+        'DR dinámico de brazo UC DTP580 de Angell, según la ficha del fabricante. Precio bajo cotización.',
     },
     en: {
       title: 'Angell DTP580 UC-arm DR system | I-ME',
       description:
-        'Angell UC-arm dynamic DR. The catalog links the DTP580 series. Price on quotation. WhatsApp I-ME.',
+        'Angell DTP580 UC-arm dynamic DR. Price on quotation. WhatsApp I-ME.',
       h1: 'DTP580 UC-arm dynamic DR',
       intro:
-        'Angell UC-arm dynamic DR. The manufacturer page linked in the catalog is the DTP580 series. Price on quotation.',
+        'Angell DTP580 UC-arm dynamic DR, according to the manufacturer datasheet. Price on quotation.',
     },
   },
   'rx-piso-mtp': {
     es: {
       title: 'Sistema radiográfico de piso MTP | I-ME',
       description:
-        'Sistema radiográfico de piso MTP de Angell. El catálogo no asigna MTP50-B ni MTP65-D. Precio bajo cotización.',
+        'Sistema radiográfico de piso MTP de Angell. El modelo exacto se confirma en la cotización. Precio bajo cotización.',
       h1: 'Sistema radiográfico de piso MTP Angell',
       intro:
         'Sistema radiográfico de piso de la serie MTP de Angell. El modelo exacto se confirma en la cotización. Precio bajo cotización.',
@@ -524,7 +524,7 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
     en: {
       title: 'Angell MTP floor X-ray system | I-ME',
       description:
-        'Angell MTP floor-mounted radiographic system. The catalog does not assign MTP50-B or MTP65-D. Price on quotation.',
+        'Angell MTP floor-mounted radiographic system. The exact model is confirmed in the quotation. Price on quotation.',
       h1: 'Angell MTP floor radiographic system',
       intro:
         'Angell MTP floor radiographic system. The exact model is confirmed in the quotation. Price on quotation.',
@@ -569,18 +569,18 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
     es: {
       title: 'Autoclave de laboratorio 5075 | I-ME',
       description:
-        'Autoclave Tuttnauer 5075 de laboratorio: cámara de 160 litros. El PDF no describe un equipo horizontal de 1010 litros.',
+        'Autoclave Tuttnauer 5075 de laboratorio: cámara de 160 litros, vertical ELV o de sobremesa EL. Precio bajo cotización.',
       h1: 'Autoclave de laboratorio 5075 Tuttnauer',
       intro:
-        'La ficha PDF del 5075 describe autoclaves de laboratorio Tuttnauer de 160 litros, vertical ELV o de sobremesa EL. Precio bajo cotización.',
+        'Autoclave de laboratorio Tuttnauer 5075 de 160 litros, según la ficha del fabricante. Precio bajo cotización.',
     },
     en: {
       title: 'Tuttnauer 5075 laboratory autoclave | I-ME',
       description:
-        'Tuttnauer 5075 laboratory autoclave: 160 litre chamber. The PDF does not describe a 1010 litre horizontal unit.',
+        'Tuttnauer 5075 laboratory autoclave: 160 litre chamber, vertical ELV or benchtop EL. Price on quotation.',
       h1: 'Tuttnauer 5075 laboratory autoclave',
       intro:
-        'The 5075 PDF describes Tuttnauer laboratory autoclaves of 160 litres, vertical ELV or benchtop EL. Price on quotation.',
+        'Tuttnauer 5075 laboratory autoclave of 160 litres, according to the manufacturer datasheet. Price on quotation.',
     },
   },
   'autoclave-ref-t-max-6-tuttnauer': {

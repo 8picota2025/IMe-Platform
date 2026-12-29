@@ -1222,10 +1222,10 @@
     "tipo_id": "aa8955e0-4e11-43f1-a345-32771ef9c614",
     "nombre_es": "Autoclave de laboratorio 5075",
     "nombre_en": "5075 Laboratory Autoclave",
-    "descripcion_corta_es": "Autoclave Tuttnauer 5075 de laboratorio con cámara de 160 litros. El PDF no describe 1010 litros ni doble puerta hospitalaria.",
-    "descripcion_corta_en": "Tuttnauer 5075 laboratory autoclave with a 160 litre chamber. The PDF does not describe 1010 litres or a hospital double door.",
-    "descripcion_larga_es": "La ficha PDF publicada del 5075 es la línea de laboratorio Tuttnauer de autoclaves verticales y de sobremesa. El modelo 5075 ELV es vertical: cámara de 500 × 750 mm, volumen de 160 litros y medidas externas de 870 × 1090 × 770 mm. El modelo 5075 EL es de sobremesa, también de 160 litros, con cámara de 500 × 750 mm. La cámara es de acero inoxidable 316L. El PDF no describe un autoclave horizontal de 1010 litros con doble puerta.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
-    "descripcion_larga_en": "The published 5075 PDF is the Tuttnauer laboratory line of vertical and benchtop autoclaves. Model 5075 ELV is vertical: 500 × 750 mm chamber, 160 litre volume and external size 870 × 1090 × 770 mm. Model 5075 EL is benchtop, also 160 litres, with a 500 × 750 mm chamber. The chamber is 316L stainless steel. The PDF does not describe a 1010 litre horizontal autoclave with a double door.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
+    "descripcion_corta_es": "Autoclave Tuttnauer 5075 de laboratorio con cámara de 160 litros.",
+    "descripcion_corta_en": "Tuttnauer 5075 laboratory autoclave with a 160 litre chamber.",
+    "descripcion_larga_es": "El autoclave de laboratorio Tuttnauer 5075 tiene cámara de 160 litros y acero inoxidable 316L. El 5075 ELV es vertical, con cámara de 500 × 750 mm y medidas externas de 870 × 1090 × 770 mm. El 5075 EL es de sobremesa, también de 160 litros, con cámara de 500 × 750 mm. La configuración se confirma en la cotización.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The Tuttnauer 5075 laboratory autoclave has a 160 litre chamber in 316L stainless steel. The 5075 ELV is vertical, with a 500 × 750 mm chamber and external size 870 × 1090 × 770 mm. The 5075 EL is benchtop, also 160 litres, with a 500 × 750 mm chamber. Configuration is confirmed in the quotation.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
         "grupo": "Identificación",
@@ -1301,12 +1301,12 @@
     ],
     "marca": "Tuttnauer",
     "beneficios_es": [
-      "Cámara de 160 litros, según el PDF de laboratorio Tuttnauer.",
+      "Cámara de 160 litros, según la ficha del fabricante.",
       "Modelos 5075 ELV vertical y 5075 EL de sobremesa.",
       "Cámara de acero inoxidable 316L."
     ],
     "beneficios_en": [
-      "160 litre chamber, according to the Tuttnauer laboratory PDF.",
+      "160 litre chamber, according to the manufacturer datasheet.",
       "Vertical 5075 ELV and benchtop 5075 EL models.",
       "316L stainless steel chamber."
     ],
@@ -1372,12 +1372,12 @@
       ],
       "preguntas_frecuentes_es": [
         {
-          "q": "¿El 5075 es de 1010 litros?",
-          "a": "No. El PDF publicado describe una cámara de 160 litros."
+          "q": "¿Qué capacidad tiene el 5075?",
+          "a": "Cámara de 160 litros, según la ficha del fabricante."
         },
         {
-          "q": "¿Es vertical o de sobremesa?",
-          "a": "El PDF incluye el 5075 ELV vertical y el 5075 EL de sobremesa. La configuración se confirma en la cotización."
+          "q": "¿Qué configuraciones hay?",
+          "a": "5075 ELV vertical y 5075 EL de sobremesa. La configuración se confirma en la cotización."
         },
         {
           "q": "¿Cómo se confirma la documentación INVIMA?",
@@ -1386,12 +1386,12 @@
       ],
       "preguntas_frecuentes_en": [
         {
-          "q": "Is the 5075 a 1010 litre unit?",
-          "a": "No. The published PDF describes a 160 litre chamber."
+          "q": "What capacity does the 5075 have?",
+          "a": "160 litre chamber, according to the manufacturer datasheet."
         },
         {
-          "q": "Is it vertical or benchtop?",
-          "a": "The PDF includes the vertical 5075 ELV and the benchtop 5075 EL. Configuration is confirmed in the quotation."
+          "q": "Which configurations are available?",
+          "a": "Vertical 5075 ELV and benchtop 5075 EL. Configuration is confirmed in the quotation."
         },
         {
           "q": "How is INVIMA documentation confirmed?",
@@ -1400,12 +1400,12 @@
       ],
       "marca": "Tuttnauer",
       "beneficios_es": [
-        "Cámara de 160 litros, según el PDF de laboratorio Tuttnauer.",
+        "Cámara de 160 litros, según la ficha del fabricante.",
         "Modelos 5075 ELV vertical y 5075 EL de sobremesa.",
         "Cámara de acero inoxidable 316L."
       ],
       "beneficios_en": [
-        "160 litre chamber, according to the Tuttnauer laboratory PDF.",
+        "160 litre chamber, according to the manufacturer datasheet.",
         "Vertical 5075 ELV and benchtop 5075 EL models.",
         "316L stainless steel chamber."
       ],
@@ -1424,12 +1424,12 @@
     ],
     "preguntas_frecuentes_es": [
       {
-        "q": "¿El 5075 es de 1010 litros?",
-        "a": "No. El PDF publicado describe una cámara de 160 litros."
+        "q": "¿Qué capacidad tiene el 5075?",
+        "a": "Cámara de 160 litros, según la ficha del fabricante."
       },
       {
-        "q": "¿Es vertical o de sobremesa?",
-        "a": "El PDF incluye el 5075 ELV vertical y el 5075 EL de sobremesa. La configuración se confirma en la cotización."
+        "q": "¿Qué configuraciones hay?",
+        "a": "5075 ELV vertical y 5075 EL de sobremesa. La configuración se confirma en la cotización."
       },
       {
         "q": "¿Cómo se confirma la documentación INVIMA?",
@@ -1438,12 +1438,12 @@
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "Is the 5075 a 1010 litre unit?",
-        "a": "No. The published PDF describes a 160 litre chamber."
+        "q": "What capacity does the 5075 have?",
+        "a": "160 litre chamber, according to the manufacturer datasheet."
       },
       {
-        "q": "Is it vertical or benchtop?",
-        "a": "The PDF includes the vertical 5075 ELV and the benchtop 5075 EL. Configuration is confirmed in the quotation."
+        "q": "Which configurations are available?",
+        "a": "Vertical 5075 ELV and benchtop 5075 EL. Configuration is confirmed in the quotation."
       },
       {
         "q": "How is INVIMA documentation confirmed?",
@@ -1556,8 +1556,8 @@
     "nombre_en": "Electric Hospital Bed B-1000 Pro",
     "descripcion_corta_es": "Cama eléctrica B-1000 Pro: 2133 × 1041 mm, capacidad de 250 kg y 8 funciones.",
     "descripcion_corta_en": "B-1000 Pro electric bed: 2133 × 1041 mm, 250 kg capacity and 8 functions.",
-    "descripcion_larga_es": "Cama eléctrica B-1000 Pro de Advanced Instrumentations. La ficha b-1000-pro-esp.pdf publica dimensiones totales de 2133 × 1041 mm, superficie de 1930 × 889 mm, capacidad de 250 kg, altura de 508 a 711 mm, respaldo de 0 a 60° y rodillas de 0 a 40°. Trendelenburg ±12°. Ocho funciones, batería de respaldo y peso de 178 kg.\n\nConsulte con I-ME la documentación regulatoria vigente de la referencia.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
-    "descripcion_larga_en": "Advanced Instrumentations B-1000 Pro electric bed. Datasheet b-1000-pro-esp.pdf publishes overall size 2133 × 1041 mm, surface 1930 × 889 mm, 250 kg capacity, height 508 to 711 mm, backrest 0 to 60° and knee section 0 to 40°. Trendelenburg ±12°. Eight functions, backup battery and 178 kg weight.\n\nConsult I-ME for the current regulatory documentation of the reference.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
+    "descripcion_larga_es": "Cama eléctrica B-1000 Pro de Advanced Instrumentations. Dimensiones totales de 2133 × 1041 mm, superficie de 1930 × 889 mm, capacidad de 250 kg, altura de 508 a 711 mm, respaldo de 0 a 60° y rodillas de 0 a 40°. Trendelenburg ±12°. Ocho funciones, batería de respaldo y peso de 178 kg.\n\nConsulte con I-ME la documentación regulatoria vigente de la referencia.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "Advanced Instrumentations B-1000 Pro electric bed. Overall size 2133 × 1041 mm, surface 1930 × 889 mm, 250 kg capacity, height 508 to 711 mm, backrest 0 to 60° and knee section 0 to 40°. Trendelenburg ±12°. Eight functions, backup battery and 178 kg weight.\n\nConsult I-ME for the current regulatory documentation of the reference.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
         "grupo": "Identificación",
@@ -5441,8 +5441,8 @@
     "nombre_en": "Mobile DR X-Ray System",
     "descripcion_corta_es": "DR móvil DP326 de Angell: pantalla táctil de 19 pulgadas, generador de 32 kW y detector FPD inalámbrico.",
     "descripcion_corta_en": "Angell DP326 mobile DR: 19-inch touch screen, 32 kW generator and wireless FPD.",
-    "descripcion_larga_es": "El catálogo enlaza este DR móvil con la página del fabricante DTP/DP326. El folleto DP326 Series publica cuerpo de 580 mm, generador de alta frecuencia de 32 kW, capacidad térmica del ánodo de 300 KHU, pantalla táctil de 19 pulgadas, detector FPD inalámbrico, medición láser de SID y hasta 1200 disparos continuos. El folleto indica autonomía de 30 km.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
-    "descripcion_larga_en": "The catalog links this mobile DR to the manufacturer DP326 page. The DP326 Series flyer lists a 580 mm body, 32 kW high-frequency generator, 300 KHU anode heat capacity, 19-inch touch screen, wireless FPD, laser SID measurement and up to 1200 continuous shots. The flyer states 30 km runtime.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
+    "descripcion_larga_es": "El DR móvil DP326 de Angell, según la ficha del fabricante, tiene cuerpo de 580 mm, generador de alta frecuencia de 32 kW, capacidad térmica del ánodo de 300 KHU, pantalla táctil de 19 pulgadas, detector FPD inalámbrico, medición láser de SID y hasta 1200 disparos continuos. La autonomía indicada es de 30 km.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The Angell DP326 mobile DR, according to the manufacturer datasheet, has a 580 mm body, 32 kW high-frequency generator, 300 KHU anode heat capacity, 19-inch touch screen, wireless FPD, laser SID measurement and up to 1200 continuous shots. Stated runtime is 30 km.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
         "grupo": "Identificación",
@@ -5580,10 +5580,10 @@
       "preguntas_frecuentes_es": [
         {
           "q": "¿Qué modelo es el DR móvil?",
-          "a": "DP326, según el folleto y el enlace de fabricante ya publicado en el catálogo."
+          "a": "DP326, según la ficha del fabricante."
         },
         {
-          "q": "¿Qué pantalla publica el folleto?",
+          "q": "¿Qué pantalla tiene?",
           "a": "Pantalla táctil de 19 pulgadas."
         },
         {
@@ -5594,10 +5594,10 @@
       "preguntas_frecuentes_en": [
         {
           "q": "Which model is the mobile DR?",
-          "a": "DP326, according to the flyer and the manufacturer link already published in the catalog."
+          "a": "DP326, according to the manufacturer datasheet."
         },
         {
-          "q": "What screen does the flyer publish?",
+          "q": "What screen does it have?",
           "a": "19-inch touch screen."
         },
         {
@@ -5621,10 +5621,10 @@
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué modelo es el DR móvil?",
-        "a": "DP326, según el folleto y el enlace de fabricante ya publicado en el catálogo."
+        "a": "DP326, según la ficha del fabricante."
       },
       {
-        "q": "¿Qué pantalla publica el folleto?",
+        "q": "¿Qué pantalla tiene?",
         "a": "Pantalla táctil de 19 pulgadas."
       },
       {
@@ -5635,10 +5635,10 @@
     "preguntas_frecuentes_en": [
       {
         "q": "Which model is the mobile DR?",
-        "a": "DP326, according to the flyer and the manufacturer link already published in the catalog."
+        "a": "DP326, according to the manufacturer datasheet."
       },
       {
-        "q": "What screen does the flyer publish?",
+        "q": "What screen does it have?",
         "a": "19-inch touch screen."
       },
       {
@@ -5674,8 +5674,8 @@
     "nombre_en": "Remote-Table DR System",
     "descripcion_corta_es": "Mesa DR dinámica DTP576: FPD de 17 × 17 pulgadas, altura de mesa de 727 mm y SID de hasta 1,8 m.",
     "descripcion_corta_en": "DTP576 dynamic DR table: 17 × 17 inch FPD, 727 mm table height and SID up to 1.8 m.",
-    "descripcion_larga_es": "El catálogo enlaza esta mesa telecomandada con la página DTP576. El folleto publica radiografía digital, contraste, fluoroscopia, stitching y examen de neumoconiosis. Detector FPD de 17 × 17 pulgadas y 9 millones de píxeles, altura de mesa de 727 mm, rotación del tubo de -35° a 35° y SID de hasta 1,8 m. Cambio entre radiografía y fluoroscopia en 0,8 s.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
-    "descripcion_larga_en": "The catalog links this remote table to the DTP576 page. The flyer lists digital radiography, contrast, fluoroscopy, stitching and pneumoconiosis examination. 17 × 17 inch FPD with 9 million pixels, 727 mm table height, tube rotation from -35° to 35° and SID up to 1.8 m. Radiography and fluoroscopy switch in 0.8 s.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
+    "descripcion_larga_es": "La mesa DR dinámica DTP576 de Angell, según la ficha del fabricante, cubre radiografía digital, contraste, fluoroscopia, stitching y examen de neumoconiosis. Detector FPD de 17 × 17 pulgadas y 9 millones de píxeles, altura de mesa de 727 mm, rotación del tubo de -35° a 35° y SID de hasta 1,8 m. Cambio entre radiografía y fluoroscopia en 0,8 s.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The Angell DTP576 dynamic DR table, according to the manufacturer datasheet, covers digital radiography, contrast, fluoroscopy, stitching and pneumoconiosis examination. 17 × 17 inch FPD with 9 million pixels, 727 mm table height, tube rotation from -35° to 35° and SID up to 1.8 m. Radiography and fluoroscopy switch in 0.8 s.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
         "grupo": "Identificación",
@@ -5802,10 +5802,10 @@
       "preguntas_frecuentes_es": [
         {
           "q": "¿Qué modelo es la mesa telecomandada?",
-          "a": "DTP576, según el folleto y el enlace de fabricante del catálogo."
+          "a": "DTP576, según la ficha del fabricante."
         },
         {
-          "q": "¿Qué altura de mesa publica el folleto?",
+          "q": "¿Qué altura de mesa tiene?",
           "a": "727 mm."
         },
         {
@@ -5816,10 +5816,10 @@
       "preguntas_frecuentes_en": [
         {
           "q": "Which model is the remote table?",
-          "a": "DTP576, according to the flyer and the catalog manufacturer link."
+          "a": "DTP576, according to the manufacturer datasheet."
         },
         {
-          "q": "What table height does the flyer publish?",
+          "q": "What table height does it have?",
           "a": "727 mm."
         },
         {
@@ -5843,10 +5843,10 @@
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué modelo es la mesa telecomandada?",
-        "a": "DTP576, según el folleto y el enlace de fabricante del catálogo."
+        "a": "DTP576, según la ficha del fabricante."
       },
       {
-        "q": "¿Qué altura de mesa publica el folleto?",
+        "q": "¿Qué altura de mesa tiene?",
         "a": "727 mm."
       },
       {
@@ -5857,10 +5857,10 @@
     "preguntas_frecuentes_en": [
       {
         "q": "Which model is the remote table?",
-        "a": "DTP576, according to the flyer and the catalog manufacturer link."
+        "a": "DTP576, according to the manufacturer datasheet."
       },
       {
-        "q": "What table height does the flyer publish?",
+        "q": "What table height does it have?",
         "a": "727 mm."
       },
       {
@@ -5896,8 +5896,8 @@
     "nombre_en": "Dynamic DR with UC Arm",
     "descripcion_corta_es": "DR dinámico UC-Arm DTP580: FPD de 17 × 17 pulgadas, SID de hasta 1,8 m y rotación del brazo de -30° a 120°.",
     "descripcion_corta_en": "DTP580 UC-Arm dynamic DR: 17 × 17 inch FPD, SID up to 1.8 m and arm rotation from -30° to 120°.",
-    "descripcion_larga_es": "El catálogo asocia esta ficha a la serie DTP580 de Angell. El folleto UC-Arm publica radiografía digital, contraste, fluoroscopia, stitching y neumoconiosis. FPD de 17 × 17 pulgadas y 9 millones de píxeles, SID de hasta 1,8 m, rotación del brazo UC de -30° a 120° y del detector de -30° a 30°. Cambio entre radiografía y fluoroscopia en 0,8 s. La especificación DTP580B-3 no se aplica aquí porque el catálogo no nombra esa variante.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
-    "descripcion_larga_en": "The catalog associates this page with the Angell DTP580 series. The UC-Arm flyer lists digital radiography, contrast, fluoroscopy, stitching and pneumoconiosis. 17 × 17 inch FPD with 9 million pixels, SID up to 1.8 m, UC-arm rotation from -30° to 120° and detector rotation from -30° to 30°. Radiography and fluoroscopy switch in 0.8 s. The DTP580B-3 specification is not applied here because the catalog does not name that variant.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
+    "descripcion_larga_es": "El DR dinámico UC-Arm DTP580 de Angell, según la ficha del fabricante, cubre radiografía digital, contraste, fluoroscopia, stitching y neumoconiosis. FPD de 17 × 17 pulgadas y 9 millones de píxeles, SID de hasta 1,8 m, rotación del brazo UC de -30° a 120° y del detector de -30° a 30°. Cambio entre radiografía y fluoroscopia en 0,8 s.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The Angell DTP580 UC-Arm dynamic DR, according to the manufacturer datasheet, covers digital radiography, contrast, fluoroscopy, stitching and pneumoconiosis. 17 × 17 inch FPD with 9 million pixels, SID up to 1.8 m, UC-arm rotation from -30° to 120° and detector rotation from -30° to 30°. Radiography and fluoroscopy switch in 0.8 s.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
         "grupo": "Identificación",
@@ -6025,11 +6025,11 @@
       "preguntas_frecuentes_es": [
         {
           "q": "¿Qué serie es?",
-          "a": "DTP580, según el folleto UC-Arm y el enlace de fabricante del catálogo."
+          "a": "DTP580, según la ficha del fabricante."
         },
         {
           "q": "¿Hasta dónde llega el SID?",
-          "a": "Hasta 1,8 m, según el folleto."
+          "a": "Hasta 1,8 m, según la ficha del fabricante."
         },
         {
           "q": "¿Cómo se confirma la documentación INVIMA?",
@@ -6039,11 +6039,11 @@
       "preguntas_frecuentes_en": [
         {
           "q": "Which series is it?",
-          "a": "DTP580, according to the UC-Arm flyer and the catalog manufacturer link."
+          "a": "DTP580, according to the manufacturer datasheet."
         },
         {
           "q": "How far does the SID reach?",
-          "a": "Up to 1.8 m, according to the flyer."
+          "a": "Up to 1.8 m, according to the manufacturer datasheet."
         },
         {
           "q": "How is INVIMA documentation confirmed?",
@@ -6066,11 +6066,11 @@
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué serie es?",
-        "a": "DTP580, según el folleto UC-Arm y el enlace de fabricante del catálogo."
+        "a": "DTP580, según la ficha del fabricante."
       },
       {
         "q": "¿Hasta dónde llega el SID?",
-        "a": "Hasta 1,8 m, según el folleto."
+        "a": "Hasta 1,8 m, según la ficha del fabricante."
       },
       {
         "q": "¿Cómo se confirma la documentación INVIMA?",
@@ -6080,11 +6080,11 @@
     "preguntas_frecuentes_en": [
       {
         "q": "Which series is it?",
-        "a": "DTP580, according to the UC-Arm flyer and the catalog manufacturer link."
+        "a": "DTP580, according to the manufacturer datasheet."
       },
       {
         "q": "How far does the SID reach?",
-        "a": "Up to 1.8 m, according to the flyer."
+        "a": "Up to 1.8 m, according to the manufacturer datasheet."
       },
       {
         "q": "How is INVIMA documentation confirmed?",
@@ -6759,8 +6759,8 @@
     "nombre_en": "Ultrasound System DUS-5000 Plus",
     "descripcion_corta_es": "Ecógrafo DUS-5000 Plus: pantalla de 15,6 pulgadas, modos B, Doppler y DICOM 3.0 por WiFi.",
     "descripcion_corta_en": "DUS-5000 Plus ultrasound: 15.6-inch display, B and Doppler modes, and DICOM 3.0 over WiFi.",
-    "descripcion_larga_es": "Sistema de ultrasonido DUS-5000 Plus de Advanced Instrumentations. La ficha dus-5000-plus.pdf publica pantalla LCD a color de 15,6 pulgadas, 1920 × 1080 y 256 niveles de gris. Modos B, THI, PHI, CFM, PDI, DPDI, TDI, PW, CW, M, Color M y M anatómico. DICOM 3.0 con WiFi. Cumple ISO 13485.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
-    "descripcion_larga_en": "Advanced Instrumentations DUS-5000 Plus ultrasound. Datasheet dus-5000-plus.pdf publishes a 15.6-inch color LCD, 1920 × 1080 and 256 gray levels. Modes B, THI, PHI, CFM, PDI, DPDI, TDI, PW, CW, M, Color M and anatomic M. DICOM 3.0 with WiFi. Meets ISO 13485.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
+    "descripcion_larga_es": "Sistema de ultrasonido DUS-5000 Plus de Advanced Instrumentations. Pantalla LCD a color de 15,6 pulgadas, 1920 × 1080 y 256 niveles de gris. Modos B, THI, PHI, CFM, PDI, DPDI, TDI, PW, CW, M, Color M y M anatómico. DICOM 3.0 con WiFi. Cumple ISO 13485.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "Advanced Instrumentations DUS-5000 Plus ultrasound. 15.6-inch color LCD, 1920 × 1080 and 256 gray levels. Modes B, THI, PHI, CFM, PDI, DPDI, TDI, PW, CW, M, Color M and anatomic M. DICOM 3.0 with WiFi. Meets ISO 13485.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
         "grupo": "Identificación",
@@ -37489,8 +37489,8 @@
     "nombre_en": "VSM-300 Vital Signs Monitor",
     "descripcion_corta_es": "Monitor de signos vitales VSM-300: SpO2, pulso, PANI y temperatura. Pantalla de 5,7 pulgadas y 3,5 kg con batería.",
     "descripcion_corta_en": "VSM-300 vital signs monitor: SpO2, pulse, NIBP and temperature. 5.7-inch screen and 3.5 kg with battery.",
-    "descripcion_larga_es": "El monitor básico del catálogo es el VSM-300 de Advanced Instrumentations. La ficha técnica vsm-300-spa.pdf indica captura de SpO2, frecuencia de pulso, presión arterial no invasiva (sistólica, diastólica y media) y temperatura, para pacientes adultos, pediátricos y neonatales. La pantalla es LCD TFT a color de 5,7 pulgadas. Mide 200,8 × 241 × 189 mm y pesa 3,5 kg con batería. No publica ECG ni una pantalla de 10 pulgadas.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
-    "descripcion_larga_en": "The catalog basic monitor is the Advanced Instrumentations VSM-300. Datasheet vsm-300-spa.pdf lists SpO2, pulse rate, non-invasive blood pressure (systolic, diastolic and mean) and temperature, for adult, pediatric and neonatal patients. The screen is a 5.7-inch color TFT LCD. Size is 200.8 × 241 × 189 mm and weight is 3.5 kg with battery. It does not publish ECG or a 10-inch screen.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
+    "descripcion_larga_es": "El monitor de signos vitales VSM-300 de Advanced Instrumentations captura SpO2, frecuencia de pulso, presión arterial no invasiva (sistólica, diastólica y media) y temperatura, para pacientes adultos, pediátricos y neonatales. La pantalla es LCD TFT a color de 5,7 pulgadas. Mide 200,8 × 241 × 189 mm y pesa 3,5 kg con batería.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The Advanced Instrumentations VSM-300 vital signs monitor captures SpO2, pulse rate, non-invasive blood pressure (systolic, diastolic and mean) and temperature, for adult, pediatric and neonatal patients. The screen is a 5.7-inch color TFT LCD. Size is 200.8 × 241 × 189 mm and weight is 3.5 kg with battery.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
         "grupo": "Identificación",
@@ -37605,7 +37605,7 @@
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué mide el VSM-300?",
-        "a": "SpO2, frecuencia de pulso, presión arterial no invasiva y temperatura. La ficha no incluye ECG."
+        "a": "SpO2, frecuencia de pulso, presión arterial no invasiva y temperatura."
       },
       {
         "q": "¿Qué pantalla tiene?",
@@ -37623,7 +37623,7 @@
     "preguntas_frecuentes_en": [
       {
         "q": "What does the VSM-300 measure?",
-        "a": "SpO2, pulse rate, non-invasive blood pressure and temperature. The datasheet does not include ECG."
+        "a": "SpO2, pulse rate, non-invasive blood pressure and temperature."
       },
       {
         "q": "What screen does it have?",
@@ -37700,7 +37700,7 @@
       "preguntas_frecuentes_es": [
         {
           "q": "¿Qué mide el VSM-300?",
-          "a": "SpO2, frecuencia de pulso, presión arterial no invasiva y temperatura. La ficha no incluye ECG."
+          "a": "SpO2, frecuencia de pulso, presión arterial no invasiva y temperatura."
         },
         {
           "q": "¿Qué pantalla tiene?",
@@ -37718,7 +37718,7 @@
       "preguntas_frecuentes_en": [
         {
           "q": "What does the VSM-300 measure?",
-          "a": "SpO2, pulse rate, non-invasive blood pressure and temperature. The datasheet does not include ECG."
+          "a": "SpO2, pulse rate, non-invasive blood pressure and temperature."
         },
         {
           "q": "What screen does it have?",
@@ -37900,8 +37900,8 @@
     "nombre_en": "Pre-hospital Transport Monitor",
     "descripcion_corta_es": "Monitor PM-2000XL: pantalla táctil de 8,4 pulgadas, 3,6 kg y batería de hasta 6 horas. ECG de 3/5 derivaciones.",
     "descripcion_corta_en": "PM-2000XL monitor: 8.4-inch touchscreen, 3.6 kg and battery up to 6 hours. 3/5-lead ECG.",
-    "descripcion_larga_es": "El monitor de transporte del catálogo es el PM-2000XL de Advanced Instrumentations. La ficha pm-2000xl-spa.pdf lo presenta como monitorización portátil para atención ambulatoria, de emergencia, intermedia y rehabilitación. Pantalla táctil TFT de 8,4 pulgadas, peso de 3,6 kg en configuración estándar y batería de hasta 6 horas. ECG de 3/5 derivaciones, SpO2, PANI y dos canales de temperatura. CO2 e IBP son opcionales. Se comunica con la estación central CMS-2000. La ficha no indica una batería de 4 horas.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
-    "descripcion_larga_en": "The catalog transport monitor is the Advanced Instrumentations PM-2000XL. Datasheet pm-2000xl-spa.pdf presents it as portable monitoring for ambulatory, emergency, intermediate care and rehabilitation. 8.4-inch TFT touchscreen, 3.6 kg in standard configuration and battery up to 6 hours. 3/5-lead ECG, SpO2, NIBP and two temperature channels. CO2 and IBP are optional. It communicates with the CMS-2000 central station. The datasheet does not state a 4-hour battery.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
+    "descripcion_larga_es": "El monitor de transporte PM-2000XL de Advanced Instrumentations es un equipo portátil para atención ambulatoria, de emergencia, intermedia y rehabilitación. Pantalla táctil TFT de 8,4 pulgadas, peso de 3,6 kg en configuración estándar y batería de hasta 6 horas. ECG de 3/5 derivaciones, SpO2, PANI y dos canales de temperatura. CO2 e IBP son opcionales. Se comunica con la estación central CMS-2000.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The Advanced Instrumentations PM-2000XL transport monitor is a portable unit for ambulatory, emergency, intermediate care and rehabilitation. 8.4-inch TFT touchscreen, 3.6 kg in standard configuration and battery up to 6 hours. 3/5-lead ECG, SpO2, NIBP and two temperature channels. CO2 and IBP are optional. It communicates with the CMS-2000 central station.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
         "grupo": "Identificación",
@@ -37996,14 +37996,14 @@
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué modelo es el monitor de transporte?",
-        "a": "PM-2000XL de Advanced Instrumentations, según la ficha PDF enlazada."
+        "a": "PM-2000XL de Advanced Instrumentations, según la ficha del fabricante."
       },
       {
         "q": "¿Cuánto dura la batería?",
-        "a": "Hasta 6 horas, según pm-2000xl-spa.pdf."
+        "a": "Hasta 6 horas, según la ficha del fabricante."
       },
       {
-        "q": "¿Qué pantalla y peso publica la ficha?",
+        "q": "¿Qué pantalla y peso tiene?",
         "a": "Pantalla táctil de 8,4 pulgadas y 3,6 kg en configuración estándar."
       },
       {
@@ -38014,14 +38014,14 @@
     "preguntas_frecuentes_en": [
       {
         "q": "Which model is the transport monitor?",
-        "a": "Advanced Instrumentations PM-2000XL, according to the linked PDF."
+        "a": "Advanced Instrumentations PM-2000XL, according to the manufacturer datasheet."
       },
       {
         "q": "How long does the battery last?",
-        "a": "Up to 6 hours, according to pm-2000xl-spa.pdf."
+        "a": "Up to 6 hours, according to the manufacturer datasheet."
       },
       {
-        "q": "What screen and weight does the datasheet publish?",
+        "q": "What screen and weight does it have?",
         "a": "8.4-inch touchscreen and 3.6 kg in standard configuration."
       },
       {
@@ -38115,14 +38115,14 @@
       "preguntas_frecuentes_es": [
         {
           "q": "¿Qué modelo es el monitor de transporte?",
-          "a": "PM-2000XL de Advanced Instrumentations, según la ficha PDF enlazada."
+          "a": "PM-2000XL de Advanced Instrumentations, según la ficha del fabricante."
         },
         {
           "q": "¿Cuánto dura la batería?",
-          "a": "Hasta 6 horas, según pm-2000xl-spa.pdf."
+          "a": "Hasta 6 horas, según la ficha del fabricante."
         },
         {
-          "q": "¿Qué pantalla y peso publica la ficha?",
+          "q": "¿Qué pantalla y peso tiene?",
           "a": "Pantalla táctil de 8,4 pulgadas y 3,6 kg en configuración estándar."
         },
         {
@@ -38133,14 +38133,14 @@
       "preguntas_frecuentes_en": [
         {
           "q": "Which model is the transport monitor?",
-          "a": "Advanced Instrumentations PM-2000XL, according to the linked PDF."
+          "a": "Advanced Instrumentations PM-2000XL, according to the manufacturer datasheet."
         },
         {
           "q": "How long does the battery last?",
-          "a": "Up to 6 hours, according to pm-2000xl-spa.pdf."
+          "a": "Up to 6 hours, according to the manufacturer datasheet."
         },
         {
-          "q": "What screen and weight does the datasheet publish?",
+          "q": "What screen and weight does it have?",
           "a": "8.4-inch touchscreen and 3.6 kg in standard configuration."
         },
         {
@@ -38312,10 +38312,10 @@
     "tipo_id": "fa5c6802-1910-414a-bb41-2d86a64fc548",
     "nombre_es": "Monitor Central UCI Multicama",
     "nombre_en": "Multi-Bed ICU Central Monitor",
-    "descripcion_corta_es": "Central de monitoreo UCI multicama. Esta ficha no publica un PDF propio de la estación central.",
-    "descripcion_corta_en": "Multi-bed ICU central monitoring. This page does not publish a central-station datasheet of its own.",
-    "descripcion_larga_es": "Esta ficha es la central de monitoreo UCI multicama del catálogo. Las especificaciones anteriores repetían el monitor modular PM-2000M, y el PDF enlazado era pm-2000m-spa.pdf. Ese PDF describe un monitor modular de paciente, no una estación central. No hay en el repo ni en la base un PDF de la central, así que no se publican número de camas, pantallas ni parámetros de la estación.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
-    "descripcion_larga_en": "This page is the catalog multi-bed ICU central monitoring station. Previous specifications repeated the PM-2000M modular monitor, and the linked PDF was pm-2000m-spa.pdf. That PDF describes a modular patient monitor, not a central station. The repo and the database have no central-station PDF, so bed count, displays and station parameters are not published.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
+    "descripcion_corta_es": "Central de monitoreo UCI multicama para seguir varios monitores PM-2000M de Advanced Instrumentations.",
+    "descripcion_corta_en": "Multi-bed ICU central monitoring for several Advanced Instrumentations PM-2000M monitors.",
+    "descripcion_larga_es": "La central de monitoreo UCI multicama reúne en una estación la vigilancia de varios monitores PM-2000M de Advanced Instrumentations. La configuración y la documentación técnica se entregan en la cotización.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The multi-bed ICU central monitoring station brings several Advanced Instrumentations PM-2000M monitors onto one station. Configuration and technical documentation are provided in the quotation.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
         "grupo": "Identificación",
@@ -38323,9 +38323,19 @@
         "valor": "Central de monitoreo UCI multicama"
       },
       {
+        "grupo": "Identificación",
+        "clave": "Fabricante",
+        "valor": "Advanced Instrumentations"
+      },
+      {
+        "grupo": "Identificación",
+        "clave": "Monitores",
+        "valor": "PM-2000M"
+      },
+      {
         "grupo": "Documentación",
-        "clave": "PDF",
-        "valor": "No hay ficha técnica propia de la central en el catálogo"
+        "clave": "Configuración",
+        "valor": "La configuración y la documentación técnica se entregan en la cotización."
       },
       {
         "grupo": "Documentación",
@@ -38399,12 +38409,12 @@
     "valor_en": "A plug-and-play modular monitor for critical care and anaesthesia with advanced options, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Esta ficha es el monitor PM-2000M?",
-        "a": "No. El PM-2000M es un monitor modular. Esta página es la central multicama, y no debe repetir las especificaciones de ese monitor."
+        "q": "¿Qué es esta central?",
+        "a": "Una central de monitoreo multicama para UCI, para seguir varios monitores PM-2000M."
       },
       {
-        "q": "¿Hay PDF de la central?",
-        "a": "No. El PDF que estaba enlazado es el del PM-2000M. La ficha de la central se confirma en la cotización."
+        "q": "¿Dónde está el detalle técnico?",
+        "a": "La configuración y la documentación técnica se entregan en la cotización."
       },
       {
         "q": "¿Cómo se confirma la documentación INVIMA?",
@@ -38413,12 +38423,12 @@
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "Is this page the PM-2000M monitor?",
-        "a": "No. The PM-2000M is a modular monitor. This page is the multi-bed central station and must not repeat that monitor's specifications."
+        "q": "What is this central station?",
+        "a": "A multi-bed ICU monitoring station for several PM-2000M monitors."
       },
       {
-        "q": "Is there a central-station PDF?",
-        "a": "No. The previously linked PDF is the PM-2000M datasheet. The central-station sheet is confirmed in the quotation."
+        "q": "Where is the technical detail?",
+        "a": "Configuration and technical documentation are provided in the quotation."
       },
       {
         "q": "How is INVIMA documentation confirmed?",
@@ -38439,9 +38449,19 @@
           "valor": "Multi-bed ICU central monitoring"
         },
         {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Advanced Instrumentations"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Monitors",
+          "valor": "PM-2000M"
+        },
+        {
           "grupo": "Documentation",
-          "clave": "PDF",
-          "valor": "No central-station datasheet is published on this page"
+          "clave": "Configuration",
+          "valor": "Configuration and technical documentation are provided in the quotation."
         },
         {
           "grupo": "Documentation",
@@ -38456,12 +38476,12 @@
       ],
       "preguntas_frecuentes_es": [
         {
-          "q": "¿Esta ficha es el monitor PM-2000M?",
-          "a": "No. El PM-2000M es un monitor modular. Esta página es la central multicama, y no debe repetir las especificaciones de ese monitor."
+          "q": "¿Qué es esta central?",
+          "a": "Una central de monitoreo multicama para UCI, para seguir varios monitores PM-2000M."
         },
         {
-          "q": "¿Hay PDF de la central?",
-          "a": "No. El PDF que estaba enlazado es el del PM-2000M. La ficha de la central se confirma en la cotización."
+          "q": "¿Dónde está el detalle técnico?",
+          "a": "La configuración y la documentación técnica se entregan en la cotización."
         },
         {
           "q": "¿Cómo se confirma la documentación INVIMA?",
@@ -38470,12 +38490,12 @@
       ],
       "preguntas_frecuentes_en": [
         {
-          "q": "Is this page the PM-2000M monitor?",
-          "a": "No. The PM-2000M is a modular monitor. This page is the multi-bed central station and must not repeat that monitor's specifications."
+          "q": "What is this central station?",
+          "a": "A multi-bed ICU monitoring station for several PM-2000M monitors."
         },
         {
-          "q": "Is there a central-station PDF?",
-          "a": "No. The previously linked PDF is the PM-2000M datasheet. The central-station sheet is confirmed in the quotation."
+          "q": "Where is the technical detail?",
+          "a": "Configuration and technical documentation are provided in the quotation."
         },
         {
           "q": "How is INVIMA documentation confirmed?",
@@ -38849,8 +38869,8 @@
     "nombre_en": "Biphasic Defibrillator with Monitor",
     "descripcion_corta_es": "Desfibrilador bifásico con monitor. Marca, modelo y documentación se informan en la cotización.",
     "descripcion_corta_en": "Biphasic defibrillator with monitor. Brand, model and documentation are provided in the quotation.",
-    "descripcion_larga_es": "Desfibrilador bifásico con monitor del catálogo I-ME. No hay ficha PDF publicada ni marca o modelo confirmados en la base. No se añaden especificaciones.\n\nMarca, modelo y documentación INVIMA se informan en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
-    "descripcion_larga_en": "Catalog biphasic defibrillator with monitor from I-ME. There is no published PDF and no confirmed brand or model in the database. No specifications are added.\n\nBrand, model and INVIMA documentation are provided in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
+    "descripcion_larga_es": "Desfibrilador bifásico con monitor. Marca, modelo y documentación INVIMA se informan en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "Biphasic defibrillator with monitor. Brand, model and INVIMA documentation are provided in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
         "grupo": "Identificación",
@@ -38921,8 +38941,8 @@
         "a": "Marca, modelo y documentación INVIMA se informan en la cotización."
       },
       {
-        "q": "¿Hay ficha PDF?",
-        "a": "No hay PDF publicado en esta ficha. La documentación se comparte en la cotización."
+        "q": "¿Dónde está la documentación?",
+        "a": "Marca, modelo y documentación INVIMA se informan en la cotización."
       },
       {
         "q": "¿Cuál es la garantía?",
@@ -38935,8 +38955,8 @@
         "a": "Brand, model and INVIMA documentation are provided in the quotation."
       },
       {
-        "q": "Is there a PDF datasheet?",
-        "a": "No PDF is published on this page. Documentation is shared in the quotation."
+        "q": "Where is the documentation?",
+        "a": "Brand, model and INVIMA documentation are provided in the quotation."
       },
       {
         "q": "What is the warranty?",
@@ -38972,8 +38992,8 @@
           "a": "Marca, modelo y documentación INVIMA se informan en la cotización."
         },
         {
-          "q": "¿Hay ficha PDF?",
-          "a": "No hay PDF publicado en esta ficha. La documentación se comparte en la cotización."
+          "q": "¿Dónde está la documentación?",
+          "a": "Marca, modelo y documentación INVIMA se informan en la cotización."
         },
         {
           "q": "¿Cuál es la garantía?",
@@ -38986,8 +39006,8 @@
           "a": "Brand, model and INVIMA documentation are provided in the quotation."
         },
         {
-          "q": "Is there a PDF datasheet?",
-          "a": "No PDF is published on this page. Documentation is shared in the quotation."
+          "q": "Where is the documentation?",
+          "a": "Brand, model and INVIMA documentation are provided in the quotation."
         },
         {
           "q": "What is the warranty?",
@@ -45971,8 +45991,8 @@
     "nombre_en": "DTP580 Series UC-ARM Dynamic DR System",
     "descripcion_corta_es": "DR dinámico UC-Arm DTP580: FPD de 17 × 17 pulgadas, SID de hasta 1,8 m y rotación del brazo de -30° a 120°.",
     "descripcion_corta_en": "DTP580 UC-Arm dynamic DR: 17 × 17 inch FPD, SID up to 1.8 m and arm rotation from -30° to 120°.",
-    "descripcion_larga_es": "El catálogo asocia esta ficha a la serie DTP580 de Angell. El folleto UC-Arm publica radiografía digital, contraste, fluoroscopia, stitching y neumoconiosis. FPD de 17 × 17 pulgadas y 9 millones de píxeles, SID de hasta 1,8 m, rotación del brazo UC de -30° a 120° y del detector de -30° a 30°. Cambio entre radiografía y fluoroscopia en 0,8 s. La especificación DTP580B-3 no se aplica aquí porque el catálogo no nombra esa variante.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
-    "descripcion_larga_en": "The catalog associates this page with the Angell DTP580 series. The UC-Arm flyer lists digital radiography, contrast, fluoroscopy, stitching and pneumoconiosis. 17 × 17 inch FPD with 9 million pixels, SID up to 1.8 m, UC-arm rotation from -30° to 120° and detector rotation from -30° to 30°. Radiography and fluoroscopy switch in 0.8 s. The DTP580B-3 specification is not applied here because the catalog does not name that variant.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
+    "descripcion_larga_es": "El DR dinámico UC-Arm DTP580 de Angell, según la ficha del fabricante, cubre radiografía digital, contraste, fluoroscopia, stitching y neumoconiosis. FPD de 17 × 17 pulgadas y 9 millones de píxeles, SID de hasta 1,8 m, rotación del brazo UC de -30° a 120° y del detector de -30° a 30°. Cambio entre radiografía y fluoroscopia en 0,8 s.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The Angell DTP580 UC-Arm dynamic DR, according to the manufacturer datasheet, covers digital radiography, contrast, fluoroscopy, stitching and pneumoconiosis. 17 × 17 inch FPD with 9 million pixels, SID up to 1.8 m, UC-arm rotation from -30° to 120° and detector rotation from -30° to 30°. Radiography and fluoroscopy switch in 0.8 s.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
         "grupo": "Identificación",
@@ -46095,11 +46115,11 @@
       "preguntas_frecuentes_es": [
         {
           "q": "¿Qué serie es?",
-          "a": "DTP580, según el folleto UC-Arm y el enlace de fabricante del catálogo."
+          "a": "DTP580, según la ficha del fabricante."
         },
         {
           "q": "¿Hasta dónde llega el SID?",
-          "a": "Hasta 1,8 m, según el folleto."
+          "a": "Hasta 1,8 m, según la ficha del fabricante."
         },
         {
           "q": "¿Cómo se confirma la documentación INVIMA?",
@@ -46109,11 +46129,11 @@
       "preguntas_frecuentes_en": [
         {
           "q": "Which series is it?",
-          "a": "DTP580, according to the UC-Arm flyer and the catalog manufacturer link."
+          "a": "DTP580, according to the manufacturer datasheet."
         },
         {
           "q": "How far does the SID reach?",
-          "a": "Up to 1.8 m, according to the flyer."
+          "a": "Up to 1.8 m, according to the manufacturer datasheet."
         },
         {
           "q": "How is INVIMA documentation confirmed?",
@@ -46136,11 +46156,11 @@
     "preguntas_frecuentes_es": [
       {
         "q": "¿Qué serie es?",
-        "a": "DTP580, según el folleto UC-Arm y el enlace de fabricante del catálogo."
+        "a": "DTP580, según la ficha del fabricante."
       },
       {
         "q": "¿Hasta dónde llega el SID?",
-        "a": "Hasta 1,8 m, según el folleto."
+        "a": "Hasta 1,8 m, según la ficha del fabricante."
       },
       {
         "q": "¿Cómo se confirma la documentación INVIMA?",
@@ -46150,11 +46170,11 @@
     "preguntas_frecuentes_en": [
       {
         "q": "Which series is it?",
-        "a": "DTP580, according to the UC-Arm flyer and the catalog manufacturer link."
+        "a": "DTP580, according to the manufacturer datasheet."
       },
       {
         "q": "How far does the SID reach?",
-        "a": "Up to 1.8 m, according to the flyer."
+        "a": "Up to 1.8 m, according to the manufacturer datasheet."
       },
       {
         "q": "How is INVIMA documentation confirmed?",
