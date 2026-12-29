@@ -277,3 +277,32 @@ UPDATE public.articulos SET
   ),
   updated_at = now()
 WHERE slug = 'guia-autoclave-central-esterilizacion-colombia';
+
+UPDATE public.productos SET
+  descripcion_larga_es = $d$Sistema radiográfico de piso MTP de Angell Technology. Mesa flotante de cuatro movimientos, seguimiento eléctrico sincronizado entre el tubo de rayos X y el detector, y columna giratoria compatible con camilla y silla de ruedas. El modelo exacto se confirma en la cotización.
+
+La documentación regulatoria INVIMA de la referencia se confirma en la cotización.
+
+La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.$d$,
+  descripcion_larga_en = $d$Angell Technology MTP floor-mounted radiographic system. Four-way floating table, electrically synchronized tracking between the X-ray tube and detector, and a rotating column compatible with stretcher and wheelchair exams. The exact model is confirmed in the quotation.
+
+INVIMA regulatory documentation for the reference is confirmed in the quotation.
+
+The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.$d$,
+  atributos = COALESCE(atributos, '{}'::jsonb) || $j${"preguntas_frecuentes_es": [{"q": "¿Qué equipo es?", "a": "Sistema radiográfico de piso MTP de Angell Technology. El modelo exacto se confirma en la cotización."}, {"q": "¿Cómo se confirma el modelo?", "a": "El modelo exacto se confirma en la cotización."}, {"q": "¿Cómo se confirma la documentación INVIMA?", "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."}], "preguntas_frecuentes_en": [{"q": "What system is this?", "a": "Angell Technology MTP floor-mounted radiographic system. The exact model is confirmed in the quotation."}, {"q": "How is the model confirmed?", "a": "The exact model is confirmed in the quotation."}, {"q": "How is INVIMA documentation confirmed?", "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."}]}$j$::jsonb,
+  updated_at = now()
+WHERE slug = 'rx-piso-mtp';
+
+UPDATE public.productos SET
+  especificaciones = (
+    SELECT jsonb_agg(
+      CASE
+        WHEN elem->>'grupo' = 'Catálogo IME' THEN jsonb_set(elem, '{grupo}', '"Características"')
+        ELSE elem
+      END
+    )
+    FROM jsonb_array_elements(especificaciones) AS elem
+  ),
+  updated_at = now()
+WHERE slug = 'monitor-modular-de-paciente-ref-pm-200m-advanced'
+  AND especificaciones::text LIKE '%Catálogo IME%';

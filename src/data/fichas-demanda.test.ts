@@ -48,7 +48,7 @@ describe('fichas de demanda', () => {
   });
 
   it('los textos visibles de estas fichas no llevan notas internas', () => {
-    const prohibido = /\brepo\b|en la base|el catálogo|the catalog|\.pdf/i;
+    const prohibido = /\brepo\b|la base|catálogo|catalog|\.pdf|no describe|no publica|no indica/i;
     const productos = JSON.parse(
       readFileSync(new URL('./mock-productos.json', import.meta.url), 'utf8')
     ) as Array<Record<string, unknown>>;
@@ -92,11 +92,12 @@ describe('fichas de demanda', () => {
     const migracion = readFileSync(
       new URL('../../supabase/migrations/20261229210000_fichas_demanda_catalogo.sql', import.meta.url),
       'utf8'
-    )
-      .split('\n')
-      .filter(linea => !linea.includes('ficha_pdf') && !linea.trim().startsWith('--'))
+    );
+    const textosMigracion = [...migracion.matchAll(/\$(d|j)\$([\s\S]*?)\$\1\$/g)]
+      .map(match => match[2])
+      .filter(texto => !texto.startsWith('/assets/'))
       .join('\n');
-    expect(migracion).not.toMatch(prohibido);
+    expect(textosMigracion).not.toMatch(prohibido);
   });
 
   it('las fichas nuevas enlazan la guía de su familia', () => {

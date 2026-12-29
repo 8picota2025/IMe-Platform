@@ -15697,17 +15697,17 @@
       },
       {
         "clave": "Característica",
-        "grupo": "Catálogo IME",
+        "grupo": "Características",
         "valor": "Diseño modular liviano"
       },
       {
         "clave": "Característica",
-        "grupo": "Catálogo IME",
+        "grupo": "Características",
         "valor": "Conexión plug-and-play"
       },
       {
         "clave": "Característica",
-        "grupo": "Catálogo IME",
+        "grupo": "Características",
         "valor": "Interfaz de usuario intuitiva"
       }
     ],
@@ -46209,8 +46209,8 @@
     "nombre_en": "MTP Series Floor-Mounted Radiographic System",
     "descripcion_corta_es": "Sistema radiográfico de piso con mesa flotante de cuatro movimientos, seguimiento eléctrico sincronizado entre el tubo de rayos X y el detector, y columna giratoria compatible con camilla y silla de ruedas.",
     "descripcion_corta_en": "Floor-mounted radiographic system with a four-way floating table, electrically synchronized tracking between the X-ray tube and detector, and a rotating column compatible with stretcher and wheelchair exams.",
-    "descripcion_larga_es": "Sistema Radiográfico de Piso MTP (Angell Technology) en catálogo IME Colombia para instituciones de salud.\n\nEn IME la referencia comercial es rx; la página del fabricante describe la serie indicada. Confirme equivalencia al cotizar.\n\nSegún la página oficial Angell Technology: Floor-Mounted Radiography System with Auto-Tracking | Angell.\n\nParámetros: la página consultada no mostró tabla estructurada; revise el enlace del fabricante.\n\nReferencia: https://en.szangell.com/product/mtp-series/",
-    "descripcion_larga_en": "Sistema Radiográfico de Piso MTP (Angell Technology) in the IME Colombia catalog for healthcare institutions.\n\nIn IME the commercial reference is rx; the manufacturer page describes the indicated series. Confirm equivalence when requesting a quote.\n\nPer Angell Technology official page: Floor-Mounted Radiography System with Auto-Tracking | Angell.\n\nParameters: the consulted page had no structured table; see manufacturer link.\n\nReference: https://en.szangell.com/product/mtp-series/",
+    "descripcion_larga_es": "Sistema radiográfico de piso MTP de Angell Technology. Mesa flotante de cuatro movimientos, seguimiento eléctrico sincronizado entre el tubo de rayos X y el detector, y columna giratoria compatible con camilla y silla de ruedas. El modelo exacto se confirma en la cotización.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "Angell Technology MTP floor-mounted radiographic system. Four-way floating table, electrically synchronized tracking between the X-ray tube and detector, and a rotating column compatible with stretcher and wheelchair exams. The exact model is confirmed in the quotation.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
         "clave": "Fabricante",
@@ -46265,46 +46265,30 @@
     "valor_en": "Sistema Radiográfico de Piso MTP (Angell Technology) — SEO content from official page, no PDF in IME mock.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Qué producto es Sistema Radiográfico de Piso MTP?",
-        "a": "Equipo Angell Technology en catálogo IME Colombia. Referencia oficial: https://en.szangell.com/product/mtp-series/."
+        "q": "¿Qué equipo es?",
+        "a": "Sistema radiográfico de piso MTP de Angell Technology. El modelo exacto se confirma en la cotización."
       },
       {
-        "q": "¿Qué datos técnicos publica Angell Technology en su página?",
-        "a": "Sin tabla de parámetros visible; IME puede confirmar al cotizar."
+        "q": "¿Cómo se confirma el modelo?",
+        "a": "El modelo exacto se confirma en la cotización."
       },
       {
-        "q": "¿Hay ficha PDF en IME?",
-        "a": "Este landing se enriquece con la página del fabricante; IME puede confirmar PDF al cotizar."
-      },
-      {
-        "q": "¿Aplicaciones habituales?",
-        "a": "Hospitalización; Servicios clínicos"
-      },
-      {
-        "q": "¿Cómo cotizar con IME Colombia?",
-        "a": "Indique el modelo rx y el uso clínico; IME valida referencia Angell Technology y disponibilidad."
+        "q": "¿Cómo se confirma la documentación INVIMA?",
+        "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "What is Sistema Radiográfico de Piso MTP?",
-        "a": "Angell Technology device in IME Colombia catalog. Manufacturer page: https://en.szangell.com/product/mtp-series/."
+        "q": "What system is this?",
+        "a": "Angell Technology MTP floor-mounted radiographic system. The exact model is confirmed in the quotation."
       },
       {
-        "q": "What specs does Angell Technology publish on its product page?",
-        "a": "No parameter table visible; confirm with IME when quoting."
+        "q": "How is the model confirmed?",
+        "a": "The exact model is confirmed in the quotation."
       },
       {
-        "q": "Is there a PDF datasheet on IME?",
-        "a": "This landing uses the manufacturer page; IME can confirm PDF when quoting."
-      },
-      {
-        "q": "Typical applications?",
-        "a": "Hospitalización; Servicios clínicos"
-      },
-      {
-        "q": "How to quote with IME Colombia?",
-        "a": "Provide model rx and clinical use; IME validates Angell Technology reference and availability."
+        "q": "How is INVIMA documentation confirmed?",
+        "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
       }
     ],
     "seo_keywords_es": [
