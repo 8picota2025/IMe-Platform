@@ -216,8 +216,7 @@ const ctaWhatsapp = guia.cta === 'whatsapp' || guia.cta === 'ambos';
 {
   embebida && (
     <section class="container container--lectura guia" id="modelos-precio">
-      <h2>{texto.h1}</h2>
-      <p>{texto.lead}</p>
+      <h2>{es ? 'Modelos y precio en Colombia' : 'Models and price in Colombia'}</h2>
       <p class="guia-cta">
         {ctaCotizar && (
           <a class="btn btn-primary" href="#modelos-precio">
@@ -276,6 +275,7 @@ const ctaWhatsapp = guia.cta === 'whatsapp' || guia.cta === 'ambos';
           </tbody>
         </table>
       </div>
+      <p>{texto.lead}</p>
       {guia.bloques.map(bloque => (
         <>
           <h2>{es ? bloque.titulo_es : bloque.titulo_en}</h2>

@@ -30,6 +30,8 @@ import FamiliaRobotsShowcase from '../../../components/FamiliaRobotsShowcase.ast
 import GuiaModelosPrecio from '../../../components/GuiaModelosPrecio.astro';
 import { GUIA_MONITORES, faqGarantiaGuia } from '../../../data/guias-modelos-precio';
 import { getProductosBySlugs } from '../../../lib/datos';
+import GuiaRelacionada from '../../../components/GuiaRelacionada.astro';
+import { guiasQueFaltan, guiasRelacionadasDeFamilia } from '../../../data/guias-relacionadas';
 
 export function getStaticPaths() {
   return listFamiliaSeoSlugs().map(slug => ({ params: { slug } }));
@@ -76,6 +78,7 @@ const productosGuia =
 const criterios = getFamiliaGuide(slug, locale);
 const catalogoFamilia = '#equipos';
 const hubLinks = getFamiliaHubLinks(slug, locale);
+const guiasFamilia = guiasQueFaltan(hubLinks, guiasRelacionadasDeFamilia(slug, locale));
 const relatedProducts = content.relatedSlugs.flatMap(relatedSlug => {
   const item = catalogo.find(producto => producto.slug === relatedSlug);
   return item ? [item] : [];
@@ -157,13 +160,33 @@ const jsonLd = combineJsonLd(
                 <a href="/es/familias/soluciones-iv/">Ver bombas de infusión</a>
               </p>
             )}
-            <p>{content.intro_es}</p>
+            {slug !== 'monitores' && <p>{content.intro_es}</p>}
             {slug === 'monitores' && (
-              <p style="margin:0.75rem 0 0">
-                <a href="/es/conocimiento/repuestos-accesorios-monitor-signos-vitales/">
-                  repuestos y accesorios para monitor de signos vitales
-                </a>
-              </p>
+              <nav aria-label="Fichas de modelo" style="margin-top:1rem">
+                <p style="margin:0 0 0.5rem">Fichas de modelo</p>
+                <ul style="margin:0;padding-left:1.25rem;line-height:1.7">
+                  <li>
+                    <a href="/es/productos/monitor-modular-de-paciente-ref-pm-200m-advanced/">
+                      Monitor modular PM-200M
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/es/productos/monitor-de-paciente-ref-m12-biolight/">
+                      Monitor Biolight M12
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/es/productos/monitor-de-paciente-ref-s12-biolight/">
+                      Monitor Biolight S12
+                    </a>
+                  </li>
+                </ul>
+                <p style="margin:0.75rem 0 0">
+                  <a href="/es/conocimiento/repuestos-accesorios-monitor-signos-vitales/">
+                    repuestos y accesorios para monitor de signos vitales
+                  </a>
+                </p>
+              </nav>
             )}
             {slug === 'mobiliario' && (
               <nav aria-label="Camas del catálogo" style="margin-top:1rem">
@@ -222,6 +245,7 @@ const jsonLd = combineJsonLd(
         )}
 
         <section class="container container--lectura" style="padding-block:var(--space-xl)">
+          {slug === 'monitores' && <p>{content.intro_es}</p>}
           {content.body_es.map(p => (
             <p style="margin:0 0 1rem;line-height:1.6;color:var(--text-mid)">{p}</p>
           ))}
@@ -259,6 +283,7 @@ const jsonLd = combineJsonLd(
               ))}
             </p>
           )}
+          <GuiaRelacionada locale={locale} guias={guiasFamilia} />
         </section>
 
         <section class="container container--lectura" style="padding-bottom:var(--space-xl)">

@@ -8,16 +8,6 @@ import { formatMoneda, tienePrecioPublico } from './format';
 
 export const WHATSAPP_IME = 'https://wa.me/573137247353';
 
-export const FRASE_ECG_12C = {
-  es: 'Consulte con I-ME la documentación regulatoria vigente de la referencia.',
-  en: 'Ask I-ME for the current regulatory documentation of the reference.',
-} as const;
-
-export const FRASE_DESFIBRILADOR = {
-  es: 'Marca, modelo y documentación INVIMA se informan en la cotización.',
-  en: 'Brand, model and INVIMA documentation are stated in the quote.',
-} as const;
-
 /** Marca y modelo solo cuando el nombre del catálogo o la ficha ya los trae. */
 const MARCA_MODELO: Record<string, { es: string; en: string }> = {
   'monitor-de-paciente-ref-s12-biolight': { es: 'Biolight S12', en: 'Biolight S12' },
@@ -91,8 +81,6 @@ export function textoPrecioGuia(
 }
 
 export function textoDocumentacionInvima(slug: string, locale: Locale): string {
-  if (slug === 'desfibrilador-bifasico-con-monitor') return FRASE_DESFIBRILADOR[locale];
-  if (slug === 'electrocardiografo-ref-ecg-12c-advanced') return FRASE_ECG_12C[locale];
   const marca = MARCA_MODELO[slug];
   if (!marca) {
     return locale === 'en'

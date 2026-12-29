@@ -27,6 +27,8 @@ import FamiliaRobotsShowcase from '../../../components/FamiliaRobotsShowcase.ast
 import GuiaModelosPrecio from '../../../components/GuiaModelosPrecio.astro';
 import { GUIA_MONITORES, faqGarantiaGuia } from '../../../data/guias-modelos-precio';
 import { getProductosBySlugs } from '../../../lib/datos';
+import GuiaRelacionada from '../../../components/GuiaRelacionada.astro';
+import { guiasQueFaltan, guiasRelacionadasDeFamilia } from '../../../data/guias-relacionadas';
 
 export function getStaticPaths() {
   return listFamiliaSeoSlugs().map(slug => ({ params: { slug } }));
@@ -73,6 +75,7 @@ const productosGuia =
 const criterios = getFamiliaGuide(slug, locale);
 const catalogoFamilia = '#equipment';
 const hubLinks = getFamiliaHubLinks(slug, locale);
+const guiasFamilia = guiasQueFaltan(hubLinks, guiasRelacionadasDeFamilia(slug, locale));
 const relatedProducts = content.relatedSlugs.flatMap(relatedSlug => {
   const item = catalogo.find(producto => producto.slug === relatedSlug);
   return item ? [item] : [];
@@ -158,7 +161,29 @@ const jsonLd = combineJsonLd(
                 <a href="/en/families/soluciones-iv/">View infusion pumps</a>
               </p>
             )}
-            <p>{content.intro_en}</p>
+            {slug !== 'monitores' && <p>{content.intro_en}</p>}
+            {slug === 'monitores' && (
+              <nav aria-label="Model sheets" style="margin-top:1rem">
+                <p style="margin:0 0 0.5rem">Model sheets</p>
+                <ul style="margin:0;padding-left:1.25rem;line-height:1.7">
+                  <li>
+                    <a href="/en/products/monitor-modular-de-paciente-ref-pm-200m-advanced/">
+                      PM-200M modular patient monitor
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/en/products/monitor-de-paciente-ref-m12-biolight/">
+                      Biolight M12 patient monitor
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/en/products/monitor-de-paciente-ref-s12-biolight/">
+                      Biolight S12 patient monitor
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            )}
             {slug === 'mobiliario' && (
               <nav aria-label="Beds in the catalog" style="margin-top:1rem">
                 {relatedProducts.length > 0 && (
@@ -216,6 +241,7 @@ const jsonLd = combineJsonLd(
           />
         )}
 
+          {slug === 'monitores' && <p>{content.intro_en}</p>}
           {content.body_en.map(p => (
             <p style="margin:0 0 1rem;line-height:1.6;color:var(--text-mid)">{p}</p>
           ))}
@@ -251,6 +277,7 @@ const jsonLd = combineJsonLd(
               ))}
             </p>
           )}
+          <GuiaRelacionada locale={locale} guias={guiasFamilia} />
         </section>
 
         <section class="container container--lectura" style="padding-bottom:var(--space-xl)">

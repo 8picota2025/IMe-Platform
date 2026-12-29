@@ -1242,16 +1242,22 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       label_en: 'Biomedical equipment spare parts',
     },
     {
-      href_es: '/es/productos/monitor-de-paciente-ref-s12-biolight/',
-      href_en: '/en/products/monitor-de-paciente-ref-s12-biolight/',
-      label_es: 'Monitor Biolight S12',
-      label_en: 'Biolight S12 patient monitor',
+      href_es: '/es/productos/monitor-modular-de-paciente-ref-pm-200m-advanced/',
+      href_en: '/en/products/monitor-modular-de-paciente-ref-pm-200m-advanced/',
+      label_es: 'Monitor modular PM-200M',
+      label_en: 'PM-200M modular patient monitor',
     },
     {
       href_es: '/es/productos/monitor-de-paciente-ref-m12-biolight/',
       href_en: '/en/products/monitor-de-paciente-ref-m12-biolight/',
       label_es: 'Monitor Biolight M12',
       label_en: 'Biolight M12 patient monitor',
+    },
+    {
+      href_es: '/es/productos/monitor-de-paciente-ref-s12-biolight/',
+      href_en: '/en/products/monitor-de-paciente-ref-s12-biolight/',
+      label_es: 'Monitor Biolight S12',
+      label_en: 'Biolight S12 patient monitor',
     },
     {
       href_es: '/es/dotacion-monitoreo-uci/',
@@ -1349,12 +1355,6 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       label_es: 'Ecógrafos para Medellín',
       label_en: 'Ultrasound for Medellín',
     },
-    {
-      href_es: '/es/ecografos-portatiles/',
-      href_en: '/en/portable-ultrasound/',
-      label_es: 'Ecógrafos portátiles: modelos y precio',
-      label_en: 'Portable ultrasound: models and price',
-    },
   ],
   radiologia: [
     {
@@ -1446,18 +1446,6 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       href_en: '/en/knowledge/desfibrilador-bifasico-que-incluye/',
       label_es: 'Qué incluye el desfibrilador bifásico',
       label_en: 'What the biphasic defibrillator includes',
-    },
-    {
-      href_es: '/es/electrocardiografos/',
-      href_en: '/en/ecg-machines/',
-      label_es: 'Electrocardiógrafos: modelos y precio',
-      label_en: 'ECG machines: models and price',
-    },
-    {
-      href_es: '/es/conocimiento/dea-o-desfibrilador-con-monitor/',
-      href_en: '/en/knowledge/aed-or-defibrillator-with-monitor/',
-      label_es: 'DEA o desfibrilador con monitor',
-      label_en: 'AED or defibrillator with monitor',
     },
   ],
   'terapia-respiratoria-soporte-vital': [

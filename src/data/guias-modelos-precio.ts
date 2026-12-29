@@ -84,13 +84,13 @@ export const SLUGS_MONITORES = [
 
 const FILAS_MONITORES: FilaGuia[] = [
   {
-    slug: 'monitor-de-paciente-ref-s12-biolight',
-    parametros_es: 'ECG, SpO₂, NIBP, temperatura y frecuencia respiratoria. Opcionales: CO₂, IBP y gasto cardíaco.',
-    parametros_en: 'ECG, SpO₂, NIBP, temperature and respiratory rate. Optional: CO₂, IBP and cardiac output.',
-    pantalla_es: 'Multitáctil HD de 12,1 pulgadas',
-    pantalla_en: '12.1-inch HD multi-touch',
-    extra_es: 'La ficha no publica un módulo de central.',
-    extra_en: 'The sheet does not publish a central-station module.',
+    slug: 'monitor-modular-de-paciente-ref-pm-200m-advanced',
+    parametros_es: 'ECG de 12 derivaciones.',
+    parametros_en: '12-lead ECG.',
+    pantalla_es: SIN,
+    pantalla_en: SIN,
+    extra_es: 'Diseño modular y conexión plug-and-play, según la ficha.',
+    extra_en: 'Modular design and plug-and-play connection, per the sheet.',
   },
   {
     slug: 'monitor-de-paciente-ref-m12-biolight',
@@ -98,6 +98,15 @@ const FILAS_MONITORES: FilaGuia[] = [
     parametros_en: 'ECG 3/5/6 leads, SpO₂, pulse, NIBP and temperature. Optional: IBP, CO₂ and cardiac output.',
     pantalla_es: 'Táctil de 12,1 pulgadas, 1280×800',
     pantalla_en: '12.1-inch touch, 1280×800',
+    extra_es: 'La ficha no publica un módulo de central.',
+    extra_en: 'The sheet does not publish a central-station module.',
+  },
+  {
+    slug: 'monitor-de-paciente-ref-s12-biolight',
+    parametros_es: 'ECG, SpO₂, NIBP, temperatura y frecuencia respiratoria. Opcionales: CO₂, IBP y gasto cardíaco.',
+    parametros_en: 'ECG, SpO₂, NIBP, temperature and respiratory rate. Optional: CO₂, IBP and cardiac output.',
+    pantalla_es: 'Multitáctil HD de 12,1 pulgadas',
+    pantalla_en: '12.1-inch HD multi-touch',
     extra_es: 'La ficha no publica un módulo de central.',
     extra_en: 'The sheet does not publish a central-station module.',
   },
@@ -149,15 +158,6 @@ const FILAS_MONITORES: FilaGuia[] = [
     pantalla_en: '12.1-inch color TFT LCD, 800×600, up to 8 traces',
     extra_es: 'La ficha no nombra una central.',
     extra_en: 'The sheet does not name a central station.',
-  },
-  {
-    slug: 'monitor-modular-de-paciente-ref-pm-200m-advanced',
-    parametros_es: 'ECG de 12 derivaciones.',
-    parametros_en: '12-lead ECG.',
-    pantalla_es: SIN,
-    pantalla_en: SIN,
-    extra_es: 'Diseño modular y conexión plug-and-play, según la ficha.',
-    extra_en: 'Modular design and plug-and-play connection, per the sheet.',
   },
   {
     slug: 'monitor-modular-ref-pm-2000m-advanced',
@@ -418,118 +418,6 @@ export const GUIA_MONITORES: GuiaModelos = {
   ],
 };
 
-export const GUIA_DESFIBRILADORES: GuiaModelos = {
-  id: 'desfibriladores',
-  path_es: '/es/desfibriladores-hospitalarios/',
-  path_en: '/en/hospital-defibrillators/',
-  familia_href_es: '/es/familias/cardiologia-reanimacion/',
-  familia_href_en: '/en/families/cardiologia-reanimacion/',
-  familia_nombre_es: 'Cardiología y reanimación',
-  familia_nombre_en: 'Cardiology and resuscitation',
-  title_es: 'Desfibriladores hospitalarios: modelos y precio | I-ME',
-  title_en: 'Hospital defibrillators: models and price | I-ME',
-  description_es:
-    'Desfibrilador bifásico con monitor en Colombia. El catálogo no tiene DEA. Precio bajo cotización. I-ME puede cotizar un DEA a solicitud.',
-  description_en:
-    'Biphasic defibrillator with monitor in Colombia. The catalog has no AED. Price on quotation. I-ME can quote an AED on request.',
-  h1_es: 'Desfibriladores hospitalarios: modelos y precio en Colombia',
-  h1_en: 'Hospital defibrillators: models and price in Colombia',
-  lead_es:
-    'La referencia publicada es el desfibrilador bifásico con monitor. El catálogo activo no tiene un DEA. I-ME puede cotizar un DEA a solicitud. No se presenta como producto disponible.',
-  lead_en:
-    'The published reference is the biphasic defibrillator with monitor. The active catalog has no AED. I-ME can quote an AED on request. It is not presented as an available product.',
-  columnas_es: ['Qué publica la ficha', 'Uso escrito', 'Documentación'],
-  columnas_en: ['What the sheet publishes', 'Written use', 'Documentation'],
-  filas: [
-    {
-      slug: 'desfibrilador-bifasico-con-monitor',
-      parametros_es:
-        'Bifásico. Monitoreo ECG continuo, marcapasos externo no invasivo y capnografía. Carga en menos de 7 segundos.',
-      parametros_en:
-        'Biphasic. Continuous ECG monitoring, non-invasive external pacemaker and capnography. Charge in under 7 seconds.',
-      pantalla_es: 'Uso hospitalario y prehospitalario, según la descripción publicada.',
-      pantalla_en: 'Hospital and prehospital use, per the published description.',
-      extra_es: 'Sin PDF y sin especificaciones estructuradas. Marca, modelo y documentación INVIMA se informan en la cotización.',
-      extra_en: 'No PDF and no structured specifications. Brand, model and INVIMA documentation are stated in the quote.',
-    },
-  ],
-  bloques: [
-    {
-      titulo_es: 'Según el servicio y la documentación',
-      titulo_en: 'By service and documentation',
-      parrafos_es: [
-        'Urgencias, UCI y traslado no piden el mismo expediente. La cotización debe nombrar el servicio, la cantidad y si el equipo debe llevar monitor. Esta página no indica un tratamiento.',
-        'Pida por escrito ficha, accesorios y capacitación. Marca, modelo y documentación INVIMA se informan en la cotización.',
-        'El carro de paro es mobiliario de apoyo. No es el desfibrilador. Hay dos fichas activas: Carro de Paro para Reanimación y Carro de Emergencias SKR054-ET.',
-        'Si el servicio pregunta por un DEA: en Colombia es un dispositivo clase IIb y necesita permiso de comercialización del INVIMA, según el Decreto 4725 de 2005. La Ley 1831 de 2017 y el Decreto 1465 de 2019 obligan a ciertos lugares a tener DEA. Esa obligación es del lugar, no un permiso del equipo. El catálogo no lista un DEA.',
-      ],
-      parrafos_en: [
-        'Emergency, ICU and transport do not use the same file. The quote should name the service, the quantity and whether the unit must include a monitor. This page does not indicate a treatment.',
-        'Ask in writing for the sheet, accessories and training. Brand, model and INVIMA documentation are stated in the quote.',
-        'The crash cart is supporting furniture. It is not the defibrillator. Two sheets are active: the resuscitation crash cart and the SKR054-ET emergency cart.',
-        'If the service asks about an AED: in Colombia it is a class IIb device and needs an INVIMA marketing authorization under Decree 4725 of 2005. Law 1831 of 2017 and Decree 1465 of 2019 require certain places to have an AED. That duty belongs to the place, not to a permit printed on the device. The catalog does not list an AED.',
-      ],
-    },
-  ],
-  enlaces: [
-    {
-      href_es: '/es/conocimiento/dea-o-desfibrilador-con-monitor/',
-      href_en: '/en/knowledge/aed-or-defibrillator-with-monitor/',
-      label_es: 'DEA o desfibrilador con monitor',
-      label_en: 'AED or defibrillator with monitor',
-    },
-    {
-      href_es: '/es/conocimiento/checklist-compra-desfibrilador-documentacion/',
-      href_en: '/en/knowledge/checklist-compra-desfibrilador-documentacion/',
-      label_es: 'Checklist de compra y documentación',
-      label_en: 'Purchase and documentation checklist',
-    },
-    {
-      href_es: '/es/conocimiento/desfibrilador-bifasico-que-incluye/',
-      href_en: '/en/knowledge/desfibrilador-bifasico-que-incluye/',
-      label_es: 'Qué incluye el desfibrilador bifásico',
-      label_en: 'What the biphasic defibrillator includes',
-    },
-    {
-      href_es: '/es/productos/carro-de-paro-para-reanimacion/',
-      href_en: '/en/products/carro-de-paro-para-reanimacion/',
-      label_es: 'Carro de paro para reanimación',
-      label_en: 'Resuscitation crash cart',
-    },
-    {
-      href_es: '/es/productos/carro-de-emergencias-ref-skr054-et-saikang/',
-      href_en: '/en/products/carro-de-emergencias-ref-skr054-et-saikang/',
-      label_es: 'Carro de emergencias SKR054-ET',
-      label_en: 'SKR054-ET emergency cart',
-    },
-  ],
-  faq: [
-    {
-      q_es: '¿I-ME vende un DEA en el catálogo?',
-      a_es: 'No. El catálogo activo no tiene un DEA. I-ME puede cotizarlo a solicitud. No es un producto disponible en esta página.',
-      q_en: 'Does I-ME sell an AED in the catalog?',
-      a_en: 'No. The active catalog has no AED. I-ME can quote one on request. It is not an available product on this page.',
-    },
-    {
-      q_es: '¿Cuánto cuesta el desfibrilador bifásico con monitor?',
-      a_es: 'No tiene precio en la base. Queda bajo cotización. Marca, modelo y documentación INVIMA se informan en la cotización.',
-      q_en: 'How much does the biphasic defibrillator with monitor cost?',
-      a_en: 'It has no price in the database. It is on quotation. Brand, model and INVIMA documentation are stated in the quote.',
-    },
-  ],
-  cta: 'whatsapp',
-  pendientes_es: [
-    'El desfibrilador no tiene precio, PDF ni especificaciones estructuradas.',
-    'Marca, modelo y documentación INVIMA del desfibrilador se informan en la cotización.',
-    'No hay DEA en el catálogo activo.',
-  ],
-  pendientes_en: [
-    'The defibrillator has no price, PDF or structured specifications.',
-    'Brand, model and INVIMA documentation are stated in the quote.',
-    'There is no AED in the active catalog.',
-  ],
-};
-
 export const GUIA_AUTOCLAVES: GuiaModelos = {
   id: 'autoclaves',
   path_es: '/es/esterilizacion/autoclaves-hospitalarios/',
@@ -658,312 +546,6 @@ export const GUIA_AUTOCLAVES: GuiaModelos = {
     'The catalog 5075 says 1010 liters; the attached PDF describes a 160-liter laboratory unit.',
     'The SDL-D0313 publishes no chamber volume.',
     'No sheet says class B.',
-  ],
-};
-
-export const SLUGS_ECG = [
-  'electrocardiografo-ref-ecg-12c-advanced',
-  'electrocardiografo-12-derivaciones-digital',
-  'electrocardiografo-ref-ecg-3-plus-advanced',
-  'electrocardiografo-ref-sk-em103-saikang',
-  'electrocardiografo-inalambrico-portatil',
-] as const;
-
-export const GUIA_ECG: GuiaModelos = {
-  id: 'ecg',
-  path_es: '/es/electrocardiografos/',
-  path_en: '/en/ecg-machines/',
-  familia_href_es: '/es/familias/cardiologia/',
-  familia_href_en: '/en/families/cardiologia/',
-  familia_nombre_es: 'Cardiología',
-  familia_nombre_en: 'Cardiology',
-  title_es: 'Electrocardiógrafos: modelos y precio | I-ME',
-  title_en: 'ECG machines: models and price | I-ME',
-  description_es:
-    'Electrocardiógrafos en Colombia: canales según la ficha de ECG-12C, ECG-3 Plus y SK-EM103. Precio bajo cotización.',
-  description_en:
-    'ECG machines in Colombia: channels as stated on the ECG-12C, ECG-3 Plus and SK-EM103 sheets. Price on quotation.',
-  h1_es: 'Electrocardiógrafos: modelos y precio en Colombia',
-  h1_en: 'ECG machines: models and price in Colombia',
-  lead_es:
-    'Los canales se copian de la ficha o del PDF. Si la ficha no dice canales, la tabla no los completa. Ningún electrocardiógrafo de esta lista tiene precio en la base.',
-  lead_en:
-    'Channels are copied from the sheet or the PDF. If the sheet does not state channels, the table does not fill them in. No ECG on this list has a price in the database.',
-  columnas_es: ['Canales según ficha', 'Pantalla o impresión', 'Otros datos publicados'],
-  columnas_en: ['Channels per sheet', 'Screen or print', 'Other published data'],
-  filas: [
-    {
-      slug: 'electrocardiografo-ref-ecg-12c-advanced',
-      parametros_es: 'Ficha y PDF: 3, 6 y 12 canales; 12 derivaciones simultáneas.',
-      parametros_en: 'Sheet and PDF: 3, 6 and 12 channels; 12 simultaneous leads.',
-      pantalla_es: 'PDF: LCD multicolor 800×600. Registrador térmico integrado.',
-      pantalla_en: 'PDF: multicolor LCD 800×600. Built-in thermal recorder.',
-      extra_es: 'Catálogo: 420 × 330 × 105 mm; unos 5,0 kg sin papel ni batería.',
-      extra_en: 'Catalog: 420 × 330 × 105 mm; about 5.0 kg without paper or battery.',
-    },
-    {
-      slug: 'electrocardiografo-12-derivaciones-digital',
-      parametros_es: 'Las especificaciones de esta ficha repiten el modelo ECG-12C y «3, 6 y 12; 12 derivaciones simultáneas».',
-      parametros_en: 'The specifications on this sheet repeat model ECG-12C and “3, 6 and 12; 12 simultaneous leads”.',
-      pantalla_es: SIN,
-      pantalla_en: SIN,
-      extra_es: 'Es otra URL del catálogo. Conviene abrir las dos fichas antes de cotizar.',
-      extra_en: 'It is another catalog URL. Open both sheets before quoting.',
-      nota_es: 'Puede ser un duplicado del ECG-12C. Queda pendiente confirmarlo en el catálogo.',
-      nota_en: 'It may be a duplicate of the ECG-12C. Catalog confirmation is pending.',
-    },
-    {
-      slug: 'electrocardiografo-ref-ecg-3-plus-advanced',
-      parametros_es: 'Ficha: canales 1 / 3. El PDF dice ECG 1/3 canales y también 12 derivaciones simultáneas.',
-      parametros_en: 'Sheet: channels 1 / 3. The PDF says 1/3-channel ECG and also 12 simultaneous leads.',
-      pantalla_es: 'Ficha: LCD color de 3,9 pulgadas, 320 × 240.',
-      pantalla_en: 'Sheet: 3.9-inch color LCD, 320 × 240.',
-      extra_es: 'Catálogo: 300 × 260 × 80 mm; unos 2,5 kg con batería y papel.',
-      extra_en: 'Catalog: 300 × 260 × 80 mm; about 2.5 kg with battery and paper.',
-    },
-    {
-      slug: 'electrocardiografo-ref-sk-em103-saikang',
-      parametros_es: 'PDF: ECG de 12 canales; 12 derivaciones estándar; adquisición sincrónica de 12 derivaciones.',
-      parametros_en: 'PDF: 12-channel ECG; standard 12 leads; synchronous 12-lead acquisition.',
-      pantalla_es: 'PDF: LCD color de 7 pulgadas. Papel 215 mm.',
-      pantalla_en: 'PDF: 7-inch color LCD. 215 mm paper.',
-      extra_es: 'PDF: peso neto 3,5 kg. USB para copiar datos.',
-      extra_en: 'PDF: net weight 3.5 kg. USB to copy data.',
-      nota_es: 'La descripción corta del catálogo habla de monitor de paciente. El PDF titula el equipo como ECG de 12 canales. La tabla usa el PDF.',
-      nota_en: 'The catalog short description talks about a patient monitor. The PDF titles the unit as a 12-channel ECG. The table uses the PDF.',
-    },
-    {
-      slug: 'electrocardiografo-inalambrico-portatil',
-      parametros_es: 'La descripción publicada dice ECG de 12 derivaciones inalámbrico. No hay especificaciones estructuradas.',
-      parametros_en: 'The published description says wireless 12-lead ECG. There are no structured specifications.',
-      pantalla_es: SIN,
-      pantalla_en: SIN,
-      extra_es: 'La descripción dice transmisión a tablet o PC y almacenamiento de 100 ECG. No hay PDF en la ficha.',
-      extra_en: 'The description says transmission to a tablet or PC and storage of 100 ECGs. The sheet has no PDF.',
-    },
-  ],
-  bloques: [
-    {
-      titulo_es: 'Cómo leer los canales',
-      titulo_en: 'How to read the channels',
-      parrafos_es: [
-        'ECG-12C: la ficha publica 3, 6 y 12 canales. ECG-3 Plus: la ficha publica 1 / 3 canales. SK-EM103: el PDF publica 12 canales. El inalámbrico solo tiene la descripción, sin tabla de especificaciones.',
-        'La garantía de fábrica del PDF del fabricante no sustituye el texto de garantía de I-ME que aparece en esta página.',
-      ],
-      parrafos_en: [
-        'ECG-12C: the sheet publishes 3, 6 and 12 channels. ECG-3 Plus: the sheet publishes 1 / 3 channels. SK-EM103: the PDF publishes 12 channels. The wireless unit only has the description, with no specification table.',
-        'A manufacturer PDF warranty does not replace the I-ME warranty text on this page.',
-      ],
-    },
-  ],
-  enlaces: [
-    {
-      href_es: '/es/familias/cardiologia/',
-      href_en: '/en/families/cardiologia/',
-      label_es: 'Familia de cardiología',
-      label_en: 'Cardiology family',
-    },
-    {
-      href_es: '/es/conocimiento/holter-vs-ecg/',
-      href_en: '/en/knowledge/holter-vs-ecg/',
-      label_es: 'Holter y ECG de 12 derivaciones',
-      label_en: 'Holter and 12-lead ECG',
-    },
-    {
-      href_es: '/es/desfibriladores-hospitalarios/',
-      href_en: '/en/hospital-defibrillators/',
-      label_es: 'Desfibriladores hospitalarios',
-      label_en: 'Hospital defibrillators',
-    },
-  ],
-  faq: [
-    {
-      q_es: '¿Cuánto cuesta un electrocardiógrafo?',
-      a_es: 'Ninguno de estos modelos tiene precio en la base. Quedan bajo cotización. Para el ECG-12C: consulte con I-ME la documentación regulatoria vigente de la referencia.',
-      q_en: 'How much does an ECG machine cost?',
-      a_en: 'None of these models has a price in the database. They are on quotation. For the ECG-12C, ask I-ME for the current regulatory documentation of the reference.',
-    },
-    {
-      q_es: '¿Cuántos canales tiene cada equipo?',
-      a_es: 'Solo los que escribe su ficha o su PDF. Si la ficha no trae canales, esta página no los inventa.',
-      q_en: 'How many channels does each unit have?',
-      a_en: 'Only those written on its sheet or PDF. If the sheet has no channel count, this page does not invent one.',
-    },
-  ],
-  cta: 'cotizacion',
-  pendientes_es: [
-    'Ningún electrocardiógrafo de esta lista tiene precio en la base.',
-    'Para el ECG-12C: consulte con I-ME la documentación regulatoria vigente de la referencia.',
-    'Electrocardiógrafo 12 derivaciones digital parece duplicar el ECG-12C.',
-    'SK-EM103: la descripción del catálogo no coincide con el PDF de ECG de 12 canales.',
-    'El electrocardiógrafo inalámbrico no tiene especificaciones ni PDF.',
-  ],
-  pendientes_en: [
-    'No ECG on this list has a price in the database.',
-    'For the ECG-12C, ask I-ME for the current regulatory documentation of the reference.',
-    'The digital 12-lead electrocardiograph appears to duplicate the ECG-12C.',
-    'SK-EM103: the catalog description does not match the 12-channel ECG PDF.',
-    'The wireless electrocardiograph has no specifications and no PDF.',
-  ],
-};
-
-export const SLUGS_ECO_PORTATIL = [
-  'sistema-de-ultrasonido-ref-dus-5000-advanced',
-  'sistema-de-ultrasonido-ref-dus-5000-plus-advanced',
-  'ecografo-portatil-con-wifi-y-dicom',
-  'ecografo-color-doppler-diagnostico-vascular',
-  'sistema-de-ultrasonido-versatil-ref-dus-6000-advanced',
-  'ultrasonido-point-of-care-pocket',
-] as const;
-
-export const GUIA_ECOGRAFOS: GuiaModelos = {
-  id: 'ecografos',
-  path_es: '/es/ecografos-portatiles/',
-  path_en: '/en/portable-ultrasound/',
-  familia_href_es: '/es/familias/ultrasonido/',
-  familia_href_en: '/en/families/ultrasonido/',
-  familia_nombre_es: 'Ultrasonido',
-  familia_nombre_en: 'Ultrasound',
-  title_es: 'Ecógrafos portátiles: modelos y precio | I-ME',
-  title_en: 'Portable ultrasound: models and price | I-ME',
-  description_es:
-    'Ecógrafos portátiles en Colombia: DUS-5000, DUS-5000 Plus y DUS-6000 según ficha y PDF. Precio bajo cotización.',
-  description_en:
-    'Portable ultrasound in Colombia: DUS-5000, DUS-5000 Plus and DUS-6000 per sheet and PDF. Price on quotation.',
-  h1_es: 'Ecógrafos portátiles: modelos y precio en Colombia',
-  h1_en: 'Portable ultrasound: models and price in Colombia',
-  lead_es:
-    'Entran las referencias cuya ficha o PDF dice portátil, compacto o de bolsillo. El DUS-7000 publica una pantalla de 18,5 pulgadas en brazo y no se lista aquí como portátil. Ninguno tiene precio en la base.',
-  lead_en:
-    'This list includes references whose sheet or PDF says portable, compact or pocket. The DUS-7000 publishes an 18.5-inch arm-mounted screen and is not listed here as portable. None has a price in the database.',
-  columnas_es: ['Qué dice la ficha o el PDF', 'Pantalla o puertos', 'Conectividad publicada'],
-  columnas_en: ['What the sheet or PDF says', 'Screen or ports', 'Published connectivity'],
-  filas: [
-    {
-      slug: 'sistema-de-ultrasonido-ref-dus-5000-plus-advanced',
-      parametros_es: 'PDF: sistema compacto y portátil. Catálogo: Doppler color, de potencia y onda pulsada.',
-      parametros_en: 'PDF: compact portable system. Catalog: color, power and pulsed Doppler.',
-      pantalla_es: 'Catálogo: modos B, THI, PHI, CFM, PDI, PW, CW y M, entre otros.',
-      pantalla_en: 'Catalog: B, THI, PHI, CFM, PDI, PW, CW and M modes, among others.',
-      extra_es: 'Catálogo y PDF: DICOM 3.0 con WiFi.',
-      extra_en: 'Catalog and PDF: DICOM 3.0 with WiFi.',
-    },
-    {
-      slug: 'sistema-de-ultrasonido-ref-dus-5000-advanced',
-      parametros_es: 'PDF: sistema compacto descrito como portátil. Catálogo: compacto y portátil.',
-      parametros_en: 'PDF: compact system described as portable. Catalog: compact and portable.',
-      pantalla_es: 'Catálogo: TFT-LCD color; 2 puertos de transductor.',
-      pantalla_en: 'Catalog: color TFT-LCD; 2 transducer ports.',
-      extra_es: 'Catálogo: 2 USB, DICOM 3.0, VGA y video. Batería recargable integrada.',
-      extra_en: 'Catalog: 2 USB, DICOM 3.0, VGA and video. Built-in rechargeable battery.',
-    },
-    {
-      slug: 'ecografo-portatil-con-wifi-y-dicom',
-      parametros_es: 'El nombre publicado dice portátil. Las especificaciones identifican el modelo DUS-5000 Plus.',
-      parametros_en: 'The published name says portable. The specifications identify model DUS-5000 Plus.',
-      pantalla_es: 'Las especificaciones repiten los modos del DUS-5000 Plus.',
-      pantalla_en: 'The specifications repeat the DUS-5000 Plus modes.',
-      extra_es: 'Especificaciones: DICOM 3.0 con WiFi.',
-      extra_en: 'Specifications: DICOM 3.0 with WiFi.',
-      nota_es: 'Puede ser un duplicado del DUS-5000 Plus. Queda pendiente confirmarlo en el catálogo.',
-      nota_en: 'It may be a duplicate of the DUS-5000 Plus. Catalog confirmation is pending.',
-    },
-    {
-      slug: 'ecografo-color-doppler-diagnostico-vascular',
-      parametros_es: 'Las especificaciones identifican el modelo DUS-5000 y dicen compacto y portátil.',
-      parametros_en: 'The specifications identify model DUS-5000 and say compact and portable.',
-      pantalla_es: 'Especificaciones: TFT-LCD color; 2 puertos de transductor.',
-      pantalla_en: 'Specifications: color TFT-LCD; 2 transducer ports.',
-      extra_es: 'Especificaciones: DICOM 3.0.',
-      extra_en: 'Specifications: DICOM 3.0.',
-      nota_es: 'Puede ser un duplicado del DUS-5000. Queda pendiente confirmarlo en el catálogo.',
-      nota_en: 'It may be a duplicate of the DUS-5000. Catalog confirmation is pending.',
-    },
-    {
-      slug: 'sistema-de-ultrasonido-versatil-ref-dus-6000-advanced',
-      parametros_es: 'Catálogo y PDF: dispositivo portátil con teclado alfanumérico plegable.',
-      parametros_en: 'Catalog and PDF: portable device with folding alphanumeric keyboard.',
-      pantalla_es: 'PDF: TFT-LCD de 12,1 pulgadas; 2 puertos de transductor.',
-      pantalla_en: 'PDF: 12.1-inch TFT-LCD; 2 transducer ports.',
-      extra_es: 'PDF: 2 USB y DICOM 3.0. Batería recargable integrada.',
-      extra_en: 'PDF: 2 USB and DICOM 3.0. Built-in rechargeable battery.',
-    },
-    {
-      slug: 'ultrasonido-point-of-care-pocket',
-      parametros_es: 'El nombre publicado dice point-of-care de bolsillo. Las especificaciones identifican el modelo DUS-6000.',
-      parametros_en: 'The published name says pocket point-of-care. The specifications identify model DUS-6000.',
-      pantalla_es: 'Las especificaciones repiten la pantalla de 12,1 pulgadas del DUS-6000.',
-      pantalla_en: 'The specifications repeat the DUS-6000 12.1-inch screen.',
-      extra_es: 'La descripción corta habla de sonda para smartphone y batería de 1 hora. Eso no está en las especificaciones.',
-      extra_en: 'The short description mentions a smartphone probe and a 1-hour battery. That is not in the specifications.',
-      nota_es: 'Hay conflicto entre el nombre, la descripción corta y las especificaciones. Queda pendiente de corregir.',
-      nota_en: 'The name, the short description and the specifications conflict. Correction is pending.',
-    },
-  ],
-  bloques: [
-    {
-      titulo_es: 'Qué queda fuera de esta lista',
-      titulo_en: 'What stays off this list',
-      parrafos_es: [
-        'El DUS-3000 está activo y no tiene PDF cargado. Su descripción corta no dice portátil, así que no entra en esta tabla.',
-        'El DUS-7000 publica pantalla LCD de 18,5 pulgadas en brazo articulado y 4 puertos activos. Sigue en la familia de ultrasonido.',
-      ],
-      parrafos_en: [
-        'The DUS-3000 is active and has no PDF loaded. Its short description does not say portable, so it stays off this table.',
-        'The DUS-7000 publishes an 18.5-inch LCD on an articulated arm and 4 active ports. It stays in the ultrasound family.',
-      ],
-    },
-  ],
-  enlaces: [
-    {
-      href_es: '/es/familias/ultrasonido/',
-      href_en: '/en/families/ultrasonido/',
-      label_es: 'Familia de ultrasonido',
-      label_en: 'Ultrasound family',
-    },
-    {
-      href_es: '/es/imagenologia/',
-      href_en: '/en/imaging/',
-      label_es: 'Imagenología',
-      label_en: 'Imaging',
-    },
-    {
-      href_es: '/es/productos/sistema-de-ultrasonido-ref-dus-7000-advanced/',
-      href_en: '/en/products/sistema-de-ultrasonido-ref-dus-7000-advanced/',
-      label_es: 'DUS-7000, no listado como portátil',
-      label_en: 'DUS-7000, not listed as portable',
-    },
-  ],
-  faq: [
-    {
-      q_es: '¿Cuánto cuesta un ecógrafo portátil?',
-      a_es: 'Ninguna de estas referencias tiene precio en la base. Quedan bajo cotización. La documentación regulatoria INVIMA de cada referencia se confirma en la cotización.',
-      q_en: 'How much does a portable ultrasound cost?',
-      a_en: 'None of these references has a price in the database. They are on quotation. INVIMA regulatory documentation for each reference is confirmed in the quote.',
-    },
-    {
-      q_es: '¿El DUS-5000 Plus está en el catálogo?',
-      a_es: 'Sí. La ficha Sistema de Ultrasonido DUS-5000 Plus está activa. El PDF lo describe como sistema compacto y portátil, con DICOM 3.0 y WiFi.',
-      q_en: 'Is the DUS-5000 Plus in the catalog?',
-      a_en: 'Yes. The Ultrasound System DUS-5000 Plus sheet is active. The PDF describes it as a compact portable system, with DICOM 3.0 and WiFi.',
-    },
-  ],
-  cta: 'whatsapp',
-  pendientes_es: [
-    'Ningún ecógrafo de esta lista tiene precio en la base.',
-    'La documentación INVIMA de cada ecógrafo se confirma en la cotización.',
-    'Ecógrafo portátil con WiFi y DICOM repite especificaciones del DUS-5000 Plus.',
-    'Ecógrafo Color Doppler diagnóstico vascular repite especificaciones del DUS-5000.',
-    'Ultrasonido point-of-care pocket: el nombre, la descripción y las especificaciones no coinciden.',
-    'DUS-3000 no tiene PDF y no se clasificó como portátil.',
-  ],
-  pendientes_en: [
-    'No scanner on this list has a price in the database.',
-    'INVIMA documentation for each scanner is confirmed in the quote.',
-    'The portable WiFi DICOM scanner repeats DUS-5000 Plus specifications.',
-    'The color Doppler vascular scanner repeats DUS-5000 specifications.',
-    'Pocket point-of-care ultrasound: name, description and specifications do not match.',
-    'DUS-3000 has no PDF and was not classified as portable.',
   ],
 };
 

@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  FRASE_DESFIBRILADOR,
-  FRASE_ECG_12C,
-  textoDocumentacionInvima,
-  textoPrecioGuia,
-} from './guia-precio';
+import { textoDocumentacionInvima, textoPrecioGuia } from './guia-precio';
 
 describe('guías de modelos y precio', () => {
   it('sin precio dice bajo cotización y no promete plazo', () => {
@@ -17,8 +12,7 @@ describe('guías de modelos y precio', () => {
   it('no publica número de registro ni afirma registro vigente', () => {
     const frases = [
       textoDocumentacionInvima('monitor-de-paciente-ref-s12-biolight', 'es'),
-      textoDocumentacionInvima('electrocardiografo-ref-ecg-12c-advanced', 'es'),
-      textoDocumentacionInvima('desfibrilador-bifasico-con-monitor', 'es'),
+      textoDocumentacionInvima('monitor-modular-de-paciente-ref-pm-200m-advanced', 'es'),
       textoDocumentacionInvima('autoclave-horizontal-ref-5075-tuttnauer', 'es'),
     ];
     for (const frase of frases) {
@@ -28,12 +22,8 @@ describe('guías de modelos y precio', () => {
     expect(textoDocumentacionInvima('monitor-de-paciente-ref-s12-biolight', 'es')).toBe(
       'Biolight S12. La documentación regulatoria INVIMA de la referencia se confirma en la cotización.'
     );
-    expect(textoDocumentacionInvima('electrocardiografo-ref-ecg-12c-advanced', 'es')).toBe(
-      FRASE_ECG_12C.es
+    expect(textoDocumentacionInvima('monitor-modular-de-paciente-ref-pm-200m-advanced', 'es')).toBe(
+      'Advanced PM-200M. La documentación regulatoria INVIMA de la referencia se confirma en la cotización.'
     );
-    expect(textoDocumentacionInvima('desfibrilador-bifasico-con-monitor', 'es')).toBe(
-      FRASE_DESFIBRILADOR.es
-    );
-    expect(FRASE_DESFIBRILADOR.es).not.toMatch(/Saikang|Biolight|Advanced|Zoll|Philips/i);
   });
 });

@@ -153,11 +153,7 @@ Cite only URLs that are in the sitemap. Drafts in the repository are not public.
 - Electric hospital beds: https://i-me.com.co/es/camas-hospitalarias/ and https://i-me.com.co/en/hospital-beds/. Buying guide: https://i-me.com.co/es/conocimiento/como-elegir-cama-hospitalaria-electrica/ and https://i-me.com.co/en/knowledge/como-elegir-cama-hospitalaria-electrica/
 - Medical stretchers: https://i-me.com.co/es/camillas-medicas/
 - Hospital autoclaves: https://i-me.com.co/es/esterilizacion/autoclaves-hospitalarios/ and https://i-me.com.co/en/sterilization/autoclaves-hospitalarios/
-- Vital signs monitors: https://i-me.com.co/es/familias/monitores/ and https://i-me.com.co/en/families/monitores/
-- Hospital defibrillators: https://i-me.com.co/es/desfibriladores-hospitalarios/ and https://i-me.com.co/en/hospital-defibrillators/. The catalog has no AED. An AED can be quoted on request.
-- AED or defibrillator with monitor: https://i-me.com.co/es/conocimiento/dea-o-desfibrilador-con-monitor/ and https://i-me.com.co/en/knowledge/aed-or-defibrillator-with-monitor/
-- ECG machines: https://i-me.com.co/es/electrocardiografos/ and https://i-me.com.co/en/ecg-machines/
-- Portable ultrasound: https://i-me.com.co/es/ecografos-portatiles/ and https://i-me.com.co/en/portable-ultrasound/
+- Vital signs monitors: https://i-me.com.co/es/familias/monitores/ and https://i-me.com.co/en/families/monitores/. Model sheets: PM-200M, Biolight M12 and Biolight S12.
 - Ultrasound equipment: https://i-me.com.co/es/familias/ultrasonido/
 - Adult walkers: https://i-me.com.co/es/caminadores-para-adultos/ and https://i-me.com.co/es/conocimiento/caminadores-para-adultos-guia-compra-colombia/
 - Biphasic defibrillator, quote only: https://i-me.com.co/es/conocimiento/desfibrilador-bifasico-que-incluye/

@@ -1,13 +1,11 @@
 ---
-import GuiaModelosPrecio from '../../components/GuiaModelosPrecio.astro';
-import { GUIA_DESFIBRILADORES } from '../../data/guias-modelos-precio';
+import CampaignLandingPage from '../../components/CampaignLandingPage.astro';
+import { getCampaignLandingCms } from '../../lib/landings-cms';
 import { getProductosBySlugs } from '../../lib/datos';
 
 const locale = 'en' as const;
-const productos = await getProductosBySlugs(
-  GUIA_DESFIBRILADORES.filas.map(fila => fila.slug),
-  locale
-);
+const content = await getCampaignLandingCms('desfibriladores_hospital', locale);
+const productos = await getProductosBySlugs(content.productSlugs, locale);
 ---
 
-<GuiaModelosPrecio locale={locale} guia={GUIA_DESFIBRILADORES} productos={productos} />
+<CampaignLandingPage locale={locale} content={content} productos={productos} />
