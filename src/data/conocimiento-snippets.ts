@@ -79,10 +79,10 @@ const TENSIOMETRO_ES: ConocimientoSnippet = {
 };
 
 const TENSIOMETRO_EN: ConocimientoSnippet = {
-  title: 'How to choose a blood pressure monitor | I-ME',
+  title: 'How to choose a blood pressure monitor in Colombia | I-ME',
   h1: 'How to choose a blood pressure monitor',
   description:
-    'Wrist or upper arm? See where each blood pressure monitor is worn, its intended setting and its price in Colombia, side by side in one short table.',
+    'Wrist or upper arm? Compare digital blood pressure monitors in Colombia, with the VAT price when the sheet publishes one.',
   faq: [
     {
       q: 'How do I choose a wrist or an upper-arm monitor?',
@@ -106,10 +106,10 @@ const TENSIOMETRO_EN: ConocimientoSnippet = {
 };
 
 const CENTRAL_EN: ConocimientoSnippet = {
-  title: 'Bedside monitors vs central station | I-ME',
+  title: 'Central monitoring or bedside monitors | I-ME',
   h1: 'Bedside monitors or a central monitoring station',
   description:
-    'Compare independent bedside monitors with a multi-bed central station. Confirm the layout, training and quote with I-ME. No clinical claims.',
+    'Central monitoring station or bedside monitors: what each setup covers and what to confirm before you request a quote from I-ME.',
   links: [
     { href: '/en/families/monitores/', label: 'Patient monitor family' },
     { href: '/en/biolight-icu-monitors/', label: 'Biolight ICU monitors' },

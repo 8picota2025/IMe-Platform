@@ -14,7 +14,9 @@ describe('snippets de conocimiento con CTR bajo', () => {
     }
     expect(invima!.title.toLowerCase()).toContain('registro sanitario invima');
     expect(invima!.description).not.toMatch(/coste|costo|tiempo|tarifa/i);
-    expect(monitor!.title.toLowerCase()).toBe('how to choose a blood pressure monitor | i-me');
+    expect(monitor!.title.toLowerCase()).toBe(
+      'how to choose a blood pressure monitor in colombia | i-me'
+    );
     expect(monitor!.h1.toLowerCase()).toBe('how to choose a blood pressure monitor');
     expect(monitor!.faq?.length).toBeGreaterThan(0);
     expect(monitor!.description.toLowerCase()).not.toContain('diagnos');
@@ -24,6 +26,7 @@ describe('snippets de conocimiento con CTR bajo', () => {
     );
     expect(central!.title.length).toBeLessThanOrEqual(60);
     expect(central!.description.length).toBeLessThanOrEqual(155);
+    expect(central!.title.toLowerCase()).toContain('central monitoring');
     expect(central!.title.toLowerCase()).toContain('bedside');
     expect(central!.description.toLowerCase()).not.toContain('diagnos');
   });

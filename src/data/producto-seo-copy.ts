@@ -104,9 +104,9 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'Monitor modular de paciente PM-200M en Colombia. Precio bajo cotización. La ficha y el soporte se confirman por referencia.',
     },
     en: {
-      title: 'PM-200M modular patient monitor in Colombia | I-ME',
+      title: 'PM-200M 12-lead modular patient monitor | I-ME',
       description:
-        'PM-200M modular patient monitor in Colombia. Price on quotation. Datasheet and support by WhatsApp.',
+        'PM-200M modular patient monitor: 12-lead ECG, 4.5 kg and trends up to 168 h. Price on quotation. WhatsApp +57 313 724 7353.',
       h1: 'PM-200M modular patient monitor in Colombia',
       intro: 'PM-200M modular patient monitor in Colombia. Request a quote by WhatsApp or online.',
     },
@@ -211,6 +211,46 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'KBE-9125T transport wheelchair, Konfort Plus, in Colombia. The sheet publishes a VAT price. Ask about shipping by WhatsApp.',
     },
   },
+  'esterilizador-de-vapor-ref-sdl-d0313-saikang': {
+    es: {
+      title: 'Esterilizador de vapor SDL-D0313 Saikang | I-ME',
+      description:
+        'Esterilizador de vapor SDL-D0313 Saikang, horizontal cilíndrico a presión. Proceso automático y función de secado. Precio bajo cotización.',
+      h1: 'Esterilizador de vapor SDL-D0313 Saikang',
+    },
+    en: {
+      title: 'SDL-D0313 pressure steam sterilizer | I-ME',
+      description:
+        'SDL-D0313 horizontal cylindrical pressure steam sterilizer. Automatic cycle and drying function. Price on quotation.',
+      h1: 'SDL-D0313 horizontal cylindrical pressure steam sterilizer',
+    },
+  },
+  'aspirador-de-secreciones-portatil-ads100-ref-gmr-sm181': {
+    es: {
+      title: 'Aspirador portátil ADS100 GMR-SM181 | $\u00a0496.767 | I-ME',
+      description:
+        'Aspirador de secreciones portátil ADS100, ref. GMR-SM181. $\u00a0496.767 con IVA 19% incluido. Vacío ≥ 0,07 MPa y caudal ≥ 16 l/min.',
+    },
+    en: {
+      title: 'ADS100 portable suction unit GMR-SM181 | COP\u00a0496,767 | I-ME',
+      description:
+        'ADS100 portable suction unit, ref. GMR-SM181. COP\u00a0496,767 with 19% VAT included. Vacuum ≥ 0.07 MPa and flow ≥ 16 l/min.',
+    },
+  },
+  'cilindro-de-oxigeno-680-l-ref-me-2015': {
+    en: {
+      title: '680 L oxygen cylinder ME-2015 | COP\u00a0561,496 | I-ME',
+      description:
+        '680 L aluminium oxygen cylinder ME-2015, 3.4 kg empty. COP\u00a0561,496 with 19% VAT included. Medical oxygen tanks in Colombia.',
+    },
+  },
+  'cilindro-de-oxigeno-416-l-ref-md15-015': {
+    en: {
+      title: '416 L oxygen cylinder Luxfer MD15-015 | I-ME',
+      description:
+        '416 L oxygen cylinder Luxfer, reference MD15-015. Request a quote for medical oxygen tanks in Colombia from I-ME.',
+    },
+  },
   'analizador-hematologico-automatico-mindray-ref-bc-30s-mindray': {
     en: {
       title: 'Mindray BC-30S Hematology Analyzer – Colombia | I-ME',
@@ -230,9 +270,9 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
       h1: 'Monitor de paciente Biolight M12 en Colombia',
     },
     en: {
-      title: 'Biolight M12 patient monitor in Colombia | I-ME',
+      title: 'Biolight M12 12.1-inch patient monitor | I-ME',
       description:
-        'Biolight M12 patient monitor in Colombia: 12.1-inch touchscreen, ECG, SpO₂, NIBP and temperature; optional IBP, CO₂ and C.O. Price on quotation.',
+        'Biolight M12 patient monitor: 12.1-inch touchscreen, ECG, SpO₂, NIBP and temperature. Optional IBP, CO₂ and C.O. Price on quotation.',
       h1: 'Biolight M12 patient monitor in Colombia',
       intro:
         'Biolight M12 patient monitor in Colombia. Price on quotation. Shipping and technical support.',
