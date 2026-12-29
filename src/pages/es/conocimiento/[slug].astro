@@ -61,12 +61,14 @@ const { articulo, relacionados } = Astro.props as Props;
 const tema = articulo.cluster;
 const esClusterInvima = articulo.cluster?.slug === 'invima-regulacion';
 const esArticuloInvima = articulo.slug.includes('invima');
-const ctaHref = esClusterInvima
-  ? '#invima-prediagnostico'
-  : esArticuloInvima
-    ? '/es/registro-sanitario-invima-fabricantes/#invima-fabricantes-form'
-    : '/es/contacto/';
 const esSisdis = articulo.slug === 'sisdis-reporte-precios-dispositivos-medicos';
+const ctaHref = esSisdis
+  ? '/es/contacto/'
+  : esClusterInvima
+    ? '#invima-prediagnostico'
+    : esArticuloInvima
+      ? '/es/registro-sanitario-invima-fabricantes/#invima-fabricantes-form'
+      : '/es/contacto/';
 const ctaLabel = esSisdis
   ? 'Hable con nuestro equipo regulatorio'
   : esClusterInvima
@@ -214,7 +216,7 @@ const jsonLd = combineJsonLd(
             {cuerpoDespues.trim() && <div set:html={renderArticleBody(cuerpoDespues, '')} />}
           </div>
         </div>
-        {esClusterInvima && <InvimaConversion locale={locale} />}
+        {esClusterInvima && !esSisdis && <InvimaConversion locale={locale} />}
         {
           esChecklistInvima && (
             <section class="invima-valide" aria-labelledby="invima-valide-title">

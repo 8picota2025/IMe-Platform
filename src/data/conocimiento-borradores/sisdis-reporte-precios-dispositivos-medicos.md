@@ -12,8 +12,6 @@ fecha: 2026-12-29
 
 La norma es la Circular Externa 023 de 2026 de la Comisión Nacional de Precios de Medicamentos y Dispositivos Médicos. Fue expedida el 16-07-2026 y publicada en el Diario Oficial 53.556 del 17-07-2026. Fuente: [Circular Externa 023 de 2026](https://www.minsalud.gov.co/Normatividad_Nuevo/Circular%20Externa%20Comisi%C3%B3n%20Nacional%20de%20Precios%20de%20Medicamentos%20No%20023%20de%202026.PDF).
 
-Esta nota recoge solo esos datos. No promete plazos distintos ni tarifas.
-
 ## Vigencia
 
 La circular rige desde su publicación. La Circular 15 de 2023 queda derogada desde el 01-10-2026, según el artículo 47. El primer reporte obligatorio fue en octubre de 2026, con los datos de julio a septiembre, según el artículo 46.
@@ -59,8 +57,6 @@ Rige desde su publicación. La Circular 15 de 2023 queda derogada desde el 01-10
 # SISDIS: medical device price reporting
 
 The rule is External Circular 023 of 2026 of the National Commission on Prices of Medicines and Medical Devices. It was issued on 16-07-2026 and published in Official Gazette 53.556 of 17-07-2026. Source: [External Circular 023 of 2026](https://www.minsalud.gov.co/Normatividad_Nuevo/Circular%20Externa%20Comisi%C3%B3n%20Nacional%20de%20Precios%20de%20Medicamentos%20No%20023%20de%202026.PDF).
-
-This note uses only those facts. It does not promise other deadlines or fees.
 
 ## Effect
 
