@@ -7,7 +7,6 @@ import { validarContactoClienteBorrador } from '../lib/contacto-cliente';
 import { resolverIdiomaCotizacion } from '../lib/idioma-cotizacion';
 import { totalPagarCotizacion } from '../lib/cotizacion-iva';
 import {
-  calcularTotalOfertado,
   normalizarMonedaOferta,
   ofertaCompleta,
   parseLineasOferta,
@@ -193,7 +192,13 @@ export function mapQuoteRow(raw: unknown, createdByNombre?: string | null): Quot
     validez_hasta: typeof row.validez_hasta === 'string' ? row.validez_hasta : null,
     condiciones: String(row.condiciones ?? ''),
     productos: lineas,
-    precio_total_ofertado: Number(row.precio_total_ofertado ?? calcularTotalOfertado(lineas)),
+    precio_total_ofertado: Number(
+      row.precio_total_ofertado ??
+        totalPagarCotizacion(lineas, {
+          impuestosIncluidos: row.impuestos_incluidos === true,
+          moneda,
+        })
+    ),
     updated_at:
       typeof row.updated_at === 'string'
         ? row.updated_at

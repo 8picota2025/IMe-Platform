@@ -3,7 +3,7 @@
  * Layout global — skip-link, header, main, footer, View Transitions, Lenis.
  */
 import { ClientRouter } from 'astro:transitions';
-import BaseHead from '../components/BaseHead.astro';
+import BaseHead, { type ImagenLcp } from '../components/BaseHead.astro';
 import AnalyticsHead from '../components/AnalyticsHead.astro';
 import AnalyticsNoScript from '../components/AnalyticsNoScript.astro';
 import Navbar from '../components/Navbar.astro';
@@ -15,6 +15,7 @@ import QuoteRequestModal from '../components/QuoteRequestModal.astro';
 import MobileCommercialBar from '../components/MobileCommercialBar.astro';
 import PWABanner from '../components/PWABanner.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import '../styles/recorrido.css';
 import type { Locale } from '../i18n/utils';
 import { t } from '../i18n/utils';
 
@@ -36,7 +37,7 @@ interface Props {
   showAsesor?: boolean;
   showQuoteRequest?: boolean;
   ocultarMencionesInvima?: boolean;
-  lcpImage?: string;
+  lcpImage?: ImagenLcp;
   /** Oculta en el pie el enlace cuyo slug es telepresencia. */
   ocultarEnlaceTelepresencia?: boolean;
 }

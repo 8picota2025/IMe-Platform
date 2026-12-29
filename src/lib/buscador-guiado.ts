@@ -5,7 +5,8 @@
  * con al menos un equipo real y ser más específica que la consulta actual.
  */
 import type { Locale } from '../i18n/utils';
-import { normalizarTexto, type CatalogoIndexItem } from './catalogo';
+import type { CatalogoIndexItem } from './catalogo';
+import { normalizarTexto } from './normalizar-texto';
 
 export interface FragmentoTexto {
   texto: string;

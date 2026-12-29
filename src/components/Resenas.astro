@@ -69,10 +69,10 @@ const copy = {
 </section>
 
 <script>
-  import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabase';
   import { enCadaPagina } from '../lib/ciclo-pagina';
 
-  const supabase = isSupabaseConfigured() ? getSupabaseClient() : null;
+  // El cliente de Supabase pesa casi la mitad del JavaScript de la ficha: se pide al usarlo.
+  const cliente = async () => (await import('../lib/supabase')).getSupabaseClient();
 
   const esc = (v: unknown) =>
     String(v ?? '')
@@ -81,6 +81,7 @@ const copy = {
       .replace(/>/g, '&gt;');
 
   async function cargar(root: HTMLElement) {
+    const supabase = await cliente();
     if (!supabase) return;
     const { data } = await supabase
       .from('resenas')
@@ -110,8 +111,9 @@ const copy = {
     const status = root.querySelector<HTMLElement>('[data-resenas-status]');
     form?.addEventListener('submit', async event => {
       event.preventDefault();
-      if (!supabase) return;
       const data = new FormData(form);
+      const supabase = await cliente();
+      if (!supabase) return;
       const { data: result, error } = await supabase.functions.invoke('crear-resena', {
         body: {
           producto_slug: root.dataset.productoSlug ?? '',
@@ -137,9 +139,19 @@ const copy = {
     });
   }
 
-  enCadaPagina('resenas', '[data-resenas]', root => {
-    void cargar(root);
+  enCadaPagina('resenas', '[data-resenas]', (root, signal) => {
     bindForm(root);
+    // Las reseñas están al final de la ficha: se leen al acercarse.
+    const cerca = new IntersectionObserver(
+      ([entrada]) => {
+        if (!entrada?.isIntersecting) return;
+        cerca.disconnect();
+        void cargar(root).catch(() => undefined);
+      },
+      { rootMargin: '1200px 0px' }
+    );
+    cerca.observe(root);
+    signal.addEventListener('abort', () => cerca.disconnect());
   });
 </script>
 

@@ -32,6 +32,8 @@ const asesorConfig = {
   i18n: {
     bienvenida: t(locale, 'asesor.bienvenida'),
     buscando: t(locale, 'asesor.buscando'),
+    acuseEspera: t(locale, 'asesor.acuse_espera'),
+    esperaProgreso: t(locale, 'asesor.espera_progreso'),
     limite: t(locale, 'asesor.limite'),
     degradado: t(locale, 'asesor.degradado'),
     error: t(locale, 'asesor.error'),
@@ -237,7 +239,7 @@ const asesorConfig = {
     gap: 0.5rem;
     padding: 0.75rem 1.25rem;
     background: var(--t900);
-    color: white;
+    color: var(--white);
     border: none;
     border-radius: 999px;
     font-family: var(--font-display);
@@ -274,7 +276,7 @@ const asesorConfig = {
     max-height: calc(100dvh - 6rem);
     display: flex;
     flex-direction: column;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     background: var(--white);
     box-shadow: var(--shadow-lg);
     border: 1px solid var(--border);
@@ -296,7 +298,7 @@ const asesorConfig = {
     justify-content: space-between;
     padding: 1rem 1.25rem;
     background: var(--t900);
-    color: white;
+    color: var(--white);
     gap: 1rem;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   }
@@ -309,7 +311,7 @@ const asesorConfig = {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
+    background: color-mix(in srgb, var(--white) 20%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -320,14 +322,14 @@ const asesorConfig = {
     font-weight: 700;
     font-size: 0.9rem;
     margin: 0;
-    color: white;
+    color: var(--white);
   }
   .asesor-dialog__status {
     display: flex;
     align-items: center;
     gap: 0.3rem;
     font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: color-mix(in srgb, var(--white) 70%, transparent);
     margin: 0;
   }
   .asesor-dialog__dot {
@@ -340,7 +342,7 @@ const asesorConfig = {
   .asesor-dialog__close {
     background: transparent;
     border: none;
-    color: rgba(255, 255, 255, 0.7);
+    color: color-mix(in srgb, var(--white) 70%, transparent);
     cursor: pointer;
     padding: 0.25rem;
     border-radius: 4px;
@@ -348,7 +350,7 @@ const asesorConfig = {
     flex-shrink: 0;
   }
   .asesor-dialog__close:hover {
-    color: white;
+    color: var(--white);
   }
 
   .asesor-dialog__messages {
@@ -448,7 +450,7 @@ const asesorConfig = {
   .chat-bubble {
     max-width: 85%;
     padding: 0.65rem 0.875rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     font-size: 0.875rem;
     line-height: 1.5;
     text-align: left;
@@ -456,7 +458,7 @@ const asesorConfig = {
   }
   .chat-bubble--user {
     background: var(--t900);
-    color: white;
+    color: var(--white);
     align-self: flex-end;
     border-bottom-right-radius: 4px;
   }
@@ -471,6 +473,12 @@ const asesorConfig = {
     color: var(--text-muted);
     align-self: flex-start;
     border-bottom-left-radius: 4px;
+    transition: opacity 180ms var(--ease);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chat-bubble--loading {
+      transition: none;
+    }
   }
   :global(.chat-bubble p) {
     margin: 0 0 0.5rem;
@@ -552,7 +560,7 @@ const asesorConfig = {
     padding: 0.5rem 0.875rem;
     border-radius: var(--radius);
     background: var(--t900);
-    color: white;
+    color: var(--white);
     font-size: 0.8rem;
     font-weight: 600;
     text-decoration: none;
@@ -611,6 +619,7 @@ const asesorConfig = {
 
 <script>
   import { resetTransientUiState } from '../lib/motion';
+  import { CONSENT_ACCEPTED_EVENT } from '../lib/consent';
   import {
     ASESOR_TURNSTILE_IFRAME_WAIT_MS,
     ASESOR_TURNSTILE_RETRY_WAIT_MS,
@@ -636,16 +645,14 @@ const asesorConfig = {
   } from '../lib/asesor';
   import { copyForAsesorError } from '../lib/asesor-errors';
   import { mapAsesorTurnstileClientFailure } from '../lib/asesor-turnstile';
-  import {
-    elegirMensajeEspera,
-    esAcuseTrivial,
-    WHATSAPP_HOLDING_AFTER_MS,
-    WHATSAPP_HOLDING_MIN_GAP_MS,
-  } from '../lib/whatsapp-espera';
+  import { ASESOR_WEB_PROGRESS_AFTER_MS } from '../lib/asesor-espera';
+  import { esAcuseTrivial } from '../lib/whatsapp-espera';
 
   interface AsesorI18n {
     bienvenida: string;
     buscando: string;
+    acuseEspera: string;
+    esperaProgreso: string;
     limite: string;
     degradado: string;
     error: string;
@@ -731,8 +738,6 @@ const asesorConfig = {
   } | null = null;
   let enviando = false;
   let ultimoMensaje: string | null = null;
-  let ultimoTextoEspera: string | null = null;
-  let ultimoTextoEsperaAt = 0;
   let ultimoTurnId: string | null = null;
   let greetingLock: Promise<void> | null = null;
   let turnstileWidgetId: string | null = null;
@@ -1265,25 +1270,15 @@ const asesorConfig = {
       setEnviando(true);
       let consumedToken = false;
       let avisoTimer: ReturnType<typeof setTimeout> | undefined;
-      const loadingBubble = addBubble('…', 'loading');
+      const loadingBubble = addBubble(config.i18n.acuseEspera, 'loading');
       if (loadingBubble) {
         loadingBubble.setAttribute('role', 'status');
       }
       if (loadingBubble && !esAcuseTrivial(mensaje)) {
         avisoTimer = setTimeout(() => {
           if (!loadingBubble.isConnected) return;
-          const ahora = Date.now();
-          if (
-            ultimoTextoEspera !== null &&
-            ahora - ultimoTextoEsperaAt < WHATSAPP_HOLDING_MIN_GAP_MS
-          ) {
-            return;
-          }
-          const texto = elegirMensajeEspera(config.locale, ultimoTextoEspera, mensaje);
-          loadingBubble.textContent = texto;
-          ultimoTextoEspera = texto;
-          ultimoTextoEsperaAt = ahora;
-        }, WHATSAPP_HOLDING_AFTER_MS);
+          loadingBubble.textContent = config.i18n.esperaProgreso;
+        }, ASESOR_WEB_PROGRESS_AFTER_MS);
       }
       try {
         if (!asesorLib) asesorLib = await import('../lib/asesor');
@@ -1418,6 +1413,19 @@ const asesorConfig = {
     trigger.addEventListener('click', () => void openDialog(), { signal });
     closeBtn?.addEventListener('click', closeDialog, { signal });
 
+    // Tras aceptar las cookies se invita a charlar, solo en PC y sin robar el foco.
+    window.addEventListener(
+      CONSENT_ACCEPTED_EVENT,
+      () => {
+        const esPc = window.matchMedia(
+          '(min-width: 1024px) and (hover: hover) and (pointer: fine)'
+        ).matches;
+        if (!esPc || sessionStorage.getItem(ASESOR_DISMISSED_KEY) === '1') return;
+        void openDialog(false);
+      },
+      { signal }
+    );
+
     document.addEventListener(
       'keydown',
       (e: KeyboardEvent) => {
@@ -1465,7 +1473,7 @@ const asesorConfig = {
       { signal }
     );
 
-    // PDP/UX: chat starts closed; user must open explicitly.
+    // PDP/UX: chat starts closed; se abre a petición o al aceptar las cookies en PC.
     dialog.setAttribute('hidden', '');
     trigger.setAttribute('aria-expanded', 'false');
     if (sessionStorage.getItem(ASESOR_DISMISSED_KEY) !== '1') {

@@ -1,9 +1,11 @@
 name: Limpiar vistas previas de PRs cerrados
 
-# Borrado único de las carpetas /<PR>/ de PRs ya fusionados, para liberar la cuota del hosting.
-# Solo borra los números de la lista de abajo (todos PRs fusionados a fecha de 2026-10-12).
-# Ejecutar primero con dry_run = true para ver qué existe en el servidor.
+# Borra de Hostinger las carpetas /<PR>/ de PRs cerrados; conserva las de PRs abiertos y
+# cualquier número que no sea un PR. De madrugada (02:40 en Colombia) para no coincidir con los
+# despliegues: comparte cuenta FTP con producción. A mano, con dry_run solo lista.
 on:
+  schedule:
+    - cron: '40 7 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -13,73 +15,162 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   prune:
     name: Borrar vistas previas de PRs cerrados
+    # Una sola tarea a la vez contra Hostinger. queue: max hace cola sin cancelar.
+    concurrency:
+      group: hostinger-ftp
+      queue: max
+      cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      FTP_HOST: ${{ secrets.HOSTINGER_FTP_HOST }}
-      FTP_USER: ${{ secrets.HOSTINGER_FTP_USER }}
-      FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-      PREVIEW_PATH: ${{ secrets.HOSTINGER_PREVIEW_PATH }}
-      DRY_RUN: ${{ inputs.dry_run }}
+    timeout-minutes: 45
     steps:
-      - name: Instalar lftp
+      - name: Borrar carpetas de vista previa de PRs cerrados
+        env:
+          FTP_HOST: ${{ secrets.HOSTINGER_FTP_HOST }}
+          FTP_USER: ${{ secrets.HOSTINGER_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          PREVIEW_PATH: ${{ secrets.HOSTINGER_PREVIEW_PATH }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq lftp
+          python3 -u << 'PY'
+          import ftplib
+          import json
+          import os
+          import re
+          import ssl
+          import subprocess
+          import urllib.error
+          import urllib.request
 
-      - name: Borrar carpetas /<PR>/ de PRs cerrados
-        run: |
-          set -uo pipefail
-          # Guarda: la ruta base debe ser absoluta y no vacía.
-          case "$PREVIEW_PATH" in /*[a-zA-Z0-9]*) ;; *) echo "HOSTINGER_PREVIEW_PATH debe ser una ruta absoluta no vacía"; exit 1 ;; esac
+          host = os.environ["FTP_HOST"].strip()
+          host = re.sub(r"^ftp://", "", host).strip("/")
+          user = os.environ["FTP_USER"]
+          password = os.environ["FTP_PASSWORD"]
+          preview = os.environ.get("PREVIEW_PATH", "").strip()
+          dry_run = os.environ.get("DRY_RUN") == "true"
+          # El deploy usa server-dir "${HOSTINGER_PREVIEW_PATH}/${PR}/".
+          # Con el secreto vacío la carpeta queda en la raíz FTP: /<PR>/.
+          if preview == "":
+              root = "/"
+          else:
+              if not preview.startswith("/"):
+                  raise SystemExit("HOSTINGER_PREVIEW_PATH debe ser una ruta absoluta")
+              root = preview.rstrip("/") or "/"
+          if any(part in (".", "..") for part in root.split("/")):
+              raise SystemExit("Ruta de vista previa rechazada")
 
-          # PRs fusionados a 2026-10-12 (110). No añadir números de PRs abiertos.
-          PRS="1 2 3 4 5 6 7 9 10 11 12 23 26 30 31 32 33 37 39 40 41 42 45 46 47 48 49 50
-          52 53 54 55 64 65 68 69 72 82 84 87 92 93 94 96 97 99 100 101 102 103 108 109
-          110 112 114 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131
-          132 133 134 135 136 137 138 139 140 141 142 143 144 147 148 149 150 151 152
-          154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 172 175 178 182"
+          def connect():
+              # Sin alternativa en claro: si TLS falla, el paso falla. El nombre del
+              # certificado (*.hstgr.io) no coincide con el host configurado, así que se
+              # valida la cadena y después que el certificado sea de Hostinger.
+              context = ssl.create_default_context()
+              context.check_hostname = False
+              ftp = ftplib.FTP_TLS(host, timeout=120, context=context)
+              ftp.auth()
+              names = [v for k, v in ftp.sock.getpeercert().get("subjectAltName", ()) if k == "DNS"]
+              if host not in names and not any(n == "hstgr.io" or n.endswith(".hstgr.io") for n in names):
+                  raise SystemExit("Certificado FTP inesperado; no se envían credenciales")
+              ftp.login(user, password)
+              ftp.prot_p()
+              return ftp
 
-          lftp_run() {
-            lftp -u "$FTP_USER","$FTP_PASSWORD" "ftp://$FTP_HOST" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:check-hostname no; $1; bye"
-          }
+          def basenames(ftp):
+              names = []
+              ftp.retrlines("NLST", names.append)
+              found = []
+              for name in names:
+                  base = name.strip().rstrip("/").split("/")[-1]
+                  if base in ("", ".", ".."):
+                      continue
+                  found.append(base)
+              return found
 
-          # Sin conexión, los "|| true" de abajo darían por borrado lo que no se pudo mirar.
-          lftp_run "cls -1 '${PREVIEW_PATH%/}/'" >/dev/null || { echo "No se pudo conectar por FTPS"; exit 1; }
+          def lftp_quote(value):
+              return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
-          total=0; deleted=0; absent=0; failed=()
-          for n in $PRS; do
-            total=$((total + 1))
-            target="${PREVIEW_PATH%/}/$n"
-            # cls sobre una carpeta inexistente no devuelve nada.
-            listing="$(lftp_run "cls -1 '$target' 2>/dev/null" || true)"
-            if [ -z "$listing" ]; then
-              absent=$((absent + 1))
-              echo "[no existe] $target"
-              continue
-            fi
-            if [ "$DRY_RUN" = "true" ]; then
-              echo "[dry-run] borraría $target ($(printf '%s\n' "$listing" | wc -l) entradas en la raíz)"
-              continue
-            fi
-            lftp_run "rm -r '$target'" >/dev/null 2>&1 || true
-            remaining="$(lftp_run "cls -1 '$target' 2>/dev/null" || true)"
-            if [ -n "$remaining" ]; then
-              echo "[FALLO] sigue existiendo: $target"
-              failed+=("$n")
-            else
-              deleted=$((deleted + 1))
-              echo "[borrado] $target"
-            fi
-          done
+          def remove_with_lftp(base):
+              if not re.fullmatch(r"[0-9]+", base):
+                  raise RuntimeError(f"Destino rechazado: {base}")
+              script = "\n".join(
+                  [
+                      "set ftp:ssl-force true",
+                      "set ftp:ssl-protect-data true",
+                      "set ssl:check-hostname no",
+                      "set net:max-retries 2",
+                      "set net:connection-limit 8",
+                      "set cmd:fail-exit yes",
+                      f"open ftp://{host}",
+                      f"user {lftp_quote(user)} {lftp_quote(password)}",
+                      f"cd {lftp_quote(root)}",
+                      f"rm -r {lftp_quote(base)}",
+                      "bye",
+                  ]
+              )
+              completed = subprocess.run(
+                  ["lftp", "-f", "/dev/stdin"],
+                  input=script,
+                  text=True,
+                  check=False,
+              )
+              if completed.returncode != 0:
+                  raise RuntimeError(f"lftp rm {base} exited {completed.returncode}")
 
-          echo "----"
-          echo "PRs en la lista: $total | inexistentes: $absent | borrados: $deleted | fallidos: ${#failed[@]}"
-          if [ "${#failed[@]}" -gt 0 ]; then
-            echo "Fallidos: ${failed[*]}"
-            exit 1
-          fi
+          def pr_is_closed(number):
+              token = os.environ.get("GH_TOKEN", "")
+              repo = os.environ.get("GH_REPOSITORY", "")
+              if not token or not repo:
+                  return False
+              request = urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}/pulls/{number}",
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "User-Agent": "ime-preview-cleanup",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      payload = json.load(response)
+              except urllib.error.HTTPError as exc:
+                  if exc.code == 404:
+                      return False
+                  print(f"No se pudo leer el PR {number}: HTTP {exc.code}")
+                  return False
+              return payload.get("state") == "closed"
+
+          ftp = connect()
+          ftp.cwd(root)
+          numeric = [base for base in basenames(ftp) if re.fullmatch(r"[0-9]+", base)]
+          ftp.quit()
+          targets = []
+          for base in numeric:
+              if pr_is_closed(base):
+                  targets.append(base)
+              else:
+                  print(f"Se conserva /{base}/ (PR abierto o no es un PR)")
+          print("Carpetas a borrar:", ", ".join(targets) or "ninguna")
+          if dry_run or not targets:
+              raise SystemExit(0)
+          for base in targets:
+              print(f"Removing preview folder {base}")
+              try:
+                  remove_with_lftp(base)
+              except Exception as exc:
+                  print(f"lftp {base}: {exc}")
+          ftp = connect()
+          ftp.cwd(root)
+          remaining = set(basenames(ftp))
+          ftp.quit()
+          still = [base for base in targets if base in remaining or f"{base}/" in remaining]
+          if still:
+              raise SystemExit("Siguen estas carpetas: " + ", ".join(still))
+          print("Vistas previas de PRs cerrados eliminadas (o inexistentes):", ", ".join(targets))
+          PY

@@ -11,6 +11,11 @@
 - [ ] TODO_CLIENTE: aplicar la migración `20261218120000_condiciones_generales_oferta` al desplegar, después del OK de Shoky. Actualiza las plantillas de correo ya guardadas. El envío también sustituye el bloque monoespaciado si esa migración aún no corrió.
 - [ ] COPY_CLIENTE_REVISAR: el castellano de la página, el PDF y el correo es el texto de Jurídico del 17-12-2026. La versión en inglés es traducción fiel y no viene firmada por Jurídico.
 
+## Hub de camas hospitalarias eléctricas (2026-12-29)
+
+- [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229182000_familia_mobiliario_electricas.sql` solo con OK de Shoky. El build de producción lee el CMS: hasta aplicar el SQL, `/es/familias/mobiliario/` y `/en/families/mobiliario/` siguen con el title sin «eléctricas» / «Electric».
+- [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229183000_guia_cama_enlace_hub.sql` solo con OK de Shoky. El build de producción lee `articulos`: hasta aplicar el SQL, la guía publicada sigue enlazando el hub con «familia de mobiliario» / «furniture family».
+
 ## CTR de las 5 familias (2026-12-17)
 
 - [ ] TODO_CLIENTE: aplicar las migraciones `20261217150000` a `20261217151600` y `20261217150200` solo con OK de Shoky. El build ya publica los artículos desde el repo; la tabla `articulos` y el CMS de landings no cambian hasta aplicar el SQL.
@@ -26,7 +31,7 @@
 
 ## SEO crawlers e IndexNow (2026-11-26)
 
-- [ ] TODO_CLIENTE: en hPanel/LiteSpeed, dejar de responder 429 a GPTBot y a `meta-externalagent` en HTML público. El repo no tiene esa regla. Runbook: `docs/seo/runbook-crawlers-ia-hostinger.md`. No desplegar ni fusionar sin OK de Shoky.
+- [ ] TODO_CLIENTE: en hPanel (Performance → CDN → AI Audit), comprobar que GPTBot y `meta-externalagent` no estén bloqueados; si siguen en 429, ticket a Hostinger. El repo no tiene esa regla: responde el CDN. Runbook: `docs/seo/runbook-crawlers-ia-hostinger.md`. No desplegar ni fusionar sin OK de Shoky.
 - [ ] TODO_CLIENTE: la propiedad GA4 `properties/546785565` no tiene streams ni datos y no está en el código. No borrarla desde aquí; Shoky o Integrador deciden si se archiva. La medición viva sigue en `G-YKKFCZHE2N` / `properties/546800763`.
 
 ## Estado contrastado con producción (2026-08-01)

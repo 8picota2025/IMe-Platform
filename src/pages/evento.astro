@@ -233,6 +233,19 @@ const turnstileSiteKey = (
     isolation: isolate;
   }
 
+  :global([data-theme='dark']) .event-hero {
+    background: var(--t100);
+  }
+  :global([data-theme='dark']) .event-intro,
+  :global([data-theme='dark']) .event-intro h1,
+  :global([data-theme='dark']) .event-kicker,
+  :global([data-theme='dark']) .event-lead {
+    color: var(--ink);
+  }
+  :global([data-theme='dark']) .event-intro h1 span {
+    color: var(--green);
+  }
+
   .event-hero__pattern {
     position: absolute;
     inset: 0;
@@ -563,7 +576,7 @@ const turnstileSiteKey = (
     place-items: center;
     width: 2.1rem;
     height: 2.1rem;
-    color: var(--ink);
+    color: var(--on-green);
     background: var(--green);
     border-radius: 50%;
     font-size: 1rem;

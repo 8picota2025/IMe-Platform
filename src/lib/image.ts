@@ -40,3 +40,9 @@ export function getOptimizedImageUrl(
     return source;
   }
 }
+
+/** Ruta de la variante AVIF de una imagen local (ver scripts/generar-variantes-imagen.mjs). */
+export function rutaVarianteLocal(source: string, width: number): string {
+  const ruta = (source.split('?')[0] ?? source).replace(/^\/assets\//, '/assets/r/');
+  return `${ruta.replace(/\.[a-z]+$/i, '')}-${width}.avif`;
+}

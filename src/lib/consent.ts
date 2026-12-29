@@ -24,6 +24,9 @@ export const CONSENT_STORAGE_KEY = 'ime_consent';
  */
 export const CONSENT_POLICY_VERSION = '2026-06-12';
 
+/** Se emite en window cuando la persona acepta las cookies en el primer aviso. */
+export const CONSENT_ACCEPTED_EVENT = 'ime:consent-accepted';
+
 export interface ConsentCategories {
   necessary: true;
   analytics: boolean;

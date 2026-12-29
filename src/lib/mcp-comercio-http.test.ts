@@ -302,4 +302,71 @@ describe('shared commerce core', () => {
     });
     expect(fetcher).not.toHaveBeenCalled();
   });
+
+  it.each([
+    ['el precio', { lineas: [{ nombre: 'A', cantidad: 1, precio_unitario: 2000 }] }, true],
+    ['el IVA', { impuestos_incluidos: true }, true],
+    ['las condiciones', { condiciones: 'Otra' }, false],
+  ])('actualizar_cotizacion: cambiar %s anula el enlace: %s', async (_, cambio, anula) => {
+    const { db, parches } = baseDeOferta();
+    const r = await ejecutarComercio(
+      'actualizar_cotizacion',
+      { cotizacion_id: OFERTA.id, ...cambio },
+      db
+    );
+    expect(r).toMatchObject({ ok: true });
+    expect(parches).toHaveLength(1);
+    expect(parches[0]!.url.searchParams.get('pedido_id')).toBe('is.null');
+    if (anula) expect(parches[0]!.cuerpo).toMatchObject({ formalizacion_token_hash: null });
+    else expect(parches[0]!.cuerpo).not.toHaveProperty('formalizacion_token_hash');
+  });
+
+  it('actualizar_cotizacion: si el cliente ya inició el pago no guarda ni audita', async () => {
+    const { db, auditadas } = baseDeOferta(false);
+    expect(
+      await ejecutarComercio(
+        'actualizar_cotizacion',
+        { cotizacion_id: OFERTA.id, condiciones: 'Otra' },
+        db
+      )
+    ).toMatchObject({ ok: false, code: 'COTIZACION_YA_CONVERTIDA' });
+    expect(auditadas).toHaveLength(0);
+  });
 });
+
+const OFERTA = {
+  id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+  estado: 'respondida',
+  moneda: 'COP',
+  impuestos_incluidos: false,
+  precio_total_ofertado: 1190,
+  pedido_id: null,
+  created_by: null,
+  productos: [{ slug: 'a', nombre: 'A', cantidad: 1, precio_unitario: 1000, moneda: 'COP' }],
+};
+
+/** `guarda: false` simula que otra petición cambió la fila antes del UPDATE. */
+function baseDeOferta(guarda = true) {
+  const parches: Array<{ url: URL; cuerpo: Record<string, unknown> }> = [];
+  const auditadas: unknown[] = [];
+  const responder = (cuerpo: unknown) =>
+    new Response(JSON.stringify(cuerpo), { headers: { 'Content-Type': 'application/json' } });
+  const db = createClient('https://db.example.com', 'server-only-test-key', {
+    global: {
+      fetch: async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = new URL(String(input));
+        if (init?.method === 'PATCH') {
+          parches.push({ url, cuerpo: JSON.parse(String(init.body)) });
+          return responder(guarda ? [{ id: OFERTA.id }] : []);
+        }
+        if (init?.method === 'POST') {
+          if (url.pathname.endsWith('/comercio_actuaciones')) auditadas.push(init.body);
+          return responder(null);
+        }
+        return responder([OFERTA]);
+      },
+    },
+    auth: { persistSession: false },
+  });
+  return { db, parches, auditadas };
+}

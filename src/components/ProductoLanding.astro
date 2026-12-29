@@ -3,6 +3,7 @@
  * ProductoLanding — PDP unificada (ES/EN).
  * Variantes commerce | quote vía getProductPurchaseMode. Sin hero turquesa.
  */
+import { grupoCama } from '../lib/camas-hospitalarias';
 import { t, type Locale } from '../i18n/utils';
 import ProductoCard from './ProductoCard.astro';
 import Resenas from './Resenas.astro';
@@ -13,6 +14,7 @@ import { getAccionComercial, getProductPurchaseMode } from '../lib/comercial';
 import { isPurchasable } from '../lib/commerce-policy';
 import { normalizarEspecificaciones } from '../lib/especificaciones';
 import { getOptimizedImageUrl, isSupabaseStorageImage } from '../lib/image';
+import { avifFicha, avifParaAncho } from '../lib/imagen-local';
 import { etiquetaDisponibilidad } from '../lib/disponibilidad-producto';
 import { familyCatalogHref } from '../lib/seo-urls';
 import { enlaceFamiliaTensiometro } from '../lib/tienda-catalogo';
@@ -25,7 +27,9 @@ import {
   specMencionaInvima,
   textoSinPromesaDeVenta,
 } from '../lib/zuowei-sin-venta';
+import { fichaSinMencionPrecio } from '../lib/ficha-sin-precio';
 import { muestraPromoPadbot } from '../data/promo-padbot';
+import { enlaceHubCamasFicha } from '../data/enlaces-hub-camas';
 import NotaPromoPadbot from './NotaPromoPadbot.astro';
 import ResumenLinea from './ResumenLinea.astro';
 
@@ -57,8 +61,17 @@ const especificaciones = normalizarEspecificaciones(
     ? producto.especificaciones_en
     : producto.especificaciones
 ).filter(item => !(fichaZuowei && specMencionaInvima(item)));
-const notaSinVenta = notaRegulatoriaZuowei(producto, locale);
+const notaSinVenta = notaRegulatoriaZuowei(locale);
 const ctaSinVenta = t(locale, 'producto.sin_venta_cta');
+const sinMencionPrecio = fichaSinMencionPrecio(producto.slug);
+const quoteTitulo = t(
+  locale,
+  sinMencionPrecio ? 'producto.quote_configuracion_titulo' : 'producto.quote_precio_titulo'
+);
+const quoteDesc = t(
+  locale,
+  sinMencionPrecio ? 'producto.quote_configuracion_desc' : 'producto.quote_precio_desc'
+);
 const descripcionLarga = sinVenta
   ? textoSinPromesaDeVenta(producto.descripcion_larga, notaSinVenta)
   : producto.descripcion_larga;
@@ -76,9 +89,14 @@ const _certificaciones = especificaciones.filter(item => /normativ/i.test(item.g
 const galeria = producto.galeria.filter(url => url && url !== producto.imagen_principal);
 const imagenes = [producto.imagen_principal ?? '/assets/img-placeholder.svg', ...galeria];
 const imagenProducto = producto.imagen_principal ?? '/assets/img-placeholder.svg';
-const heroImageAvif = getOptimizedImageUrl(imagenes[0], 960, 'avif', 80);
+const heroImageAvif = avifFicha(imagenes[0]);
 const heroImageWebp = getOptimizedImageUrl(imagenes[0], 960, 'webp', 80);
-const heroImageTransformable = isSupabaseStorageImage(imagenes[0]);
+/** Miniatura de la galería; las locales comparten la variante de tarjeta. */
+const miniatura = (src: string) =>
+  isSupabaseStorageImage(src)
+    ? getOptimizedImageUrl(src, 160, 'webp')
+    : (avifParaAncho(src, 400) ?? src);
+const heroImageRemota = isSupabaseStorageImage(imagenes[0]);
 const monogramIniciales = (() => {
   const parts = producto.nombre
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
@@ -128,9 +146,11 @@ const modalidadTexto =
 // Sin stock documentado nunca se afirma «Disponible» (ver lib/disponibilidad-producto).
 const disponibilidadTexto = sinVenta
   ? ctaSinVenta
-  : etiquetaDisponibilidad(producto, locale, stock =>
-      t(locale, 'carrito.stock_limitado').replace('{stock}', String(stock))
-    );
+  : sinMencionPrecio
+    ? t(locale, 'producto.catalogo_consulta_disponibilidad')
+    : etiquetaDisponibilidad(producto, locale, stock =>
+        t(locale, 'carrito.stock_limitado').replace('{stock}', String(stock))
+      );
 const productSegment = locale === 'en' ? 'products' : 'productos';
 const productUrl = `https://i-me.com.co/${locale}/${productSegment}/${producto.slug}/`;
 const modelo = especificaciones.find(item => /^(modelo|model)$/i.test(item.clave))?.valor;
@@ -194,7 +214,7 @@ const whatsappMensajeCompra =
 const whatsappMensajeSinVenta =
   locale === 'en'
     ? [
-        'Hello, I would like to ask about this product. It is not available for sale.',
+        'Hello, I would like to ask about this product.',
         `Product: ${producto.nombre}`,
         modelo ? `Model: ${modelo}` : '',
         `Product page: ${productUrl}`,
@@ -202,7 +222,7 @@ const whatsappMensajeSinVenta =
         .filter(Boolean)
         .join('\n')
     : [
-        'Hola, quiero consultar este producto. No está disponible para venta.',
+        'Hola, quiero consultar este producto.',
         `Producto: ${producto.nombre}`,
         modelo ? `Referencia: ${modelo}` : '',
         `Página del producto: ${productUrl}`,
@@ -230,8 +250,16 @@ const altPrincipal = producto.alt_imagen?.trim() || h1Visible;
 const imagenAncho = producto.imagen_ancho ?? 640;
 const imagenAlto = producto.imagen_alto ?? 480;
 const enlaceTensiometros = enlaceFamiliaTensiometro(locale, producto.slug);
+const enlaceHubCamas = enlaceHubCamasFicha(producto.slug, locale);
 const serviciosHref = locale === 'en' ? '/en/services/' : '/es/servicios/';
 const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
+// En las camas, el enlace a la familia dice qué se encuentra allí.
+const verFamiliaLabel =
+  grupoCama(producto.slug) === null
+    ? t(locale, 'producto.ver_familia')
+    : locale === 'en'
+      ? 'Electric and manual hospital beds'
+      : 'Camas hospitalarias eléctricas y manuales';
 ---
 
 <article
@@ -279,10 +307,10 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
       <div class="pdp-gallery">
         <div class="pdp-gallery__main">
           {
-            heroImageTransformable ? (
-              <picture>
+            heroImageAvif ? (
+              <picture style={heroImageRemota ? undefined : 'display:contents'}>
                 <source srcset={heroImageAvif} type="image/avif" />
-                <source srcset={heroImageWebp} type="image/webp" />
+                {heroImageRemota && <source srcset={heroImageWebp} type="image/webp" />}
                 <img
                   src={imagenes[0]}
                   alt={altPrincipal}
@@ -311,24 +339,24 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
               />
             )
           }
-          {
-            (producto.destacado || producto.nuevo || noDisponible) && (
-              <div class="pdp-gallery__badges" aria-hidden="true">
-                {producto.nuevo && (
-                  <span class="badge badge-green">{t(locale, 'producto.badge_nuevo')}</span>
-                )}
-                {producto.destacado && (
-                  <span class="badge badge-teal">{t(locale, 'producto.badge_destacado')}</span>
-                )}
-                {noDisponible && (
-                  <span class="badge badge-gris">
-                    {sinVenta ? ctaSinVenta : t(locale, 'producto.badge_no_disponible')}
-                  </span>
-                )}
-              </div>
-            )
-          }
         </div>
+        {
+          (producto.destacado || producto.nuevo || noDisponible) && (
+            <div class="pdp-gallery__badges" aria-hidden="true">
+              {producto.nuevo && (
+                <span class="badge badge-green">{t(locale, 'producto.badge_nuevo')}</span>
+              )}
+              {producto.destacado && (
+                <span class="badge badge-teal">{t(locale, 'producto.badge_destacado')}</span>
+              )}
+              {noDisponible && (
+                <span class="badge badge-gris">
+                  {sinVenta ? ctaSinVenta : t(locale, 'producto.badge_no_disponible')}
+                </span>
+              )}
+            </div>
+          )
+        }
         {
           imagenes.length > 1 && (
             <ul class="pdp-gallery__thumbs" role="list">
@@ -338,6 +366,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
                     type="button"
                     class="pdp-gallery__thumb"
                     data-galeria-index={index}
+                    data-full={src}
                     data-pdp-thumb
                     aria-current={index === 0 ? 'true' : undefined}
                     aria-label={`${t(locale, 'producto.galeria_abrir')}: ${altPorIndice[index] || altPrincipal} ${index + 1}/${imagenes.length}`}
@@ -346,7 +375,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
                     data-height={index === 0 ? imagenAlto : undefined}
                   >
                     <img
-                      src={getOptimizedImageUrl(src, 160, 'webp')}
+                      src={miniatura(src)}
                       alt={
                         altPorIndice[index]?.trim() ||
                         `${h1Visible}, ${locale === 'en' ? 'view' : 'vista'} ${index + 1}`
@@ -401,6 +430,15 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
             enlaceTensiometros && (
               <p class="pdp-identity__desc">
                 <a href={enlaceTensiometros.href}>{enlaceTensiometros.label}</a>
+              </p>
+            )
+          }
+          {
+            enlaceHubCamas && (
+              <p class="pdp-identity__desc">
+                {enlaceHubCamas.antes}
+                <a href={enlaceHubCamas.href}>{enlaceHubCamas.label}</a>
+                {enlaceHubCamas.despues}
               </p>
             )
           }
@@ -622,7 +660,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
             <section
               class="quote-card"
               id="cta-principal"
-              aria-label={t(locale, 'producto.quote_precio_titulo')}
+              aria-label={quoteTitulo}
               data-quote-card
               data-price-mode="quote"
               data-product-slug={producto.slug}
@@ -646,8 +684,8 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
                 )}
               </div>
 
-              <p class="quote-card__precio">{t(locale, 'producto.quote_precio_titulo')}</p>
-              <p class="quote-card__desc">{t(locale, 'producto.quote_precio_desc')}</p>
+              <p class="quote-card__precio">{quoteTitulo}</p>
+              <p class="quote-card__desc">{quoteDesc}</p>
 
               <div class="quote-card__qty">
                 <label for="quote-qty-input" class="quote-card__qty-label">
@@ -1054,7 +1092,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
             <span class="sr-only">{t(locale, 'producto.galeria_cerrar')}</span>
           </button>
         </div>
-        <img id="lightbox-img" src={imagenes[0]} alt="" decoding="async" />
+        <img id="lightbox-img" src={imagenes[0]} alt="" loading="lazy" decoding="async" />
         <div class="lightbox__nav">
           <button type="button" data-lightbox-prev class="btn btn-secondary">
             {t(locale, 'producto.galeria_anterior')}
@@ -1140,7 +1178,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
             {t(locale, 'producto.relacionados_titulo')}
           </h2>
           <a href={familyCatalogHref(locale, familia.slug)} class="ver-familia-link">
-            {t(locale, 'producto.ver_familia')} →
+            {verFamiliaLabel} →
           </a>
         </div>
         <ul class="relacionados__grid" role="list">
@@ -1291,21 +1329,23 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     sinVenta ? (
       <div class="cta-sticky cta-sticky--quote" id="cta-sticky" hidden>
         <div class="container cta-sticky__inner">
-          <p class="cta-sticky__precio">{ctaSinVenta}</p>
+          <p class="cta-sticky__nombre">{producto.nombre}</p>
           <a
             class="quote-btn quote-btn--secondary quote-btn--compact"
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
           >
-            {ctaSinVenta}
+            {t(locale, 'producto.catalogo_consulta_precio')}
           </a>
         </div>
       </div>
     ) : esCotizacion ? (
       <div class="cta-sticky cta-sticky--quote" id="cta-sticky" hidden>
         <div class="container cta-sticky__inner">
-          <p class="cta-sticky__precio">{t(locale, 'producto.quote_precio_titulo')}</p>
+          <p class={sinMencionPrecio ? 'cta-sticky__nombre' : 'cta-sticky__precio'}>
+            {sinMencionPrecio ? producto.nombre : quoteTitulo}
+          </p>
           <button
             type="button"
             class="quote-btn quote-btn--primary quote-btn--compact"
@@ -1382,12 +1422,12 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     position: relative;
     overflow: hidden;
     padding-block: var(--space-2xl) var(--space-xl);
-    color: var(--white);
+    color: var(--ink);
   }
   .hero-producto__bg {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, var(--t900) 0%, var(--t700) 100%);
+    background: var(--t100);
     z-index: -1;
   }
   .hero-producto__bg::after {
@@ -1424,7 +1464,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     background: rgba(255, 255, 255, 0.14);
     border: 1px solid rgba(255, 255, 255, 0.25);
     padding: 0.35rem 0.9rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     font-family: var(--font-display);
     font-size: 0.75rem;
     font-weight: 700;
@@ -1433,14 +1473,14 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   }
   .hero-producto__content h1 {
     margin: 0;
-    color: var(--white);
+    color: var(--ink);
     font-size: clamp(1.9rem, 3.6vw, 2.7rem);
     line-height: 1.15;
   }
   .hero-producto__desc {
     margin: 0;
     max-width: 46ch;
-    color: rgba(255, 255, 255, 0.88);
+    color: var(--ink);
     line-height: 1.6;
   }
   .hero-producto__cta-group {
@@ -1451,7 +1491,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   }
   .hero-producto__price-notice {
     margin: 0.9rem 0 0;
-    color: rgba(255, 255, 255, 0.88);
+    color: var(--ink);
     font-size: 0.85rem;
     line-height: 1.5;
   }
@@ -1460,7 +1500,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     align-items: center;
     gap: 0.5rem;
     background: var(--green);
-    color: var(--ink);
+    color: var(--on-green);
     font-weight: 700;
     font-size: 0.95rem;
     padding: 0.85rem 1.6rem;
@@ -1482,7 +1522,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     gap: 0.5rem;
     background: rgba(255, 255, 255, 0.12);
     border: 1.5px solid rgba(255, 255, 255, 0.35);
-    color: var(--white);
+    color: var(--ink);
     font-family: inherit;
     font-weight: 600;
     font-size: 0.95rem;
@@ -1527,7 +1567,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     align-items: center;
     gap: 0.5rem;
     font-size: 0.825rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--ink);
     cursor: pointer;
     margin-block-start: 0.5rem;
   }
@@ -1539,7 +1579,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
 
   .hero-producto__media {
     position: relative;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     overflow: hidden;
     background: var(--off2);
     aspect-ratio: 4/3;
@@ -1606,7 +1646,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   .beneficios__card {
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 1.4rem 1.4rem 1.5rem;
     box-shadow: var(--shadow-sm);
     transition:
@@ -1663,8 +1703,9 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   }
   #galeria-lightbox {
     border: none;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: var(--space-md);
+    margin: auto;
     max-width: min(90vw, 900px);
     background: var(--white);
   }
@@ -1719,7 +1760,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   .specs-table {
     width: 100%;
     border-collapse: collapse;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
     background: var(--white);
@@ -1743,6 +1784,14 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     padding: 0.7rem 1.25rem;
     font-size: 0.9rem;
     border-block-end: 1px solid var(--border);
+    /* Una URL o referencia larga parte de línea en vez de ensanchar la página. */
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 767px) {
+    .specs-table th,
+    .specs-table td {
+      padding-inline: 0.85rem;
+    }
   }
   .specs-table tbody th {
     font-family: var(--font-display);
@@ -1799,7 +1848,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     position: relative;
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 1.35rem 1.5rem;
     box-shadow: var(--shadow-md);
     max-width: none;
@@ -1817,7 +1866,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     align-items: center;
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius);
     padding: 0.4rem 1rem;
     font-size: 0.78rem;
     font-weight: 600;
@@ -1847,13 +1896,13 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     position: relative;
     overflow: hidden;
     padding-block: var(--space-2xl);
-    color: var(--white);
+    color: var(--ink);
     text-align: center;
   }
   .cta-final__bg {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, var(--t900) 0%, var(--t700) 100%);
+    background: var(--t100);
     z-index: -1;
   }
   .cta-final__inner h2 {
@@ -1861,7 +1910,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     font-size: clamp(1.5rem, 2.8vw, 2.1rem);
     font-weight: 800;
     margin: 0 0 0.75rem;
-    color: var(--white);
+    color: var(--ink);
   }
   .cta-final__inner p {
     max-width: 520px;
@@ -1887,8 +1936,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   .producto-landing > .section.container,
   .producto-landing > .pdp-tabs.container,
   .producto-landing > .pdp-lower.container {
-    max-width: 1440px;
-    padding-inline: clamp(24px, 3vw, 48px);
+    max-width: var(--container-max);
   }
 
   .pdp-lower {
@@ -1937,6 +1985,17 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   }
   .pdp-tabs__panel[hidden] {
     display: none;
+  }
+  .pdp-lower__main {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 767px) {
+    /* Todas las pestañas a la vista: antes la última quedaba fuera de la pantalla. */
+    .pdp-tabs {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
   }
   .pdp-assist-card {
     display: grid;
@@ -1999,12 +2058,22 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     .quote-card {
       animation: pdp-rise 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
+    /* La foto sube sin fundido: si empieza en opacity 0, Chrome no la cuenta como LCP
+       hasta el siguiente repintado (la llegada de las fuentes). */
+    .pdp-gallery {
+      animation-name: pdp-sube;
+    }
     .pdp-identity {
       animation-delay: 40ms;
     }
     .product-purchase-panel,
     .quote-card {
       animation-delay: 80ms;
+    }
+  }
+  @keyframes pdp-sube {
+    from {
+      transform: translateY(10px);
     }
   }
   @keyframes pdp-rise {
@@ -2076,20 +2145,11 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     }
     .pdp-top__grid--quote {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      align-items: stretch;
       gap: 1.25rem 1.75rem;
     }
     .pdp-top__grid--quote .pdp-gallery {
       grid-column: 1;
       grid-row: 1 / span 2;
-      display: flex;
-      flex-direction: column;
-      min-height: 100%;
-    }
-    .pdp-top__grid--quote .pdp-gallery__main {
-      flex: 1 1 auto;
-      max-height: none;
-      min-height: 280px;
     }
     .pdp-top__grid--quote .pdp-identity {
       grid-column: 2;
@@ -2098,6 +2158,13 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     .pdp-top__grid--quote .quote-card {
       grid-column: 2;
       grid-row: 2;
+    }
+  }
+  /* La foto conserva su proporción y acompaña al texto largo de la derecha. */
+  @media (min-width: 900px) and (min-height: 800px) {
+    .pdp-top__grid--quote .pdp-gallery {
+      position: sticky;
+      top: 96px;
     }
   }
   @media (min-width: 1200px) {
@@ -2126,7 +2193,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     max-height: min(480px, 58vh);
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 1rem;
+    border-radius: var(--radius);
     overflow: hidden;
     display: grid;
     place-items: center;
@@ -2150,7 +2217,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     color: var(--text);
   }
   .pdp-highlights li > span:first-child {
-    color: var(--green, #2f9e44);
+    color: var(--t800);
     font-weight: 800;
     flex-shrink: 0;
   }
@@ -2163,19 +2230,20 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
       max-height: 36vh;
     }
   }
+  /* Fuera del flujo: una foto cuadrada no puede estirar el marco ni salir cortada. */
   .pdp-gallery__img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
     padding: 0.35rem;
   }
   .pdp-gallery__badges {
-    position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
+    margin-top: 0.75rem;
   }
   .pdp-gallery__thumbs {
     display: flex;
@@ -2224,7 +2292,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   }
   .pdp-identity h1 {
     margin: 0 0 0.75rem;
-    color: var(--t900, #0f4c5c);
+    color: var(--ink);
     font-family: var(--font-display);
     font-size: clamp(1.65rem, 2.8vw, 2.45rem);
     line-height: 1.18;
@@ -2319,7 +2387,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     gap: 0.45rem;
     margin: 0;
     padding: 0.35rem 0.7rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: var(--green-pale);
     font-weight: 700;
     font-size: 0.82rem;
@@ -2431,7 +2499,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     justify-content: center;
     min-height: 48px;
     width: 100%;
-    border-radius: 14px;
+    border-radius: var(--radius);
     font-weight: 800;
     font-size: 1rem;
     letter-spacing: 0.01em;
@@ -2473,7 +2541,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     outline-offset: 3px;
   }
   .pdp-help-link--on-dark {
-    color: var(--white);
+    color: var(--ink);
   }
   .btn-pdp--secondary:hover {
     filter: brightness(1.06);
@@ -2650,7 +2718,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     flex-direction: column;
     gap: 0.95rem;
     padding: 1.35rem 1.4rem;
-    border-radius: 1rem;
+    border-radius: var(--radius);
     background: var(--white);
     color: var(--ink);
     border: 1px solid var(--border);
@@ -2767,7 +2835,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     gap: 0.55rem;
     min-height: 48px;
     padding: 0.8rem 1.2rem;
-    border-radius: 14px;
+    border-radius: var(--radius);
     border: 2px solid transparent;
     font-family: inherit;
     font-size: 1rem;
@@ -2823,7 +2891,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     gap: 0.3rem 0.75rem;
     margin: 0;
     padding: 0.6rem 0.8rem;
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: var(--green-pale);
     border: 1px solid var(--border);
     font-size: 0.85rem;
@@ -2906,6 +2974,26 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
     justify-content: space-between;
     gap: 1rem;
   }
+  .cta-sticky__inner > * {
+    min-width: 0;
+  }
+  .cta-sticky__inner > :is(a, button) {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  @media (max-width: 479px) {
+    /* En móvil el botón ocupa la barra; si el texto no cabe a su lado, pasa a otra línea. */
+    .cta-sticky__inner {
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+    }
+    .cta-sticky__inner > :is(a, button) {
+      flex: 1 0 auto;
+    }
+    .cta-sticky .cta-sticky__nombre {
+      display: none;
+    }
+  }
   .cta-sticky__nombre {
     margin: 0;
     font-weight: 600;
@@ -2938,6 +3026,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
   }
   .producto-faq {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
     max-width: none;
   }
@@ -3080,7 +3169,7 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
         const thumb = thumbs[indiceActual];
         const img = thumb?.querySelector('img');
         if (img) {
-          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.src = thumb?.dataset['full'] || img.currentSrc || img.src;
           lightboxImg.alt = mainImg?.alt || img.alt || '';
         }
         if (lightboxContador) {
@@ -3189,7 +3278,9 @@ const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
       btn.addEventListener('click', () => {
         const thumbImg = btn.querySelector('img');
         if (mainImg && thumbImg) {
-          mainImg.src = thumbImg.currentSrc || thumbImg.src;
+          // Los <source> mandan sobre src: sin quitarlos, la foto principal no cambiaría.
+          mainImg.parentElement?.querySelectorAll('source').forEach(source => source.remove());
+          mainImg.src = btn.dataset['full'] || thumbImg.currentSrc || thumbImg.src;
           const alt = btn.dataset['alt'];
           if (alt) mainImg.alt = alt;
           const ancho = Number(btn.dataset['width']);

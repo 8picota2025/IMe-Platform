@@ -62,7 +62,7 @@ const openTarget = flow === 'quote' ? 'quote' : 'cart';
   noindex
 >
   <section class="commerce-route container">
-    <span class="section-tag">{isEn ? 'Online store' : 'Tienda online'}</span>
+    <span class="page-hero__tema">{isEn ? 'Online store' : 'Tienda online'}</span>
     <h1>{copy.title}</h1>
     <p>{copy.description}</p>
     <div class="commerce-route__actions">
@@ -94,14 +94,12 @@ const openTarget = flow === 'quote' ? 'quote' : 'cart';
 
 <style>
   .commerce-route {
-    padding-block: clamp(3rem, 8vw, 6rem);
+    padding-block: clamp(7rem, 5.5rem + 5vw, 10rem) clamp(3rem, 8vw, 6rem);
   }
   .commerce-route h1 {
     max-width: 760px;
     margin: 0.4rem 0 1rem;
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    line-height: 0.95;
     color: var(--ink);
   }
   .commerce-route p {

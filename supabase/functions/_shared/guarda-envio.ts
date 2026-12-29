@@ -12,6 +12,9 @@ export function normalizarTexto(s: unknown): string {
     .toUpperCase();
 }
 
+// Word-bounded: "NO ENVIAR(LA|LO)?" / "NO ENVIA". Must stay in sync with
+// tg_bloquear_envio_sin_aprobacion (migrations/*_no_enviar_word_boundary.sql).
+// Do NOT use an unanchored ENVIA prefix — it false-positives "enviaremos".
 const NO_ENVIAR_RE = /\bNO[\s._\-:]*ENVIA(R|RLA|RLO)?\b/;
 
 export function contieneNoEnviar(...textos: unknown[]): boolean {

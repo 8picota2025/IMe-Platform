@@ -16,6 +16,8 @@ import type { Articulo } from '../../../lib/datos';
 import { getArticulosConocimiento, esBorrador } from '../../../lib/conocimiento-borradores';
 import { relacionadosEnTema, rutasConocimiento } from '../../../lib/conocimiento-clusters';
 import RelacionadosTema from '../../../components/conocimiento/RelacionadosTema.astro';
+import GuiaRelacionada from '../../../components/GuiaRelacionada.astro';
+import { guiasCruzadasDeArticulo } from '../../../data/guias-relacionadas';
 import InvimaConversion from '../../../components/conocimiento/InvimaConversion.astro';
 import { stripMarkdown } from '../../../lib/markdown';
 import { descripcionInvima, INVIMA_CHECKLIST_EN } from '../../../data/invima-seo';
@@ -254,6 +256,7 @@ const jsonLd = combineJsonLd(
             </p>
           )
         }
+        <GuiaRelacionada locale={locale} guias={guiasCruzadasDeArticulo(articulo.slug, locale)} />
         <RelacionadosTema articulo={articulo} relacionados={relacionados} locale={locale} />
         <div class="article-footer">
           <a href="/en/knowledge/" class="btn btn-outline">← {t(locale, 'conocimiento.volver')}</a>
@@ -276,7 +279,7 @@ const jsonLd = combineJsonLd(
     font-size: 0.85rem;
     letter-spacing: 0.04em;
   }
-  .site-faithful .article-shell {
+  .site-faithful .article-shell > :global(*) {
     max-width: 860px;
   }
   .site-faithful .article-meta {
@@ -297,7 +300,7 @@ const jsonLd = combineJsonLd(
   .site-faithful .image-wrapper {
     position: relative;
     overflow: visible;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
   }
 
   .site-faithful .image-wrapper img {
@@ -306,7 +309,7 @@ const jsonLd = combineJsonLd(
     max-width: 100%;
     height: auto;
     object-fit: unset;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     box-shadow: var(--shadow-md);
   }
 
@@ -332,13 +335,13 @@ const jsonLd = combineJsonLd(
     hyphens: none;
   }
   .site-faithful .article-body :global(a) {
-    color: var(--teal, #0f4c5c);
+    color: var(--t900);
   }
   .site-faithful .article-body :global(.md-table) {
     margin: 1.5em 0;
     overflow-x: auto;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
   .site-faithful .article-body :global(table) {
     width: 100%;
@@ -386,7 +389,7 @@ const jsonLd = combineJsonLd(
   .site-faithful .article-body :global(img) {
     max-width: 100%;
     height: auto;
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
   .site-faithful .article-footer {
     clear: both;

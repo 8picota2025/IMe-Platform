@@ -53,12 +53,56 @@ describe('workflows de despliegue', () => {
     );
   });
 
-  it('las vistas previas de bots exigen la etiqueta "preview"', () => {
-    const preview = get('deploy-preview.yml');
+  it('las vistas previas exigen la etiqueta "preview", y en bots solo al ponerla', () => {
+    const preview = get('deploy-preview.yml').replace(/\s+/g, ' ');
     expect(preview).toContain(
-      "(github.event.action != 'labeled' && github.event.pull_request.user.type != 'Bot')"
+      "(github.event.action == 'labeled' && github.event.label.name == 'preview') || (github.event.action != 'labeled' && github.event.pull_request.user.type != 'Bot' && contains(github.event.pull_request.labels.*.name, 'preview'))"
     );
     expect(preview).toContain("github.event.pull_request.state == 'open'");
     expect(preview).not.toContain('pull_request_review');
+  });
+
+  it('todo lo que escribe en Hostinger comparte una cola que no cancela', () => {
+    const conFtp = workflows.filter(w => w.text.includes('secrets.HOSTINGER_FTP_PASSWORD'));
+    expect(conFtp.length).toBeGreaterThanOrEqual(4);
+    for (const { name, text } of conFtp) {
+      expect(text, name).toMatch(
+        /group: hostinger-ftp\n\s+queue: max\n\s+cancel-in-progress: false\n/
+      );
+    }
+  });
+
+  it('si Hostinger corta la subida, se relanza en otro runner solo el último commit', () => {
+    const prod = get('deploy-prod.yml');
+    const re = get('reintentar-deploy-prod.yml');
+    const pasos = [
+      'Comprobar que el runner llega a Hostinger',
+      'Deploy to Hostinger Producción (FTP)',
+    ];
+    for (const paso of pasos) {
+      expect(prod).toContain(`- name: ${paso}\n`);
+      expect(re).toContain(`'${paso}'`);
+    }
+    expect(prod.indexOf(pasos[0])).toBeLessThan(prod.indexOf('supabase db push'));
+    expect(re).toContain('run_attempt < 4');
+    expect(re.indexOf('"$ultimo" != "$SHA"')).toBeGreaterThan(0);
+    expect(re.indexOf('"$ultimo" != "$SHA"')).toBeLessThan(re.indexOf('gh run rerun'));
+  });
+
+  it('la canary solo cambia de runner si cayó en AWS, y nunca da por bueno no comprobar', () => {
+    const canary = get('cotizacion-canary.yml');
+    const intento = get('cotizacion-canary-intento.yml');
+    for (const n of [2, 3, 4]) {
+      expect(canary).toContain(
+        `needs: intento-${n - 1}\n    if: needs.intento-${n - 1}.outputs.otro_runner == 'true'\n`
+      );
+    }
+    const final = canary.slice(canary.indexOf('sin-comprobar:'));
+    expect(final).toContain("if: needs.intento-4.outputs.otro_runner == 'true'");
+    expect(final).toContain('exit 1');
+    expect(canary + intento).not.toMatch(/continue-on-error|always\(\)/);
+    expect(intento).toMatch(
+      /- name: Run cotización canary\n\s+if: steps\.runner\.outputs\.aws != 'true'\n/
+    );
   });
 });

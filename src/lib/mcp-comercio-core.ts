@@ -18,6 +18,7 @@ import {
   type PlanOk,
 } from './cotizacion-estado.ts';
 import { huellaOferta, validarEnvioCotizacion } from './cotizacion-envio.ts';
+import { huellaOferta as huellaOfertaCobrable } from './oferta-huella.ts';
 import { esEmailValido } from './cotizacion-asesor.ts';
 import {
   cambioEtapaCrm,
@@ -471,11 +472,28 @@ async function ejecutarCotizacion(
       lineas && lineas.ok ? lineas.lineas : null
     );
     if (!cambios.ok) return cambios;
-    const { error } = await db
+    const patch = cambios.cambios.patch;
+    // Igual que en /comercial: el enlace enviado cobraría un importe que el cliente no ha recibido.
+    if (
+      (await huellaOfertaCobrable(fila)) !== (await huellaOfertaCobrable({ ...fila, ...patch }))
+    ) {
+      patch.formalizacion_token_hash = null;
+    }
+    const { data: guardada, error } = await db
       .from('solicitudes_cotizacion')
-      .update(cambios.cambios.patch)
-      .eq('id', fila.id);
+      .update(patch)
+      .eq('id', fila.id)
+      .is('pedido_id', null)
+      .select('id')
+      .maybeSingle();
     if (error) return { ok: false, error: error.message };
+    if (!guardada) {
+      return {
+        ok: false,
+        code: 'COTIZACION_YA_CONVERTIDA',
+        error: 'El cliente inició el pago mientras se editaba: no se guardó ningún cambio.',
+      };
+    }
     await db.rpc('ensure_cotizacion_numero', { p_id: fila.id });
     await registrar(db, {
       ...quien,

@@ -466,17 +466,17 @@
   },
   {
     "sku": "KP3-67034",
-    "descripcion_larga_es": "El eleva sanitario con seguro y apoyabrazos Konfort Plus está fabricado en resina de polipropileno y facilita el posicionamiento del usuario en el sanitario con el soporte adecuado. Se adapta a sanitarios clásicos, no requiere herramientas para instalarse, tiene mecanismo de ajuste y bloqueo manual seguro y apoyabrazos removibles forrados en espuma. Tiene 2 años de garantía.",
-    "descripcion_larga_en": "The Konfort Plus toilet riser with lock and armrests is made of polypropylene resin and makes it easier to position the user on the toilet with the right support. It fits standard toilets, needs no tools to install, has a secure manual adjustment and locking mechanism and removable foam-padded armrests. It has a 2-year warranty.",
+    "descripcion_larga_es": "El eleva sanitario con seguro y apoyabrazos Konfort Plus está fabricado en resina de polipropileno y facilita el posicionamiento del usuario en el sanitario con el soporte adecuado. Se adapta a sanitarios clásicos, no requiere herramientas para instalarse, tiene mecanismo de ajuste y bloqueo manual seguro y apoyabrazos removibles forrados en espuma. Tiene 1 año de garantía.",
+    "descripcion_larga_en": "The Konfort Plus toilet riser with lock and armrests is made of polypropylene resin and makes it easier to position the user on the toilet with the right support. It fits standard toilets, needs no tools to install, has a secure manual adjustment and locking mechanism and removable foam-padded armrests. It has a 1-year warranty.",
     "beneficios_es": [
       "Se instala sin herramientas en sanitarios clásicos.",
       "Apoyabrazos removibles forrados en espuma y bloqueo manual seguro.",
-      "Resina de polipropileno y 2 años de garantía."
+      "Resina de polipropileno y 1 año de garantía."
     ],
     "beneficios_en": [
       "Installs without tools on standard toilets.",
       "Removable foam-padded armrests and secure manual lock.",
-      "Polypropylene resin and 2-year warranty."
+      "Polypropylene resin and 1-year warranty."
     ],
     "valor_es": "Un eleva sanitario con apoyabrazos de fácil instalación.",
     "valor_en": "An easy-to-install toilet riser with armrests.",
@@ -491,7 +491,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "2 años."
+        "a": "1 año."
       }
     ],
     "faq_en": [
@@ -505,7 +505,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "2 years."
+        "a": "1 year."
       }
     ],
     "seo_keywords_es": [
@@ -548,7 +548,7 @@
       {
         "grupo": "Garantía",
         "clave": "Garantía",
-        "valor": "2 años"
+        "valor": "1 año"
       }
     ],
     "append_descripcion": true
@@ -985,17 +985,17 @@
   },
   {
     "sku": "KPC-BD02",
-    "descripcion_larga_es": "La cama eléctrica de 3 funciones Konfort Plus permite ajustar eléctricamente la posición (respaldo 0° a 75° y piernas 0° a 25°) con un control de fácil operación. Soporta 200 kg, tiene barandas de un cuerpo con seguro, atril portasueros, colchón de espuma de alta densidad, bandeja auxiliar de alimentación, ruedas de 5\" y opera a 100-230 V. Registro sanitario 2025DM-0031142; garantía de 1 año en estructura y 2 años en componentes eléctricos.",
-    "descripcion_larga_en": "The Konfort Plus 3-function electric bed lets you electrically adjust the position (backrest 0° to 75° and legs 0° to 25°) with an easy-to-use control. It supports 200 kg, has one-piece locking side rails, an IV pole, a high-density foam mattress, an auxiliary meal tray, 5\" wheels and operates at 100-230 V. Health registration 2025DM-0031142; 1-year warranty on structure and 2 years on electrical components.",
+    "descripcion_larga_es": "La cama eléctrica de 3 funciones Konfort Plus permite ajustar eléctricamente la posición (respaldo 0° a 75° y piernas 0° a 25°) con un control de fácil operación. Soporta 200 kg, tiene barandas de un cuerpo con seguro, atril portasueros, colchón de espuma de alta densidad, bandeja auxiliar de alimentación, ruedas de 5\" y opera a 100-230 V. Registro sanitario 2025DM-0031142; garantía de 1 año en estructura y componentes eléctricos.",
+    "descripcion_larga_en": "The Konfort Plus 3-function electric bed lets you electrically adjust the position (backrest 0° to 75° and legs 0° to 25°) with an easy-to-use control. It supports 200 kg, has one-piece locking side rails, an IV pole, a high-density foam mattress, an auxiliary meal tray, 5\" wheels and operates at 100-230 V. Health registration 2025DM-0031142; 1-year warranty on structure and electrical components.",
     "beneficios_es": [
       "Ajuste eléctrico de respaldo (0-75°) y piernas (0-25°) con control sencillo.",
       "Capacidad de 200 kg, barandas con seguro, atril y bandeja auxiliar.",
-      "Garantía de 1 año en estructura y 2 años en componentes eléctricos."
+      "Garantía de 1 año en estructura y componentes eléctricos."
     ],
     "beneficios_en": [
       "Electric adjustment of backrest (0-75°) and legs (0-25°) with a simple control.",
       "200 kg capacity, locking rails, IV pole and auxiliary tray.",
-      "1-year warranty on structure and 2 years on electrical components."
+      "1-year warranty on structure and electrical components."
     ],
     "valor_es": "Una cama eléctrica de tres funciones para uso domiciliario o institucional.",
     "valor_en": "A three-function electric bed for home or institutional use.",
@@ -1010,7 +1010,7 @@
       },
       {
         "q": "¿Qué garantía tiene?",
-        "a": "1 año en estructura metálica y sistema mecánico, y 2 años en componentes eléctricos."
+        "a": "1 año en estructura metálica, sistema mecánico y componentes eléctricos."
       }
     ],
     "faq_en": [
@@ -1024,7 +1024,7 @@
       },
       {
         "q": "What warranty does it have?",
-        "a": "1 year on metal structure and mechanical system, and 2 years on electrical components."
+        "a": "1 year on metal structure, mechanical system and electrical components."
       }
     ],
     "seo_keywords_es": [

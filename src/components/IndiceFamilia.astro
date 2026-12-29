@@ -1,0 +1,63 @@
+---
+/**
+ * Referencias de la familia que no caben en la primera página. Las páginas siguientes no se
+ * indexan, así que este índice es el camino hasta esas fichas para el buscador y para quien
+ * busca una referencia por su nombre.
+ */
+import type { Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  productos: ReadonlyArray<{ slug: string; nombre: string }>;
+}
+
+const { locale, productos } = Astro.props;
+const base = locale === 'en' ? '/en/products/' : '/es/productos/';
+const ordenados = [...productos].sort((a, b) => a.nombre.localeCompare(b.nombre, locale));
+---
+
+{
+  ordenados.length > 0 && (
+    <details class="indice-familia">
+      <summary>
+        {locale === 'en'
+          ? `See the other ${ordenados.length} references by name`
+          : `Ver las otras ${ordenados.length} referencias por nombre`}
+      </summary>
+      <ul>
+        {ordenados.map(producto => (
+          <li>
+            <a href={`${base}${producto.slug}/`}>{producto.nombre}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
+<style>
+  .indice-familia {
+    margin-top: 2rem;
+    padding-block: 0.75rem;
+    border-block: 1px solid var(--border);
+  }
+  .indice-familia summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .indice-familia ul {
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    columns: 18rem;
+    column-gap: 2rem;
+    line-height: 1.6;
+  }
+  .indice-familia li {
+    break-inside: avoid;
+    margin-bottom: 0.35rem;
+  }
+  .indice-familia a {
+    color: var(--t900);
+  }
+</style>

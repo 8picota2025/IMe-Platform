@@ -217,7 +217,7 @@ export const LANDINGS_INDICE: EntradaIndiceLanding[] = [
   {
     tipo: 'familia',
     clave: 'mobiliario',
-    nombre: 'Camas hospitalarias y mobiliario hospitalario',
+    nombre: 'Camas hospitalarias eléctricas y mobiliario hospitalario',
     path: '/es/familias/mobiliario/',
     pathEn: '/en/families/mobiliario/',
   },

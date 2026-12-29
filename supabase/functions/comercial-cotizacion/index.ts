@@ -54,6 +54,7 @@ import {
   sanitizarLineasComercial,
   type CotizacionOfertaRow,
 } from '../../../src/lib/cotizacion-oferta.ts';
+import { huellaOferta, type OfertaCobrable } from '../../../src/lib/oferta-huella.ts';
 import { desgloseDeLineas } from '../_shared/cotizacion-pago.ts';
 import {
   estadosDeBandeja,
@@ -836,7 +837,9 @@ async function handleSave(
     if (!UUID_RE.test(id)) return badRequest('id invalido', origin);
     let existing = await supabase
       .from('solicitudes_cotizacion')
-      .select('id, estado, updated_at, created_by, numero, pedido_id, archived_at')
+      .select(
+        'id, estado, updated_at, created_by, numero, pedido_id, archived_at, productos, moneda, impuestos_incluidos, precio_total_ofertado, formalizacion_token_hash'
+      )
       .eq('id', id)
       .maybeSingle();
     if (existing.error && isMissingSchema(existing.error.message)) {
@@ -853,7 +856,8 @@ async function handleSave(
       updated_at?: string | null;
       pedido_id: string | null;
       archived_at?: string | null;
-    };
+      formalizacion_token_hash?: string | null;
+    } & OfertaCobrable;
     if (row.archived_at) {
       return errorResponse(
         {
@@ -886,23 +890,46 @@ async function handleSave(
       );
     }
     let updatePayload: Record<string, unknown> = { ...writable };
-    let updateError = (
-      await supabase.from('solicitudes_cotizacion').update(updatePayload).eq('id', id)
-    ).error;
+    // El enlace que ya tiene el cliente cobraria un precio que no ha recibido.
+    if (
+      row.formalizacion_token_hash &&
+      (await huellaOferta(row)) !== (await huellaOferta({ ...row, ...writable }))
+    ) {
+      updatePayload.formalizacion_token_hash = null;
+    }
+    // Sin pedido en la propia escritura: el cliente pudo iniciar el pago tras la lectura.
+    const guardar = () =>
+      supabase
+        .from('solicitudes_cotizacion')
+        .update(updatePayload)
+        .eq('id', id)
+        .is('pedido_id', null)
+        .select('id')
+        .maybeSingle();
+    let guardado = await guardar();
     for (
       let attempt = 0;
-      attempt < 4 && updateError && isMissingSchema(updateError.message);
+      attempt < 4 && guardado.error && isMissingSchema(guardado.error.message);
       attempt += 1
     ) {
-      const missing = updateError.message.match(/'([a-z0-9_]+)'/i)?.[1];
+      const missing = guardado.error.message.match(/'([a-z0-9_]+)'/i)?.[1];
       if (!missing || !(missing in updatePayload)) break;
       delete updatePayload[missing];
       updatePayload = { ...updatePayload };
-      updateError = (
-        await supabase.from('solicitudes_cotizacion').update(updatePayload).eq('id', id)
-      ).error;
+      guardado = await guardar();
     }
-    if (updateError) return internalError(updateError.message, origin);
+    if (guardado.error) return internalError(guardado.error.message, origin);
+    if (!guardado.data) {
+      return errorResponse(
+        {
+          code: 'COTIZACION_INMUTABLE',
+          message:
+            'El cliente inicio el pago o la formalizacion mientras editabas: no se guardo el cambio. Recarga la cotizacion.',
+        },
+        409,
+        origin
+      );
+    }
     const numbered = await ensureNumero(supabase, id);
     if (numbered.error) return internalError(numbered.error, origin);
     const detail = await selectQuoteRow(supabase, id);

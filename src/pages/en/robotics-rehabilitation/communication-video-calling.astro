@@ -4,6 +4,8 @@ import { getProductosBySlugs } from '../../../lib/datos';
 import { TELEPRESENCIA_SLUG } from '../../../data/modalidades';
 import NotaPromoPadbot from '../../../components/NotaPromoPadbot.astro';
 import ResumenLinea from '../../../components/ResumenLinea.astro';
+import GuiaRelacionada from '../../../components/GuiaRelacionada.astro';
+import { guiasRelacionadasDePagina } from '../../../data/guias-relacionadas';
 import {
   buildBreadcrumbJsonLd,
   buildCanonical,
@@ -13,6 +15,7 @@ import {
 } from '../../../lib/seo';
 
 const locale = 'en' as const;
+const guiasRobotSede = guiasRelacionadasDePagina('comunicacion-videollamada', locale);
 const productos = await getProductosBySlugs([TELEPRESENCIA_SLUG], locale);
 const producto = productos[0];
 const title = buildPageTitle('On-site communication and reception with PadBot P2 | I-ME');
@@ -42,11 +45,8 @@ const jsonLd = combineJsonLd(
   currentPath="/en/robotics-rehabilitation/communication-video-calling"
   jsonLd={jsonLd}
 >
-  <div
-    class="page-hero"
-    style="padding-top:130px;padding-bottom:var(--space-lg);background:var(--off)"
-  >
-    <div class="container" style="max-width:760px">
+  <div class="page-hero">
+    <div class="container container--lectura">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/en/">Home</a> /{' '}
         <a href="/en/robot-distributors-and-robotics-engineering-in-colombia-and-latin-america/"
@@ -57,7 +57,7 @@ const jsonLd = combineJsonLd(
       </nav>
       <h1>On-site communication and reception with PadBot P2</h1>
       <ResumenLinea locale={locale} slug={TELEPRESENCIA_SLUG} />
-      <p style="color:var(--text-mid);line-height:1.6">
+      <p>
         The catalog lists the PadBot P2 as a foldable communication and reception robot with a
         10-inch HD screen, WiFi/4G, video calling, remote control and auto charging. The price is
         quoted. It does not replace a clinical assessment.
@@ -68,7 +68,7 @@ const jsonLd = combineJsonLd(
       </p>
     </div>
   </div>
-  <section class="container" style="max-width:760px;padding:var(--space-xl) 0">
+  <section class="container container--lectura" style="padding-block:var(--space-xl)">
     <h2>Use cases taken from the sheet</h2>
     <ul>
       <li>Video-call presence inside the institution, with remote control.</li>
@@ -89,6 +89,7 @@ const jsonLd = combineJsonLd(
         </p>
       )
     }
+    <GuiaRelacionada locale={locale} guias={guiasRobotSede} />
     <p>
       <a href="/en/robot-distributors-and-robotics-engineering-in-colombia-and-latin-america/"
         >Back to robot distributors in Colombia and Latin America</a

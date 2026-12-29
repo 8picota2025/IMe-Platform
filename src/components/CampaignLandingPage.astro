@@ -21,6 +21,8 @@ import {
 } from '../lib/seo';
 import { buildWhatsAppUrl } from '../lib/comercial-leads';
 import { familyCatalogHref } from '../lib/seo-urls';
+import GuiaRelacionada from './GuiaRelacionada.astro';
+import { guiasQueFaltan, guiasRelacionadasDeCampana } from '../data/guias-relacionadas';
 import '../styles/site-faithful.css';
 
 interface Props {
@@ -52,6 +54,13 @@ const productBase = isEn ? '/en/products/' : '/es/productos/';
 const hubHref = content.hubPath ?? proyectosHref;
 const hubLabel = content.hubLabel ?? (isEn ? 'Projects' : 'Proyectos');
 const typologies = content.typologies ?? [];
+const guiasCampana = guiasQueFaltan(
+  [
+    ...(content.modalityLinks ?? []),
+    ...(content.relatedGuides ?? []).map(guide => ({ href: guide.href })),
+  ],
+  guiasRelacionadasDeCampana(content.id, locale)
+);
 
 const seedWa = buildWhatsAppUrl({
   nombre: isEn ? '[Name]' : '[Nombre]',
@@ -138,6 +147,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
               </nav>
             )
           }
+          <GuiaRelacionada locale={locale} guias={guiasCampana} />
           <div class="clp-hero-actions">
             <a class="btn btn-primary" href={`#${content.id}-form`}>{content.primaryCta}</a>
             <a class="btn btn-secondary" href={seedWa} target="_blank" rel="noopener noreferrer">
@@ -475,19 +485,13 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
     --clp-space-lg: 1.75rem;
     --clp-space-xl: 2.5rem;
     --clp-space-2xl: clamp(2.25rem, 4.5vw, 3.5rem);
-    --clp-measure: 38rem;
     --clp-gap: 1.25rem;
-  }
-
-  .clp .container {
-    max-width: 1120px;
   }
 
   /* Hero: copy | media — imagen completa, sin recorte */
   .clp-hero {
     padding: calc(4.25rem + 20px) 0 clamp(1.5rem, 3vw, 2.25rem);
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
+    background: var(--off);
   }
 
   .clp-hero__grid {
@@ -496,10 +500,45 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
     align-items: start;
   }
 
+  /* La foto se funde con el fondo, como en la portada. */
   @media (min-width: 960px) {
+    .clp-hero {
+      display: flex;
+      align-items: center;
+      position: relative;
+      min-height: min(84svh, 700px);
+    }
     .clp-hero__grid {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-      gap: clamp(1.5rem, 3vw, 2.5rem);
+      width: 100%;
+    }
+    .clp-hero__copy {
+      position: relative;
+      z-index: 1;
+      max-width: 46%;
+    }
+    .clp-hero .clp-hero__media {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 58%;
+      height: 100%;
+    }
+    .clp-hero .clp-hero__media img {
+      height: 100%;
+      object-fit: cover;
+    }
+    .clp-hero__media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, var(--off) 6%, color-mix(in srgb, var(--off) 0%, transparent) 52%),
+        linear-gradient(
+          0deg,
+          var(--off) 0,
+          color-mix(in srgb, var(--off) 0%, transparent) 26%,
+          color-mix(in srgb, var(--off) 0%, transparent) 78%,
+          color-mix(in srgb, var(--off) 84%, transparent) 95%
+        );
     }
   }
 
@@ -507,7 +546,6 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    max-width: 36rem;
     padding-block: 0.5rem;
   }
 
@@ -517,7 +555,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
 
   .clp-eyebrow {
     display: inline-block;
-    font-family: var(--font-display), 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -525,16 +563,16 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
     color: var(--t900);
     background: var(--t100);
     padding: 0.4rem 0.9rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     margin: 0 0 1.1rem;
   }
 
   .clp-hero h1 {
-    font-family: var(--font-display), 'Sora', sans-serif;
-    font-size: clamp(1.85rem, 3.6vw, 2.65rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.14;
+    font-family: var(--font-display);
+    font-size: clamp(2.125rem, 1.35rem + 2.4vw, 3.375rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
     color: var(--ink);
     margin: 0 0 1.25rem;
     max-width: 36ch;
@@ -553,7 +591,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
     display: inline-block;
     padding: 0.35rem 0.7rem;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius);
     font-weight: 650;
   }
 
@@ -611,8 +649,6 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
     max-width: 100%;
     height: auto;
     object-fit: unset;
-    border-radius: clamp(1rem, 2vw, 1.75rem);
-    box-shadow: var(--shadow-md);
   }
 
   @media (max-width: 959px) {
@@ -660,8 +696,8 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
     background: var(--off);
   }
 
-  .clp-measure {
-    max-width: var(--clp-measure);
+  .clp-measure > * {
+    max-width: 46rem;
   }
 
   .clp-section__head {
@@ -680,7 +716,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
   .clp-section__head h2,
   .clp-split__col h2,
   .clp-soft h2 {
-    font-family: var(--font-display), 'Sora', sans-serif;
+    font-family: var(--font-display);
     color: var(--ink);
     margin: 0;
     font-size: clamp(1.4rem, 2.2vw, 1.85rem);
@@ -700,7 +736,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
   }
 
   .s-label {
-    font-family: var(--font-display), 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -735,7 +771,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
   .clp-typo__card {
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 1.35rem 1.25rem;
     display: flex;
     flex-direction: column;
@@ -745,7 +781,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
 
   .clp-typo__card h3 {
     margin: 0;
-    font-family: var(--font-display), 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.15rem;
     color: var(--t900);
   }
@@ -783,7 +819,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
   .clp-sol {
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 1.75rem 1.5rem;
     display: flex;
     flex-direction: column;
@@ -792,9 +828,9 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
   }
 
   .clp-sol__n {
-    font-family: var(--font-display), 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-weight: 800;
-    color: var(--blue);
+    color: var(--t900);
     font-size: 0.8rem;
     letter-spacing: 0.1em;
   }
@@ -888,7 +924,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
     display: grid;
     grid-template-rows: 11.5rem auto;
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     overflow: hidden;
     background: var(--white);
     text-decoration: none;
@@ -953,7 +989,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
   }
 
   .clp-product__link {
-    font-family: var(--font-display), 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: 0.85rem;
     color: var(--t900);
@@ -983,7 +1019,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
 
   .clp-soft {
     padding: 2rem 1.75rem;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     background: var(--t50);
     border: 1px solid var(--border);
     display: flex;
@@ -1016,7 +1052,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
     line-height: 1.6;
   }
 
-  .clp-form-wrap {
+  .clp-form-wrap > * {
     max-width: 40rem;
   }
 
@@ -1037,7 +1073,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
 
   .clp-faq summary {
     cursor: pointer;
-    font-family: var(--font-display), 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-weight: 600;
     color: var(--ink);
     list-style: none;
@@ -1071,8 +1107,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
   }
 
   .clp-bottom-cta {
-    background: linear-gradient(145deg, var(--t900), var(--t700));
-    color: #fff;
+    background: var(--t100);
     padding-block: var(--clp-space-2xl);
     text-align: center;
   }
@@ -1087,8 +1122,8 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
   }
 
   .clp-bottom-cta h2 {
-    color: #fff;
-    font-family: var(--font-display), 'Sora', sans-serif;
+    color: var(--ink);
+    font-family: var(--font-display);
     font-size: clamp(1.4rem, 2.4vw, 1.9rem);
     line-height: 1.25;
     margin: 0;
@@ -1096,21 +1131,9 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
   }
 
   .clp-bottom-cta p {
-    color: rgba(255, 255, 255, 0.88);
+    color: var(--text);
     margin: 0;
     line-height: 1.5;
-  }
-
-  .clp-bottom-cta .btn-primary {
-    background: #fff;
-    color: var(--t900);
-    min-height: 48px;
-    margin-top: var(--clp-space-xs);
-  }
-
-  .clp-bottom-cta .btn-primary:hover {
-    background: var(--t50);
-    color: var(--t900);
   }
 
   @media (prefers-reduced-motion: reduce) {

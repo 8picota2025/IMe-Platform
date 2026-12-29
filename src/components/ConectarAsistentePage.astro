@@ -7,6 +7,7 @@ import {
   MCP_PUBLICO_URL,
 } from '../data/conectar-asistente';
 import type { Locale } from '../i18n/utils';
+import { API_BASE, OPENAPI_URL } from '../lib/api-publica';
 import {
   buildBreadcrumbJsonLd,
   buildCanonical,
@@ -30,6 +31,11 @@ const jsonLd = combineJsonLd(
     { name: c.title, url: canonical },
   ])
 );
+const enlacesApi = [
+  { nombre: c.apiProductos, url: `${API_BASE}/${locale}/products.json` },
+  { nombre: c.apiFamilias, url: `${API_BASE}/${locale}/families.json` },
+  { nombre: c.apiSpec, url: OPENAPI_URL },
+];
 const comando = `claude mcp add --transport http ime-cliente ${MCP_PUBLICO_URL}`;
 ---
 
@@ -98,6 +104,22 @@ const comando = `claude mcp add --transport http ime-cliente ${MCP_PUBLICO_URL}`
       {c.limites.map(limite => <li>{limite}</li>)}
     </ul>
 
+    <h2>{c.apiTitulo}</h2>
+    <p>{c.apiTexto}</p>
+    <ul>
+      {
+        enlacesApi.map(enlace => (
+          <li>
+            <strong>{enlace.nombre}:</strong>{' '}
+            <a class="conectar-enlace" href={enlace.url}>
+              {enlace.url}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p>{c.apiNota}</p>
+
     <h2>{c.datosTitulo}</h2>
     <p>{c.datos} <a href={c.privacidadHref}>{c.privacidad}</a>.</p>
     <p><a class="btn btn-secondary" href={c.contactoHref}>{c.contacto}</a></p>
@@ -105,16 +127,7 @@ const comando = `claude mcp add --transport http ime-cliente ${MCP_PUBLICO_URL}`
 </Layout>
 
 <style>
-  .conectar-hero {
-    padding-top: 130px;
-    padding-bottom: var(--space-lg);
-    background: var(--off);
-  }
-  .conectar-hero p {
-    color: var(--text-mid);
-    line-height: 1.6;
-  }
-  .conectar-ancho {
+  .conectar-ancho > * {
     max-width: 760px;
   }
   .conectar-cuerpo {
@@ -150,6 +163,9 @@ const comando = `claude mcp add --transport http ime-cliente ${MCP_PUBLICO_URL}`
     overflow-wrap: anywhere;
     margin-bottom: 0.75rem;
     user-select: all;
+  }
+  .conectar-enlace {
+    overflow-wrap: anywhere;
   }
   .conectar-tabla {
     overflow-x: auto;

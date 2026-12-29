@@ -54,6 +54,8 @@ export function itemsToHtml(
     precio_unitario?: number | null;
     subtotal?: number | null;
     moneda?: string;
+    /** Sin precio: se dice «por validar» en vez de un importe. */
+    por_validar?: boolean;
     notas?: string;
     notas_en?: string | null;
   }>,
@@ -84,10 +86,10 @@ export function itemsToHtml(
             .toLowerCase()
           ? `${nombreEs}<br><span style="color:#3d5a63">${escapeHtml(nombreEn)}</span>`
           : nombreEs;
-      const precio = formatMoney(i.precio_unitario, i.moneda, locale);
-      const subtotal = formatMoney(i.subtotal, i.moneda, locale);
+      const precio = i.por_validar ? '' : formatMoney(i.precio_unitario, i.moneda, locale);
+      const subtotal = i.por_validar ? '' : formatMoney(i.subtotal, i.moneda, locale);
       const valores =
-        precio || subtotal
+        precio || subtotal || i.por_validar
           ? ` - ${unitLabel}: ${precio || pendingLabel} · ${totalLabel}: ${subtotal || pendingLabel}`
           : '';
       const modelo = i.modelo
@@ -230,6 +232,10 @@ const DEFAULTS: Record<string, { asunto: string; html: string }> = {
   transferencia_recibida_cliente: {
     asunto: 'Recibimos tu comprobante — pedido {{referencia}}',
     html: '<h2>Hola {{cliente_nombre}}</h2><p>Recibimos tu comprobante de transferencia para el pedido <strong>{{referencia}}</strong> por <strong>{{total}} {{moneda}}</strong>.</p><p>Nuestro equipo validara el pago y te confirmara por este correo.</p><p>Equipo I-ME</p>',
+  },
+  pago_por_revisar_interna: {
+    asunto: 'REVISAR PAGO: {{motivo}} — {{referencia}}',
+    html: '<h2>{{motivo}}</h2><p><strong>Referencia:</strong> {{referencia}}</p><p>{{detalle}}</p><p><strong>Accion:</strong> {{accion}}</p>',
   },
   transferencia_comprobante_rechazado: {
     asunto: 'Comprobante no valido — reintenta la formalizacion {{referencia}}',

@@ -12,6 +12,7 @@ import {
   type SiigoConfig,
 } from '../_shared/siigo-client.ts';
 import { mapDianDraftToSiigoInvoice } from '../_shared/siigo-mapper.ts';
+import { decidirEmision, type FacturaPrevia } from '../../../src/lib/factura-emision.ts';
 import type { DianInvoiceDraft } from '../../../src/lib/fiscal.ts';
 import { pushFacturaToTwenty } from '../_shared/twenty-commerce-sync.ts';
 import { DESTINATARIOS_INTERNOS, enviarEmailPlantilla, escapeHtml } from '../_shared/email.ts';
@@ -29,14 +30,22 @@ interface EmitirFacturaRequest {
    * Protege pruebas controladas de importes minimos.
    */
   force_live?: boolean;
+  /** Reemitir tras comprobar en Siigo que el intento anterior no creó la factura. */
+  confirmar_reemision?: boolean;
 }
 
 interface PedidoRow {
   id: string;
+  estado: string;
   facturacion_electronica_solicitada: boolean;
   total?: number | string | null;
   moneda?: string | null;
   metadata: Record<string, unknown> | null;
+}
+
+interface FacturaRow extends FacturaPrevia {
+  numero_factura: string | null;
+  cufe: string | null;
 }
 
 const DIAN_TEST_MAX_COP = Number(Deno.env.get('DIAN_TEST_MAX_COP') ?? 5000);
@@ -51,6 +60,61 @@ function normalizeEstadoSiigo(raw: unknown): 'emitida' | 'rechazada' | 'error' {
   if (status === 'rejected') return 'rechazada';
   return 'error';
 }
+
+/**
+ * Toma el turno de emisión. `pedido_id` es único y la actualización exige que la
+ * fila siga como se leyó: de varias llamadas simultáneas solo una lo consigue.
+ */
+async function tomarTurno(
+  supabase: ReturnType<typeof getServerSupabase>,
+  pedidoId: string,
+  previa: FacturaRow | null
+): Promise<{ tomado: boolean; error: string | null }> {
+  if (!previa) {
+    const { error } = await supabase
+      .from('facturas_electronicas')
+      .insert({ pedido_id: pedidoId, estado: 'pendiente_envio', proveedor: PROVEEDOR });
+    if (!error) return { tomado: true, error: null };
+    return { tomado: false, error: error.code === '23505' ? null : error.message };
+  }
+  const { data, error } = await supabase
+    .from('facturas_electronicas')
+    .update({ estado: 'pendiente_envio', proveedor: PROVEEDOR, error: null })
+    .eq('pedido_id', pedidoId)
+    .eq('estado', previa.estado)
+    .eq('updated_at', previa.updated_at)
+    .select('id')
+    .maybeSingle();
+  return { tomado: !error && data !== null, error: error?.message ?? null };
+}
+
+/** Guarda el resultado de quien tiene el turno. */
+async function guardarResultado(
+  supabase: ReturnType<typeof getServerSupabase>,
+  pedidoId: string,
+  factura: { estado: string } & Record<string, unknown>
+): Promise<void> {
+  const { data, error } = await supabase
+    .from('facturas_electronicas')
+    .update({ proveedor: PROVEEDOR, ...factura })
+    .eq('pedido_id', pedidoId)
+    .eq('estado', 'pendiente_envio')
+    .select('id')
+    .maybeSingle();
+  if (error) {
+    // La fila queda en pendiente_envio: reemitir exigirá revisar Siigo.
+    console.error('emitir-factura-dian: no se guardo el resultado', error.message);
+  }
+  // Sin turno (p. ej. falló un correo con la factura ya guardada) no se toca nada.
+  if (!data) return;
+  await supabase
+    .from('pedidos')
+    .update({ facturacion_electronica_estado: factura.estado })
+    .eq('id', pedidoId);
+}
+
+/** Siigo no respondió con claridad al crear la factura: pudo quedar creada. */
+class ResultadoIncierto extends Error {}
 
 async function emitirConSiigo(
   supabase: ReturnType<typeof getServerSupabase>,
@@ -88,7 +152,13 @@ async function emitirConSiigo(
     fecha: new Date().toISOString().slice(0, 10),
   });
 
-  const resultado = await crearFactura(token, config, payload);
+  let resultado: Awaited<ReturnType<typeof crearFactura>>;
+  try {
+    resultado = await crearFactura(token, config, payload);
+  } catch (err) {
+    throw new ResultadoIncierto(err instanceof Error ? err.message : String(err));
+  }
+  if (resultado.incierto) throw new ResultadoIncierto(resultado.error ?? 'Error de Siigo');
   const estado = resultado.ok ? normalizeEstadoSiigo(resultado.estadoStamp) : 'error';
 
   return {
@@ -125,7 +195,7 @@ Deno.serve(
     const forceLive = body.force_live === true;
     const { data, error } = await supabase
       .from('pedidos')
-      .select('id, facturacion_electronica_solicitada, total, moneda, metadata')
+      .select('id, estado, facturacion_electronica_solicitada, total, moneda, metadata')
       .eq('id', body.pedido_id)
       .maybeSingle();
 
@@ -140,38 +210,79 @@ Deno.serve(
       });
     }
 
+    const totalPedido = Number(pedido.total ?? 0);
+    const monedaPedido = String(pedido.moneda ?? 'COP').toUpperCase();
+
+    if (!dryRun) {
+      const { data: facturaData, error: facturaError } = await supabase
+        .from('facturas_electronicas')
+        .select('estado, updated_at, respuesta, numero_factura, cufe')
+        .eq('pedido_id', pedido.id)
+        .maybeSingle();
+      if (facturaError) {
+        return internalError(`error consultando factura: ${facturaError.message}`, origin);
+      }
+      const factura = facturaData as FacturaRow | null;
+      const decision = decidirEmision({
+        estadoPedido: pedido.estado,
+        factura,
+        confirmar: body.confirmar_reemision === true,
+        ahora: Date.now(),
+      });
+      if (decision.accion === 'rechazar') {
+        return errorResponse({ code: decision.code, message: decision.message }, 409, origin);
+      }
+      if (decision.accion === 'devolver') {
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            ya_emitida: true,
+            estado: factura?.estado,
+            numero_factura: factura?.numero_factura ?? null,
+            cufe: factura?.cufe ?? null,
+          }),
+          {
+            status: 200,
+            headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
+          }
+        );
+      }
+      if (!forceLive && monedaPedido === 'COP' && totalPedido > DIAN_TEST_MAX_COP) {
+        return errorResponse(
+          {
+            code: 'DIAN_IMPORTE_SOBRE_TOPE',
+            message: `Emision live bloqueada: total ${totalPedido} COP > tope prueba ${DIAN_TEST_MAX_COP}. Usa dry_run o force_live.`,
+          },
+          422,
+          origin
+        );
+      }
+      const turno = await tomarTurno(supabase, pedido.id, factura);
+      if (turno.error) {
+        return internalError(`error reservando la emision: ${turno.error}`, origin);
+      }
+      if (!turno.tomado) {
+        return errorResponse(
+          {
+            code: 'EMISION_EN_CURSO',
+            message: 'La factura de este pedido se esta emitiendo. Espera unos minutos.',
+          },
+          409,
+          origin
+        );
+      }
+    }
+
     const metadata = pedido.metadata ?? {};
     const draft = metadata['dian_draft'];
     if (!draft || typeof draft !== 'object') {
       if (!dryRun) {
-        await supabase.from('facturas_electronicas').upsert(
-          {
-            pedido_id: pedido.id,
-            estado: 'error',
-            proveedor: PROVEEDOR,
-            error: 'Borrador DIAN ausente en metadata.dian_draft',
-          },
-          { onConflict: 'pedido_id' }
-        );
-        await supabase
-          .from('pedidos')
-          .update({ facturacion_electronica_estado: 'error' })
-          .eq('id', pedido.id);
+        await guardarResultado(supabase, pedido.id, {
+          estado: 'error',
+          error: 'Borrador DIAN ausente en metadata.dian_draft',
+        });
       }
       return badRequest('borrador DIAN ausente', origin);
-    }
-
-    const totalPedido = Number(pedido.total ?? 0);
-    const monedaPedido = String(pedido.moneda ?? 'COP').toUpperCase();
-    if (!dryRun && !forceLive && monedaPedido === 'COP' && totalPedido > DIAN_TEST_MAX_COP) {
-      return errorResponse(
-        {
-          code: 'DIAN_IMPORTE_SOBRE_TOPE',
-          message: `Emision live bloqueada: total ${totalPedido} COP > tope prueba ${DIAN_TEST_MAX_COP}. Usa dry_run o force_live.`,
-        },
-        422,
-        origin
-      );
     }
 
     let config: SiigoConfig;
@@ -180,20 +291,11 @@ Deno.serve(
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Configuracion Siigo invalida';
       if (!dryRun) {
-        await supabase.from('facturas_electronicas').upsert(
-          {
-            pedido_id: pedido.id,
-            estado: 'error',
-            proveedor: PROVEEDOR,
-            payload: draft,
-            error: message,
-          },
-          { onConflict: 'pedido_id' }
-        );
-        await supabase
-          .from('pedidos')
-          .update({ facturacion_electronica_estado: 'error' })
-          .eq('id', pedido.id);
+        await guardarResultado(supabase, pedido.id, {
+          estado: 'error',
+          payload: draft,
+          error: message,
+        });
       }
 
       return new Response(
@@ -251,23 +353,14 @@ Deno.serve(
     try {
       const resultado = await emitirConSiigo(supabase, config, draft as DianInvoiceDraft);
 
-      await supabase.from('facturas_electronicas').upsert(
-        {
-          pedido_id: pedido.id,
-          estado: resultado.estado,
-          proveedor: PROVEEDOR,
-          numero_factura: resultado.numeroFactura,
-          cufe: resultado.cufe,
-          payload: resultado.payloadEnviado,
-          respuesta: resultado.respuesta,
-          error: resultado.error,
-        },
-        { onConflict: 'pedido_id' }
-      );
-      await supabase
-        .from('pedidos')
-        .update({ facturacion_electronica_estado: resultado.estado })
-        .eq('id', pedido.id);
+      await guardarResultado(supabase, pedido.id, {
+        estado: resultado.estado,
+        numero_factura: resultado.numeroFactura,
+        cufe: resultado.cufe,
+        payload: resultado.payloadEnviado,
+        respuesta: resultado.respuesta,
+        error: resultado.error,
+      });
 
       void trackEvent(
         FN_NAME,
@@ -327,22 +420,18 @@ Deno.serve(
         }
       );
     } catch (err) {
-      const message =
+      const incierto = err instanceof ResultadoIncierto;
+      const detalle =
         err instanceof Error ? err.message : 'Error desconocido al emitir factura Siigo';
-      await supabase.from('facturas_electronicas').upsert(
-        {
-          pedido_id: pedido.id,
-          estado: 'error',
-          proveedor: PROVEEDOR,
-          payload: draft,
-          error: message,
-        },
-        { onConflict: 'pedido_id' }
-      );
-      await supabase
-        .from('pedidos')
-        .update({ facturacion_electronica_estado: 'error' })
-        .eq('id', pedido.id);
+      const message = incierto
+        ? `Siigo no confirmo el resultado (${detalle}). Revisa en Siigo si la factura existe antes de reemitir.`
+        : detalle;
+      await guardarResultado(supabase, pedido.id, {
+        estado: 'error',
+        payload: draft,
+        respuesta: incierto ? { resultado_incierto: true } : {},
+        error: message,
+      });
       const draftCliente = (draft as DianInvoiceDraft).cliente;
       await enviarEmailPlantilla(
         supabase,

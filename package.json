@@ -24,6 +24,7 @@
     "test:watch": "vitest",
     "canary:cotizacion": "node --env-file-if-exists=.env scripts/canary-cotizacion.mjs",
     "mirror:images": "node --env-file=.env scripts/mirror-cms-images.mjs",
+    "images:variantes": "node scripts/generar-variantes-imagen.mjs",
     "optimize:images": "node scripts/optimize-site-images.mjs",
     "mcp:comercio": "node --experimental-strip-types src/mcp/ime-comercio-stdio.ts",
     "import:gmd": "node --env-file=.env scripts/import-gmd-catalog.mjs",
@@ -37,7 +38,7 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.{ts,tsx,astro}": ["eslint --fix --max-warnings 0"],
+    "*.{ts,tsx,astro}": ["eslint --fix --max-warnings 0 --no-warn-ignored"],
     "*.{ts,tsx,astro,css,md,json}": ["prettier --write"]
   },
   "dependencies": {
@@ -69,5 +70,14 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.61.0",
     "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "@sentry/bundler-plugins": {
+      "glob": "^14.0.6"
+    },
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }
