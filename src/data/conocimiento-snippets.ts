@@ -15,43 +15,43 @@ export interface ConocimientoSnippet {
 }
 
 const REGISTRO_ES: ConocimientoSnippet = {
-  title: 'Registro sanitario INVIMA de equipos biomédicos | I-ME',
-  h1: 'Registro sanitario INVIMA para equipos biomédicos',
+  title: 'Qué es el INVIMA y cómo consultar un registro | I-ME',
+  h1: 'Qué es el INVIMA y cómo consultar un registro sanitario',
   description:
-    'Registro sanitario INVIMA: clase de riesgo, dossier y qué revisar antes de comprar equipos biomédicos. I-ME evalúa el caso. La aprobación no se garantiza.',
+    'Qué es el INVIMA, cómo consultar un registro, qué registro necesita un equipo biomédico y qué revisar antes de comprar. Solicite evaluación de su producto.',
   links: [
+    {
+      href: '/es/registro-sanitario-invima-fabricantes/',
+      label: 'Registro sanitario INVIMA para fabricantes',
+    },
     {
       href: '/es/conocimiento/checklist-invima-compra-equipos-medicos/',
       label: 'Checklist INVIMA antes de comprar',
     },
     {
-      href: '/es/registro-sanitario-invima-fabricantes/',
-      label: 'Evaluación para fabricantes',
-    },
-    {
-      href: '/es/familias/mobiliario/',
-      label: 'Cama hospitalaria eléctrica',
+      href: '/es/conocimiento/tema/invima-regulacion/',
+      label: 'Tema INVIMA y regulación',
     },
   ],
 };
 
 const REGISTRO_EN: ConocimientoSnippet = {
-  title: 'INVIMA registration: risk class and dossier | I-ME',
-  h1: 'INVIMA registration for biomedical equipment',
+  title: 'What INVIMA is and how to check a registration | I-ME',
+  h1: 'What INVIMA is and how to check a sanitary registration',
   description:
-    'Risk class, the dossier and what to check before making or buying biomedical equipment in Colombia. I-ME reviews the case. Approval is not guaranteed.',
+    'What INVIMA is, how to check a registration, which registration a biomedical device needs and what to review before buying. Request an assessment.',
   links: [
+    {
+      href: '/en/medical-device-registration-colombia/',
+      label: 'Medical device registration for manufacturers',
+    },
     {
       href: '/en/knowledge/checklist-invima-compra-equipos-medicos/',
       label: 'INVIMA checklist before you buy',
     },
     {
-      href: '/en/medical-device-registration-colombia/',
-      label: 'Assessment for manufacturers',
-    },
-    {
-      href: '/en/families/mobiliario/',
-      label: 'Hospital beds',
+      href: '/en/knowledge/topic/invima-regulacion/',
+      label: 'INVIMA regulation topic',
     },
   ],
 };

@@ -31,6 +31,18 @@ export interface InvimaFabricantesCopy {
   lead: string;
   primaryCta: string;
   secondaryCta: string;
+  indexTitle: string;
+  indexItems: { href: string; label: string }[];
+  riskTitle: string;
+  riskBody: string;
+  renewalTitle: string;
+  renewalBody: string;
+  holderTitle: string;
+  holderBody: string;
+  sisdisTitle: string;
+  sisdisBody: string;
+  sisdisHref: string;
+  sisdisLink: string;
   formTitle: string;
   formIntro: string;
   problemTitle: string;
@@ -76,8 +88,33 @@ const ES: InvimaFabricantesCopy = {
     'Acompañamiento para fabricantes extranjeros que evalúan el registro sanitario INVIMA y el acceso regulatorio a Colombia. Solicite evaluación de su producto.',
   h1: 'Registro sanitario INVIMA para fabricantes de dispositivos médicos',
   lead: 'Si fabrica dispositivos médicos o equipos biomédicos fuera de Colombia y necesita determinar la ruta regulatoria, preparar el expediente y coordinar actores locales, I-ME le ayuda a reducir fricción y avanzar con claridad — sin confundir asesoría con la decisión de INVIMA.',
-  primaryCta: 'Solicitar evaluación de mi producto',
+  primaryCta: 'Solicite una evaluación regulatoria',
   secondaryCta: 'Cotizar acompañamiento INVIMA',
+  indexTitle: 'Índice',
+  indexItems: [
+    { href: '#proceso', label: 'Proceso' },
+    { href: '#documentos', label: 'Documentos' },
+    { href: '#clasificacion', label: 'Clasificación por riesgo' },
+    { href: '#plazos', label: 'Plazos' },
+    { href: '#renovaciones', label: 'Renovaciones y modificaciones' },
+    { href: '#titular-importador', label: 'Titular del registro e importador' },
+    { href: '#sisdis', label: 'SISDIS' },
+  ],
+  riskTitle: 'Clasificación por riesgo',
+  riskBody:
+    'La base es el Decreto 4725 de 2005. El registro sale a nombre del titular y nombra a sus importadores, según los artículos 23 y 25. I-ME no promete plazos ni tarifas.',
+  renewalTitle: 'Renovaciones y modificaciones',
+  renewalBody:
+    'La renovación y la modificación se revisan sobre el registro del titular y los importadores que ese registro nombra. I-ME no promete plazos ni tarifas.',
+  holderTitle: 'Titular del registro e importador',
+  holderBody:
+    'Según el Decreto 4725 de 2005, artículos 23 y 25, el registro sale a nombre del titular y nombra a sus importadores. El esquema se confirma antes de radicar.',
+  sisdisTitle: 'SISDIS',
+  sisdisBody:
+    'La Circular Externa 023 de 2026, publicada en el Diario Oficial 53.556 del 17-07-2026, regula el reporte de precios SISDIS. El enlace abre esa circular.',
+  sisdisHref:
+    'https://www.minsalud.gov.co/Normatividad_Nuevo/Circular%20Externa%20Comisi%C3%B3n%20Nacional%20de%20Precios%20de%20Medicamentos%20No%20023%20de%202026.PDF',
+  sisdisLink: 'Circular Externa 023 de 2026',
   formTitle: 'Cuéntenos su producto y su objetivo de mercado',
   formIntro:
     'Indique empresa, país, fabricante, tipo de producto y número aproximado de referencias. Un asesor le responde con alcance y siguiente paso — no con un checklist genérico.',
@@ -185,9 +222,9 @@ const ES: InvimaFabricantesCopy = {
       note: 'Habilitación paralela del importador; no sustituye el registro o permiso del producto.',
     },
   ],
-  costsTitle: 'Plazos, costes y viabilidad',
+  costsTitle: 'Plazos',
   costsBody:
-    'Los costes combinan tarifas oficiales INVIMA, preparación documental, traducciones, ensayos cuando apliquen, acompañamiento profesional y tiempo interno. Los plazos publicados (p. ej. orientativos para RSA o evaluación previa) asumen expediente completo y no garantizan aprobación. Cotizamos alcance y presupuesto de acompañamiento de forma individualizada tras la evaluación.',
+    'I-ME no promete plazos ni tarifas. El acompañamiento se cotiza después de evaluar el producto.',
   trustTitle: 'Confianza sin inventar resultados',
   trustBody:
     'No publicamos aquí cifras de «éxito», años de experiencia no verificados ni casos de clientes sin autorización. Si necesita referencias o un alcance contractual concreto, solicítelo en la evaluación: solo compartimos lo que podemos respaldar.',
@@ -294,8 +331,33 @@ const EN: InvimaFabricantesCopy = {
   description: INVIMA_REGISTRATION_EN.description,
   h1: INVIMA_REGISTRATION_EN.h1,
   lead: 'If you manufacture medical devices or biomedical equipment outside Colombia and need to determine the regulatory pathway, prepare the dossier and coordinate local actors, I-ME helps reduce friction and clarify next steps — without confusing advisory work with INVIMA’s decision.',
-  primaryCta: 'Request a product assessment',
+  primaryCta: 'Request a regulatory assessment',
   secondaryCta: 'Quote INVIMA support',
+  indexTitle: 'Contents',
+  indexItems: [
+    { href: '#proceso', label: 'Process' },
+    { href: '#documentos', label: 'Documents' },
+    { href: '#clasificacion', label: 'Risk classification' },
+    { href: '#plazos', label: 'Timelines' },
+    { href: '#renovaciones', label: 'Renewals and modifications' },
+    { href: '#titular-importador', label: 'Registration holder and importer' },
+    { href: '#sisdis', label: 'SISDIS' },
+  ],
+  riskTitle: 'Risk classification',
+  riskBody:
+    'The basis is Decree 4725 of 2005. The registration is issued in the holder’s name and names its importers, under articles 23 and 25. I-ME does not promise timelines or fees.',
+  renewalTitle: 'Renewals and modifications',
+  renewalBody:
+    'Renewal and modification are reviewed against the holder’s registration and the importers that registration names. I-ME does not promise timelines or fees.',
+  holderTitle: 'Registration holder and importer',
+  holderBody:
+    'Under Decree 4725 of 2005, articles 23 and 25, the registration is issued in the holder’s name and names its importers. The structure is confirmed before filing.',
+  sisdisTitle: 'SISDIS',
+  sisdisBody:
+    'External Circular 023 of 2026, published in Official Gazette 53.556 of 17-07-2026, sets the SISDIS price report. The link opens that circular.',
+  sisdisHref:
+    'https://www.minsalud.gov.co/Normatividad_Nuevo/Circular%20Externa%20Comisi%C3%B3n%20Nacional%20de%20Precios%20de%20Medicamentos%20No%20023%20de%202026.PDF',
+  sisdisLink: 'External Circular 023 of 2026',
   formTitle: 'Tell us about your product and market goal',
   formIntro:
     'Share company, country, manufacturer, product type and approximate number of SKUs. An advisor replies with scope and next step — not a generic checklist.',
@@ -403,9 +465,9 @@ const EN: InvimaFabricantesCopy = {
       note: 'Parallel importer capability certificate; does not replace the product act.',
     },
   ],
-  costsTitle: 'Timelines, costs and viability',
+  costsTitle: 'Timelines',
   costsBody:
-    'Costs combine official INVIMA fees, dossier preparation, translations, testing when needed, professional support and internal time. Published indicative timelines assume a complete file and do not guarantee approval. We quote support scope after assessment.',
+    'I-ME does not promise timelines or fees. Support is quoted after the product is reviewed.',
   trustTitle: 'Trust without invented results',
   trustBody:
     'We do not publish unverifiable success rates, unverified tenure claims or client cases without authorization. Ask for references or contractual scope in the assessment — we only share what we can support.',

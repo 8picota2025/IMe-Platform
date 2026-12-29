@@ -159,6 +159,7 @@ const HIGH_PRIORITY_ES_PATHS = new Set([
   '/es/conocimiento/cama-manual-electrica-o-uci/',
   '/es/conocimiento/dimensionar-autoclave-central-esterilizacion/',
   '/es/conocimiento/monitor-signos-vitales-por-servicio/',
+  '/es/conocimiento/registro-sanitario-invima-equipos-biomedicos/',
   '/es/registro-sanitario-invima-fabricantes/',
   '/es/conocimiento/caminadores-para-adultos-guia-compra-colombia/',
   '/es/conocimiento/guia-monitores-multiparametricos-uci/',

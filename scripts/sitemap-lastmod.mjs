@@ -184,6 +184,20 @@ export function lastmodForPathname(pathname) {
   return matchPagePattern(pathname);
 }
 
+/** La reescritura del pilar INVIMA vive en el repo; su lastmod no puede quedar en la fecha vieja del CMS. */
+function stampRepoRewrite() {
+  const raw = readFileSync(
+    join(ROOT, 'src/data/conocimiento-borradores/registro-sanitario-invima-equipos-biomedicos.md'),
+    'utf8'
+  );
+  if (!/^publicado:\s*si\s*$/m.test(raw)) return;
+  const fecha = raw.match(/^fecha:\s*(\d{4}-\d{2}-\d{2})\s*$/m)?.[1];
+  const iso = honestIso(fecha ? `${fecha}T12:00:00.000Z` : undefined);
+  if (!iso) return;
+  contentDates.set('/es/conocimiento/registro-sanitario-invima-equipos-biomedicos/', iso);
+  contentDates.set('/en/knowledge/registro-sanitario-invima-equipos-biomedicos/', iso);
+}
+
 async function fetchAll(base, key, table, select, filters) {
   const rows = [];
   const size = 1000;
@@ -260,6 +274,7 @@ if (!isWrite && cmsEnvReady) {
     `[sitemap] lastmod ${cmsLastmod.source}: productos=${cmsLastmod.products} articulos=${cmsLastmod.articles}`
   );
 }
+stampRepoRewrite();
 if (isWrite) {
   const dates = collectPageDatesFromGit();
   const sorted = Object.fromEntries(Object.entries(dates).sort(([a], [b]) => a.localeCompare(b)));

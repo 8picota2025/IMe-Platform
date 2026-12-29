@@ -12,7 +12,7 @@ describe('snippets de conocimiento con CTR bajo', () => {
       expect(snippet.description.length).toBeLessThanOrEqual(155);
       expect(snippet.h1.length).toBeGreaterThan(10);
     }
-    expect(invima!.title.toLowerCase()).toContain('registro sanitario invima');
+    expect(invima!.title.toLowerCase()).toContain('invima');
     expect(invima!.description).not.toMatch(/coste|costo|tiempo|tarifa/i);
     expect(monitor!.title.toLowerCase()).toBe('how to choose a blood pressure monitor | i-me');
     expect(monitor!.h1.toLowerCase()).toBe('how to choose a blood pressure monitor');

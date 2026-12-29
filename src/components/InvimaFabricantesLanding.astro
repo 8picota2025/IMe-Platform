@@ -113,6 +113,18 @@ const jsonLd = combineJsonLd(
         <p class="clp-eyebrow">{content.tag}</p>
         <h1 id="ifl-h1">{content.h1}</h1>
         <p class="ifl-hero__lead">{content.lead}</p>
+        <nav class="ifl-index" aria-label={content.indexTitle}>
+          <p>{content.indexTitle}</p>
+          <ol>
+            {
+              content.indexItems.map(item => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
         <div class="ifl-actions">
           <a class="btn btn-primary" href={quoteHref} data-cta="invima-hero-primary"
             >{content.primaryCta}</a
@@ -179,7 +191,7 @@ const jsonLd = combineJsonLd(
       </div>
     </aside>
 
-    <section class="ifl-section" aria-labelledby="ifl-proc">
+    <section class="ifl-section" aria-labelledby="ifl-proc" id="proceso">
       <div class="container">
         <header class="ifl-section__head">
           <h2 id="ifl-proc">{content.processTitle}</h2>
@@ -233,7 +245,16 @@ const jsonLd = combineJsonLd(
       </div>
     </section>
 
-    <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-docs">
+    <section class="ifl-section" aria-labelledby="ifl-risk" id="clasificacion">
+      <div class="container">
+        <header class="ifl-section__head">
+          <h2 id="ifl-risk">{content.riskTitle}</h2>
+          <p>{content.riskBody}</p>
+        </header>
+      </div>
+    </section>
+
+    <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-docs" id="documentos">
       <div class="container">
         <header class="ifl-section__head">
           <h2 id="ifl-docs">{content.docsTitle}</h2>
@@ -262,7 +283,7 @@ const jsonLd = combineJsonLd(
       </div>
     </section>
 
-    <section class="ifl-section" aria-labelledby="ifl-costs">
+    <section class="ifl-section" aria-labelledby="ifl-costs" id="plazos">
       <div class="container">
         <header class="ifl-section__head">
           <h2 id="ifl-costs">{content.costsTitle}</h2>
@@ -272,6 +293,36 @@ const jsonLd = combineJsonLd(
           <h3>{content.trustTitle}</h3>
           <p>{content.trustBody}</p>
         </div>
+      </div>
+    </section>
+
+    <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-renew" id="renovaciones">
+      <div class="container">
+        <header class="ifl-section__head">
+          <h2 id="ifl-renew">{content.renewalTitle}</h2>
+          <p>{content.renewalBody}</p>
+        </header>
+      </div>
+    </section>
+
+    <section class="ifl-section" aria-labelledby="ifl-holder" id="titular-importador">
+      <div class="container">
+        <header class="ifl-section__head">
+          <h2 id="ifl-holder">{content.holderTitle}</h2>
+          <p>{content.holderBody}</p>
+        </header>
+      </div>
+    </section>
+
+    <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-sisdis" id="sisdis">
+      <div class="container">
+        <header class="ifl-section__head">
+          <h2 id="ifl-sisdis">{content.sisdisTitle}</h2>
+          <p>{content.sisdisBody}</p>
+          <p>
+            <a href={content.sisdisHref}>{content.sisdisLink}</a>
+          </p>
+        </header>
       </div>
     </section>
 
@@ -513,6 +564,25 @@ const jsonLd = combineJsonLd(
     font-size: 1.05rem;
     line-height: 1.55;
     max-width: 38rem;
+  }
+  .ifl-index {
+    margin-top: 1.25rem;
+    max-width: 38rem;
+  }
+  .ifl-index p {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+  }
+  .ifl-index ol {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .ifl-index a {
+    color: inherit;
+  }
+  .ifl-index a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
   .ifl-actions {
     display: flex;
