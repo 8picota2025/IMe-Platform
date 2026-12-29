@@ -23,6 +23,8 @@ import { parseBorrador, type TopicClusterRef } from './conocimiento-clusters';
 const FECHA_ARTICULO_REPO = '2026-12-13T03:00:00.000Z';
 const SLUG_ROBOTS_ES = 'robots-en-colombia';
 const SLUG_ROBOTS_EN = 'robots-in-colombia';
+/** Reescritura publicada en el repo: gana sobre el texto del CMS en la build. */
+const REESCRITURAS_REPO = new Set(['registro-sanitario-invima-equipos-biomedicos']);
 
 export const PREVIEW_DRAFTS = import.meta.env['PREVIEW_DRAFTS'] === 'true';
 
@@ -108,8 +110,14 @@ export async function getArticulosConocimiento(locale: Locale): Promise<Articulo
       : articulo
   );
   const deRepo = await articulosPublicadosEnRepo(locale);
+  const reescritos = new Set(
+    deRepo.filter(articulo => REESCRITURAS_REPO.has(articulo.slug)).map(articulo => articulo.slug)
+  );
   const slugs = new Set(publicados.map(articulo => articulo.slug));
-  const base = [...deRepo.filter(articulo => !slugs.has(articulo.slug)), ...publicados];
+  const base = [
+    ...deRepo.filter(articulo => !slugs.has(articulo.slug) || reescritos.has(articulo.slug)),
+    ...publicados.filter(articulo => !reescritos.has(articulo.slug)),
+  ];
   if (!PREVIEW_DRAFTS) return base;
 
   const temas = new Map((await getTopicClusters(locale)).map(tema => [tema.slug, tema]));

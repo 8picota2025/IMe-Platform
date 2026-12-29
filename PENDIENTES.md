@@ -2,6 +2,11 @@
 
 > Actualizar en cada fase. Usar exactamente las etiquetas definidas.
 
+## Pilares INVIMA (2026-12-29)
+
+- [ ] BLOQUEANTE_LEGAL: los pilares INVIMA ES y EN esperan la revisión regulatoria antes del merge.
+- [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229180000_contenido_invima_pilar.sql` solo con OK de Shoky. La build ya publica la reescritura del pilar desde el repo.
+
 ## Nota del correo de cotización (2026-12-19)
 
 - [ ] BLOQUEANTE_BACKEND: aplicar `supabase/migrations/20261219183000_nota_correo_search_path.sql` en la base real. `20261219163000` ya está aplicada; el seguimiento solo restaura `SET search_path` en `tg_bloquear_envio_sin_aprobacion()`. No reescribe `email_templates`. En producción las tres plantillas dañadas y el `search_path` se restauraron a mano.
