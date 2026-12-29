@@ -2,6 +2,12 @@
 
 > Actualizar en cada fase. Usar exactamente las etiquetas definidas.
 
+## Subpáginas INVIMA del clúster de fabricantes (2026-12-29)
+
+- [ ] BLOQUEANTE_LEGAL: el contenido de titular frente a importador no se publica en este PR; irá en el pilar en otra entrega.
+- [ ] BLOQUEANTE_LEGAL: no publicar plazos de resolución como compromiso. Las páginas citan términos legales del decreto y de INVIMA, y aclaran que no son una promesa.
+- [ ] TODO_CLIENTE: extraer el texto operativo completo de la Circular Externa 1000-0085-18 de INVIMA antes de citarla. La ficha de biblioteca no entregó el PDF.
+
 ## Nota del correo de cotización (2026-12-19)
 
 - [ ] BLOQUEANTE_BACKEND: aplicar `supabase/migrations/20261219183000_nota_correo_search_path.sql` en la base real. `20261219163000` ya está aplicada; el seguimiento solo restaura `SET search_path` en `tg_bloquear_envio_sin_aprobacion()`. No reescribe `email_templates`. En producción las tres plantillas dañadas y el `search_path` se restauraron a mano.

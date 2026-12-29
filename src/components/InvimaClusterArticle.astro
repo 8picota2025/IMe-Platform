@@ -1,0 +1,265 @@
+---
+/**
+ * Artículo del clúster INVIMA para fabricantes: clasificación o plazos.
+ * CTA: evaluación regulatoria + WhatsApp. Enlaza al pilar comercial.
+ * E-E-A-T: autor organización, fecha de actualización y fuentes oficiales.
+ */
+import Layout from '../layouts/Layout.astro';
+import InvimaFabricanteForm from './InvimaFabricanteForm.astro';
+import type { Locale } from '../i18n/utils';
+import {
+  getInvimaClusterCopy,
+  INVIMA_CLUSTER_AUTHOR,
+  INVIMA_CLUSTER_FORM_ANCHOR,
+  INVIMA_CLUSTER_PATHS,
+  INVIMA_CLUSTER_UPDATED,
+  INVIMA_PILLAR_PATHS,
+  type InvimaClusterKey,
+} from '../data/invima-cluster-pages';
+import {
+  buildPageTitle,
+  buildCanonical,
+  getInstitutionalOgImage,
+  buildFaqJsonLd,
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+  combineJsonLd,
+} from '../lib/seo';
+import { IME_WHATSAPP_URL } from '../lib/contacto-oficial';
+import '../styles/site-faithful.css';
+
+interface Props {
+  locale: Locale;
+  page: InvimaClusterKey;
+}
+
+const { locale, page } = Astro.props;
+const isEn = locale === 'en';
+const content = getInvimaClusterCopy(page, locale);
+const path = INVIMA_CLUSTER_PATHS[page][locale];
+const titleSource = content.title.replace(/\s*\|\s*I-ME.*$/i, '').trim();
+const title = titleSource.length > 70 ? titleSource : buildPageTitle(titleSource);
+const canonical = buildCanonical(path);
+const currentPath = path.replace(/\/$/, '');
+const homeHref = isEn ? '/en/' : '/es/';
+const knowledgeHref = isEn ? '/en/knowledge/' : '/es/conocimiento/';
+const hubHref = isEn
+  ? '/en/knowledge/topic/invima-regulacion/'
+  : '/es/conocimiento/tema/invima-regulacion/';
+const pillarHref = INVIMA_PILLAR_PATHS[locale];
+const formHref = `#${INVIMA_CLUSTER_FORM_ANCHOR}`;
+const published = INVIMA_CLUSTER_UPDATED;
+const updatedLabel = isEn ? '29 December 2026' : '29 de diciembre de 2026';
+
+const crumbs = [
+  { name: isEn ? 'Home' : 'Inicio', url: `https://i-me.com.co${homeHref}` },
+  { name: isEn ? 'Knowledge' : 'Conocimiento', url: `https://i-me.com.co${knowledgeHref}` },
+  { name: isEn ? 'INVIMA' : 'INVIMA', url: `https://i-me.com.co${hubHref}` },
+  { name: content.h1, url: canonical },
+];
+
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  buildBreadcrumbJsonLd(crumbs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: content.h1,
+    description: content.description,
+    datePublished: published,
+    dateModified: published,
+    inLanguage: isEn ? 'en' : 'es-CO',
+    author: { '@id': 'https://i-me.com.co/#organization' },
+    publisher: { '@id': 'https://i-me.com.co/#organization' },
+    mainEntityOfPage: canonical,
+    url: canonical,
+  },
+  buildFaqJsonLd(content.faqs, canonical)
+);
+---
+
+<Layout
+  title={title}
+  description={content.description}
+  canonical={canonical}
+  locale={locale}
+  currentPath={currentPath}
+  ogImage={getInstitutionalOgImage()}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <div class="site-faithful invima-cluster">
+    <header class="page-hero" aria-labelledby="invima-cluster-h1">
+      <div class="container">
+        <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : 'Ruta'}>
+          <a href={homeHref}>{isEn ? 'Home' : 'Inicio'}</a><span class="sep">/</span>
+          <a href={knowledgeHref}>{isEn ? 'Knowledge' : 'Conocimiento'}</a><span class="sep">/</span
+          >
+          <a href={hubHref}>INVIMA</a><span class="sep">/</span>
+          <span aria-current="page">{content.tag}</span>
+        </nav>
+        <p class="clp-eyebrow">{content.tag}</p>
+        <h1 id="invima-cluster-h1">{content.h1}</h1>
+        <p class="ph-sub">{content.lead}</p>
+        <p class="invima-cluster__byline">
+          {
+            isEn
+              ? `Author and publisher: ${INVIMA_CLUSTER_AUTHOR}. Updated ${updatedLabel}. Informational guidance based on official sources; not an INVIMA decision.`
+              : `Autor y editor: ${INVIMA_CLUSTER_AUTHOR}. Actualizado el ${updatedLabel}. Orientación informativa basada en fuentes oficiales; no es una decisión de INVIMA.`
+          }
+        </p>
+        <div class="invima-cluster__actions">
+          <a class="btn btn-primary" href={formHref}>{content.primaryCta}</a>
+          <a
+            class="btn btn-outline"
+            href={IME_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer">{content.whatsappCta}</a
+          >
+        </div>
+        <p class="invima-cluster__pillar">
+          <a href={pillarHref}>{content.pillarCta}</a>
+        </p>
+      </div>
+    </header>
+
+    <article class="section">
+      <div class="container invima-cluster__shell">
+        {
+          content.sections.map(section => (
+            <section class="invima-cluster__section" aria-labelledby={section.id}>
+              <h2 id={section.id}>{section.title}</h2>
+              {section.paragraphs.map(paragraph => (
+                <p>{paragraph}</p>
+              ))}
+              {section.bullets && (
+                <ul>
+                  {section.bullets.map(item => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+              {section.note && <p class="invima-cluster__note">{section.note}</p>}
+            </section>
+          ))
+        }
+
+        <section class="invima-cluster__section" aria-labelledby="invima-cluster-faq">
+          <h2 id="invima-cluster-faq">
+            {isEn ? 'Frequently asked questions' : 'Preguntas frecuentes'}
+          </h2>
+          {
+            content.faqs.map(faq => (
+              <details>
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))
+          }
+        </section>
+
+        <section class="invima-cluster__section" aria-labelledby="invima-cluster-sources">
+          <h2 id="invima-cluster-sources">{isEn ? 'Official sources' : 'Fuentes oficiales'}</h2>
+          <ul>
+            {
+              content.sources.map(source => (
+                <li>
+                  <a href={source.href} target="_blank" rel="noopener noreferrer">
+                    {source.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="invima-cluster__section" aria-labelledby="invima-cluster-related">
+          <h2 id="invima-cluster-related">{isEn ? 'Related guides' : 'Guías relacionadas'}</h2>
+          <ul>
+            {
+              content.related.map(item => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <p class="invima-cluster__disclaimer">{content.disclaimer}</p>
+      </div>
+    </article>
+
+    <section
+      class="section section-off"
+      id={INVIMA_CLUSTER_FORM_ANCHOR}
+      aria-labelledby="invima-cluster-form-title"
+    >
+      <div class="container">
+        <h2 id="invima-cluster-form-title">{content.formTitle}</h2>
+        <p>{content.formIntro}</p>
+        <InvimaFabricanteForm
+          locale={locale}
+          primaryCta={content.primaryCta}
+          projectOptions={content.projectOptions}
+          formId={`invima-cluster-${page}`}
+        />
+        <p class="invima-cluster__whatsapp">
+          <a href={IME_WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
+            >{content.whatsappCta}</a
+          >
+        </p>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .invima-cluster__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .invima-cluster__pillar {
+    margin-top: 1rem;
+  }
+  .invima-cluster__byline {
+    margin-top: 0.85rem;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .invima-cluster__shell {
+    max-width: 48rem;
+  }
+  .invima-cluster__section {
+    margin-bottom: 2rem;
+  }
+  .invima-cluster__section h2 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+  .invima-cluster__section p,
+  .invima-cluster__section li {
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .invima-cluster__note,
+  .invima-cluster__disclaimer {
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .invima-cluster details {
+    border-top: 1px solid var(--border);
+    padding: 0.85rem 0;
+  }
+  .invima-cluster summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .invima-cluster__whatsapp {
+    margin-top: 1rem;
+  }
+</style>

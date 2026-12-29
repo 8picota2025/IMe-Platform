@@ -101,6 +101,8 @@ I-ME runs a public MCP server. Reading this file is not enough to use it: the us
 - Service and reception robots: https://i-me.com.co/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/ | https://i-me.com.co/en/robot-distributors-and-robotics-engineering-in-colombia-and-latin-america/
 - Robots in Colombia, buying guide: https://i-me.com.co/es/conocimiento/robots-en-colombia/ | https://i-me.com.co/en/knowledge/robots-in-colombia/
 - INVIMA sanitary registration service for manufacturers: https://i-me.com.co/es/registro-sanitario-invima-fabricantes/ | https://i-me.com.co/en/medical-device-registration-colombia/
+- INVIMA medical device classification: https://i-me.com.co/es/conocimiento/clasificacion-riesgo-dispositivos-medicos/ | https://i-me.com.co/en/medical-device-classification-colombia/
+- INVIMA registration timelines, renewals and modifications: https://i-me.com.co/es/conocimiento/renovacion-modificacion-registro-invima/ | https://i-me.com.co/en/invima-registration-timelines-renewals/
 - Regulatory documentation is confirmed per reference.
 
 ## Demonstration and factory warranty
@@ -169,6 +171,10 @@ Informational guidance for manufacturers, importers and buyers. I-ME evaluates e
 - Registro sanitario INVIMA para fabricantes (servicio), Spanish: https://i-me.com.co/es/registro-sanitario-invima-fabricantes/
 - INVIMA purchase checklist, English: https://i-me.com.co/en/knowledge/checklist-invima-compra-equipos-medicos/
 - Lista de verificación INVIMA para compra de equipos, Spanish: https://i-me.com.co/es/conocimiento/checklist-invima-compra-equipos-medicos/
+- Medical device classification in Colombia, English: https://i-me.com.co/en/medical-device-classification-colombia/
+- Clasificación de riesgo de dispositivos médicos, Spanish: https://i-me.com.co/es/conocimiento/clasificacion-riesgo-dispositivos-medicos/
+- INVIMA registration timelines, renewals and modifications, English: https://i-me.com.co/en/invima-registration-timelines-renewals/
+- Renovación y modificación del registro INVIMA, Spanish: https://i-me.com.co/es/conocimiento/renovacion-modificacion-registro-invima/
 
 ## Other public pages worth citing
 

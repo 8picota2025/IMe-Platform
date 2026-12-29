@@ -1,0 +1,61 @@
+---
+import type { Locale } from '../../i18n/utils';
+import { invimaClusterIndexLinks } from '../../data/invima-cluster-pages';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const links = invimaClusterIndexLinks(locale);
+---
+
+<section class="invima-cluster-index" aria-labelledby="invima-cluster-index-title">
+  <h2 id="invima-cluster-index-title">
+    {isEn ? 'INVIMA guides for manufacturers' : 'Guías INVIMA para fabricantes'}
+  </h2>
+  <p>
+    {
+      isEn
+        ? 'Risk classification, and validity, renewal and modification rules. These guides are separate from the manufacturer registration service and the buyer checklist.'
+        : 'Clasificación por riesgo, y reglas de vigencia, renovación y modificación. Estas guías son distintas del servicio de registro para fabricantes y del checklist de compra.'
+    }
+  </p>
+  <ul>
+    {
+      links.map(link => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .invima-cluster-index {
+    margin: 0 0 2rem;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+  .invima-cluster-index h2 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin: 0 0 0.5rem;
+  }
+  .invima-cluster-index p {
+    margin: 0 0 0.75rem;
+    color: var(--text);
+  }
+  .invima-cluster-index ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .invima-cluster-index a {
+    color: var(--ink);
+  }
+</style>
