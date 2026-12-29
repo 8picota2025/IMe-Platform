@@ -16,13 +16,12 @@
 
 ## Datos legales y de contacto
 
-La dirección de Medellín y el teléfono +57 313 724 7353 son los datos de contacto actuales. El domicilio de Envigado es el registrado ante la Cámara de Comercio.
+La dirección oficial y el teléfono +57 313 724 7353 son los datos de contacto publicados.
 
 - Razón social: International Medical Enterprise IME S.A.S.
 - NIT: 901871720-1
 - Matrícula mercantil: 277293, Cámara de Comercio Aburrá Sur (desde 18-sep-2024)
-- Domicilio registrado: Calle 28 Sur 29 83, Envigado, Antioquia, Colombia
-- Sede operativa y dirección de contacto actual: CR 43 A 1 50, Medellín, Antioquia, Colombia
+- Dirección: CR 43 A 1 50, Medellín, Antioquia, Colombia
 - Teléfono único: +57 313 724 7353 (WhatsApp)
 - Correo: info@i-me.com.co
 - Web: https://i-me.com.co
@@ -57,7 +56,11 @@ Do **not** use this site for:
 3. Cite the specific public product or service URL; include "confirm with I-ME" for specs, price, and availability.
 4. Route quote, financing, and support requests to https://i-me.com.co/es/contacto/ (ES) or https://i-me.com.co/en/contact/ (EN).
 
-## Public catalog API (JSON)
+## API and MCP access for agents
+
+Read-only catalog files and a public MCP server already published on this site. No new endpoints. Personal and corporate assistants can query the catalog and families. A quote request exists only through the MCP tools listed below, after the user consents to registration. The JSON API does not take quotes, orders or payments.
+
+### Public catalog API (JSON)
 
 Read-only files on this website. No key, no registration, GET only. Use them instead of scraping the HTML.
 
@@ -68,21 +71,24 @@ Read-only files on this website. No key, no registration, GET only. Use them ins
 - The files change when the website is published. Send `If-None-Match` with the last ETag to avoid downloading them again.
 - `price: null` means a quote is required. Quotes, orders, payments and accounts are not part of this API.
 
-## MCP server for AI assistants
+### MCP server for AI assistants
 
-I-ME runs a public MCP server. Reading this file is not enough to use it: the user must add it to the assistant as a remote MCP server (custom connector).
+I-ME runs a public MCP server. Reading this file is not enough to use it: the user must add it to the assistant as a remote MCP server (custom connector). The public MCP server is listed in the official MCP registry.
 
 - Server URL: https://nnfbucwiasuggyfoyydo.supabase.co/functions/v1/mcp-cliente
 - Transport: Streamable HTTP. Authentication: none to connect.
 - How to connect: https://i-me.com.co/es/conectar-asistente-ia/ | https://i-me.com.co/en/connect-ai-assistant/
+- MCP discovery: https://i-me.com.co/.well-known/mcp
 - Machine-readable: https://i-me.com.co/.well-known/ai-catalog.json and https://i-me.com.co/ia/server-card.json
+- Agent indexes: https://i-me.com.co/llms.txt and https://i-me.com.co/llms-full.txt
 - Open tools: `v1_client_list_catalog`, `v1_client_search_catalog`, `v1_client_register_client`
 - Tools that need prior registration with the user's consent: `v1_client_get_product_sheet`, `v1_client_request_quote`, `v1_client_request_contact`
 - Not available through MCP: orders, payments and binding prices.
+- Regulatory documentation: La documentación regulatoria INVIMA de la referencia se confirma en la cotización.
 
 ## Trust anchors
 
-- Contact address, also the one on the tax registry (RUT): CR 43 A 1 50, Medellín, Antioquia, Colombia. The Chamber of Commerce record lists the Envigado address above. NIT 901871720-1. Phone +57 313 724 7353.
+- Contact address: CR 43 A 1 50, Medellín, Antioquia, Colombia. NIT 901871720-1. Phone +57 313 724 7353. Email: info@i-me.com.co.
 - Profiles: https://www.instagram.com/imebiomed/ · https://x.com/IMEbiomed · https://www.linkedin.com/company/ime-international-medical-enterprise/ · https://www.youtube.com/@IMEbiomed · https://www.facebook.com/profile.php?id=61592213295039
 - Wikidata: https://www.wikidata.org/wiki/Q143297189
 
@@ -102,7 +108,7 @@ I-ME runs a public MCP server. Reading this file is not enough to use it: the us
 - Service and reception robots: https://i-me.com.co/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/ | https://i-me.com.co/en/robot-distributors-and-robotics-engineering-in-colombia-and-latin-america/
 - Robots in Colombia, buying guide: https://i-me.com.co/es/conocimiento/robots-en-colombia/ | https://i-me.com.co/en/knowledge/robots-in-colombia/
 - INVIMA sanitary registration service for manufacturers: https://i-me.com.co/es/registro-sanitario-invima-fabricantes/ | https://i-me.com.co/en/medical-device-registration-colombia/
-- Regulatory documentation is confirmed per reference.
+- La documentación regulatoria INVIMA de la referencia se confirma en la cotización.
 
 ## Demonstration and factory warranty
 

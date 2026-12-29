@@ -98,10 +98,14 @@ describe('llms.txt matches the published identity', () => {
     expect(llms).toContain(QUE_ES_IME.en.replace(/, with its operating office.*$/, ''));
   });
 
-  it('labels each address once and claims no certification', () => {
-    expect(llms.match(/^- Domicilio registrado:.*$/gm)).toHaveLength(1);
-    expect(llms).not.toMatch(/^- Registered address/m);
+  it('publishes only the official Medellín address and claims no certification', () => {
+    expect(llms).toContain('CR 43 A 1 50, Medellín');
+    expect(llms).not.toContain('Envigado');
+    expect(llms).not.toContain('Calle 28 Sur 29 83');
+    expect(llms).not.toMatch(/^- Domicilio registrado:/m);
     expect(llms).not.toMatch(/certified (?:devices|biomedical)/i);
+    expect(llms).toContain('## API and MCP access for agents');
+    expect(llms).toContain('https://www.wikidata.org/wiki/Q143297189');
   });
 });
 
@@ -118,9 +122,11 @@ describe('built agent corpus', () => {
     expect(facts).toContain('901871720-1');
     expect(facts).toContain('CR 43 A 1 50');
     expect(facts).toContain('+57 313 724 7353');
-    expect(facts).toContain('Calle 28 Sur 29 83');
     expect(facts).toContain('info@i-me.com.co');
     expect(facts).toContain('https://www.wikidata.org/wiki/Q143297189');
+    expect(facts).not.toContain('Envigado');
+    expect(facts).not.toContain('Calle 28 Sur 29 83');
+    expect(full).toContain('## API and MCP access for agents');
 
     // Todas las fichas del sitemap, y ninguna otra, salen en el corpus.
     const listed = new Set(
@@ -162,6 +168,13 @@ describe('built agent corpus', () => {
     for (const line of full.match(/https:\/\/i-me\.com\.co[^\s)]+/g) ?? []) {
       const url = line.replace(/[)>.,]+$/, '');
       if (url.endsWith('.xml') || url.endsWith('llms-full.txt') || url.endsWith('llms.txt'))
+        continue;
+      if (
+        url.includes('/api/v1/') ||
+        url.endsWith('/openapi.json') ||
+        url.includes('/.well-known/') ||
+        url.endsWith('/ia/server-card.json')
+      )
         continue;
       if (
         url.includes('instagram.com') ||

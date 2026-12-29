@@ -63,16 +63,21 @@ const { articulo, relacionados } = Astro.props as Props;
 const tema = articulo.cluster;
 const esClusterInvima = articulo.cluster?.slug === 'invima-regulacion';
 const esArticuloInvima = articulo.slug.includes('invima');
-const ctaHref = esClusterInvima
-  ? '#invima-prediagnostico'
-  : esArticuloInvima
-    ? '/es/registro-sanitario-invima-fabricantes/#invima-fabricantes-form'
-    : '/es/contacto/';
-const ctaLabel = esClusterInvima
-  ? 'Evaluar mi producto y cotizar'
-  : esArticuloInvima
-    ? 'Solicitar evaluación INVIMA'
-    : t(locale, 'conocimiento.cta_contacto');
+const esSisdis = articulo.slug === 'sisdis-reporte-precios-dispositivos-medicos';
+const ctaHref = esSisdis
+  ? '/es/contacto/'
+  : esClusterInvima
+    ? '#invima-prediagnostico'
+    : esArticuloInvima
+      ? '/es/registro-sanitario-invima-fabricantes/#invima-fabricantes-form'
+      : '/es/contacto/';
+const ctaLabel = esSisdis
+  ? 'Hable con nuestro equipo regulatorio'
+  : esClusterInvima
+    ? 'Evaluar mi producto y cotizar'
+    : esArticuloInvima
+      ? 'Solicitar evaluación INVIMA'
+      : t(locale, 'conocimiento.cta_contacto');
 const canonical = buildCanonical(`/es/conocimiento/${articulo.slug}`);
 const snippet = snippetConocimiento(articulo.slug, locale);
 // Checklist INVIMA: título SEO ≤60 pedido en arreglos011126 (la marca va al final).
@@ -213,7 +218,7 @@ const jsonLd = combineJsonLd(
             {cuerpoDespues.trim() && <div set:html={renderArticleBody(cuerpoDespues, '')} />}
           </div>
         </div>
-        {esClusterInvima && <InvimaConversion locale={locale} />}
+        {esClusterInvima && !esSisdis && <InvimaConversion locale={locale} />}
         {
           esChecklistInvima && (
             <section class="invima-valide" aria-labelledby="invima-valide-title">
@@ -274,6 +279,13 @@ const jsonLd = combineJsonLd(
             >← {t(locale, 'conocimiento.volver')}</a
           >
           <a href={ctaHref} class="btn btn-primary">{ctaLabel}</a>
+          {
+            esSisdis && (
+              <a href="https://wa.me/573137247353" class="btn btn-outline">
+                WhatsApp +57 313 724 7353
+              </a>
+            )
+          }
         </div>
       </div>
     </article>

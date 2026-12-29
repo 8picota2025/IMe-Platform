@@ -8,9 +8,11 @@ import {
 } from '../data/conectar-asistente';
 import type { Locale } from '../i18n/utils';
 import { API_BASE, OPENAPI_URL } from '../lib/api-publica';
+import { IME_WHATSAPP_URL } from '../lib/contacto-oficial';
 import {
   buildBreadcrumbJsonLd,
   buildCanonical,
+  buildConnectAssistantJsonLd,
   buildOrganizationJsonLd,
   buildPageTitle,
   combineJsonLd,
@@ -26,6 +28,12 @@ const path = CONECTAR_ASISTENTE_PATH[locale];
 const canonical = buildCanonical(path);
 const jsonLd = combineJsonLd(
   buildOrganizationJsonLd(),
+  buildConnectAssistantJsonLd({
+    locale,
+    title: c.title,
+    description: c.description,
+    pageUrl: canonical,
+  }),
   buildBreadcrumbJsonLd([
     { name: c.inicio, url: buildCanonical(`/${locale}/`) },
     { name: c.title, url: canonical },
@@ -120,8 +128,16 @@ const comando = `claude mcp add --transport http ime-cliente ${MCP_PUBLICO_URL}`
     </ul>
     <p>{c.apiNota}</p>
 
+    <h2>{c.botsTitulo}</h2>
+    <p>{c.botsTexto}</p>
+
     <h2>{c.datosTitulo}</h2>
     <p>{c.datos} <a href={c.privacidadHref}>{c.privacidad}</a>.</p>
+    <p>
+      <a class="btn btn-secondary" href={IME_WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
+        >{c.whatsapp}</a
+      >
+    </p>
     <p><a class="btn btn-secondary" href={c.contactoHref}>{c.contacto}</a></p>
   </section>
 </Layout>
