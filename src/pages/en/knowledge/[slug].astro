@@ -16,6 +16,8 @@ import type { Articulo } from '../../../lib/datos';
 import { getArticulosConocimiento, esBorrador } from '../../../lib/conocimiento-borradores';
 import { relacionadosEnTema, rutasConocimiento } from '../../../lib/conocimiento-clusters';
 import RelacionadosTema from '../../../components/conocimiento/RelacionadosTema.astro';
+import GuiaRelacionada from '../../../components/GuiaRelacionada.astro';
+import { guiasCruzadasDeArticulo } from '../../../data/guias-relacionadas';
 import InvimaConversion from '../../../components/conocimiento/InvimaConversion.astro';
 import { stripMarkdown } from '../../../lib/markdown';
 import { descripcionInvima, INVIMA_CHECKLIST_EN } from '../../../data/invima-seo';
@@ -254,6 +256,7 @@ const jsonLd = combineJsonLd(
             </p>
           )
         }
+        <GuiaRelacionada locale={locale} guias={guiasCruzadasDeArticulo(articulo.slug, locale)} />
         <RelacionadosTema articulo={articulo} relacionados={relacionados} locale={locale} />
         <div class="article-footer">
           <a href="/en/knowledge/" class="btn btn-outline">← {t(locale, 'conocimiento.volver')}</a>
