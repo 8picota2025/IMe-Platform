@@ -193,6 +193,8 @@ describe('huellaOferta', () => {
       await huellaOferta({ ...filaBase, productos: [{ ...lineaOk, precio_unitario: 900_000 }] })
     ).not.toBe(a);
     expect(await huellaOferta({ ...filaBase, impuestos_incluidos: true })).not.toBe(a);
+    expect(await huellaOferta({ ...filaBase, nota_correo: 'Faltan repuestos' })).not.toBe(a);
+    expect(await huellaOferta({ ...filaBase, nota_correo: '  ' })).toBe(a);
   });
 });
 

@@ -4,7 +4,7 @@
  * Regla de negocio: «Disponible» solo se muestra cuando hay stock documentado
  * (número > 0). Sin stock documentado (null/undefined) nunca se afirma disponibilidad:
  * si no hay precio publicado o el modo es cotización/individualizado, se dice
- * «bajo cotización»; en el resto, «Consultar disponibilidad».
+ * «Bajo pedido»; en el resto, «Consultar disponibilidad».
  */
 import { t, type Locale } from '../i18n/utils';
 

@@ -5,6 +5,9 @@
 
 import type { Locale } from '../i18n/utils';
 import { CATALOG_INDEX_FETCH, getFamilias, getProductos, getTipos, type Producto } from './datos';
+import { rutaVarianteLocal } from './image';
+import { avifParaAncho } from './imagen-local';
+import { normalizarTexto } from './normalizar-texto';
 import { getFamiliasFiltro } from './taxonomia-catalogo';
 
 export interface CatalogoIndexItem {
@@ -16,6 +19,8 @@ export interface CatalogoIndexItem {
   tipo: { slug: string; nombre: string } | null;
   descripcion_corta: string;
   imagen_principal: string | null;
+  /** La imagen es local y tiene variante AVIF de tarjeta (rutaVarianteLocal con 400). */
+  imagen_avif?: true;
   tipo_comercial: Producto['tipo_comercial'];
   fulfillment_mode: Producto['fulfillment_mode'];
   precio?: number;
@@ -26,6 +31,10 @@ export interface CatalogoIndexItem {
   nuevo: boolean;
   texto_busqueda: string;
   especificaciones_reducidas: Record<string, string>;
+  /** Referencia comercial. Entra en la búsqueda del buscador guiado. */
+  sku?: string | null;
+  /** Marca publicada. Nunca se inventa: null si el producto no la trae. */
+  marca?: string | null;
 }
 
 export const CATALOG_PAGE_SIZE = 48;
@@ -52,17 +61,6 @@ export function paginateCatalogItems<T>(
   if (normalizedPage > pageCount) return { items: [], page: normalizedPage, pageCount, total };
   const start = (normalizedPage - 1) * pageSize;
   return { items: items.slice(start, start + pageSize), page: normalizedPage, pageCount, total };
-}
-
-/**
- * Minúsculas + sin acentos, para búsqueda y comparación tolerante.
- */
-export function normalizarTexto(texto: string): string {
-  return texto
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .trim();
 }
 
 function reducirEspecificaciones(especificaciones: unknown[]): Record<string, string> {
@@ -108,6 +106,8 @@ async function buildCatalogoIndexUncached(locale: Locale): Promise<CatalogoIndex
       [
         producto.nombre,
         producto.descripcion_corta,
+        producto.sku ?? '',
+        producto.marca ?? '',
         familia?.nombre ?? '',
         tipo?.nombre ?? '',
         ...Object.values(especificacionesReducidas),
@@ -132,7 +132,13 @@ async function buildCatalogoIndexUncached(locale: Locale): Promise<CatalogoIndex
       nuevo: producto.nuevo,
       texto_busqueda: textoBusqueda,
       especificaciones_reducidas: especificacionesReducidas,
+      sku: producto.sku,
+      marca: producto.marca,
     };
+    const imagen = producto.imagen_principal;
+    if (imagen && avifParaAncho(imagen, 400) === rutaVarianteLocal(imagen, 400)) {
+      item.imagen_avif = true;
+    }
     if (producto.precio != null) item.precio = producto.precio;
     return item;
   });

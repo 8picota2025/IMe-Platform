@@ -6,7 +6,7 @@
 import catalogoJson from './repuestos-publicos.json';
 import fotosJson from './repuestos-fotos.json';
 import { buildPublishedProductJsonLd } from '../lib/seo';
-import { TEXTO_COTIZACION_REPUESTO, TEXTO_PLAZO_REPUESTO, precioCopDe } from './repuestos-precio';
+import { TEXTO_PLAZO_REPUESTO, precioCopDe } from './repuestos-precio';
 
 export const PILAR_PATH = '/es/repuestos-equipos-biomedicos/';
 export const PILAR_TITLE = 'Repuestos de equipos biomédicos en Colombia | I-ME';
@@ -254,7 +254,7 @@ export function conPrecioPublico(item: RepuestoPublico): RepuestoPublico {
       'Disponibilidad bajo cotización; indique la marca del equipo y el número de parte.',
       `${TEXTO_PLAZO_REPUESTO}.`
     )
-    .replaceAll(TEXTO_COTIZACION_REPUESTO, TEXTO_PLAZO_REPUESTO);
+    .replaceAll('Disponibilidad bajo cotización', TEXTO_PLAZO_REPUESTO);
   return {
     ...item,
     precioCop,

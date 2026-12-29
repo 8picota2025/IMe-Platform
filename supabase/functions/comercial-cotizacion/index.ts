@@ -54,6 +54,7 @@ import {
   sanitizarLineasComercial,
   type CotizacionOfertaRow,
 } from '../../../src/lib/cotizacion-oferta.ts';
+import { huellaOferta, type OfertaCobrable } from '../../../src/lib/oferta-huella.ts';
 import { desgloseDeLineas } from '../_shared/cotizacion-pago.ts';
 import {
   estadosDeBandeja,
@@ -65,6 +66,7 @@ import {
   type FilaEstadoCotizacion,
   type PlanOk,
 } from '../../../src/lib/cotizacion-estado.ts';
+import { normalizarNotaCorreo } from '../../../src/lib/nota-correo.ts';
 
 const FN_NAME = 'comercial-cotizacion';
 type ComercialRol = 'ventas' | 'admin' | 'owner';
@@ -107,7 +109,7 @@ const DETAIL_COLUMNS_BASE = [
   'archived_reason',
 ].join(',');
 
-const DETAIL_COLUMNS = `${DETAIL_COLUMNS_BASE},condicion_pago,condicion_pago_en,cuenta_recaudo,nit,direccion_facturacion,direccion_envio,ciudad,pais,idioma,condiciones_en`;
+const DETAIL_COLUMNS = `${DETAIL_COLUMNS_BASE},condicion_pago,condicion_pago_en,cuenta_recaudo,nit,direccion_facturacion,direccion_envio,ciudad,pais,idioma,condiciones_en,nota_correo`;
 
 const DETAIL_COLUMNS_SAFE = [
   'id',
@@ -176,6 +178,8 @@ interface SaveBody {
   pais?: string | null;
   condiciones_en?: string | null;
   condicion_pago_en?: string | null;
+  /** Nota corta visible en el cuerpo del correo al cliente. */
+  nota_correo?: string | null;
   /** "Precios incluyen IVA": habilita pedir factura electrónica al formalizar. */
   impuestos_incluidos?: boolean | null;
   cuenta_recaudo?: string | null;
@@ -256,6 +260,7 @@ function publicRow(
     pais: (row as { pais?: string | null }).pais ?? null,
     condiciones_en: (row as { condiciones_en?: string | null }).condiciones_en ?? null,
     condicion_pago_en: (row as { condicion_pago_en?: string | null }).condicion_pago_en ?? null,
+    nota_correo: normalizarNotaCorreo((row as { nota_correo?: string | null }).nota_correo),
     pedido_id: row.pedido_id ?? null,
     impuestos_incluidos: row.impuestos_incluidos ?? null,
     cuenta_recaudo: normalizarCuentaRecaudo(row.cuenta_recaudo),
@@ -819,6 +824,10 @@ async function handleSave(
   if (body.condicion_pago_en !== undefined) {
     canon.condicion_pago_en = normalizarCondicionPago(body.condicion_pago_en);
   }
+  // Omitirlo conserva el valor existente (compatibilidad con clientes que aún no envían el campo).
+  if (body.nota_correo !== undefined) {
+    canon.nota_correo = normalizarNotaCorreo(body.nota_correo);
+  }
   // `estado` del body no entra: proyectarGuardadoCotizacion lo descarta.
   // Cambiar estado sin avisar al cliente es POST ?action=cambiar-estado.
   const writable = proyectarGuardadoCotizacion(canon);
@@ -828,7 +837,9 @@ async function handleSave(
     if (!UUID_RE.test(id)) return badRequest('id invalido', origin);
     let existing = await supabase
       .from('solicitudes_cotizacion')
-      .select('id, estado, updated_at, created_by, numero, pedido_id, archived_at')
+      .select(
+        'id, estado, updated_at, created_by, numero, pedido_id, archived_at, productos, moneda, impuestos_incluidos, precio_total_ofertado, formalizacion_token_hash'
+      )
       .eq('id', id)
       .maybeSingle();
     if (existing.error && isMissingSchema(existing.error.message)) {
@@ -845,7 +856,8 @@ async function handleSave(
       updated_at?: string | null;
       pedido_id: string | null;
       archived_at?: string | null;
-    };
+      formalizacion_token_hash?: string | null;
+    } & OfertaCobrable;
     if (row.archived_at) {
       return errorResponse(
         {
@@ -878,23 +890,46 @@ async function handleSave(
       );
     }
     let updatePayload: Record<string, unknown> = { ...writable };
-    let updateError = (
-      await supabase.from('solicitudes_cotizacion').update(updatePayload).eq('id', id)
-    ).error;
+    // El enlace que ya tiene el cliente cobraria un precio que no ha recibido.
+    if (
+      row.formalizacion_token_hash &&
+      (await huellaOferta(row)) !== (await huellaOferta({ ...row, ...writable }))
+    ) {
+      updatePayload.formalizacion_token_hash = null;
+    }
+    // Sin pedido en la propia escritura: el cliente pudo iniciar el pago tras la lectura.
+    const guardar = () =>
+      supabase
+        .from('solicitudes_cotizacion')
+        .update(updatePayload)
+        .eq('id', id)
+        .is('pedido_id', null)
+        .select('id')
+        .maybeSingle();
+    let guardado = await guardar();
     for (
       let attempt = 0;
-      attempt < 4 && updateError && isMissingSchema(updateError.message);
+      attempt < 4 && guardado.error && isMissingSchema(guardado.error.message);
       attempt += 1
     ) {
-      const missing = updateError.message.match(/'([a-z0-9_]+)'/i)?.[1];
+      const missing = guardado.error.message.match(/'([a-z0-9_]+)'/i)?.[1];
       if (!missing || !(missing in updatePayload)) break;
       delete updatePayload[missing];
       updatePayload = { ...updatePayload };
-      updateError = (
-        await supabase.from('solicitudes_cotizacion').update(updatePayload).eq('id', id)
-      ).error;
+      guardado = await guardar();
     }
-    if (updateError) return internalError(updateError.message, origin);
+    if (guardado.error) return internalError(guardado.error.message, origin);
+    if (!guardado.data) {
+      return errorResponse(
+        {
+          code: 'COTIZACION_INMUTABLE',
+          message:
+            'El cliente inicio el pago o la formalizacion mientras editabas: no se guardo el cambio. Recarga la cotizacion.',
+        },
+        409,
+        origin
+      );
+    }
     const numbered = await ensureNumero(supabase, id);
     if (numbered.error) return internalError(numbered.error, origin);
     const detail = await selectQuoteRow(supabase, id);
@@ -969,6 +1004,7 @@ async function handleDuplicar(
     mercado: moneda === 'USD' ? 'INTL' : 'CO',
     productos,
     condiciones: row.condiciones,
+    nota_correo: normalizarNotaCorreo((row as { nota_correo?: string | null }).nota_correo),
     validez_hasta: row.validez_hasta,
     precio_total_ofertado: (
       await desgloseDeLineas(supabase, productos, {

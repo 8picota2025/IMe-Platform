@@ -4,6 +4,11 @@ import {
   rememberAnalyticsLanding,
 } from './analytics-landing';
 import { hasAnalyticsConsent } from './consent';
+import {
+  enlaceCotizacionExpuesto,
+  limpiarSearchAnalitica,
+  limpiarUrlAnalitica,
+} from './enlace-privado';
 
 export type AnalyticsEventName =
   | 'page_view'
@@ -69,6 +74,9 @@ const PII_KEYS = new Set([
   'nit',
 ]);
 
+/** Parámetros con una URL: se limpian aquí para que ningún evento lleve datos privados. */
+const URL_KEYS = new Set(['page_location', 'page_referrer', 'href']);
+
 declare global {
   interface Window {
     clarity?: (...args: unknown[]) => void;
@@ -91,9 +99,13 @@ declare global {
 
 function normalizeParams(params: AnalyticsParams = {}): AnalyticsParams {
   return Object.fromEntries(
-    Object.entries(params).filter(
-      ([key, value]) => value !== undefined && !PII_KEYS.has(key.toLowerCase())
-    )
+    Object.entries(params)
+      .filter(([key, value]) => value !== undefined && !PII_KEYS.has(key.toLowerCase()))
+      .map(([key, value]) => {
+        if (typeof value !== 'string') return [key, value];
+        if (URL_KEYS.has(key)) return [key, limpiarUrlAnalitica(value)];
+        return [key, key === 'page_search' ? limpiarSearchAnalitica(value) : value];
+      })
   ) as AnalyticsParams;
 }
 
@@ -183,7 +195,8 @@ function firstPartyPayload(
     session_id: analyticsSessionId(),
     page_path: cleanText(params['page_path']) ?? window.location.pathname,
     page_title: cleanText(params['page_title'], 300) ?? document.title,
-    referrer: cleanText(params['page_referrer']) ?? cleanText(document.referrer),
+    referrer:
+      cleanText(params['page_referrer']) ?? cleanText(limpiarUrlAnalitica(document.referrer)),
     locale: document.documentElement.lang || undefined,
     device_type: deviceType(),
     utm_source: cleanText(params['utm_source'], 120) ?? cleanText(campaign['utm_source'], 120),
@@ -206,7 +219,7 @@ function sendFirstPartyEvent(name: AnalyticsEventName, params: AnalyticsParams):
   if (typeof window === 'undefined') return;
   // ADR-0012: la analítica propia también es no esencial. No se envía nada a
   // Supabase hasta que el visitante acepta la categoría de analítica.
-  if (!hasAnalyticsConsent()) return;
+  if (!hasAnalyticsConsent() || enlaceCotizacionExpuesto()) return;
   if (!FIRST_PARTY_ENDPOINT || !SUPABASE_ANON_KEY) return;
   const payload = firstPartyPayload(name, params);
   window

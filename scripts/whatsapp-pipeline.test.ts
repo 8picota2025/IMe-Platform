@@ -26,7 +26,7 @@ async function withHoldingFlag<T>(value: string | undefined, run: () => Promise<
 }
 
 type Row = Record<string, unknown>;
-function database(reason: string | null = null) {
+function database(reason: string | null = null, opts: { failAdjuntos?: boolean } = {}) {
   const rows: Record<string, Row[]> = {
     whatsapp_inbound_events: [
       {
@@ -87,6 +87,7 @@ function database(reason: string | null = null) {
     let single = false;
     let descending: string | null = null;
     let max = Infinity;
+    let failAdjuntos = false;
     const query = {
       select: () => query,
       eq: (key: string, value: unknown) => {
@@ -94,6 +95,9 @@ function database(reason: string | null = null) {
         return query;
       },
       in: (key: string, list: unknown[]) => {
+        if (opts.failAdjuntos && table === 'whatsapp_inbound_events' && key === 'wamid') {
+          failAdjuntos = true;
+        }
         predicates.push(row => list.includes(row[key]));
         return query;
       },
@@ -136,8 +140,16 @@ function database(reason: string | null = null) {
         return query;
       },
       then: (
-        resolve: (value: { data: Row | Row[] | null; error: { code: string } | null }) => unknown
+        resolve: (value: {
+          data: Row | Row[] | null;
+          error: { code: string; message?: string } | null;
+        }) => unknown
       ) => {
+        if (failAdjuntos) {
+          return Promise.resolve(
+            resolve({ data: null, error: { code: 'XX000', message: 'adjuntos_lookup_failed' } })
+          );
+        }
         let selected = rows[table]!.filter(row => predicates.every(predicate => predicate(row)));
         if (mutation === 'insert') {
           const inserted = (Array.isArray(values) ? values : [values]).map(value => ({
@@ -577,5 +589,233 @@ describe('WhatsApp pipeline with mocked DB and HTTP (no real sends)', () => {
     expect(followUp).toContain('if (!whatsappHoldingEnabled()) return;');
     expect(followUp).toContain('if (!whatsappHoldingEnabled()) return false;');
     expect(followUp).toContain('if (!whatsappHoldingEnabled()) return 0;');
+  });
+
+  function rawAdjunto(
+    wamid: string,
+    kind: 'document' | 'image' | 'audio' | 'video',
+    media: Record<string, unknown>,
+    extraMessages: Array<Record<string, unknown>> = []
+  ) {
+    return {
+      object: 'whatsapp_business_account',
+      entry: [
+        {
+          changes: [
+            {
+              value: {
+                messages: [...extraMessages, { id: wamid, type: kind, [kind]: media }],
+              },
+            },
+          ],
+        },
+      ],
+    };
+  }
+
+  async function wakePayload(db: ReturnType<typeof database>) {
+    const fetchImpl = vi.fn<typeof fetch>(async () => new Response(null, { status: 202 }));
+    await despacharWhatsAppImeia({
+      supabase: db.client,
+      graph,
+      wakeUrl: 'https://test.invalid/wake',
+      wakeKey: 'test-key',
+      wakes: true,
+      holdings: false,
+      fetchImpl,
+    });
+    return JSON.parse(String(fetchImpl.mock.calls[0]?.[1]?.body)) as {
+      text: string;
+      messages: Array<{ wamid: string; body: string | null }>;
+      trivial_ack: boolean;
+    };
+  }
+
+  it('marca un documento con pie de foto en el lote del asistente', async () => {
+    const db = database();
+    db.rows.whatsapp_inbound_events![0] = {
+      ...db.rows.whatsapp_inbound_events![0],
+      wamid: 'test.doc.caption',
+      body: 'quedo atenta por favor',
+      kind: 'document',
+      raw: rawAdjunto('test.doc.caption', 'document', {
+        filename: 'informe-prueba.xlsx',
+        caption: 'quedo atenta por favor',
+      }),
+    };
+    const wake = await wakePayload(db);
+    expect(wake.messages).toEqual([
+      {
+        wamid: 'test.doc.caption',
+        body: 'quedo atenta por favor [documento adjunto: informe-prueba.xlsx]',
+      },
+    ]);
+  });
+
+  it('marca un documento sin pie de foto', async () => {
+    const db = database();
+    db.rows.whatsapp_inbound_events![0] = {
+      ...db.rows.whatsapp_inbound_events![0],
+      wamid: 'test.doc.plain',
+      body: 'informe-prueba.xlsx',
+      kind: 'document',
+      raw: rawAdjunto('test.doc.plain', 'document', { filename: 'informe-prueba.xlsx' }),
+    };
+    const wake = await wakePayload(db);
+    expect(wake.messages[0]?.body).toBe(
+      'informe-prueba.xlsx [documento adjunto: informe-prueba.xlsx]'
+    );
+  });
+
+  it('señala una imagen con pie sin duplicar la marca de imagen sola', async () => {
+    const db = database();
+    db.rows.whatsapp_inbound_events![0] = {
+      ...db.rows.whatsapp_inbound_events![0],
+      wamid: 'test.image.caption',
+      body: 'foto del equipo',
+      kind: 'image',
+      raw: rawAdjunto('test.image.caption', 'image', { caption: 'foto del equipo' }),
+    };
+    const wake = await wakePayload(db);
+    expect(wake.messages[0]?.body).toBe('foto del equipo [image]');
+
+    const sola = database();
+    sola.rows.whatsapp_inbound_events![0] = {
+      ...sola.rows.whatsapp_inbound_events![0],
+      body: '[image]',
+      kind: 'image',
+      raw: rawAdjunto('test.turn', 'image', {}),
+    };
+    const wakeSola = await wakePayload(sola);
+    expect(wakeSola.messages[0]?.body).toBe('[image]');
+  });
+
+  it('deja idénticos los mensajes de solo texto', async () => {
+    const db = database();
+    db.rows.whatsapp_inbound_events![0] = {
+      ...db.rows.whatsapp_inbound_events![0],
+      body: '¿Tienen monitores de paciente?',
+      kind: 'text',
+      raw: {
+        object: 'whatsapp_business_account',
+        entry: [
+          {
+            changes: [
+              {
+                value: {
+                  messages: [
+                    {
+                      id: 'test.turn',
+                      type: 'text',
+                      text: { body: '¿Tienen monitores de paciente?' },
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+        ],
+      },
+    };
+    const wake = await wakePayload(db);
+    expect(wake.messages).toEqual([{ wamid: 'test.turn', body: '¿Tienen monitores de paciente?' }]);
+  });
+
+  it('marca cada adjunto de una ráfaga mixta y deja el texto igual', async () => {
+    const db = database();
+    const base = db.rows.whatsapp_inbound_events![0]!;
+    db.rows.whatsapp_inbound_events = [
+      {
+        ...base,
+        wamid: 'test.burst.text',
+        body: 'revisa esto',
+        kind: 'text',
+        created_at: new Date(Date.now() - 130_000).toISOString(),
+      },
+      {
+        ...base,
+        wamid: 'test.burst.doc',
+        body: 'quedo atenta',
+        kind: 'document',
+        created_at: new Date(Date.now() - 125_000).toISOString(),
+        raw: rawAdjunto(
+          'test.burst.doc',
+          'document',
+          { filename: 'informe-prueba.xlsx', caption: 'quedo atenta' },
+          [{ id: 'otro.mensaje', type: 'document', document: { filename: 'otro.xlsx' } }]
+        ),
+      },
+      {
+        ...base,
+        wamid: 'test.burst.audio',
+        body: '[audio]',
+        kind: 'audio',
+        created_at: new Date(Date.now() - 120_000).toISOString(),
+        raw: rawAdjunto('test.burst.audio', 'audio', {}),
+      },
+    ];
+    const wake = await wakePayload(db);
+    expect(wake.messages).toEqual([
+      { wamid: 'test.burst.text', body: 'revisa esto' },
+      {
+        wamid: 'test.burst.doc',
+        body: 'quedo atenta [documento adjunto: informe-prueba.xlsx]',
+      },
+      { wamid: 'test.burst.audio', body: '[audio]' },
+    ]);
+  });
+
+  it('no duplica la marca si el body ya la trae', async () => {
+    const db = database();
+    db.rows.whatsapp_inbound_events![0] = {
+      ...db.rows.whatsapp_inbound_events![0],
+      wamid: 'test.doc.marked',
+      body: 'quedo atenta [documento adjunto: informe-prueba.xlsx]',
+      kind: 'document',
+      raw: rawAdjunto('test.doc.marked', 'document', {
+        filename: 'informe-prueba.xlsx',
+        caption: 'quedo atenta',
+      }),
+    };
+    const wake = await wakePayload(db);
+    expect(wake.messages[0]?.body).toBe('quedo atenta [documento adjunto: informe-prueba.xlsx]');
+  });
+
+  it('encola el mensaje igual que hoy si falla la consulta de adjuntos', async () => {
+    const db = database(null, { failAdjuntos: true });
+    db.rows.whatsapp_inbound_events![0] = {
+      ...db.rows.whatsapp_inbound_events![0],
+      wamid: 'test.doc.fail',
+      body: 'quedo atenta por favor',
+      kind: 'document',
+      raw: rawAdjunto('test.doc.fail', 'document', {
+        filename: 'informe-prueba.xlsx',
+        caption: 'quedo atenta por favor',
+      }),
+    };
+    const wake = await wakePayload(db);
+    expect(wake.messages).toEqual([{ wamid: 'test.doc.fail', body: 'quedo atenta por favor' }]);
+  });
+
+  it('limpia saltos de línea y limita la longitud del nombre de archivo', async () => {
+    const db = database();
+    const sucio = `informe\nprueba-${'x'.repeat(220)}.xlsx`;
+    db.rows.whatsapp_inbound_events![0] = {
+      ...db.rows.whatsapp_inbound_events![0],
+      wamid: 'test.doc.dirty',
+      body: 'adjunto',
+      kind: 'document',
+      raw: rawAdjunto('test.doc.dirty', 'document', {
+        filename: sucio,
+        caption: 'adjunto',
+      }),
+    };
+    const wake = await wakePayload(db);
+    const body = String(wake.messages[0]?.body ?? '');
+    expect(body.startsWith('adjunto [documento adjunto: ')).toBe(true);
+    expect(body.includes('\n')).toBe(false);
+    const nombre = body.slice('adjunto [documento adjunto: '.length, -1);
+    expect(nombre.length).toBeLessThanOrEqual(180);
+    expect(nombre.includes('\n')).toBe(false);
   });
 });

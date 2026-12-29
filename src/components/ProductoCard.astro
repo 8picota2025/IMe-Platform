@@ -9,7 +9,9 @@ import { formatMoneda, tienePrecioPublico } from '../lib/format';
 import { getAccionComercial } from '../lib/comercial';
 import { nivelDisponibilidad, valorCortoDisponibilidad } from '../lib/disponibilidad-producto';
 import { fichaZuoweiSinVenta } from '../lib/zuowei-sin-venta';
+import { fichaSinMencionPrecio } from '../lib/ficha-sin-precio';
 import { getOptimizedImageUrl, isSupabaseStorageImage } from '../lib/image';
+import { avifParaAncho } from '../lib/imagen-local';
 
 interface ProductoCardData {
   slug: string;
@@ -50,15 +52,16 @@ const segment = locale === 'en' ? 'products' : 'productos';
 const href = `/${locale}/${segment}/${producto.slug}/`;
 const noDisponible = producto.disponible === false;
 const sinVenta = fichaZuoweiSinVenta(producto);
+const sinMencionPrecio = fichaSinMencionPrecio(producto.slug);
 const tienePrecio = tienePrecioPublico(producto.precio);
 const precioFormateado = tienePrecio
   ? formatMoneda(producto.precio, producto.moneda ?? 'COP', locale)
   : null;
 const accionComercial = getAccionComercial(producto, locale);
 const imagenProducto = producto.imagen_principal ?? '/assets/img-placeholder.svg';
-const imagenProductoAvif = getOptimizedImageUrl(imagenProducto, 400, 'avif');
+const imagenProductoAvif = avifParaAncho(imagenProducto, 400);
 const imagenProductoWebp = getOptimizedImageUrl(imagenProducto, 400, 'webp');
-const imagenProductoTransformable = isSupabaseStorageImage(imagenProducto);
+const imagenProductoWebpRemota = isSupabaseStorageImage(imagenProducto);
 const imagenFallback =
   'data:image/svg+xml;charset=UTF-8,' +
   encodeURIComponent(
@@ -70,7 +73,7 @@ const imagenFallback =
     </svg>`
   );
 const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
-  `${sinVenta ? t(locale, 'producto.sin_venta_cta') : t(locale, 'producto.cta_consultar_disponibilidad')}: ${producto.nombre}`
+  `${sinVenta ? t(locale, 'producto.catalogo_consulta') : t(locale, 'producto.cta_consultar_disponibilidad')}: ${producto.nombre}`
 )}`;
 ---
 
@@ -100,18 +103,20 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
   <a href={href} class="producto-card__link">
     <div class="producto-card__img-wrapper">
       {
-        imagenProductoTransformable ? (
-          <picture>
+        imagenProductoAvif ? (
+          <picture style={imagenProductoWebpRemota ? undefined : 'display:contents'}>
             <source
               srcset={deferImageLoad ? undefined : imagenProductoAvif}
               data-lazy-srcset={deferImageLoad ? imagenProductoAvif : undefined}
               type="image/avif"
             />
-            <source
-              srcset={deferImageLoad ? undefined : imagenProductoWebp}
-              data-lazy-srcset={deferImageLoad ? imagenProductoWebp : undefined}
-              type="image/webp"
-            />
+            {imagenProductoWebpRemota && (
+              <source
+                srcset={deferImageLoad ? undefined : imagenProductoWebp}
+                data-lazy-srcset={deferImageLoad ? imagenProductoWebp : undefined}
+                type="image/webp"
+              />
+            )}
             <img
               src={
                 deferImageLoad
@@ -126,6 +131,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
               decoding="async"
               sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px"
               class="producto-card__img"
+              onload="this.classList.toggle('foto-entera',this.naturalWidth<this.naturalHeight*1.2)"
               onerror={`this.onerror=null;this.src='${imagenFallback}'`}
             />
           </picture>
@@ -144,10 +150,13 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
             decoding="async"
             sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px"
             class="producto-card__img"
+            onload="this.classList.toggle('foto-entera',this.naturalWidth<this.naturalHeight*1.2)"
             onerror={`this.onerror=null;this.src='${imagenFallback}'`}
           />
         )
       }
+    </div>
+    <div class="producto-card__body">
       {
         (producto.destacado || producto.nuevo || noDisponible) && (
           <div class="producto-card__badges" aria-hidden="true">
@@ -160,15 +169,13 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
             {noDisponible && (
               <span class="badge badge-gris">
                 {sinVenta
-                  ? t(locale, 'producto.sin_venta_cta')
+                  ? t(locale, 'producto.catalogo_consulta')
                   : t(locale, 'producto.badge_no_disponible')}
               </span>
             )}
           </div>
         )
       }
-    </div>
-    <div class="producto-card__body">
       <p class="producto-card__familia">
         {
           producto.tipo?.nombre
@@ -179,21 +186,21 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
       <h3 class="producto-card__nombre">{producto.nombre}</h3>
       <p class="producto-card__desc">{producto.descripcion_corta}</p>
       <div class="producto-card__meta" aria-label={t(locale, 'producto.ficha_resumen_titulo')}>
-        <div class="producto-card__meta-item">
-          <span class="producto-card__meta-label">{t(locale, 'producto.ficha_precio')}</span>
-          <strong class="producto-card__meta-value">
-            {
-              sinVenta
-                ? t(locale, 'producto.sin_venta_cta')
-                : (precioFormateado ?? t(locale, 'producto.precio_solicitud_corto'))
-            }
-          </strong>
-          {
-            tienePrecio && (
-              <span class="producto-card__tax">{t(locale, 'producto.iva_incluido')}</span>
-            )
-          }
-        </div>
+        {
+          !sinMencionPrecio && (
+            <div class="producto-card__meta-item">
+              <span class="producto-card__meta-label">{t(locale, 'producto.ficha_precio')}</span>
+              <strong class="producto-card__meta-value">
+                {sinVenta
+                  ? t(locale, 'producto.catalogo_consulta_precio')
+                  : (precioFormateado ?? t(locale, 'producto.precio_solicitud_corto'))}
+              </strong>
+              {tienePrecio && (
+                <span class="producto-card__tax">{t(locale, 'producto.iva_incluido')}</span>
+              )}
+            </div>
+          )
+        }
         <div class="producto-card__meta-item">
           <span class="producto-card__meta-label">
             {
@@ -204,8 +211,8 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
           </span>
           <strong class="producto-card__meta-value">
             {
-              sinVenta
-                ? t(locale, 'producto.sin_venta_cta')
+              sinVenta || sinMencionPrecio
+                ? t(locale, 'producto.catalogo_consulta_disponibilidad')
                 : valorCortoDisponibilidad(producto, locale, stock =>
                     t(locale, 'carrito.stock_limitado').replace('{stock}', String(stock))
                   )
@@ -239,7 +246,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
         target="_blank"
         rel="noopener noreferrer"
       >
-        {accionComercial.label}
+        {sinVenta ? t(locale, 'producto.catalogo_consulta') : accionComercial.label}
       </a>
     ) : accionComercial.tipo === 'carrito' ? (
       <button
@@ -291,7 +298,7 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
     overflow: hidden;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     aspect-ratio: 4/3;
-    background: var(--off2);
+    background: var(--white);
   }
   .producto-card__img {
     width: 100%;
@@ -303,10 +310,8 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
     transform: scale(1.04);
   }
   .producto-card__badges {
-    position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
     display: flex;
+    flex-wrap: wrap;
     gap: 0.4rem;
   }
   .producto-card__body {
@@ -397,7 +402,6 @@ const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
     width: calc(100% - 2.5rem);
     justify-content: center;
     font-size: 0.8rem;
-    background: rgba(255, 255, 255, 0.7);
   }
   .producto-card__add {
     margin: 0 1.25rem 1.25rem;

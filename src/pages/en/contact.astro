@@ -35,13 +35,19 @@ const jsonLd = combineJsonLd(buildFaqJsonLd(faqPoliticas(locale), canonical));
   ogImage={getInstitutionalOgImage()}
   jsonLd={jsonLd}
 >
-  <div class="page-hero contacto-hero">
+  <div class="page-hero contacto-hero page-hero--foto">
+    <div class="page-hero__foto" aria-hidden="true">
+      <img
+        src="/assets/img/radiology-room.webp"
+        alt=""
+        width="1536"
+        height="878"
+        fetchpriority="high"
+      />
+    </div>
     <div class="container">
-      <span class="section-tag">Contact</span>
       <h1>{t(locale, 'contacto.titulo')}</h1>
-      <p style="color:var(--text-mid);max-width:560px;margin:0.75rem 0 0">
-        Tell us about the equipment you need. A specialist will reply within 24 hours.
-      </p>
+      <p>Tell us about the equipment you need. A specialist will reply within 24 hours.</p>
     </div>
   </div>
 
@@ -50,6 +56,8 @@ const jsonLd = combineJsonLd(buildFaqJsonLd(faqPoliticas(locale), canonical));
       <div class="contacto-form-wrapper">
         <form
           id="contacto-form"
+          method="post"
+          data-locale="en"
           class="contacto-form"
           novalidate
           aria-label="Contact and quote form"
@@ -202,19 +210,6 @@ const jsonLd = combineJsonLd(buildFaqJsonLd(faqPoliticas(locale), canonical));
 </Layout>
 
 <style>
-  .section-tag {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--t900);
-    background: var(--t100);
-    padding: 0.3rem 0.875rem;
-    border-radius: 999px;
-    margin-block-end: 0.75rem;
-  }
   .contacto-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -247,7 +242,7 @@ const jsonLd = combineJsonLd(buildFaqJsonLd(faqPoliticas(locale), canonical));
     color: var(--ink);
   }
   .required {
-    color: #c0392b;
+    color: var(--error);
   }
   .form-input {
     border: 1px solid var(--border-mid);
@@ -350,7 +345,7 @@ const jsonLd = combineJsonLd(buildFaqJsonLd(faqPoliticas(locale), canonical));
     gap: 1rem;
     padding: 1.25rem;
     background: var(--off);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     border: 1px solid var(--border);
   }
   .contacto-info__icon {
@@ -393,120 +388,123 @@ const jsonLd = combineJsonLd(buildFaqJsonLd(faqPoliticas(locale), canonical));
   import { submitCotizacion } from '../../lib/submit-cotizacion';
   import { collectVisitorPhone } from '../../lib/visitor-phone-field';
   import { iniciarSelectorProductos } from '../../lib/selector-productos';
+  import { enCadaPagina } from '../../lib/ciclo-pagina';
   import { mensajeExitoCotizacion } from '../../lib/cotizacion-submit';
 
-  const form = document.getElementById('contacto-form') as HTMLFormElement | null;
-  const status = document.getElementById('form-status');
-  const submitBtn = document.getElementById('form-submit-btn') as HTMLButtonElement | null;
-  const selector = iniciarSelectorProductos(form);
-  const mensajeField = document.getElementById('mensaje') as HTMLTextAreaElement | null;
-  const whatsappFallback = document.getElementById(
-    'form-whatsapp-fallback'
-  ) as HTMLAnchorElement | null;
-  const submitLabel = submitBtn?.textContent?.trim() || 'Send request';
-  const sentLabel = 'Request sent';
-  let enviando = false;
+  // Con data-locale: los scripts de /es/ y /en/ conviven en la sesión y solo uno debe enlazar.
+  enCadaPagina<HTMLFormElement>('contacto', '#contacto-form[data-locale="en"]', form => {
+    const status = document.getElementById('form-status');
+    const submitBtn = document.getElementById('form-submit-btn') as HTMLButtonElement | null;
+    const selector = iniciarSelectorProductos(form);
+    const mensajeField = document.getElementById('mensaje') as HTMLTextAreaElement | null;
+    const whatsappFallback = document.getElementById(
+      'form-whatsapp-fallback'
+    ) as HTMLAnchorElement | null;
+    const submitLabel = submitBtn?.textContent?.trim() || 'Send request';
+    const sentLabel = 'Request sent';
+    let enviando = false;
 
-  function setStatus(message: string, kind: 'success' | 'error' | null) {
-    if (!status) return;
-    status.hidden = !message;
-    status.className = kind ? `form-status ${kind}` : 'form-status';
-    status.textContent = message;
-    if (message) status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  function resetSubmitButton() {
-    if (!submitBtn) return;
-    submitBtn.disabled = false;
-    submitBtn.textContent = submitLabel;
-  }
-
-  function readContactPrefillParams(): URLSearchParams {
-    const hash = window.location.hash.replace(/^#/, '');
-    if (hash) return new URLSearchParams(hash);
-    return new URLSearchParams(window.location.search);
-  }
-
-  const params = readContactPrefillParams();
-  const prefill = params
-    .getAll('producto')
-    .map(value => value.trim())
-    .filter(Boolean);
-  const referencia = params.get('referencia')?.trim() ?? '';
-  const pagina = params.get('pagina')?.trim() ?? '';
-  const asesorResumen = params.get('asesor_resumen')?.trim() ?? '';
-  if (prefill.length > 0) void selector?.preseleccionar(prefill);
-  if (mensajeField && asesorResumen && !mensajeField.value.trim()) {
-    mensajeField.value = `IMEIA conversation summary:\n${asesorResumen}`;
-  }
-  if (mensajeField && !mensajeField.value.trim() && (prefill.length || pagina)) {
-    mensajeField.value = `I would like information and a quote for: ${prefill.join(', ')}${referencia ? ` (Model ${referencia})` : ''}.\nProduct page: ${pagina}`;
-  }
-
-  form?.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (!form || enviando) return;
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
+    function setStatus(message: string, kind: 'success' | 'error' | null) {
+      if (!status) return;
+      status.hidden = !message;
+      status.className = kind ? `form-status ${kind}` : 'form-status';
+      status.textContent = message;
+      if (message) status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    if (selector && !selector.validar()) return;
-
-    enviando = true;
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending…';
+    function resetSubmitButton() {
+      if (!submitBtn) return;
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitLabel;
     }
-    setStatus('', null);
-    if (whatsappFallback) whatsappFallback.hidden = true;
 
-    const data = new FormData(form);
-    const phone = collectVisitorPhone(form);
-    try {
-      const result = await submitCotizacion({
-        locale: 'en',
-        origen: 'contact_form',
-        nombre: (data.get('nombre') as string) ?? '',
-        email: (data.get('email') as string) ?? '',
-        telefono: phone.telefono,
-        telefono_raw: phone.telefono_raw,
-        telefono_pais: phone.telefono_pais,
-        mensaje: (data.get('mensaje') as string) ?? '',
-        consentimiento_datos: data.get('consentimiento') === 'on',
-        website: (data.get('website') as string) ?? '',
-        productos: selector?.elegidos() ?? [],
-      });
+    function readContactPrefillParams(): URLSearchParams {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (hash) return new URLSearchParams(hash);
+      return new URLSearchParams(window.location.search);
+    }
 
-      if (result.ok) {
-        emitAnalyticsEvent('quote_success', {
-          origin: 'contact_form',
-          locale: 'en',
-          price_mode: 'quote',
-        });
-        setStatus(mensajeExitoCotizacion('en', result.emails), 'success');
-        form.reset();
-        selector?.limpiar();
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = sentLabel;
-        }
-      } else {
-        setStatus(result.error?.trim() || 'An error occurred. Please try again.', 'error');
-        if (whatsappFallback) {
-          const fallbackMessage = [
-            'Hello, I would like to request a biomedical equipment quote.',
-            `Name: ${String(data.get('nombre') ?? '').trim()}`,
-            `Products: ${(selector?.elegidos() ?? []).map(p => p.nombre).join(', ') || 'To be defined'}`,
-            `Details: ${String(data.get('mensaje') ?? '').trim()}`,
-          ].join('\n');
-          whatsappFallback.href = `https://wa.me/573137247353?text=${encodeURIComponent(fallbackMessage)}`;
-          whatsappFallback.hidden = false;
-        }
-        resetSubmitButton();
+    const params = readContactPrefillParams();
+    const prefill = params
+      .getAll('producto')
+      .map(value => value.trim())
+      .filter(Boolean);
+    const referencia = params.get('referencia')?.trim() ?? '';
+    const pagina = params.get('pagina')?.trim() ?? '';
+    const asesorResumen = params.get('asesor_resumen')?.trim() ?? '';
+    if (prefill.length > 0) void selector?.preseleccionar(prefill);
+    if (mensajeField && asesorResumen && !mensajeField.value.trim()) {
+      mensajeField.value = `IMEIA conversation summary:\n${asesorResumen}`;
+    }
+    if (mensajeField && !mensajeField.value.trim() && (prefill.length || pagina)) {
+      mensajeField.value = `I would like information and a quote for: ${prefill.join(', ')}${referencia ? ` (Model ${referencia})` : ''}.\nProduct page: ${pagina}`;
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (enviando) return;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
       }
-    } finally {
-      enviando = false;
-    }
+
+      if (selector && !selector.validar()) return;
+
+      enviando = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+      }
+      setStatus('', null);
+      if (whatsappFallback) whatsappFallback.hidden = true;
+
+      const data = new FormData(form);
+      const phone = collectVisitorPhone(form);
+      try {
+        const result = await submitCotizacion({
+          locale: 'en',
+          origen: 'contact_form',
+          nombre: (data.get('nombre') as string) ?? '',
+          email: (data.get('email') as string) ?? '',
+          telefono: phone.telefono,
+          telefono_raw: phone.telefono_raw,
+          telefono_pais: phone.telefono_pais,
+          mensaje: (data.get('mensaje') as string) ?? '',
+          consentimiento_datos: data.get('consentimiento') === 'on',
+          website: (data.get('website') as string) ?? '',
+          productos: selector?.elegidos() ?? [],
+        });
+
+        if (result.ok) {
+          emitAnalyticsEvent('quote_success', {
+            origin: 'contact_form',
+            locale: 'en',
+            price_mode: 'quote',
+          });
+          setStatus(mensajeExitoCotizacion('en', result.emails), 'success');
+          form.reset();
+          selector?.limpiar();
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = sentLabel;
+          }
+        } else {
+          setStatus(result.error?.trim() || 'An error occurred. Please try again.', 'error');
+          if (whatsappFallback) {
+            const fallbackMessage = [
+              'Hello, I would like to request a biomedical equipment quote.',
+              `Name: ${String(data.get('nombre') ?? '').trim()}`,
+              `Products: ${(selector?.elegidos() ?? []).map(p => p.nombre).join(', ') || 'To be defined'}`,
+              `Details: ${String(data.get('mensaje') ?? '').trim()}`,
+            ].join('\n');
+            whatsappFallback.href = `https://wa.me/573137247353?text=${encodeURIComponent(fallbackMessage)}`;
+            whatsappFallback.hidden = false;
+          }
+          resetSubmitButton();
+        }
+      } finally {
+        enviando = false;
+      }
+    });
   });
 </script>

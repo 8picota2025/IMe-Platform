@@ -4,10 +4,13 @@
  * por CatalogoExplorer.astro (progressive enhancement, sin SPA).
  */
 import { t, type Locale } from '../i18n/utils';
-import { normalizarTexto, type CatalogoIndexItem } from './catalogo';
+import type { CatalogoIndexItem } from './catalogo';
+import { normalizarTexto } from './normalizar-texto';
 import { getAccionComercial } from './comercial';
 import { etiquetaDisponibilidad, valorCortoDisponibilidad } from './disponibilidad-producto';
+import { fichaSinMencionPrecio } from './ficha-sin-precio';
 import { normalizarMoneda, tienePrecioPublico } from './format';
+import { getOptimizedImageUrl, isSupabaseStorageImage, rutaVarianteLocal } from './image';
 import { resetTransientUiState } from './motion';
 import {
   getComparador,
@@ -16,6 +19,8 @@ import {
   MAX_COMPARADOR,
   COMPARADOR_EVENT,
 } from './comparador';
+import { bindBuscadorGuiado } from './buscador-guiado-ui';
+import { olvidarSiReabre, reemplazarUrl } from './historial';
 
 const PAGE_SIZE = 48;
 const SEARCH_SYNONYMS: Record<string, string[]> = {
@@ -343,6 +348,19 @@ export function initCatalogo(locale: Locale): () => void {
   const root = document.getElementById('catalogo-root');
   if (!root) return () => undefined;
 
+  // Todos los listeners llevan esta señal: limpiar y volver a iniciar no duplica ninguno.
+  const control = new AbortController();
+  const { signal } = control;
+  let saliendo = false;
+  document.addEventListener(
+    'astro:before-preparation',
+    evento => {
+      saliendo = true;
+      olvidarSiReabre(evento, 'imeFamilia');
+    },
+    { signal }
+  );
+
   const productImageObserver =
     'IntersectionObserver' in window
       ? new IntersectionObserver(
@@ -445,9 +463,11 @@ export function initCatalogo(locale: Locale): () => void {
   const quickviewWhatsapp = document.getElementById(
     'quickview-whatsapp'
   ) as HTMLAnchorElement | null;
-  let cleanupComparadorWindow: (() => void) | null = null;
 
   const state = parseStateFromUrl();
+  // La familia no va en la URL (ver serializeState): solo al volver con Atrás o recargar sale del historial.
+  const familiaGuardada = (history.state as { imeFamilia?: unknown } | null)?.imeFamilia;
+  if (!state.familia && typeof familiaGuardada === 'string') state.familia = familiaGuardada;
   const staticPage = root.dataset['staticPage'] === 'true';
   let fullCatalogRequested = state.todos;
   let catalogoIndex: CatalogoIndexItem[] | null = null;
@@ -555,6 +575,9 @@ export function initCatalogo(locale: Locale): () => void {
     link.href = href;
     const image = document.createElement('img');
     image.className = 'producto-card__img';
+    image.addEventListener('load', () =>
+      image.classList.toggle('foto-entera', image.naturalWidth < image.naturalHeight * 1.2)
+    );
     image.src = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
     image.dataset['lazySrc'] = imagen;
     image.alt = item.nombre;
@@ -564,7 +587,22 @@ export function initCatalogo(locale: Locale): () => void {
     image.decoding = 'async';
     const media = document.createElement('div');
     media.className = 'producto-card__img-wrapper';
-    media.appendChild(image);
+    const avif = item.imagen_avif
+      ? rutaVarianteLocal(imagen, 400)
+      : isSupabaseStorageImage(imagen)
+        ? getOptimizedImageUrl(imagen, 400, 'avif')
+        : '';
+    if (avif) {
+      const picture = document.createElement('picture');
+      const source = document.createElement('source');
+      source.type = 'image/avif';
+      source.dataset['lazySrcset'] = avif;
+      picture.style.display = 'contents';
+      picture.append(source, image);
+      media.appendChild(picture);
+    } else {
+      media.appendChild(image);
+    }
     const body = document.createElement('div');
     body.className = 'producto-card__body';
     const family = document.createElement('p');
@@ -622,7 +660,12 @@ export function initCatalogo(locale: Locale): () => void {
   }
 
   function syncFiltrosUI(): void {
-    if (buscarInput) buscarInput.value = state.q;
+    if (buscarInput && buscarInput.value.trim() !== state.q) buscarInput.value = state.q;
+    document.querySelectorAll<HTMLButtonElement>('[data-buscador-chip]').forEach(btn => {
+      const activo = (btn.dataset['buscadorChip'] ?? '') === state.familia && state.familia !== '';
+      btn.classList.toggle('is-active', activo);
+      btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    });
     if (ordenSelect) ordenSelect.value = state.orden;
     familiaLista?.querySelectorAll<HTMLButtonElement>('[data-familia-filter]').forEach(btn => {
       const valor = btn.dataset['familiaFilter'] ?? '';
@@ -662,13 +705,17 @@ export function initCatalogo(locale: Locale): () => void {
 
   function bindTipoFilterButtons(container: HTMLElement | null): void {
     container?.querySelectorAll<HTMLButtonElement>('[data-tipo-filter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const valor = btn.dataset['tipoFilter'] ?? '';
-        state.tipo = state.tipo === valor ? '' : valor;
-        state.pagina = 1;
-        syncFiltrosUI();
-        applyFiltros();
-      });
+      btn.addEventListener(
+        'click',
+        () => {
+          const valor = btn.dataset['tipoFilter'] ?? '';
+          state.tipo = state.tipo === valor ? '' : valor;
+          state.pagina = 1;
+          syncFiltrosUI();
+          applyFiltros();
+        },
+        { signal }
+      );
     });
   }
 
@@ -759,17 +806,21 @@ export function initCatalogo(locale: Locale): () => void {
         input.type = 'checkbox';
         input.id = id;
         input.checked = state.facetas.get(clave)?.has(valor) ?? false;
-        input.addEventListener('change', () => {
-          if (input.checked) {
-            if (!state.facetas.has(clave)) state.facetas.set(clave, new Set());
-            state.facetas.get(clave)?.add(valor);
-          } else {
-            state.facetas.get(clave)?.delete(valor);
-            if (state.facetas.get(clave)?.size === 0) state.facetas.delete(clave);
-          }
-          state.pagina = 1;
-          applyFiltros();
-        });
+        input.addEventListener(
+          'change',
+          () => {
+            if (input.checked) {
+              if (!state.facetas.has(clave)) state.facetas.set(clave, new Set());
+              state.facetas.get(clave)?.add(valor);
+            } else {
+              state.facetas.get(clave)?.delete(valor);
+              if (state.facetas.get(clave)?.size === 0) state.facetas.delete(clave);
+            }
+            state.pagina = 1;
+            applyFiltros();
+          },
+          { signal }
+        );
         label.appendChild(input);
         label.append(` ${valor}`);
         grupo.appendChild(label);
@@ -793,11 +844,15 @@ export function initCatalogo(locale: Locale): () => void {
     anterior.className = 'btn btn-secondary';
     anterior.textContent = t(locale, 'comun.anterior');
     anterior.disabled = actual <= 1;
-    anterior.addEventListener('click', () => {
-      state.pagina = Math.max(1, state.pagina - 1);
-      applyFiltros();
-      scrollToResultados();
-    });
+    anterior.addEventListener(
+      'click',
+      () => {
+        state.pagina = Math.max(1, state.pagina - 1);
+        applyFiltros();
+        scrollToResultados();
+      },
+      { signal }
+    );
 
     const info = document.createElement('p');
     info.className = 'catalogo-paginacion__info';
@@ -808,11 +863,15 @@ export function initCatalogo(locale: Locale): () => void {
     siguiente.className = 'btn btn-secondary';
     siguiente.textContent = t(locale, 'comun.siguiente');
     siguiente.disabled = actual >= totalPaginas;
-    siguiente.addEventListener('click', () => {
-      state.pagina = Math.min(totalPaginas, state.pagina + 1);
-      applyFiltros();
-      scrollToResultados();
-    });
+    siguiente.addEventListener(
+      'click',
+      () => {
+        state.pagina = Math.min(totalPaginas, state.pagina + 1);
+        applyFiltros();
+        scrollToResultados();
+      },
+      { signal }
+    );
 
     paginacion.append(anterior, info, siguiente);
   }
@@ -896,6 +955,7 @@ export function initCatalogo(locale: Locale): () => void {
   async function applyFiltros(): Promise<void> {
     if (staticPage && (fullCatalogRequested || hasActiveFilters())) {
       await materializeMatchingRemoteCards();
+      if (signal.aborted) return;
     }
     const mostrarGrid = shouldShowGrid(state);
 
@@ -934,7 +994,7 @@ export function initCatalogo(locale: Locale): () => void {
         contador.textContent = `${visibles.length} ${etiqueta}`;
       }
       renderPaginacion(totalPaginas, state.pagina);
-      history.replaceState(null, '', buildUrl());
+      escribirUrl();
       return;
     }
 
@@ -986,8 +1046,10 @@ export function initCatalogo(locale: Locale): () => void {
     }
 
     if (grid) {
-      const resto = cards.filter(card => !visibles.includes(card));
-      [...visibles, ...resto].forEach(card => grid.appendChild(card));
+      const enVista = new Set(visibles);
+      const orden = [...visibles, ...cards.filter(card => !enVista.has(card))];
+      // Mover las tarjetas obliga a recalcular toda la página: solo si el orden cambia.
+      if (orden.some((card, i) => grid.children[i] !== card)) grid.append(...orden);
     }
 
     const totalPaginas = Math.max(1, Math.ceil(visibles.length / PAGE_SIZE));
@@ -1020,7 +1082,13 @@ export function initCatalogo(locale: Locale): () => void {
 
     renderPaginacion(totalPaginas, state.pagina);
     updateFamiliaActual();
-    history.replaceState(null, '', buildUrl());
+    escribirUrl();
+  }
+
+  function escribirUrl(): void {
+    // Con una navegación en curso, la entrada actual ya puede ser la de otra página.
+    if (saliendo) return;
+    reemplazarUrl(buildUrl(), { imeFamilia: state.familia });
   }
 
   function buildUrl(): string {
@@ -1047,41 +1115,81 @@ export function initCatalogo(locale: Locale): () => void {
     setFiltrosPanelOpen(false);
   }
 
-  // Búsqueda con debounce
+  // Búsqueda con debounce. En la página estática, vaciar la consulta
+  // vuelve al listado completo: la cabecera guiada no es un overview de familias.
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+  function aplicarTexto(newQ: string): void {
+    if (newQ && state.familia) {
+      state.familia = '';
+      state.tipo = '';
+      state.todos = true;
+    } else if (!newQ && state.todos && !state.familia && !staticPage) {
+      const noOtherFilters =
+        !state.tipo &&
+        state.comercial.size === 0 &&
+        !state.destacado &&
+        !state.nuevo &&
+        !state.disponible &&
+        state.modalidades.size === 0 &&
+        state.facetas.size === 0;
+      if (noOtherFilters) state.todos = false;
+    }
+    state.q = newQ;
+    state.pagina = 1;
+    syncFiltrosUI();
+    void applyFiltros();
+  }
   const onBuscarInput = () => {
     if (debounceTimer) clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
-      const newQ = buscarInput?.value.trim() ?? '';
-      if (newQ && state.familia) {
-        state.familia = '';
-        state.tipo = '';
-        state.todos = true;
-      } else if (!newQ && state.todos && !state.familia) {
-        const noOtherFilters =
-          !state.tipo &&
-          state.comercial.size === 0 &&
-          !state.destacado &&
-          !state.nuevo &&
-          !state.disponible &&
-          state.modalidades.size === 0 &&
-          state.facetas.size === 0;
-        if (noOtherFilters) state.todos = false;
-      }
-      state.q = newQ;
-      state.pagina = 1;
-      syncFiltrosUI();
-      applyFiltros();
-    }, 300);
+      aplicarTexto(buscarInput?.value.trim() ?? '');
+    }, 220);
   };
-  buscarInput?.addEventListener('input', onBuscarInput);
+  buscarInput?.addEventListener('input', onBuscarInput, { signal });
+
+  const buscadorGuiado = bindBuscadorGuiado(locale, {
+    onCommitQuery: query => {
+      if (debounceTimer) clearTimeout(debounceTimer);
+      aplicarTexto(query.trim());
+    },
+    onSelectFamilia: slug => {
+      if (debounceTimer) clearTimeout(debounceTimer);
+      state.familia = slug;
+      state.tipo = '';
+      state.q = '';
+      state.pagina = 1;
+      state.todos = false;
+      syncFiltrosUI();
+      void applyFiltros();
+      scrollToResultados();
+    },
+  });
+
+  const onChipClick = (evento: MouseEvent) => {
+    const target = evento.target;
+    if (!(target instanceof Element)) return;
+    const btn = target.closest<HTMLButtonElement>('[data-buscador-chip]');
+    if (!btn) return;
+    if (debounceTimer) clearTimeout(debounceTimer);
+    const next = btn.dataset['buscadorChip'] ?? '';
+    state.familia = state.familia === next ? '' : next;
+    state.tipo = '';
+    state.q = '';
+    state.pagina = 1;
+    state.todos = state.familia === '' && staticPage;
+    buscadorGuiado.close();
+    syncFiltrosUI();
+    void applyFiltros();
+    if (state.familia) scrollToResultados();
+  };
+  document.addEventListener('click', onChipClick, { signal });
 
   const onOrdenChange = () => {
     state.orden = ordenSelect?.value || 'relevancia';
     state.pagina = 1;
     applyFiltros();
   };
-  ordenSelect?.addEventListener('change', onOrdenChange);
+  ordenSelect?.addEventListener('change', onOrdenChange, { signal });
 
   // Navegación por familia (overview)
   familiasView?.querySelectorAll<HTMLAnchorElement>('[data-familia-link]').forEach(enlace => {
@@ -1097,7 +1205,7 @@ export function initCatalogo(locale: Locale): () => void {
       applyFiltros();
       scrollToResultados();
     };
-    enlace.addEventListener('click', onClick);
+    enlace.addEventListener('click', onClick, { signal });
   });
 
   // Filtro por familia (sidebar)
@@ -1115,7 +1223,7 @@ export function initCatalogo(locale: Locale): () => void {
       syncFiltrosUI();
       applyFiltros();
     };
-    btn.addEventListener('click', onClick);
+    btn.addEventListener('click', onClick, { signal });
   });
 
   const onFamiliaActualQuitar = () => {
@@ -1125,7 +1233,7 @@ export function initCatalogo(locale: Locale): () => void {
     syncFiltrosUI();
     applyFiltros();
   };
-  familiaActualQuitar?.addEventListener('click', onFamiliaActualQuitar);
+  familiaActualQuitar?.addEventListener('click', onFamiliaActualQuitar, { signal });
 
   // Filtro tipo comercial
   comercialContenedor
@@ -1138,7 +1246,7 @@ export function initCatalogo(locale: Locale): () => void {
         state.pagina = 1;
         applyFiltros();
       };
-      input.addEventListener('change', onChange);
+      input.addEventListener('change', onChange, { signal });
     });
 
   // Filtros destacado / nuevo
@@ -1147,37 +1255,45 @@ export function initCatalogo(locale: Locale): () => void {
     state.pagina = 1;
     applyFiltros();
   };
-  destacadoInput?.addEventListener('change', onDestacadoChange);
+  destacadoInput?.addEventListener('change', onDestacadoChange, { signal });
   const onNuevoChange = () => {
     state.nuevo = nuevoInput?.checked ?? false;
     state.pagina = 1;
     applyFiltros();
   };
-  nuevoInput?.addEventListener('change', onNuevoChange);
+  nuevoInput?.addEventListener('change', onNuevoChange, { signal });
 
   disponibilidadInputs.forEach(input => {
-    input.addEventListener('change', () => {
-      if (input.checked) {
-        state.disponible = input.value;
-        disponibilidadInputs.forEach(other => {
-          if (other !== input) other.checked = false;
-        });
-      } else if (!disponibilidadInputs.some(other => other.checked)) {
-        state.disponible = '';
-      }
-      state.pagina = 1;
-      applyFiltros();
-    });
+    input.addEventListener(
+      'change',
+      () => {
+        if (input.checked) {
+          state.disponible = input.value;
+          disponibilidadInputs.forEach(other => {
+            if (other !== input) other.checked = false;
+          });
+        } else if (!disponibilidadInputs.some(other => other.checked)) {
+          state.disponible = '';
+        }
+        state.pagina = 1;
+        applyFiltros();
+      },
+      { signal }
+    );
   });
 
   modalidadInputs.forEach(input => {
-    input.addEventListener('change', () => {
-      const valor = input.dataset['filtroModalidad'] ?? '';
-      if (input.checked) state.modalidades.add(valor);
-      else state.modalidades.delete(valor);
-      state.pagina = 1;
-      applyFiltros();
-    });
+    input.addEventListener(
+      'change',
+      () => {
+        const valor = input.dataset['filtroModalidad'] ?? '';
+        if (input.checked) state.modalidades.add(valor);
+        else state.modalidades.delete(valor);
+        state.pagina = 1;
+        applyFiltros();
+      },
+      { signal }
+    );
   });
 
   // Mostrar todos
@@ -1194,11 +1310,11 @@ export function initCatalogo(locale: Locale): () => void {
       setFiltrosPanelOpen(false);
       scrollToResultados();
     };
-    btn.addEventListener('click', onClick);
+    btn.addEventListener('click', onClick, { signal });
   });
 
   // Reset de filtros
-  resetBtns.forEach(btn => btn.addEventListener('click', resetFiltros));
+  resetBtns.forEach(btn => btn.addEventListener('click', resetFiltros, { signal }));
 
   // Drawer de filtros (mobile)
   const onFiltrosToggle = () => {
@@ -1206,23 +1322,27 @@ export function initCatalogo(locale: Locale): () => void {
     setFiltrosPanelOpen(abierto);
     if (abierto) filtrosPanel?.querySelector<HTMLElement>('input, button, a')?.focus();
   };
-  filtrosToggle?.addEventListener('click', onFiltrosToggle);
+  filtrosToggle?.addEventListener('click', onFiltrosToggle, { signal });
   const onFiltrosCerrar = () => {
     setFiltrosPanelOpen(false);
     filtrosToggle?.focus();
   };
-  filtrosCerrar?.addEventListener('click', onFiltrosCerrar);
+  filtrosCerrar?.addEventListener('click', onFiltrosCerrar, { signal });
   const onFiltrosKeydown = (evento: KeyboardEvent) => {
     if (evento.key === 'Escape' && filtrosPanel?.classList.contains('catalogo-filtros--abierto')) {
       setFiltrosPanelOpen(false);
       filtrosToggle?.focus();
     }
   };
-  filtrosPanel?.addEventListener('keydown', onFiltrosKeydown);
-  filtrosBackdrop?.addEventListener('click', () => {
-    setFiltrosPanelOpen(false);
-    filtrosToggle?.focus();
-  });
+  filtrosPanel?.addEventListener('keydown', onFiltrosKeydown, { signal });
+  filtrosBackdrop?.addEventListener(
+    'click',
+    () => {
+      setFiltrosPanelOpen(false);
+      filtrosToggle?.focus();
+    },
+    { signal }
+  );
 
   function modalidadTexto(valor?: string): string {
     if (valor === 'dropship') return t(locale, 'catalogo.modalidad_dropship');
@@ -1257,8 +1377,9 @@ export function initCatalogo(locale: Locale): () => void {
     const precio = card.dataset['precio'] ?? '';
     const href = card.dataset['href'] ?? '#';
     const sinVenta = card.dataset['sinVenta'] === '1';
+    const sinMencionPrecio = fichaSinMencionPrecio(card.dataset['productoSlug']);
     const whatsappHref = `https://wa.me/573137247353?text=${encodeURIComponent(
-      `${sinVenta ? t(locale, 'producto.sin_venta_cta') : t(locale, 'producto.cta_consultar_disponibilidad')}: ${nombre}`
+      `${sinVenta ? t(locale, 'producto.catalogo_consulta') : t(locale, 'producto.cta_consultar_disponibilidad')}: ${nombre}`
     )}`;
 
     quickviewImagen.src = imagen;
@@ -1277,17 +1398,22 @@ export function initCatalogo(locale: Locale): () => void {
       fulfillment_mode: fulfillment,
     };
     if (quickviewDisponibilidad)
-      quickviewDisponibilidad.textContent = sinVenta
-        ? t(locale, 'producto.sin_venta_cta')
-        : etiquetaDisponibilidad(entradaDisponibilidad, locale, stockLimitadoTexto);
+      quickviewDisponibilidad.textContent =
+        sinVenta || sinMencionPrecio
+          ? t(locale, 'producto.catalogo_consulta_disponibilidad')
+          : etiquetaDisponibilidad(entradaDisponibilidad, locale, stockLimitadoTexto);
     if (quickviewStock)
-      quickviewStock.textContent = sinVenta
-        ? t(locale, 'producto.sin_venta_cta')
-        : valorCortoDisponibilidad(entradaDisponibilidad, locale, stockLimitadoTexto);
-    if (quickviewPrecio)
+      quickviewStock.textContent =
+        sinVenta || sinMencionPrecio
+          ? t(locale, 'producto.catalogo_consulta_disponibilidad')
+          : valorCortoDisponibilidad(entradaDisponibilidad, locale, stockLimitadoTexto);
+    if (quickviewPrecio) {
       quickviewPrecio.textContent = sinVenta
-        ? t(locale, 'producto.sin_venta_cta')
+        ? t(locale, 'producto.catalogo_consulta_precio')
         : precioTexto(card);
+      const filaPrecio = quickviewPrecio.parentElement;
+      if (filaPrecio) filaPrecio.hidden = sinMencionPrecio;
+    }
     if (quickviewFicha) quickviewFicha.href = href;
 
     // Misma política que ProductoCard/Landing/crear-pago (F4.2) — no rutear por tipo_comercial.
@@ -1501,37 +1627,33 @@ export function initCatalogo(locale: Locale): () => void {
       syncCheckboxes(resultado.slugs);
       syncBar(resultado.slugs);
     };
-    document.addEventListener('change', onCompareChange);
+    document.addEventListener('change', onCompareChange, { signal });
 
     const onComparadorChange = ((evento: CustomEvent<string[]>) => {
       syncCheckboxes(evento.detail);
       syncBar(evento.detail);
     }) as EventListener;
-    window.addEventListener(COMPARADOR_EVENT, onComparadorChange);
-    cleanupComparadorWindow = () => {
-      document.removeEventListener('change', onCompareChange);
-      window.removeEventListener(COMPARADOR_EVENT, onComparadorChange);
-    };
+    window.addEventListener(COMPARADOR_EVENT, onComparadorChange, { signal });
 
     const onVaciar = () => {
       clearComparador();
       if (dialog?.open) renderTabla([]);
     };
-    vaciarBtn?.addEventListener('click', onVaciar);
+    vaciarBtn?.addEventListener('click', onVaciar, { signal });
 
     const onVer = () => {
       renderTabla(getComparador());
       resetTransientUiState();
       dialog?.showModal();
     };
-    verBtn?.addEventListener('click', onVer);
+    verBtn?.addEventListener('click', onVer, { signal });
 
     const onCerrar = () => dialog?.close();
-    cerrarBtn?.addEventListener('click', onCerrar);
+    cerrarBtn?.addEventListener('click', onCerrar, { signal });
     const onDialogClick = (evento: MouseEvent) => {
       if (dialog && evento.target === dialog) dialog.close();
     };
-    dialog?.addEventListener('click', onDialogClick);
+    dialog?.addEventListener('click', onDialogClick, { signal });
   }
 
   const onQuickViewClick = (event: MouseEvent) => {
@@ -1542,17 +1664,25 @@ export function initCatalogo(locale: Locale): () => void {
     if (!card) return;
     renderQuickView(card);
   };
-  document.addEventListener('click', onQuickViewClick);
+  document.addEventListener('click', onQuickViewClick, { signal });
 
   const quickviewClose = quickviewDialog?.querySelector('[data-quickview-close]');
   const closeQuickView = () => quickviewDialog?.close();
-  quickviewClose?.addEventListener('click', closeQuickView);
-  quickviewDialog?.addEventListener('click', event => {
-    if (event.target === quickviewDialog) quickviewDialog.close();
-  });
-  quickviewDialog?.addEventListener('close', () => {
-    if (quickviewCta) quickviewCta.onclick = null;
-  });
+  quickviewClose?.addEventListener('click', closeQuickView, { signal });
+  quickviewDialog?.addEventListener(
+    'click',
+    event => {
+      if (event.target === quickviewDialog) quickviewDialog.close();
+    },
+    { signal }
+  );
+  quickviewDialog?.addEventListener(
+    'close',
+    () => {
+      if (quickviewCta) quickviewCta.onclick = null;
+    },
+    { signal }
+  );
 
   updateFiltrosToggle(false);
   syncFiltrosUI();
@@ -1560,10 +1690,10 @@ export function initCatalogo(locale: Locale): () => void {
   initComparador();
 
   return () => {
+    control.abort();
     productImageObserver?.disconnect();
     if (debounceTimer) clearTimeout(debounceTimer);
-    cleanupComparadorWindow?.();
-    document.removeEventListener('click', onQuickViewClick);
+    buscadorGuiado.cleanup();
     setFiltrosPanelOpen(false);
   };
 }

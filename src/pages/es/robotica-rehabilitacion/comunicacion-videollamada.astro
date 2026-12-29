@@ -42,11 +42,8 @@ const jsonLd = combineJsonLd(
   currentPath="/es/robotica-rehabilitacion/comunicacion-videollamada"
   jsonLd={jsonLd}
 >
-  <div
-    class="page-hero"
-    style="padding-top:130px;padding-bottom:var(--space-lg);background:var(--off)"
-  >
-    <div class="container" style="max-width:760px">
+  <div class="page-hero">
+    <div class="container container--lectura">
       <nav class="breadcrumb" aria-label="Ruta">
         <a href="/es/">Inicio</a> /{' '}
         <a href="/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/"
@@ -57,7 +54,7 @@ const jsonLd = combineJsonLd(
       </nav>
       <h1>Comunicación y recepción en instalaciones con PadBot P2</h1>
       <ResumenLinea locale={locale} slug={TELEPRESENCIA_SLUG} />
-      <p style="color:var(--text-mid);line-height:1.6">
+      <p>
         El catálogo publica el PadBot P2 como robot de comunicación y recepción, plegable, con
         pantalla HD de 10 pulgadas, WiFi/4G, video llamada, control remoto y autocarga. El precio se
         cotiza. No diagnostica ni sustituye al personal.
@@ -68,7 +65,7 @@ const jsonLd = combineJsonLd(
       </p>
     </div>
   </div>
-  <section class="container" style="max-width:760px;padding:var(--space-xl) 0">
+  <section class="container container--lectura" style="padding-block:var(--space-xl)">
     <h2>Casos de uso que salen de la ficha</h2>
     <ul>
       <li>Presencia por video llamada dentro de la institución, con control remoto.</li>

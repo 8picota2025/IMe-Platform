@@ -4,7 +4,7 @@
 # https://i-me.com.co/llms.txt
 # No hay Disallow por UA de GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot,
 # PerplexityBot, Google-Extended, Googlebot, Bingbot, Applebot, Applebot-Extended
-# ni meta-externalagent. El 429 de LiteSpeed se documenta en
+# ni meta-externalagent. El 429 del CDN de Hostinger se documenta en
 # docs/seo/runbook-crawlers-ia-hostinger.md.
 
 User-agent: *

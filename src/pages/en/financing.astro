@@ -21,14 +21,19 @@ const canonical = buildCanonical('/en/financing');
   currentPath="/en/financing"
   ogImage={getInstitutionalOgImage()}
 >
-  <div
-    class="page-hero"
-    style="padding-top:130px;padding-bottom:var(--space-2xl);background:var(--t900);color:white"
-  >
+  <div class="page-hero page-hero--foto">
+    <div class="page-hero__foto" aria-hidden="true">
+      <img
+        src="/assets/img/hospital-facility.webp"
+        alt=""
+        width="1536"
+        height="864"
+        fetchpriority="high"
+      />
+    </div>
     <div class="container">
-      <span class="section-tag-light">Financing</span>
-      <h1 style="color:white;margin:0.75rem 0">Medical Equipment Acquisition Plans</h1>
-      <p style="color:rgba(255,255,255,0.78);max-width:600px;margin:0">
+      <h1>Medical Equipment Acquisition Plans</h1>
+      <p>
         We support healthcare institutions with flexible acquisition plans for biomedical
         technology, including projects for clinics, imaging centers and surgical rooms.
       </p>
@@ -57,19 +62,16 @@ const canonical = buildCanonical('/en/financing');
       <h2>What to expect from the process</h2>
       <ul class="features-grid" role="list">
         <li class="feature-card">
-          <div class="feature-icon" aria-hidden="true">1</div>
           <h3>Project assessment</h3>
           <p>We review equipment needs, scope, delivery context and institutional profile.</p>
         </li>
         <li class="feature-card">
-          <div class="feature-icon" aria-hidden="true">2</div>
           <h3>Indicative structuring</h3>
           <p>
             Possible terms are explored based on the project and the applicable evaluation path.
           </p>
         </li>
         <li class="feature-card">
-          <div class="feature-icon" aria-hidden="true">3</div>
           <h3>Formal proposal</h3>
           <p>
             Final conditions are confirmed only through a written proposal from I-ME or a partner.
@@ -103,22 +105,8 @@ const canonical = buildCanonical('/en/financing');
 </Layout>
 
 <style>
-  .section-tag-light {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: white;
-    background: rgba(255, 255, 255, 0.15);
-    padding: 0.3rem 0.875rem;
-    border-radius: 999px;
-    margin-block-end: 0.75rem;
-  }
   .financing-intro {
     max-width: 760px;
-    margin-inline: auto;
     margin-block-end: var(--space-2xl);
   }
   .financing-intro h2 {
@@ -135,7 +123,7 @@ const canonical = buildCanonical('/en/financing');
   .financing-confianza {
     background: linear-gradient(135deg, rgba(15, 76, 92, 0.08), rgba(15, 76, 92, 0.02));
     border: 1px solid rgba(15, 76, 92, 0.18);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 1.5rem 1.75rem;
     margin-block: var(--space-xl);
     box-shadow: 0 10px 30px rgba(15, 76, 92, 0.08);
@@ -144,7 +132,7 @@ const canonical = buildCanonical('/en/financing');
     display: inline-block;
     margin: 0 0 0.75rem;
     padding: 0.3rem 0.75rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: rgba(15, 76, 92, 0.12);
     color: var(--t700);
     font-size: 0.75rem;
@@ -177,21 +165,9 @@ const canonical = buildCanonical('/en/financing');
   }
   .feature-card {
     background: var(--off);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 1.75rem;
     border: 1px solid var(--border);
-  }
-  .feature-icon {
-    width: 2.5rem;
-    height: 2.5rem;
-    display: inline-grid;
-    place-items: center;
-    font-size: 1rem;
-    font-weight: 700;
-    border-radius: 999px;
-    color: white;
-    background: var(--t700);
-    margin-block-end: 0.75rem;
   }
   .feature-card h3 {
     font-size: 1rem;
@@ -211,7 +187,7 @@ const canonical = buildCanonical('/en/financing');
     padding: 1.25rem 1.5rem;
   }
   .financing-disclaimer h3 {
-    color: #a67c00;
+    color: #7a5b00;
     font-size: 0.9rem;
     font-weight: 700;
     margin: 0 0 0.5rem;

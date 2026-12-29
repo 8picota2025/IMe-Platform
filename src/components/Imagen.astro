@@ -1,0 +1,26 @@
+---
+/**
+ * Imagen local con sus variantes AVIF. Sin variantes, o sin AVIF en el navegador,
+ * se ve la original. El <picture> no crea caja: el CSS se aplica a la <img>.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { srcsetVariantes } from '../lib/imagen-local';
+
+interface Props extends HTMLAttributes<'img'> {
+  src: string;
+  alt: string;
+  width: string;
+  height: string;
+  /** Ancho que ocupa la imagen en pantalla, para elegir variante. */
+  sizes: string;
+}
+
+const { src, sizes, ...resto } = Astro.props;
+const srcset = srcsetVariantes(src);
+---
+
+<picture style="display:contents">
+  <slot />
+  {srcset && <source type="image/avif" srcset={srcset} sizes={sizes} />}
+  <img src={src} {...resto} />
+</picture>

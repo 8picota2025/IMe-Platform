@@ -1,22 +1,26 @@
 ---
 import TiendaCategoria from '../../components/TiendaCategoria.astro';
-import { productosTienda, textoSeoTienda } from '../../lib/tienda-catalogo';
+import { muletasTienda, productosTienda, textoSeoTienda } from '../../lib/tienda-catalogo';
+import { formatMoneda, tienePrecioPublico } from '../../lib/format';
 
 const locale = 'es' as const;
 const { productos, rango } = await productosTienda(locale, 'bastones');
 if (!rango) throw new Error('Bastones sin precio de catálogo');
+const muletas = await muletasTienda(locale);
 const seo = textoSeoTienda(locale, 'bastones', rango);
 ---
 
 <TiendaCategoria
   locale={locale}
+  familia={{ slug: 'movilidad-rehabilitacion', nombre: 'Movilidad y rehabilitación' }}
   currentPath="/es/bastones/"
   title={seo.title}
   description={seo.description}
   h1={seo.h1}
   lead={seo.lead}
   intro={[
-    'Los bastones de este listado son los publicados con precio. Recatones, manilares, muletas y bastones axilares no entran en el rango.',
+    'Un bastón de un apoyo sirve para repartir el peso al caminar. El de cuatro apoyos se sostiene solo y da una base más amplia. El plegable se guarda en un bolso y el de invidente trae bandas reflectivas.',
+    'Compare en cada ficha la altura regulable y la capacidad de peso. El rango de precios es de los bastones que ya lo publican; los demás se cotizan. Las muletas están al final.',
   ]}
   productos={productos}
   faqs={[
@@ -29,4 +33,21 @@ const seo = textoSeoTienda(locale, 'bastones', rango);
       a: 'Sí. El precio publicado incluye IVA. El envío se cotiza aparte.',
     },
   ]}
-/>
+>
+  <h2 id="muletas">Muletas</h2>
+  <p>
+    La muleta convencional va bajo el brazo y se elige por talla. La canadiense sujeta el antebrazo
+    y se regula en altura.
+  </p>
+  <ul>
+    {
+      muletas.map(muleta => (
+        <li>
+          <a href={`/es/productos/${muleta.slug}/`}>{muleta.nombre}</a>
+          {tienePrecioPublico(muleta.precio) &&
+            `: ${formatMoneda(muleta.precio, muleta.moneda, locale)}`}
+        </li>
+      ))
+    }
+  </ul>
+</TiendaCategoria>

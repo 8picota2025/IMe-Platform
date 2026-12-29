@@ -5,7 +5,13 @@ vi.mock('./supabase', () => ({
 }));
 
 import { getSupabaseClient } from './supabase';
-import { preguntarAsesor, resetCatalogoPublicadoCache, ASESOR_POLL_DEADLINE_MS } from './asesor';
+import {
+  preguntarAsesor,
+  resetCatalogoPublicadoCache,
+  ASESOR_POLL_DEADLINE_MS,
+  isRetryableAsesorPollError,
+  isRetryableAsesorTurnPollError,
+} from './asesor';
 
 const getClient = vi.mocked(getSupabaseClient);
 
@@ -629,5 +635,288 @@ describe('preguntarAsesor error handling', () => {
       resume: true,
       mensaje: 'Tienes holters?',
     });
+  });
+
+  it('sigue pollando tras 504 AGENT_TIMEOUT transitorio y entrega el reply', async () => {
+    vi.useFakeTimers();
+    const invoke = vi
+      .fn()
+      .mockResolvedValueOnce({
+        data: {
+          status: 'pending',
+          turn_id: '11111111-1111-4111-8111-111111111111',
+          texto: '',
+          productos: [],
+          accion_handoff: null,
+          modo: 'rag',
+        },
+        error: null,
+      })
+      .mockResolvedValueOnce({
+        data: { error: { code: 'AGENT_TIMEOUT', message: 'gateway timeout' } },
+        error: {
+          message: 'Edge Function returned a non-2xx status code',
+          context: new Response(JSON.stringify({ error: { code: 'AGENT_TIMEOUT' } }), {
+            status: 504,
+          }),
+        },
+      })
+      .mockResolvedValueOnce({
+        data: {
+          status: 'replied',
+          turn_id: '11111111-1111-4111-8111-111111111111',
+          texto: 'Sí, tenemos monitores para UCI.',
+          productos: [],
+          accion_handoff: null,
+          modo: 'rag',
+        },
+        error: null,
+      });
+    getClient.mockReturnValue({ functions: { invoke } } as never);
+
+    try {
+      const pending = preguntarAsesor({
+        mensaje: 'Necesito un monitor para UCI',
+        historial: [],
+        locale: 'es',
+      });
+      await vi.runAllTimersAsync();
+      const resultado = await pending;
+
+      expect(resultado.ok).toBe(true);
+      if (!resultado.ok) throw new Error('expected success');
+      expect(resultado.respuesta.texto).toContain('monitores');
+      expect(invoke).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('sigue pollando tras 5xx transitorio y entrega el reply', async () => {
+    vi.useFakeTimers();
+    const invoke = vi
+      .fn()
+      .mockResolvedValueOnce({
+        data: {
+          status: 'pending',
+          turn_id: '11111111-1111-4111-8111-111111111111',
+          texto: '',
+          productos: [],
+          accion_handoff: null,
+          modo: 'rag',
+        },
+        error: null,
+      })
+      .mockResolvedValueOnce({
+        data: null,
+        error: {
+          message: 'Edge Function returned a non-2xx status code',
+          context: new Response('{}', { status: 502 }),
+        },
+      })
+      .mockResolvedValueOnce({
+        data: {
+          status: 'replied',
+          turn_id: '11111111-1111-4111-8111-111111111111',
+          texto: 'Tenemos bombas de infusión en catálogo.',
+          productos: [],
+          accion_handoff: null,
+          modo: 'rag',
+        },
+        error: null,
+      });
+    getClient.mockReturnValue({ functions: { invoke } } as never);
+
+    try {
+      const pending = preguntarAsesor({
+        mensaje: 'Tienes bombas de infusión?',
+        historial: [],
+        locale: 'es',
+      });
+      await vi.runAllTimersAsync();
+      const resultado = await pending;
+
+      expect(resultado.ok).toBe(true);
+      if (!resultado.ok) throw new Error('expected success');
+      expect(resultado.respuesta.texto).toContain('bombas');
+      expect(invoke).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('sigue pollando si invoke lanza un error de red y luego llega el reply', async () => {
+    vi.useFakeTimers();
+    const invoke = vi
+      .fn()
+      .mockResolvedValueOnce({
+        data: {
+          status: 'pending',
+          turn_id: '11111111-1111-4111-8111-111111111111',
+          texto: '',
+          productos: [],
+          accion_handoff: null,
+          modo: 'rag',
+        },
+        error: null,
+      })
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      .mockResolvedValueOnce({
+        data: {
+          status: 'replied',
+          turn_id: '11111111-1111-4111-8111-111111111111',
+          texto: 'Sí, manejamos desfibriladores hospitalarios.',
+          productos: [],
+          accion_handoff: null,
+          modo: 'rag',
+        },
+        error: null,
+      });
+    getClient.mockReturnValue({ functions: { invoke } } as never);
+
+    try {
+      const pending = preguntarAsesor({
+        mensaje: 'Tienes desfibriladores?',
+        historial: [],
+        locale: 'es',
+      });
+      await vi.runAllTimersAsync();
+      const resultado = await pending;
+
+      expect(resultado.ok).toBe(true);
+      if (!resultado.ok) throw new Error('expected success');
+      expect(resultado.respuesta.texto).toContain('desfibriladores');
+      expect(invoke).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('un 504 durante el poll no aborta antes del deadline de 180 s', async () => {
+    vi.useFakeTimers();
+    const invoke = vi
+      .fn()
+      .mockImplementation((_name: string, options: { body?: { turnId?: string } }) => {
+        if (!options.body?.turnId) {
+          return Promise.resolve({
+            data: {
+              status: 'pending',
+              turn_id: '11111111-1111-4111-8111-111111111111',
+              texto: '',
+              productos: [],
+              accion_handoff: null,
+              modo: 'rag',
+            },
+            error: null,
+          });
+        }
+        return Promise.resolve({
+          data: { error: { code: 'AGENT_TIMEOUT' } },
+          error: {
+            message: 'Edge Function returned a non-2xx status code',
+            context: { status: 504 },
+          },
+        });
+      });
+    getClient.mockReturnValue({ functions: { invoke } } as never);
+
+    try {
+      const pending = preguntarAsesor({
+        mensaje: 'Busco un ecógrafo portátil',
+        historial: [],
+        locale: 'es',
+      });
+      await vi.advanceTimersByTimeAsync(ASESOR_POLL_DEADLINE_MS - 5_000);
+      let settled = false;
+      void pending.then(() => {
+        settled = true;
+      });
+      await Promise.resolve();
+      expect(settled).toBe(false);
+
+      await vi.advanceTimersByTimeAsync(10_000);
+      const resultado = await pending;
+      expect(resultado).toEqual({
+        ok: false,
+        error: {
+          tipo: 'no_disponible',
+          clase: 'agent_poll_timeout',
+          turnId: '11111111-1111-4111-8111-111111111111',
+        },
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('no reintenta un 403 de sesión durante el poll', async () => {
+    vi.useFakeTimers();
+    const invoke = vi
+      .fn()
+      .mockResolvedValueOnce({
+        data: {
+          status: 'pending',
+          turn_id: '11111111-1111-4111-8111-111111111111',
+          texto: '',
+          productos: [],
+          accion_handoff: null,
+          modo: 'rag',
+        },
+        error: null,
+      })
+      .mockResolvedValueOnce({
+        data: { error: { code: 'FORBIDDEN', message: 'Turno no pertenece a la sesion' } },
+        error: {
+          message: 'Edge Function returned a non-2xx status code',
+          context: { status: 403 },
+        },
+      });
+    getClient.mockReturnValue({ functions: { invoke } } as never);
+
+    try {
+      const pending = preguntarAsesor({
+        mensaje: 'Tienes holters?',
+        historial: [],
+        locale: 'es',
+      });
+      await vi.runAllTimersAsync();
+      const resultado = await pending;
+
+      expect(resultado).toEqual({
+        ok: false,
+        error: {
+          tipo: 'error',
+          clase: 'session_forbidden',
+          turnId: '11111111-1111-4111-8111-111111111111',
+        },
+      });
+      expect(invoke).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('clasificación de errores reintentables del poll', () => {
+  it('el invoke inicial no trata 504/503 como reintento de poll, pero el turno sí', () => {
+    expect(isRetryableAsesorPollError({ tipo: 'no_disponible', clase: 'agent_timeout' })).toBe(
+      false
+    );
+    expect(isRetryableAsesorPollError({ tipo: 'no_disponible', clase: 'agent_unavailable' })).toBe(
+      false
+    );
+    expect(isRetryableAsesorTurnPollError({ tipo: 'no_disponible', clase: 'agent_timeout' })).toBe(
+      true
+    );
+    expect(
+      isRetryableAsesorTurnPollError({ tipo: 'no_disponible', clase: 'agent_unavailable' })
+    ).toBe(true);
+    expect(isRetryableAsesorTurnPollError({ tipo: 'error', clase: 'generic' })).toBe(true);
+    expect(isRetryableAsesorTurnPollError({ tipo: 'error', clase: 'session_forbidden' })).toBe(
+      false
+    );
+    expect(
+      isRetryableAsesorTurnPollError({ tipo: 'verificacion', clase: 'turnstile_forbidden' })
+    ).toBe(false);
   });
 });

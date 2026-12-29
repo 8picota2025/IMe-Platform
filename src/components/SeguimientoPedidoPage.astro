@@ -54,11 +54,11 @@ const copy = {
   noindex={true}
 >
   <section class="commerce-route container">
-    <span class="section-tag">{copy.badge}</span>
+    <span class="page-hero__tema">{copy.badge}</span>
     <h1>{copy.title}</h1>
     <p>{copy.description}</p>
 
-    <form class="commerce-route__form" data-order-tracking-form>
+    <form class="commerce-route__form" method="post" data-order-tracking-form data-locale={locale}>
       <label>
         <span>{copy.ref}</span>
         <input name="reference" autocomplete="off" required />
@@ -80,31 +80,33 @@ const copy = {
     </section>
   </section>
 
-  <script is:inline define:vars={{ isEn }}>
-    const form = document.querySelector('[data-order-tracking-form]');
-    form?.addEventListener('submit', event => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const reference = String(data.get('reference') || '').trim();
-      const email = String(data.get('email') || '').trim();
-      const text = isEn
-        ? `Hello I-ME, I want to check order/quote status. Reference: ${reference}. Email: ${email}.`
-        : `Hola I-ME, quiero consultar el estado de mi pedido/cotización. Referencia: ${reference}. Correo: ${email}.`;
-      window.location.href = `https://wa.me/573137247353?text=${encodeURIComponent(text)}`;
+  <script>
+    import { enCadaPagina } from '../lib/ciclo-pagina';
+
+    enCadaPagina<HTMLFormElement>('seguimiento', '[data-order-tracking-form]', form => {
+      const isEn = form.dataset.locale === 'en';
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const reference = String(data.get('reference') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const text = isEn
+          ? `Hello I-ME, I want to check order/quote status. Reference: ${reference}. Email: ${email}.`
+          : `Hola I-ME, quiero consultar el estado de mi pedido/cotización. Referencia: ${reference}. Correo: ${email}.`;
+        window.location.href = `https://wa.me/573137247353?text=${encodeURIComponent(text)}`;
+      });
     });
   </script>
 </Layout>
 
 <style>
   .commerce-route {
-    padding-block: clamp(3rem, 8vw, 6rem);
+    padding-block: clamp(7rem, 5.5rem + 5vw, 10rem) clamp(3rem, 8vw, 6rem);
   }
   .commerce-route h1 {
     max-width: 760px;
     margin: 0.4rem 0 1rem;
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    line-height: 0.95;
     color: var(--ink);
   }
   .commerce-route p {
@@ -159,7 +161,7 @@ const copy = {
   }
   .commerce-route__states li {
     padding: 0.35rem 0.7rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: var(--white);
     color: var(--text-mid);
   }

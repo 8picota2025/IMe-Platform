@@ -5,21 +5,24 @@
  * Nothing is sent to Google until the existing consent gate loads the tag.
  */
 
+import { limpiarUrlAnalitica } from './enlace-privado';
+
 const LANDING_KEY = 'ime_analytics_landing';
 
 /**
  * GA4 partía landingPage entre `/es` y `/es/`. Las rutas HTML llevan barra final.
  * Un archivo (`/llms.txt`, imágenes) no se toca.
+ * También quita los datos privados: todo page_location sale de aquí.
  */
 export function canonicalPublicUrl(href: string): string {
   try {
-    const url = new URL(href, 'https://i-me.com.co');
+    const url = new URL(limpiarUrlAnalitica(href), 'https://i-me.com.co');
     if (!/\.[a-z0-9]{1,8}$/i.test(url.pathname) && !url.pathname.endsWith('/')) {
       url.pathname = `${url.pathname}/`;
     }
     return url.toString();
   } catch {
-    return href;
+    return limpiarUrlAnalitica(href);
   }
 }
 
@@ -46,7 +49,11 @@ export function rememberAnalyticsLanding(
     if (storage.getItem(LANDING_KEY)) return;
     storage.setItem(
       LANDING_KEY,
-      JSON.stringify({ ...page, page_location: canonicalPublicUrl(page.page_location) })
+      JSON.stringify({
+        ...page,
+        page_location: canonicalPublicUrl(page.page_location),
+        page_referrer: limpiarUrlAnalitica(page.page_referrer),
+      })
     );
   } catch {
     // sessionStorage can be blocked. The live URL is still sent after consent.
@@ -65,8 +72,10 @@ export function readAnalyticsLanding(
     const parsed = JSON.parse(raw) as Partial<AnalyticsLanding>;
     if (typeof parsed.page_location !== 'string' || !parsed.page_location) return null;
     return {
-      page_location: parsed.page_location,
-      page_referrer: typeof parsed.page_referrer === 'string' ? parsed.page_referrer : '',
+      // Una sesión abierta antes de este filtro puede tener guardada la URL completa.
+      page_location: limpiarUrlAnalitica(parsed.page_location),
+      page_referrer:
+        typeof parsed.page_referrer === 'string' ? limpiarUrlAnalitica(parsed.page_referrer) : '',
       page_title: typeof parsed.page_title === 'string' ? parsed.page_title : '',
     };
   } catch {

@@ -358,11 +358,22 @@ async function despertarLote(
     fila.out_created_at > mejor.out_created_at ? fila : mejor
   );
   const token = latest.out_claim_token;
-  const texto = (latest.out_body ?? '').trim();
   const phoneNumberId = latest.out_phone_number_id ?? graph?.phoneNumberId ?? null;
   const recentOutbound = await contextoSalidaReciente(supabase, fromWa);
   // Un lote de solo acuses se despierta igual: el agente decide. No se cierra aquí.
+  // La marca va solo en messages/text del asistente; acuses, locale y holding
+  // siguen leyendo el body original.
   const trivialAck = filas.every(fila => esAcuseTrivial(fila.out_body ?? ''));
+  const marcas = await marcasAdjuntoPorWamid(
+    supabase,
+    filas.map(fila => fila.out_wamid)
+  );
+  const messages = filas.map(row => ({
+    wamid: row.out_wamid,
+    body: cuerpoConMarcaAdjunto(row.out_body, marcas.get(row.out_wamid) ?? null),
+  }));
+  const latestMarcado = messages.find(mensaje => mensaje.wamid === latest.out_wamid);
+  const texto = (latestMarcado?.body ?? latest.out_body ?? '').trim();
   const payload = {
     source: 'whatsapp-cloud',
     channel: 'imeia',
@@ -372,7 +383,7 @@ async function despertarLote(
     sender_id: fromWa,
     recipient: whatsAppRecipient(recipientId),
     reply_endpoint: 'whatsapp-imeia-reply',
-    messages: filas.map(row => ({ wamid: row.out_wamid, body: row.out_body })),
+    messages,
     recent_outbound: recentOutbound,
     trivial_ack: trivialAck,
     wamid: latest.out_wamid,
@@ -454,6 +465,114 @@ async function contextoSalidaReciente(
 function cola(fromWa: string): string {
   const digits = fromWa.replace(/\D/g, '');
   return digits.length <= 4 ? digits : `…${digits.slice(-4)}`;
+}
+
+const KINDS_ADJUNTO = new Set(['document', 'image', 'audio', 'video']);
+const NOMBRE_ADJUNTO_MAX = 180;
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
+/** El nombre llega del cliente: sin saltos de línea y con longitud acotada. */
+export function limpiarNombreAdjunto(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  const limpio = Array.from(raw, ch => {
+    const code = ch.charCodeAt(0);
+    return code < 32 || code === 127 || ch === '[' || ch === ']' ? ' ' : ch;
+  })
+    .join('')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, NOMBRE_ADJUNTO_MAX)
+    .trim();
+  return limpio.length > 0 ? limpio : null;
+}
+
+function mensajesDesdeRaw(raw: unknown): Record<string, unknown>[] {
+  const root = asRecord(raw);
+  if (!root) return [];
+  const nested = asRecord(root.message);
+  if (nested) return [nested];
+  const found: Record<string, unknown>[] = [];
+  const entries = Array.isArray(root.entry) ? root.entry : [];
+  for (const entry of entries) {
+    const changes = asRecord(entry)?.changes;
+    if (!Array.isArray(changes)) continue;
+    for (const change of changes) {
+      const messages = asRecord(asRecord(change)?.value)?.messages;
+      if (!Array.isArray(messages)) continue;
+      for (const message of messages) {
+        const rec = asRecord(message);
+        if (rec) found.push(rec);
+      }
+    }
+  }
+  return found;
+}
+
+function mensajePorWamid(raw: unknown, wamid: string): Record<string, unknown> | null {
+  const mensajes = mensajesDesdeRaw(raw);
+  const exacto = mensajes.find(mensaje => mensaje.id === wamid);
+  if (exacto) return exacto;
+  return mensajes.length === 1 ? (mensajes[0] ?? null) : null;
+}
+
+/** Marca que el lector del asistente ya reconoce. No cambiar el formato. */
+export function marcaAdjuntoWhatsApp(kind: string, raw: unknown, wamid: string): string | null {
+  if (!KINDS_ADJUNTO.has(kind)) return null;
+  const mensaje = mensajePorWamid(raw, wamid);
+  const media = asRecord(mensaje?.[kind]);
+  const filename = limpiarNombreAdjunto(media?.filename);
+  if (filename) return `[documento adjunto: ${filename}]`;
+  return `[${kind}]`;
+}
+
+export function cuerpoConMarcaAdjunto(body: string | null, marca: string | null): string | null {
+  if (!marca) return body;
+  const actual = body ?? '';
+  if (actual.includes(marca)) return body;
+  return actual ? `${actual} ${marca}` : marca;
+}
+
+/**
+ * Lee kind/raw con el cliente de servicio. Si la consulta falla, el lote
+ * sale igual que hoy: sin marca y sin bloquear el despacho.
+ */
+async function marcasAdjuntoPorWamid(
+  supabase: SupabaseClient,
+  wamids: readonly string[]
+): Promise<Map<string, string>> {
+  const marcas = new Map<string, string>();
+  const ids = wamids.filter(id => id.length > 0);
+  if (ids.length === 0) return marcas;
+  try {
+    const { data, error } = await supabase
+      .from('whatsapp_inbound_events')
+      .select('wamid, kind, raw')
+      .in('wamid', ids);
+    if (error) {
+      console.error('[whatsapp-dispatch] adjuntos:', error.message);
+      return marcas;
+    }
+    for (const row of (data ?? []) as Array<{
+      wamid?: string;
+      kind?: string;
+      raw?: unknown;
+    }>) {
+      if (!row.wamid || !row.kind) continue;
+      const marca = marcaAdjuntoWhatsApp(row.kind, row.raw, row.wamid);
+      if (marca) marcas.set(row.wamid, marca);
+    }
+  } catch (err) {
+    console.error(
+      '[whatsapp-dispatch] adjuntos:',
+      err instanceof Error ? err.message : 'lookup_failed'
+    );
+  }
+  return marcas;
 }
 
 async function enviarEspera(

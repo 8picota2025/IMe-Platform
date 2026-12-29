@@ -55,7 +55,7 @@ const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-da
   data-necesidad={Astro.props.necesidad ?? ''}
   aria-labelledby={`${modalId}-title`}
 >
-  <form class="pdf-gate__form" data-pdf-gate-form novalidate>
+  <form class="pdf-gate__form" method="post" data-pdf-gate-form novalidate>
     <button
       type="button"
       class="pdf-gate__close"
@@ -137,7 +137,7 @@ const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-da
     max-height: min(92vh, 760px);
     padding: 0;
     border: 0;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     color: var(--ink);
     background: var(--white);
     box-shadow: 0 24px 80px rgba(11, 27, 34, 0.28);
@@ -264,7 +264,7 @@ const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-da
   .pdf-gate__status {
     min-height: 1.25rem;
     margin: 0;
-    color: #b42318;
+    color: var(--error);
     font-size: 0.84rem;
     font-weight: 650;
   }
@@ -283,7 +283,6 @@ const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-da
     captureCommercialAttribution,
     rememberCommercialLead,
   } from '../lib/commercial-attribution';
-  import { getSupabaseClient } from '../lib/supabase';
   import { collectVisitorPhone } from '../lib/visitor-phone-field';
 
   interface LeadResponse {
@@ -336,8 +335,12 @@ const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-da
         form.reportValidity();
         return;
       }
-      const supabase = getSupabaseClient();
+      if (submit) submit.disabled = true;
+      const supabase = await import('../lib/supabase')
+        .then(modulo => modulo.getSupabaseClient())
+        .catch(() => null);
       if (!supabase) {
+        if (submit) submit.disabled = false;
         setStatus(
           locale === 'en'
             ? 'The download service is temporarily unavailable.'
@@ -349,7 +352,6 @@ const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-da
       const attribution = captureCommercialAttribution(campaign);
       const originalText = submit?.textContent ?? '';
       if (submit) {
-        submit.disabled = true;
         submit.textContent = locale === 'en' ? 'Registering…' : 'Registrando…';
       }
       setStatus(locale === 'en' ? 'Registering your request…' : 'Registrando tu solicitud…');

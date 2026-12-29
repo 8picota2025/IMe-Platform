@@ -4,6 +4,14 @@ Fecha: 26-11-2026. El 429 a `GPTBot/1.2` y a `meta-externalagent` **no está en 
 
 Actualización 10-12-2026: GPTBot y `meta-externalagent` siguen recibiendo HTTP 429 en el HTML público. Sigue siendo un límite de la plataforma Hostinger/LiteSpeed, no una regla del repositorio. Hace falta el ticket a Hostinger. `scripts/probe-ai-crawlers.sh --warn-only` informa el código sin fallar el script; sin esa bandera el script sale distinto de cero si un UA de la lista recibe 429 o 403 en HTML público.
 
+Actualización 25-12-2026. Sustituye lo que se dice más abajo sobre el origen del 429 y sobre hPanel:
+
+- Con el User-Agent simulado desde una sola máquina, 200 en `robots.txt`, portada, familia, ficha y `llms.txt` para OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Bingbot, Applebot y Googlebot. **429** para GPTBot (todo menos `robots.txt`) y para `meta-externalagent` (el HTML). No prueba que la IP real de cada bot pase.
+- La respuesta 429 trae `server: hcdn` y `x-hcdn-request-id`, sin `x-hcdn-upstream-rt`: la emite el CDN de Hostinger, no el sitio.
+- GPTBot reúne contenido para entrenar modelos. La búsqueda de ChatGPT usa OAI-SearchBot (<https://developers.openai.com/api/docs/bots>), que no recibe 429 en esta prueba.
+- Hostinger sí documenta un control por bot: **Performance → CDN → AI Audit**, o **Analytics → AI traffic → AI crawlers → Manage crawlers**, con un interruptor «Block» (<https://www.hostinger.com/support/how-to-allow-or-block-ai-crawlers-on-your-hostinger-website/>). También dice que un bot bloqueado ahí recibe 403 y que los límites de ritmo (429) solo los cambia soporte (<https://www.hostinger.com/support/?p=16168>). Orden: mirar que GPTBot y `meta-externalagent` no estén bloqueados y, si siguen en 429, abrir el ticket con el `x-hcdn-request-id` de una respuesta reciente.
+- IndexNow: hasta esta fecha todos los despliegues lo ejecutaron en dry-run. Desde este cambio el despliegue de producción avisa solo de las URLs nuevas, retiradas o con otro `lastmod`. Se apaga con la variable de repositorio `INDEXNOW_SEND=0`.
+
 ## Qué se comprobó en el código
 
 - `public/robots.txt` tiene un solo grupo `User-agent: *`. No hay `Disallow` de GPTBot, ChatGPT, OpenAI, ClaudeBot, PerplexityBot, Google-Extended, Googlebot, Bingbot, Applebot ni `meta-externalagent`. `/_astro/` no está bloqueado. Admin, comercial, mkt y pagos siguen en `Disallow`.

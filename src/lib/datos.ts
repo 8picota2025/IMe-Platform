@@ -13,6 +13,8 @@ import { resolveFamiliaIcono } from './familias';
 import { resolveMarca } from './producto-origen';
 import { resolvePrecioPublico } from './format';
 import { corregirTypoPortatil } from './copy-publico';
+import { conNombreDescriptivo } from '../data/nombres-descriptivos';
+import { quitarNotasInternas, quitarPreguntasInternas } from './notas-internas';
 
 import mockFamilias from '../data/mock-familias.json';
 import mockArticulos from '../data/mock-articulos.json';
@@ -24,15 +26,16 @@ import { esProductoDePrueba } from './productos-prueba';
 import mockTipos from '../data/mock-tipos.json';
 import productImageManifest from '../data/product-image-manifest.json';
 
-function aplicarTypoPortatil<T extends Producto>(producto: T): T {
+function limpiarTextos<T extends Producto>(producto: T): T {
+  const limpiar = (texto: string) => corregirTypoPortatil(quitarNotasInternas(texto));
   return {
     ...producto,
     nombre: corregirTypoPortatil(producto.nombre),
-    descripcion_corta: corregirTypoPortatil(producto.descripcion_corta),
-    descripcion_larga: corregirTypoPortatil(producto.descripcion_larga),
-    valor: producto.valor ? corregirTypoPortatil(producto.valor) : producto.valor,
-    beneficios: producto.beneficios.map(corregirTypoPortatil),
-    preguntas_frecuentes: producto.preguntas_frecuentes.map(item => ({
+    descripcion_corta: limpiar(producto.descripcion_corta),
+    descripcion_larga: limpiar(producto.descripcion_larga),
+    valor: producto.valor ? limpiar(producto.valor) || null : producto.valor,
+    beneficios: producto.beneficios.map(limpiar).filter(Boolean),
+    preguntas_frecuentes: quitarPreguntasInternas(producto.preguntas_frecuentes).map(item => ({
       q: corregirTypoPortatil(item.q),
       a: corregirTypoPortatil(item.a),
     })),
@@ -320,7 +323,7 @@ function mapProductoSupabase(raw: any, locale: Locale): Producto {
   const originalFamilySlug = familiaSlugPorId?.[raw.familia_id] ?? '';
   const familySlug = correctedFamilySlug(raw.slug, originalFamilySlug);
   const familyWasCorrected = familySlug !== originalFamilySlug;
-  return aplicarTypoPortatil({
+  const producto: Producto = {
     id: raw.id,
     slug: raw.slug,
     familia_id: familyWasCorrected
@@ -363,7 +366,8 @@ function mapProductoSupabase(raw: any, locale: Locale): Producto {
     nuevo: raw.nuevo,
     activo: raw.activo,
     orden: raw.orden,
-  });
+  };
+  return limpiarTextos(conNombreDescriptivo(producto, locale));
 }
 
 /* ============================================================
@@ -574,7 +578,7 @@ function mapProducto(raw: (typeof mockProductos)[0], locale: Locale): Producto {
   const correctedFamily = familyWasCorrected
     ? mockFamilias.find(family => family.slug === familySlug)
     : undefined;
-  return aplicarTypoPortatil({
+  const producto: Producto = {
     id: raw.id,
     slug: raw.slug,
     familia_id: correctedFamily?.id ?? raw.familia_id,
@@ -622,7 +626,8 @@ function mapProducto(raw: (typeof mockProductos)[0], locale: Locale): Producto {
     activo: raw.activo,
     orden: raw.orden,
     ...mockCamposIdioma(raw, locale),
-  });
+  };
+  return limpiarTextos(conNombreDescriptivo(producto, locale));
 }
 
 /** Especificaciones y alt de galería por idioma (mock). Vacío si el JSON no los trae. */

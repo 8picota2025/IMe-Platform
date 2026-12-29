@@ -18,12 +18,14 @@ const canonical = buildCanonical('/en/families');
 const title = 'Biomedical equipment families | I-ME';
 const description =
   'Index of the published I-ME catalog families. Each link opens that line’s landing page.';
-const familias = FAMILIA_SEO.filter(content => content.slug !== 'terapia-de-infusion').map(content => ({
-  slug: content.slug,
-  name: familiaDisplayName(content, locale),
-  description: content.description_en,
-  href: `/en/families/${content.slug}/`,
-}));
+const familias = FAMILIA_SEO.filter(content => content.slug !== 'terapia-de-infusion').map(
+  content => ({
+    slug: content.slug,
+    name: familiaDisplayName(content, locale),
+    description: content.description_en,
+    href: `/en/families/${content.slug}/`,
+  })
+);
 const jsonLd = combineJsonLd(
   buildOrganizationJsonLd(),
   buildBreadcrumbJsonLd([
@@ -56,15 +58,24 @@ const jsonLd = combineJsonLd(
   currentPath="/en/families"
   jsonLd={jsonLd}
 >
-  <div class="page-hero" style="padding-top:130px;padding-bottom:var(--space-lg);background:var(--off)">
-    <div class="container" style="max-width:760px">
-      <nav class="breadcrumb" aria-label="Breadcrumb" style="margin-bottom:1rem;font-size:0.875rem">
+  <div class="page-hero page-hero--foto">
+    <div class="page-hero__foto" aria-hidden="true">
+      <img
+        src="/assets/img/avances-tecnologicos-diagnostico-tratamiento-colombia.webp"
+        alt=""
+        width="1168"
+        height="784"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="container container--lectura">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/en/">Home</a><span aria-hidden="true"> / </span>
         <span aria-current="page">Families</span>
       </nav>
-      <span class="section-tag">Catalog</span>
+      <p class="page-hero__tema">Catalog</p>
       <h1>Biomedical equipment families</h1>
-      <p style="color:var(--text-mid);margin:0.75rem 0 0;line-height:1.55">
+      <p>
         Each family brings together the landing page and the published equipment in that line. The
         full catalog remains available to filter by type.
       </p>

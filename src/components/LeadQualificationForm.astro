@@ -41,6 +41,7 @@ const turnstileSiteKey = (
 ---
 
 <form
+  method="post"
   id={formId}
   class="lqf"
   novalidate
@@ -247,7 +248,7 @@ const turnstileSiteKey = (
   }
   .lqf-step {
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 1.75rem 1.6rem 1.85rem;
     background: var(--white);
     margin: 0;
@@ -290,7 +291,7 @@ const turnstileSiteKey = (
     color: var(--ink);
   }
   .req {
-    color: #c0392b;
+    color: var(--error);
   }
   .lqf-field input,
   .lqf-field textarea,
@@ -358,12 +359,12 @@ const turnstileSiteKey = (
     color: #2a7d1e;
   }
   .lqf-status.is-err {
-    color: #c0392b;
+    color: var(--error);
   }
   .lqf-field.is-invalid input,
   .lqf-field.is-invalid textarea,
   .lqf-field.is-invalid select {
-    border-color: #c0392b;
+    border-color: var(--error);
   }
   .lqf-honeypot {
     position: absolute;

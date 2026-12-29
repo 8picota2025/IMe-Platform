@@ -181,4 +181,24 @@ describe('relacion-accesorios', () => {
     const inversa = seleccionarRelacionados(camaVariante, [], catalogo).map(item => item.slug);
     expect(inversa).not.toContain(cama.slug);
   });
+
+  it('pone primero el mismo tipo y reparte los enlaces entre toda la familia', () => {
+    const familia = Array.from({ length: 24 }, (_, i) => ({
+      ...producto({
+        slug: `mesa-${String(i).padStart(2, '0')}`,
+        nombre: `Mesa ${i}`,
+        sku: null,
+        tipo_comercial: 'equipo',
+      }),
+      tipo_id: i % 2 ? 'impar' : 'par',
+    }));
+    const enlazadas = new Set<string>();
+    for (const item of familia) {
+      const relacionados = seleccionarRelacionados(item, familia, familia);
+      expect(relacionados).toHaveLength(8);
+      expect(relacionados.every(otro => otro.tipo_id === item.tipo_id)).toBe(true);
+      for (const otro of relacionados) enlazadas.add(otro.slug);
+    }
+    expect(enlazadas.size).toBe(familia.length);
+  });
 });

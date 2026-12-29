@@ -119,7 +119,7 @@ const clientConfig = JSON.stringify({
   <section class="proposal-page">
     <div class="container proposal-grid">
       <div class="proposal-copy">
-        <span class="section-tag">{copy.kicker}</span>
+        <span class="page-hero__tema">{copy.kicker}</span>
         <h1>{copy.title}</h1>
         <p class="proposal-lead">{copy.lead}</p>
 
@@ -142,6 +142,7 @@ const clientConfig = JSON.stringify({
       <div class="proposal-panel">
         <form
           id="article-proposal-form"
+          method="post"
           class="proposal-form"
           novalidate
           data-proposal-config={clientConfig}
@@ -255,6 +256,7 @@ const clientConfig = JSON.stringify({
   </section>
 
   <script>
+    import { enCadaPagina } from '../lib/ciclo-pagina';
     import { renderMarkdown } from '../lib/markdown';
 
     interface ProposalCopy {
@@ -312,7 +314,7 @@ const clientConfig = JSON.stringify({
 
       await loadTurnstile(turnstileSiteKey);
       const turnstile = (window as Window & { turnstile?: TurnstileApi }).turnstile;
-      if (!turnstile) return undefined;
+      if (!turnstile || !container.isConnected) return undefined;
 
       if (!turnstileWidgetId) {
         turnstileWidgetId = turnstile.render(container, {
@@ -341,6 +343,9 @@ const clientConfig = JSON.stringify({
       const submit = document.getElementById('proposal-submit') as HTMLButtonElement | null;
 
       if (!form || !body || !preview || !status || !submit) return;
+      // El widget de la visita anterior desapareció con su DOM: este formulario necesita otro.
+      turnstileWidgetId = null;
+      turnstileToken = undefined;
       const config = getConfig(form);
 
       const renderPreview = () => {
@@ -428,8 +433,7 @@ const clientConfig = JSON.stringify({
       });
     }
 
-    document.addEventListener('astro:page-load', initArticleProposalPage);
-    initArticleProposalPage();
+    enCadaPagina('propuesta-articulo', '#article-proposal-form', initArticleProposalPage);
   </script>
 </Layout>
 
@@ -445,8 +449,6 @@ const clientConfig = JSON.stringify({
   .proposal-copy h1 {
     margin: 0.5rem 0 1rem;
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    line-height: 0.95;
     color: var(--ink);
   }
   .proposal-lead {
@@ -457,7 +459,7 @@ const clientConfig = JSON.stringify({
   .proposal-panel {
     background: var(--card);
     border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
-    border-radius: 1.5rem;
+    border-radius: var(--radius);
     box-shadow: 0 16px 44px rgba(20, 38, 64, 0.08);
     padding: 1.25rem;
   }
@@ -498,7 +500,7 @@ const clientConfig = JSON.stringify({
   .proposal-field select {
     width: 100%;
     border: 1px solid var(--border);
-    border-radius: 1rem;
+    border-radius: var(--radius);
     background: var(--paper);
     color: var(--ink);
     padding: 0.85rem 1rem;
@@ -526,7 +528,7 @@ const clientConfig = JSON.stringify({
   .proposal-preview__body {
     min-height: 10rem;
     border: 1px solid var(--border);
-    border-radius: 1rem;
+    border-radius: var(--radius);
     background: color-mix(in srgb, var(--off) 72%, white);
     padding: 1rem;
   }

@@ -102,6 +102,7 @@ import {
   bindQuoteProductIngest,
   fetchResumenCatalogo,
 } from '../lib/quote-line-tools';
+import { leerActivoExcel } from '../lib/productos-import';
 import {
   archivarQuote,
   desarchivarQuote,
@@ -117,6 +118,12 @@ import {
   prepareCompetenciaForOcr,
 } from '../comercial/quote-ocr';
 import { ensureAuthSession, state as comercialState } from '../comercial/shared';
+import {
+  actualizarPedidoSinPisar,
+  avisoTransferenciaValidada,
+  conDatosFiscales,
+  transferenciaPorCompletar,
+} from '../lib/pedido-panel';
 import { getAccionComercial } from '../lib/comercial';
 import { isPurchasable, resolveAvailability } from '../lib/commerce-policy';
 import { resolvePrecioPublico } from '../lib/format';
@@ -4576,6 +4583,12 @@ async function cotizacionDetailView(): Promise<string> {
               text(row.condiciones_en)
             )}</textarea>
           </label>
+          <label class="admin-field" style="margin-top:12px"><span>Nota del correo al cliente (opcional)</span>
+            <textarea name="nota_correo" rows="3" maxlength="800" placeholder="Texto corto visible en el cuerpo del email. No es una nota interna ni entra al PDF." ${soloLectura ? 'disabled' : ''}>${escapeHtml(
+              text(row.nota_correo)
+            )}</textarea>
+            <span class="admin-help">El cliente la lee en el email. Distinta de las notas internas.</span>
+          </label>
           ${soloLectura ? '' : '<button class="admin-button" type="submit">Guardar oferta</button>'}
         </form>
       </div>
@@ -5243,6 +5256,8 @@ async function pedidoDetailView(): Promise<string> {
   const notas = (notasResult.data ?? []) as Row[];
   const timeline = (timelineResult.data ?? []) as Row[];
   const factura = (facturaResult.data ?? null) as Row | null;
+  // Sin poder leer los eventos no se sabe si falta algo: no se ofrece.
+  const porCompletar = !timelineResult.error && transferenciaPorCompletar(row, timeline);
   const actuaciones = await actuacionesHtml('pedidos', text(row.id));
   const tieneGuia = fulfillments.some(
     item => text(item.tracking_number) || text(item.tracking_url)
@@ -5371,6 +5386,11 @@ async function pedidoDetailView(): Promise<string> {
             <span class="admin-badge ${row.leida ? 'admin-badge--ok' : 'admin-badge--warn'}">${
               row.leida ? 'Leida' : 'Sin leer'
             }</span>
+            ${
+              porCompletar
+                ? '<span class="admin-badge admin-badge--warn">Transferencia validada con pasos sin completar</span>'
+                : ''
+            }
           </div>
           <div class="admin-toolbar pedido-workflow__actions">
             ${
@@ -5378,7 +5398,9 @@ async function pedidoDetailView(): Promise<string> {
               text(row.estado) === 'pendiente_validacion'
                 ? `<button class="admin-button" type="button" data-pedido-validar-transferencia="${escapeHtml(text(row.id))}">Validar transferencia</button>
                    <button class="admin-button admin-button--danger" type="button" data-pedido-rechazar-transferencia="${escapeHtml(text(row.id))}">Rechazar comprobante</button>`
-                : ''
+                : porCompletar
+                  ? `<button class="admin-button" type="button" data-pedido-validar-transferencia="${escapeHtml(text(row.id))}" data-completar>Completar pasos pendientes</button>`
+                  : ''
             }
             <button class="admin-button admin-button--ghost" type="button" data-pedido-quick-estado="procesando">Procesar</button>
             <button class="admin-button admin-button--ghost" type="button" data-pedido-quick-estado="preparando">Preparar</button>
@@ -9460,6 +9482,7 @@ async function guardarOfertaAdmin(args: GuardarOfertaArgs): Promise<boolean> {
       productos: args.lineas,
       condiciones: args.condiciones || null,
       condiciones_en: condicionesEn || null,
+      nota_correo: String(args.datos.get('nota_correo') ?? '').trim() || null,
       validez_hasta: args.validez,
       precio_total_ofertado: totalPagarCotizacion(args.lineas, {
         impuestosIncluidos: args.datos.get('impuestos_incluidos') === 'on',
@@ -9472,7 +9495,7 @@ async function guardarOfertaAdmin(args: GuardarOfertaArgs): Promise<boolean> {
     })
     .eq('id', args.id);
   if (error) {
-    const faltaColumna = /ciudad|pais|idioma|condiciones_en/i.test(error.message);
+    const faltaColumna = /ciudad|pais|idioma|condiciones_en|nota_correo/i.test(error.message);
     toast(
       faltaColumna
         ? `No se pudo guardar la oferta: falta aplicar la migración de idioma y contacto del cliente (${error.message}).`
@@ -9967,6 +9990,7 @@ function bindCotizaciones() {
       canal,
       productos: validated.lineasConMoneda,
       condiciones: validated.condicionesDom,
+      nota_correo: String(validated.datosOferta.get('nota_correo') ?? '').trim(),
       validez_hasta: validated.validezDom.trim() || null,
       moneda: validated.moneda,
       mercado: validated.mercado,
@@ -10548,7 +10572,11 @@ function bindPedidoOperaciones() {
     button.addEventListener('click', async () => {
       const id = button.dataset['pedidoValidarTransferencia'] ?? state.recordId ?? '';
       if (!id) return;
-      if (!confirm('Confirmar que el comprobante es valido y marcar el pedido como pagado?')) {
+      const pregunta =
+        'completar' in button.dataset
+          ? 'La transferencia ya esta validada. Completar los pasos que faltan (stock, avisos o factura)?'
+          : 'Confirmar que el comprobante es valido y marcar el pedido como pagado?';
+      if (!confirm(pregunta)) {
         return;
       }
       button.disabled = true;
@@ -10574,16 +10602,13 @@ function bindPedidoOperaciones() {
         ok?: boolean;
         error?: { message?: string };
         facturacion_solicitada?: boolean;
+        mensaje?: string;
       };
       if (!json.ok) {
         toast(json.error?.message || 'No se pudo validar la transferencia.');
         return;
       }
-      toast(
-        json.facturacion_solicitada
-          ? 'Transferencia validada. Pedido pagado y factura DIAN en proceso.'
-          : 'Transferencia validada. Pedido marcado como pagado. Cliente notificado.'
-      );
+      toast(avisoTransferenciaValidada(json));
       await render();
     });
   });
@@ -10821,77 +10846,18 @@ function bindPedidoOperaciones() {
       return;
     }
 
-    const { data: pedidoRow, error: loadError } = await supabase!
-      .from('pedidos')
-      .select('id,cliente_id,metadata,facturacion_electronica_solicitada')
-      .eq('id', pedidoId)
-      .maybeSingle();
-    if (loadError || !pedidoRow) {
-      toast(loadError?.message || 'Pedido no encontrado');
-      return;
-    }
-
-    const existingMeta =
-      pedidoRow.metadata &&
-      typeof pedidoRow.metadata === 'object' &&
-      !Array.isArray(pedidoRow.metadata)
-        ? { ...(pedidoRow.metadata as Row) }
-        : {};
-    const existingDraft =
-      existingMeta.dian_draft && typeof existingMeta.dian_draft === 'object'
-        ? { ...(existingMeta.dian_draft as Row) }
-        : {};
-    const existingDraftCliente =
-      existingDraft.cliente && typeof existingDraft.cliente === 'object'
-        ? { ...(existingDraft.cliente as Row) }
-        : {};
-
-    existingMeta.fiscal = {
-      ...((existingMeta.fiscal as Row) ?? {}),
-      solicitar_factura_electronica: solicitar,
-      tipo_documento: profile.tipo_documento,
-      numero_documento: profile.numero_documento,
-      tipo_persona: profile.tipo_persona,
-      razon_social: profile.razon_social,
-      email_facturacion: profile.email_facturacion,
-      responsable_iva: profile.responsable_iva === true,
+    const guardado = await actualizarPedidoSinPisar(supabase!, pedidoId, metadata => ({
+      metadata: conDatosFiscales(metadata, profile),
+      facturacion_electronica_solicitada: solicitar,
+      facturacion_electronica_estado: solicitar ? 'pendiente_envio' : 'no_solicitada',
       direccion_facturacion: profile.direccion_facturacion,
-    };
-
-    if (solicitar) {
-      existingDraft.cliente = {
-        ...existingDraftCliente,
-        tipo_documento: profile.tipo_documento,
-        numero_documento: profile.numero_documento,
-        tipo_persona: profile.tipo_persona,
-        razon_social: profile.razon_social,
-        email: profile.email_facturacion,
-        responsable_iva: profile.responsable_iva === true,
-        direccion: {
-          direccion: profile.direccion_facturacion?.direccion ?? '',
-          ciudad: profile.direccion_facturacion?.ciudad ?? '',
-          departamento: profile.direccion_facturacion?.departamento ?? null,
-          pais: 'CO',
-        },
-      };
-      existingMeta.dian_draft = existingDraft;
-    }
-
-    const { error: updateError } = await supabase!
-      .from('pedidos')
-      .update({
-        metadata: existingMeta,
-        facturacion_electronica_solicitada: solicitar,
-        facturacion_electronica_estado: solicitar ? 'pendiente_envio' : 'no_solicitada',
-        direccion_facturacion: profile.direccion_facturacion,
-      })
-      .eq('id', pedidoId);
-    if (updateError) {
-      toast(updateError.message);
+    }));
+    if (!guardado.ok) {
+      toast(guardado.error);
       return;
     }
 
-    const clienteId = text((pedidoRow as Row).cliente_id);
+    const { clienteId } = guardado;
     if (clienteId) {
       await supabase!
         .from('clientes')
@@ -10923,21 +10889,9 @@ function bindPedidoOperaciones() {
         return;
       }
       button.disabled = true;
-      const { data, error } = await supabase!.functions.invoke('emitir-factura-dian', {
-        body: { pedido_id: pedidoId, force_live: true },
-      });
+      const { data, message } = await reemitirFacturaDian(pedidoId);
       button.disabled = false;
-      if (error) {
-        const context = (error as { context?: unknown }).context;
-        let message = error.message;
-        if (context instanceof Response) {
-          try {
-            const json = (await context.json()) as { error?: { message?: string } };
-            if (json?.error?.message) message = json.error.message;
-          } catch {
-            /* ignore */
-          }
-        }
+      if (message) {
         toast(message);
         return;
       }
@@ -10952,6 +10906,31 @@ function bindPedidoOperaciones() {
       await render();
     });
   });
+}
+
+/** Reemite la factura; si el intento anterior quedó en duda, pide confirmarlo. */
+async function reemitirFacturaDian(
+  pedidoId: string,
+  confirmada = false
+): Promise<{ data: unknown; message: string | null }> {
+  const { data, error } = await supabase!.functions.invoke('emitir-factura-dian', {
+    body: { pedido_id: pedidoId, force_live: true, confirmar_reemision: confirmada },
+  });
+  if (!error) return { data, message: null };
+  const context = (error as { context?: unknown }).context;
+  const detalle =
+    context instanceof Response
+      ? ((await context.json().catch(() => null)) as {
+          error?: { code?: string; message?: string };
+        } | null)
+      : null;
+  const message = detalle?.error?.message ?? error.message;
+  if (!confirmada && detalle?.error?.code === 'REEMISION_REQUIERE_CONFIRMACION') {
+    if (confirm(`${message}\n\nRevisaste Siigo y quieres emitir una factura nueva?`)) {
+      return await reemitirFacturaDian(pedidoId, true);
+    }
+  }
+  return { data: null, message };
 }
 
 function bindFacturas() {
@@ -10973,12 +10952,10 @@ function bindFacturas() {
       if (!pedidoId) return;
       if (!confirm('Reemitir factura DIAN con el borrador actual del pedido?')) return;
       button.disabled = true;
-      const { data, error } = await supabase!.functions.invoke('emitir-factura-dian', {
-        body: { pedido_id: pedidoId, force_live: true },
-      });
+      const { data, message } = await reemitirFacturaDian(pedidoId);
       button.disabled = false;
-      if (error) {
-        toast(error.message);
+      if (message) {
+        toast(message);
         return;
       }
       const json = data as { ok?: boolean; estado?: string; error?: string };
@@ -13592,7 +13569,8 @@ type ProductosExcelImportRow = Row & {
   backorder_policy: 'no' | 'notify' | 'yes';
   disponible: boolean;
   excluido_iva: boolean;
-  activo: boolean;
+  activo: boolean | null;
+  activo_reconocido: boolean;
   destacado: boolean;
   nuevo: boolean;
   ficha_pdf: string | null;
@@ -14328,11 +14306,12 @@ function bindProductExcelTools() {
       const buffer = pendingImportBuffer ?? (await readFileArrayBuffer(file));
       pendingImportBuffer = buffer;
       const result = await importProductosExcel(buffer, { createMissingTaxonomy });
-      if (status) {
-        status.textContent = `Importados ${result.upserted} productos. ${result.createdFamilies} familias y ${result.createdTypes} tipos creados. ${result.warnings.length} advertencias.`;
-      }
+      const resumen = `Importados ${result.upserted} productos. ${result.createdFamilies} familias y ${result.createdTypes} tipos creados. ${result.warnings.length} advertencias. ${result.warnings.slice(0, 5).join(' ')}`;
       toast(`Importación completada: ${result.upserted} productos`);
       await render();
+      // render() rehace el formulario: el resumen se escribe en el nuevo.
+      const estado = app.querySelector<HTMLElement>('[data-products-import-status]');
+      if (estado) estado.textContent = resumen.trim();
     } catch (error) {
       const message = formatImportError(error);
       if (status) {
@@ -14436,7 +14415,7 @@ function buildProductosTemplateWorkbook(): XLSX.WorkBook {
         fulfillment_mode: 'cotizacion',
         moneda: 'COP',
         disponible: true,
-        activo: true,
+        activo: false,
         especificaciones: '[]',
         aplicaciones_es: '[]',
         aplicaciones_en: '[]',
@@ -14452,6 +14431,9 @@ function buildProductosTemplateWorkbook(): XLSX.WorkBook {
     ['Columnas clave: slug, nombre_es, familia/tipo o familia_slug/tipo_slug.'],
     ['Las listas pueden ir separadas por salto de linea.'],
     ['Los JSON aceptan texto JSON valido.'],
+    [
+      'activo: TRUE publica, FALSE borrador. Vacio: borrador si es nuevo, sin cambios si ya existe.',
+    ],
   ]);
   XLSX.utils.book_append_sheet(workbook, readme, 'instrucciones');
   return workbook;
@@ -14576,6 +14558,12 @@ async function importProductosExcel(
       continue;
     }
 
+    if (!normalized.activo_reconocido) {
+      warnings.push(
+        `Fila ${index + 2}: valor de "activo" no reconocido; si es nuevo queda en borrador y si ya existe conserva su estado.`
+      );
+    }
+
     const familyResult = await resolveExcelFamilia(
       normalized,
       familiasMap,
@@ -14660,6 +14648,7 @@ function normalizeExcelImportRow(row: Row): ProductosExcelImportRow {
   const textValue = (key: string) => text(get(key)).trim();
   const boolValue = (key: string, fallback = false) => parseExcelBoolean(get(key), fallback);
   const numValue = (key: string) => parseExcelNumber(get(key));
+  const activo = leerActivoExcel(get('activo'));
   return {
     slug: textValue('slug'),
     sku: emptyStringToNull(textValue('sku')),
@@ -14701,7 +14690,8 @@ function normalizeExcelImportRow(row: Row): ProductosExcelImportRow {
         : 'no',
     disponible: boolValue('disponible', true),
     excluido_iva: boolValue('excluido_iva', false),
-    activo: boolValue('activo', true),
+    activo: activo.activo,
+    activo_reconocido: activo.reconocido,
     destacado: boolValue('destacado'),
     nuevo: boolValue('nuevo'),
     ficha_pdf: emptyStringToNull(textValue('ficha_pdf')),

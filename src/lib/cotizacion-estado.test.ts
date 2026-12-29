@@ -26,6 +26,8 @@ describe('guardado ignora el estado', () => {
     expect(CAMPOS_GUARDADO_COTIZACION).not.toContain('estado');
     expect(CAMPOS_GUARDADO_COTIZACION).not.toContain('oferta_enviada_at');
     expect(CAMPOS_GUARDADO_COTIZACION).not.toContain('archived_at');
+    expect(CAMPOS_GUARDADO_COTIZACION).toContain('nota_correo');
+    expect(CAMPOS_GUARDADO_COTIZACION).not.toContain('notas_internas');
   });
 
   it('proyectarGuardadoCotizacion descarta estado aunque el body lo traiga', () => {

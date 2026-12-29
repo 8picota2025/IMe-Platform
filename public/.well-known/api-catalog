@@ -1,0 +1,24 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://i-me.com.co/api/v1/",
+      "service-desc": [
+        { "href": "https://i-me.com.co/openapi.json", "type": "application/vnd.oai.openapi+json" }
+      ],
+      "service-doc": [
+        { "href": "https://i-me.com.co/en/connect-ai-assistant/", "type": "text/html", "hreflang": ["en"] },
+        { "href": "https://i-me.com.co/es/conectar-asistente-ia/", "type": "text/html", "hreflang": ["es"] }
+      ]
+    },
+    {
+      "anchor": "https://nnfbucwiasuggyfoyydo.supabase.co/functions/v1/mcp-cliente",
+      "service-desc": [
+        { "href": "https://i-me.com.co/ia/server-card.json", "type": "application/mcp-server-card+json" }
+      ],
+      "service-doc": [
+        { "href": "https://i-me.com.co/en/connect-ai-assistant/", "type": "text/html", "hreflang": ["en"] },
+        { "href": "https://i-me.com.co/es/conectar-asistente-ia/", "type": "text/html", "hreflang": ["es"] }
+      ]
+    }
+  ]
+}

@@ -360,7 +360,7 @@ const jsonLd = combineJsonLd(
     height: auto;
     display: block;
     background: var(--off2);
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
   .pilar__grid img {
     width: 100%;
@@ -369,20 +369,27 @@ const jsonLd = combineJsonLd(
     aspect-ratio: 1;
     object-fit: contain;
     background: var(--off2);
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
   .pilar__figura figcaption {
     margin-top: 0.5rem;
     color: var(--text-mid);
     font-size: 0.875rem;
   }
+  .pilar__texto section + section,
+  .pilar__texto ul + h3 {
+    margin-block-start: 2rem;
+  }
+  .pilar__texto > *,
+  .pilar__faq > * {
+    max-width: 760px;
+  }
   .pilar__texto,
   .pilar__faq {
-    max-width: 760px;
     padding-top: var(--space-xl);
   }
   .pilar__catalogo {
-    padding: var(--space-xl) 0 var(--space-2xl);
+    padding-block: var(--space-xl) var(--space-2xl);
   }
   .pilar__filtros {
     display: grid;
@@ -400,7 +407,7 @@ const jsonLd = combineJsonLd(
     border: 1px solid var(--off2);
     background: var(--off);
     color: inherit;
-    border-radius: 999px;
+    border-radius: var(--radius);
     padding: 0.45rem 0.8rem;
     font: inherit;
   }

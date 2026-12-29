@@ -5,6 +5,7 @@
 import Layout from '../layouts/Layout.astro';
 import { formatMoneda, tienePrecioPublico } from '../lib/format';
 import {
+  buildBreadcrumbJsonLd,
   buildCanonical,
   buildFaqJsonLd,
   buildProductJsonLd,
@@ -32,6 +33,10 @@ interface Props {
   faqs: Faq[];
   filtro?: boolean;
   guia?: { href: string; label: string };
+  /** Familia del catálogo a la que pertenece la categoría (miga intermedia). */
+  familia: { slug: string; nombre: string };
+  /** Lista sin precios, sin orden por precio y sin menciones a ellos. */
+  sinPrecio?: boolean;
 }
 
 const {
@@ -46,6 +51,8 @@ const {
   faqs,
   filtro = true,
   guia,
+  familia,
+  sinPrecio = false,
 } = Astro.props;
 const isEn = locale === 'en';
 const productBase = isEn ? '/en/products/' : '/es/productos/';
@@ -56,7 +63,14 @@ const productNodes = productos.flatMap(producto => {
   });
   return node ? [node] : [];
 });
+const inicio = { nombre: isEn ? 'Home' : 'Inicio', href: isEn ? '/en/' : '/es/' };
+const familiaHref = `${isEn ? '/en/families/' : '/es/familias/'}${familia.slug}/`;
 const jsonLd = combineJsonLd(
+  buildBreadcrumbJsonLd([
+    { name: inicio.nombre, url: buildCanonical(inicio.href) },
+    { name: familia.nombre, url: buildCanonical(familiaHref) },
+    { name: h1, url: buildCanonical(currentPath) },
+  ]),
   productos.length > 0
     ? buildUrlItemList({
         name: h1,
@@ -79,16 +93,20 @@ const jsonLd = combineJsonLd(
   currentPath={currentPath}
   jsonLd={jsonLd}
 >
-  <div
-    class="page-hero"
-    style="padding-top:130px;padding-bottom:var(--space-lg);background:var(--off)"
-  >
-    <div class="container" style="max-width:760px">
+  <div class="page-hero">
+    <div class="container container--lectura">
+      <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : 'Ruta'}>
+        <a href={inicio.href}>{inicio.nombre}</a>
+        <span aria-hidden="true">{' / '}</span>
+        <a href={familiaHref}>{familia.nombre}</a>
+        <span aria-hidden="true">{' / '}</span>
+        <span aria-current="page">{h1}</span>
+      </nav>
       <h1>{h1}</h1>
-      <p style="color:var(--text-mid);margin:0.75rem 0 0;line-height:1.55">{lead}</p>
+      <p>{lead}</p>
     </div>
   </div>
-  <section class="container" style="padding:var(--space-xl) 0;max-width:960px">
+  <section class="container container--lectura" style="padding-block:var(--space-xl);--col:960px">
     {intro.map(p => <p style="margin:0 0 1rem;line-height:1.6;color:var(--text-mid)">{p}</p>)}
     {
       guia && (
@@ -107,7 +125,7 @@ const jsonLd = combineJsonLd(
           <label>
             {isEn ? 'Sort' : 'Orden'}
             <select id="tienda-orden">
-              <option value="precio">{isEn ? 'Price' : 'Precio'}</option>
+              {!sinPrecio && <option value="precio">{isEn ? 'Price' : 'Precio'}</option>}
               <option value="nombre">{isEn ? 'Name' : 'Nombre'}</option>
             </select>
           </label>
@@ -119,7 +137,7 @@ const jsonLd = combineJsonLd(
         productos.map(producto => {
           const sinVenta = fichaZuoweiSinVenta(producto);
           const consulta = `https://wa.me/573137247353?text=${encodeURIComponent(
-            `${t(locale, 'producto.sin_venta_cta')}: ${producto.nombre}`
+            `${t(locale, 'producto.catalogo_consulta')}: ${producto.nombre}`
           )}`;
           return (
             <li
@@ -128,29 +146,50 @@ const jsonLd = combineJsonLd(
             >
               <a href={`${productBase}${producto.slug}/`}>
                 <strong>{producto.nombre}</strong>
-                <span>
-                  {sinVenta
-                    ? t(locale, 'producto.sin_venta_cta')
-                    : tienePrecioPublico(producto.precio)
-                      ? formatMoneda(producto.precio, producto.moneda, locale)
-                      : isEn
-                        ? 'Price on request'
-                        : 'Precio bajo cotización'}
-                </span>
+                {sinPrecio ? (
+                  <small>{producto.descripcion_corta}</small>
+                ) : (
+                  <span>
+                    {sinVenta
+                      ? t(locale, 'producto.catalogo_consulta_precio')
+                      : tienePrecioPublico(producto.precio)
+                        ? formatMoneda(producto.precio, producto.moneda, locale)
+                        : isEn
+                          ? 'Price on request'
+                          : 'Precio bajo cotización'}
+                  </span>
+                )}
               </a>
               {sinVenta ? (
                 <a href={consulta} target="_blank" rel="noopener noreferrer">
-                  {t(locale, 'producto.sin_venta_cta')}
+                  {t(locale, 'producto.catalogo_consulta')}
                 </a>
               ) : (
-                <a href={`${quoteBase}${producto.slug}`}>{isEn ? 'Request a quote' : 'Cotizar'}</a>
+                <a href={`${quoteBase}${producto.slug}`}>
+                  {sinPrecio
+                    ? t(locale, 'producto.catalogo_consulta_precio')
+                    : isEn
+                      ? 'Request a quote'
+                      : 'Cotizar'}
+                </a>
               )}
             </li>
           );
         })
       }
     </ul>
-    <h2>{isEn ? 'Shipping' : 'Envío'}</h2>
+    <slot />
+    <h2>
+      {
+        sinPrecio
+          ? isEn
+            ? 'Frequently asked questions'
+            : 'Preguntas frecuentes'
+          : isEn
+            ? 'Shipping'
+            : 'Envío'
+      }
+    </h2>
     {
       faqs.map(faq => (
         <details>
@@ -163,39 +202,38 @@ const jsonLd = combineJsonLd(
 </Layout>
 
 <script>
-  const lista = document.getElementById('tienda-lista');
-  const q = document.getElementById('tienda-q');
-  const orden = document.getElementById('tienda-orden');
-  if (
-    lista instanceof HTMLElement &&
-    q instanceof HTMLInputElement &&
-    orden instanceof HTMLSelectElement
-  ) {
-    const items = Array.from(lista.querySelectorAll('li'));
-    const aplicar = () => {
-      const texto = q.value.trim().toLocaleLowerCase();
-      const modo = orden.value;
-      const visibles = items.filter(item => {
-        const nombre = item.getAttribute('data-nombre') || '';
-        const ok = !texto || nombre.includes(texto);
-        item.hidden = !ok;
-        return ok;
-      });
-      visibles.sort((a, b) => {
-        if (modo === 'nombre') {
-          return (a.getAttribute('data-nombre') || '').localeCompare(
-            b.getAttribute('data-nombre') || ''
-          );
-        }
-        const ap = Number(a.getAttribute('data-precio') || Infinity);
-        const bp = Number(b.getAttribute('data-precio') || Infinity);
-        return ap - bp;
-      });
-      for (const item of visibles) lista.appendChild(item);
-    };
-    q.addEventListener('input', aplicar);
-    orden.addEventListener('change', aplicar);
-  }
+  import { enCadaPagina } from '../lib/ciclo-pagina';
+
+  enCadaPagina('tienda', '#tienda-lista', lista => {
+    const q = document.getElementById('tienda-q');
+    const orden = document.getElementById('tienda-orden');
+    if (q instanceof HTMLInputElement && orden instanceof HTMLSelectElement) {
+      const items = Array.from(lista.querySelectorAll('li'));
+      const aplicar = () => {
+        const texto = q.value.trim().toLocaleLowerCase();
+        const modo = orden.value;
+        const visibles = items.filter(item => {
+          const nombre = item.getAttribute('data-nombre') || '';
+          const ok = !texto || nombre.includes(texto);
+          item.hidden = !ok;
+          return ok;
+        });
+        visibles.sort((a, b) => {
+          if (modo === 'nombre') {
+            return (a.getAttribute('data-nombre') || '').localeCompare(
+              b.getAttribute('data-nombre') || ''
+            );
+          }
+          const ap = Number(a.getAttribute('data-precio') || Infinity);
+          const bp = Number(b.getAttribute('data-precio') || Infinity);
+          return ap - bp;
+        });
+        for (const item of visibles) lista.appendChild(item);
+      };
+      q.addEventListener('input', aplicar);
+      orden.addEventListener('change', aplicar);
+    }
+  });
 </script>
 
 <style>
@@ -234,8 +272,24 @@ const jsonLd = combineJsonLd(
     padding: 0.85rem 0;
     border-bottom: 1px solid var(--border);
   }
+  .tienda-lista ~ :global(h2) {
+    margin-block: 2rem 0.75rem;
+  }
+  .tienda-lista ~ :global(ul) {
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    line-height: 1.7;
+  }
   .tienda-lista a {
     color: var(--t900);
+  }
+  .tienda-lista small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--text-mid);
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
   .tienda-lista span {
     display: block;

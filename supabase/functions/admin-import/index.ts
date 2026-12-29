@@ -8,6 +8,11 @@ import {
   prepareProveedorImportRow,
   type ImportFieldError,
 } from '../../../src/lib/proveedor-import.ts';
+import {
+  agruparPorColumnas,
+  planificarImportacionProductos,
+  type ProductoExistente,
+} from '../../../src/lib/productos-import.ts';
 
 type Entity = 'clientes' | 'proveedores' | 'pedidos' | 'productos' | 'familias' | 'tipos';
 type Row = Record<string, unknown>;
@@ -238,8 +243,6 @@ Deno.serve(async req => {
       );
     }
 
-    const ventasOnlyDraft = entity === 'productos' && rol === 'ventas';
-
     if (entity === 'proveedores') {
       const result = await importProveedores(supabase, rows, {
         contactRows: Array.isArray(body.contactRows) ? body.contactRows : [],
@@ -273,10 +276,14 @@ Deno.serve(async req => {
 
     const cleanRows = sanitized.map(item => item.row);
     if (entity === 'productos') {
-      const productRows = ventasOnlyDraft
-        ? cleanRows.map(row => ({ ...row, activo: false }))
-        : cleanRows;
-      const result = await importProductos(supabase, productRows, sanitized.length);
+      const result = await importProductos(supabase, cleanRows, rol);
+      if (!result.ok) {
+        return errorResponse(
+          { code: result.code, message: result.message },
+          result.code === 'FORBIDDEN' ? 403 : 409,
+          origin
+        );
+      }
       return jsonResponse(result, origin);
     }
 
@@ -382,8 +389,11 @@ async function importPedidos(
 async function importProductos(
   supabase: ReturnType<typeof getServerSupabase>,
   rows: Row[],
-  totalRows: number
-): Promise<{ ok: boolean; processed: number; skipped: number }> {
+  rol: string
+): Promise<
+  | { ok: true; processed: number; skipped: number }
+  | { ok: false; code: 'FORBIDDEN' | 'CONFLICT'; message: string }
+> {
   const slugs = new Set<string>();
   const skus = new Set<string>();
   const skuToRow = new Map<string, number>();
@@ -409,73 +419,55 @@ async function importProductos(
     }
   });
 
-  const [existingBySku, existingBySlug] = await Promise.all([
+  const ids = [...new Set(rows.map(row => String(row.id ?? '').trim()).filter(Boolean))];
+  const [existingBySku, existingBySlug, existingById] = await Promise.all([
     fetchExistingProductos(supabase, 'sku', [...skus]),
     fetchExistingProductos(supabase, 'slug', [...slugs]),
+    fetchExistingProductos(supabase, 'id', ids),
   ]);
 
-  const resolvedRows = rows.map((row, index) => {
-    const slug = typeof row.slug === 'string' ? row.slug.trim() : '';
-    const sku = typeof row.sku === 'string' ? row.sku.trim() : '';
-    const bySku = sku ? existingBySku.get(sku) : null;
-    const bySlug = slug ? existingBySlug.get(slug) : null;
-
-    if (bySku && bySlug && bySku.id !== bySlug.id) {
-      throw new Error(
-        `Fila ${index + 2}: sku ${sku} ya pertenece a otro producto distinto del slug ${slug}.`
-      );
-    }
-
-    const existing = bySku ?? bySlug;
-    return existing ? { ...row, id: existing.id } : row;
+  const plan = planificarImportacionProductos({
+    filas: rows,
+    existentes: [...existingBySku, ...existingBySlug, ...existingById],
+    rol,
   });
+  if (!plan.ok) return plan;
 
-  // Split: existing rows (have id) vs new rows (no id).
-  // Mixing both in a single upsert causes PostgREST to include 'id' in the
-  // column list for all rows, sending NULL for new ones → NOT NULL violation.
-  const existingRows = resolvedRows.filter(row => row.id);
-  const newRows = resolvedRows.filter(row => !row.id);
-
-  if (existingRows.length) {
-    const { error } = await supabase.from('productos').upsert(existingRows, { onConflict: 'id' });
+  for (const grupo of agruparPorColumnas(plan.actualizaciones)) {
+    const { error } = await supabase.from('productos').upsert(grupo, { onConflict: 'id' });
     if (error) {
       throw new Error(`Supabase rechazo la importacion en productos: ${error.message}`);
     }
   }
 
-  if (newRows.length) {
-    const { error } = await supabase.from('productos').upsert(newRows, { onConflict: 'slug' });
+  // insert, no upsert: si el slug aparece entre la consulta y la escritura, falla
+  // en lugar de sobrescribir el producto. Las columnas ausentes toman su valor por defecto.
+  if (plan.nuevas.length) {
+    const { error } = await supabase
+      .from('productos')
+      .insert(plan.nuevas, { defaultToNull: false });
     if (error) {
       throw new Error(`Supabase rechazo la importacion en productos: ${error.message}`);
     }
   }
 
-  return { ok: true, processed: resolvedRows.length, skipped: totalRows - resolvedRows.length };
+  return { ok: true, processed: rows.length, skipped: 0 };
 }
 
 async function fetchExistingProductos(
   supabase: ReturnType<typeof getServerSupabase>,
-  column: 'sku' | 'slug',
+  column: 'sku' | 'slug' | 'id',
   values: string[]
-): Promise<Map<string, { id: string }>> {
-  const result = new Map<string, { id: string }>();
-  if (!values.length) return result;
+): Promise<ProductoExistente[]> {
+  const result: ProductoExistente[] = [];
   const chunkSize = 100;
   for (let i = 0; i < values.length; i += chunkSize) {
-    const chunk = values.slice(i, i + chunkSize);
     const { data, error } = await supabase
       .from('productos')
       .select('id,slug,sku')
-      .in(column, chunk);
+      .in(column, values.slice(i, i + chunkSize));
     if (error) throw error;
-    for (const row of (data ?? []) as Array<{
-      id: string;
-      slug?: string | null;
-      sku?: string | null;
-    }>) {
-      const key = column === 'sku' ? String(row.sku ?? '').trim() : String(row.slug ?? '').trim();
-      if (key) result.set(key, { id: row.id });
-    }
+    result.push(...((data ?? []) as ProductoExistente[]));
   }
   return result;
 }

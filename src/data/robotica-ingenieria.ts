@@ -817,7 +817,7 @@ export const PAGE = {
     rehabTitle: 'Nuevo · Rehabilitación de la marcha',
     rehabLead:
       'Exoesqueletos Zuowei ZW568 y ZW598, y silla de bipedestación Zuowei ZW518. Registro sanitario INVIMA en trámite. Garantía del fabricante Shenzhen Zuowei Technology.',
-    rehabQuote: 'No disponible — consúltenos',
+    rehabQuote: 'Disponible-Consúltenos',
   },
   en: {
     title: 'Robot Distributors in Colombia and Latin America | I-ME',
@@ -877,7 +877,7 @@ export const PAGE = {
     rehabTitle: 'New · Gait rehabilitation',
     rehabLead:
       'Zuowei ZW568 and ZW598 exoskeletons, and the Zuowei ZW518 standing chair. INVIMA sanitary registration in process. Manufacturer warranty from Shenzhen Zuowei Technology.',
-    rehabQuote: 'Not available — contact us',
+    rehabQuote: 'Available-Contact us',
   },
 };
 

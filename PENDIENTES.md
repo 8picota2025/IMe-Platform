@@ -2,6 +2,10 @@
 
 > Actualizar en cada fase. Usar exactamente las etiquetas definidas.
 
+## Nota del correo de cotización (2026-12-19)
+
+- [ ] BLOQUEANTE_BACKEND: aplicar `supabase/migrations/20261219183000_nota_correo_search_path.sql` en la base real. `20261219163000` ya está aplicada; el seguimiento solo restaura `SET search_path` en `tg_bloquear_envio_sin_aprobacion()`. No reescribe `email_templates`. En producción las tres plantillas dañadas y el `search_path` se restauraron a mano.
+
 ## CTR de las 5 familias (2026-12-17)
 
 - [ ] TODO_CLIENTE: aplicar las migraciones `20261217150000` a `20261217151600` y `20261217150200` solo con OK de Shoky. El build ya publica los artículos desde el repo; la tabla `articulos` y el CMS de landings no cambian hasta aplicar el SQL.
@@ -17,7 +21,7 @@
 
 ## SEO crawlers e IndexNow (2026-11-26)
 
-- [ ] TODO_CLIENTE: en hPanel/LiteSpeed, dejar de responder 429 a GPTBot y a `meta-externalagent` en HTML público. El repo no tiene esa regla. Runbook: `docs/seo/runbook-crawlers-ia-hostinger.md`. No desplegar ni fusionar sin OK de Shoky.
+- [ ] TODO_CLIENTE: en hPanel (Performance → CDN → AI Audit), comprobar que GPTBot y `meta-externalagent` no estén bloqueados; si siguen en 429, ticket a Hostinger. El repo no tiene esa regla: responde el CDN. Runbook: `docs/seo/runbook-crawlers-ia-hostinger.md`. No desplegar ni fusionar sin OK de Shoky.
 - [ ] TODO_CLIENTE: la propiedad GA4 `properties/546785565` no tiene streams ni datos y no está en el código. No borrarla desde aquí; Shoky o Integrador deciden si se archiva. La medición viva sigue en `G-YKKFCZHE2N` / `properties/546800763`.
 
 ## Estado contrastado con producción (2026-08-01)

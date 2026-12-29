@@ -65,19 +65,16 @@ const links = [
   currentPath="/en/resources"
   jsonLd={jsonLd}
 >
-  <div
-    class="page-hero"
-    style="padding-top:130px;padding-bottom:var(--space-lg);background:var(--off)"
-  >
-    <div class="container" style="max-width:760px">
+  <div class="page-hero">
+    <div class="container container--lectura">
       <h1>Resources for biomedical procurement</h1>
-      <p style="color:var(--text-mid);margin:0.75rem 0 0;line-height:1.55">
+      <p>
         Real I-ME site routes. Per-product PDF datasheets appear on each landing when the file
         exists (we do not publish invented catalogs).
       </p>
     </div>
   </div>
-  <section class="container" style="padding:var(--space-xl) 0;max-width:760px">
+  <section class="container container--lectura" style="padding-block:var(--space-xl)">
     <ul style="list-style:none;padding:0;margin:0;display:grid;gap:1rem">
       {
         links.map(l => (

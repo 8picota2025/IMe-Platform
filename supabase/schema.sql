@@ -244,6 +244,7 @@ CREATE TABLE IF NOT EXISTS solicitudes_cotizacion (
                              'enviada', 'convertida', 'expirada'
                            )),
   notas_internas           TEXT,
+  nota_correo              TEXT,
   condiciones              TEXT,
   validez_hasta            DATE,
   precio_total_ofertado    NUMERIC,
@@ -256,6 +257,7 @@ CREATE TABLE IF NOT EXISTS solicitudes_cotizacion (
 -- Columnas F4.1 (Escenario A) — seguimiento comercial de cotizaciones.
 ALTER TABLE solicitudes_cotizacion ADD COLUMN IF NOT EXISTS estado TEXT NOT NULL DEFAULT 'nueva';
 ALTER TABLE solicitudes_cotizacion ADD COLUMN IF NOT EXISTS notas_internas TEXT;
+ALTER TABLE solicitudes_cotizacion ADD COLUMN IF NOT EXISTS nota_correo TEXT;
 ALTER TABLE solicitudes_cotizacion ADD COLUMN IF NOT EXISTS condiciones TEXT;
 ALTER TABLE solicitudes_cotizacion ADD COLUMN IF NOT EXISTS validez_hasta DATE;
 ALTER TABLE solicitudes_cotizacion ADD COLUMN IF NOT EXISTS precio_total_ofertado NUMERIC;
@@ -1887,13 +1889,13 @@ INSERT INTO email_templates (clave, descripcion, asunto, html) VALUES
  '<h2>Hola {{cliente_nombre}}</h2><p>Tu pedido <strong>{{referencia}}</strong> cambio de estado: <strong>{{estado_label}}</strong>.</p>{{tracking_html}}<p>Puedes consultar el detalle en <a href="https://i-me.com.co/es/seguimiento/">i-me.com.co/es/seguimiento</a>.</p><p>Equipo I-ME</p>'),
 ('cotizacion_oferta_cliente', 'Oferta formal de cotizacion enviada al cliente con CTA Formalizar',
  'Tu cotizacion I-ME lista para formalizar — {{referencia}}',
- '<h2>Hola {{cliente_nombre}}</h2><p>Hemos preparado tu cotizacion. Revisa el detalle y formaliza el pedido cuando estes listo.</p><p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Total ofertado:</strong> {{total}} {{moneda}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul><p><strong>Condiciones:</strong></p><pre>{{condiciones}}</pre><p><a href="{{formalizar_url}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Formalizar pedido</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p>'),
+ '<h2>Hola {{cliente_nombre}}</h2>{{nota_correo_html}}<p>Hemos preparado tu cotizacion. Revisa el detalle y formaliza el pedido cuando estes listo.</p><p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Total ofertado:</strong> {{total}} {{moneda}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul><p><strong>Condiciones:</strong></p><pre>{{condiciones}}</pre><p><a href="{{formalizar_url}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Formalizar pedido</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p>'),
 ('cotizacion_oferta_cliente_es', 'Oferta formal de cotizacion (ES) con CTA Formalizar',
  'Tu cotizacion I-ME lista para formalizar — {{referencia}}',
- '<h2>Hola {{cliente_nombre}}</h2><p>Hemos preparado tu cotizacion. Revisa el detalle y formaliza el pedido cuando estes listo.</p><p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Total ofertado:</strong> {{total}} {{moneda}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul><p><strong>Condiciones:</strong></p><pre>{{condiciones}}</pre><p><a href="{{formalizar_url}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Formalizar pedido</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p>'),
+ '<h2>Hola {{cliente_nombre}}</h2>{{nota_correo_html}}<p>Hemos preparado tu cotizacion. Revisa el detalle y formaliza el pedido cuando estes listo.</p><p><strong>Referencia:</strong> {{referencia}}</p><p><strong>Total ofertado:</strong> {{total}} {{moneda}}</p><p><strong>Validez:</strong> {{validez}}</p><p><strong>Productos:</strong></p><ul>{{items_html}}</ul><p><strong>Condiciones:</strong></p><pre>{{condiciones}}</pre><p><a href="{{formalizar_url}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Formalizar pedido</a></p><p>Si el boton no funciona, copia este enlace:<br>{{formalizar_url}}</p><p>Equipo I-ME<br>comercial1@i-me.com.co</p>'),
 ('cotizacion_oferta_cliente_en', 'Formal quote offer (EN) with Formalize CTA',
  'Your I-ME quote is ready to formalize — {{referencia}}',
- '<h2>Hello {{cliente_nombre}}</h2><p>We prepared your quote. Review the details and formalize the order when ready.</p><p><strong>Reference:</strong> {{referencia}}</p><p><strong>Quoted total:</strong> {{total}} {{moneda}}</p><p><strong>Valid until:</strong> {{validez}}</p><p><strong>Products:</strong></p><ul>{{items_html}}</ul><p><strong>Terms:</strong></p><pre>{{condiciones}}</pre><p><a href="{{formalizar_url}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Formalize order</a></p><p>If the button does not work, copy this link:<br>{{formalizar_url}}</p><p>I-ME Team<br>comercial1@i-me.com.co</p>')
+ '<h2>Hello {{cliente_nombre}}</h2>{{nota_correo_html}}<p>We prepared your quote. Review the details and formalize the order when ready.</p><p><strong>Reference:</strong> {{referencia}}</p><p><strong>Quoted total:</strong> {{total}} {{moneda}}</p><p><strong>Valid until:</strong> {{validez}}</p><p><strong>Products:</strong></p><ul>{{items_html}}</ul><p><strong>Terms:</strong></p><pre>{{condiciones}}</pre><p><a href="{{formalizar_url}}" style="display:inline-block;padding:12px 20px;background:#0b3d4a;color:#fff;text-decoration:none;border-radius:4px">Formalize order</a></p><p>If the button does not work, copy this link:<br>{{formalizar_url}}</p><p>I-ME Team<br>comercial1@i-me.com.co</p>')
 ON CONFLICT (clave) DO NOTHING;
 
 INSERT INTO email_templates (clave, descripcion, asunto, html) VALUES

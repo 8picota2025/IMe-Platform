@@ -13,21 +13,19 @@
  */
 
 import { handleCors, getCorsHeaders } from '../_shared/cors.ts';
-import { badRequest, internalError, unauthorized } from '../_shared/errors.ts';
+import { badRequest, internalError, serviceUnavailable, unauthorized } from '../_shared/errors.ts';
 import { getServerSupabase } from '../_shared/supabase-server.ts';
 import { getGatewayByProvider } from '../_shared/payment-gateway.ts';
-import {
-  notificarEstadoPedido,
-  notificarFulfillmentDropship,
-  registrarPedidoPagado,
-} from '../_shared/post-pago.ts';
+import { notificarEstadoPedido } from '../_shared/post-pago.ts';
+import { avisarPagoAnulado, confirmarPagoPedido } from '../_shared/pago-confirmado.ts';
 import { withTelemetry, trackEvent } from '../_shared/telemetry.ts';
-import { claimPaidTransition, type PaymentStateClient } from '../../../src/lib/payment-state.ts';
+import { avisarPagoPorRevisar } from '../_shared/efectos-pago.ts';
+import { decidirEventoPago, ESTADOS_ABIERTOS } from '../../../src/lib/verificacion-pago.ts';
 import { pareceNumeroCotizacion } from '../../../src/lib/pedido-referencia.ts';
 import {
   buscarCotizacionPorNumero,
-  crearOReusarPedidoWompiDesdeCotizacion,
-} from '../_shared/cotizacion-pedido-wompi.ts';
+  recuperarPedidoDeCotizacion,
+} from '../_shared/cotizacion-pedido.ts';
 
 const FN_NAME = 'webhook-wompi';
 
@@ -36,6 +34,11 @@ interface PedidoRow {
   estado: string;
   items: Array<{ producto_id: string }>;
   metadata: Record<string, unknown> | null;
+}
+
+function estadoTransaccion(payload: Record<string, unknown>): string | null {
+  const data = payload['data'] as { transaction?: { status?: unknown } } | undefined;
+  return typeof data?.transaction?.status === 'string' ? data.transaction.status : null;
 }
 
 Deno.serve(
@@ -60,6 +63,26 @@ Deno.serve(
     }
 
     const supabase = getServerSupabase();
+
+    const estadoEvento = estadoTransaccion(evento.payload);
+
+    // Eventos guardados antes de que el id llevara el estado de la transacción.
+    const { data: anterior, error: anteriorError } = await supabase
+      .from('eventos_pago')
+      .select('procesado, payload')
+      .eq('proveedor_pago', 'wompi')
+      .eq('event_id', evento.event_id_anterior ?? evento.event_id)
+      .maybeSingle();
+    if (anteriorError) {
+      return internalError(`error consultando evento: ${anteriorError.message}`, origin);
+    }
+    const guardado = anterior as { procesado: boolean; payload: Record<string, unknown> } | null;
+    if (guardado?.procesado && estadoTransaccion(guardado.payload ?? {}) === estadoEvento) {
+      return new Response(JSON.stringify({ ok: true, duplicate: true }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
+      });
+    }
 
     // ── Idempotencia: registrar evento (unique proveedor_pago+event_id) ──
     const { error: insertEventoError } = await supabase.from('eventos_pago').insert({
@@ -95,7 +118,7 @@ Deno.serve(
     }
 
     // ── Buscar pedido ──────────────────────────────────────────
-    let { data: pedido, error: pedidoError } = await supabase
+    const { data: encontrado, error: pedidoError } = await supabase
       .from('pedidos')
       .select('id, estado, items, metadata')
       .eq('referencia_pasarela', evento.referencia_pasarela)
@@ -104,37 +127,49 @@ Deno.serve(
     if (pedidoError)
       return internalError(`error consultando pedido: ${pedidoError.message}`, origin);
 
+    let pedido = encontrado;
+
     // Recuperación: PR #203 firmó checkout con el número de cotización (IME-Q-…)
     // en lugar de pedidos.id. Si el cobro llegó sin pedido, materializamos uno
     // con esa misma referencia_pasarela para no dejar el pago huérfano.
-    if (!pedido && pareceNumeroCotizacion(evento.referencia_pasarela)) {
-      const cotizacion = await buscarCotizacionPorNumero(supabase, evento.referencia_pasarela);
-      if (cotizacion) {
-        const creado = await crearOReusarPedidoWompiDesdeCotizacion(supabase, cotizacion, {
-          referenciaPasarelaOverride: evento.referencia_pasarela,
+    // Solo con un cobro aprobado: un rechazo sin pedido no necesita uno.
+    if (
+      !pedido &&
+      estadoEvento === 'APPROVED' &&
+      pareceNumeroCotizacion(evento.referencia_pasarela)
+    ) {
+      const referencia = evento.referencia_pasarela;
+      const reintentar = () =>
+        serviceUnavailable('PEDIDO_SIN_RECUPERAR', 'Pago sin pedido; reintentar', origin);
+      const cotizacion = await buscarCotizacionPorNumero(supabase, referencia);
+      if (cotizacion.error) return reintentar();
+      const creado = cotizacion.row
+        ? await recuperarPedidoDeCotizacion(supabase, cotizacion.row, referencia)
+        : { ok: false as const, code: 'COTIZACION_NO_ENCONTRADA', temporal: false };
+      if (creado.ok) {
+        const reloaded = await supabase
+          .from('pedidos')
+          .select('id, estado, items, metadata')
+          .eq('id', creado.pedidoId)
+          .maybeSingle();
+        if (reloaded.error || !reloaded.data) return reintentar();
+        pedido = reloaded.data;
+      } else {
+        void trackEvent(
+          FN_NAME,
+          'webhook_cotizacion_sin_pedido',
+          { referencia, code: creado.code },
+          { nivel: 'warn' }
+        );
+        if (creado.temporal) return reintentar();
+        const avisado = await avisarPagoPorRevisar(supabase, {
+          motivo: 'Pago aprobado sin pedido',
+          referencia,
+          detalle: `Wompi aprobo un cobro con la referencia ${referencia}, pero no se pudo crear su pedido (${creado.code}).`,
+          accion: 'Busca el cobro en Wompi y registra el pedido o gestiona la devolucion.',
+          clave: evento.event_id,
         });
-        if (creado.ok) {
-          const reloaded = await supabase
-            .from('pedidos')
-            .select('id, estado, items, metadata')
-            .eq('id', creado.pedidoId)
-            .maybeSingle();
-          pedido = reloaded.data;
-          pedidoError = reloaded.error;
-          if (pedidoError) {
-            return internalError(`error recargando pedido: ${pedidoError.message}`, origin);
-          }
-        } else {
-          void trackEvent(
-            FN_NAME,
-            'webhook_cotizacion_sin_pedido',
-            {
-              referencia: evento.referencia_pasarela,
-              code: creado.code,
-            },
-            { nivel: 'warn' }
-          );
-        }
+        if (!avisado) return reintentar();
       }
     }
 
@@ -150,55 +185,96 @@ Deno.serve(
 
     // ── Verificación server-side del estado real (nunca confiar solo en el payload) ──
     const verificacion = await gateway.verificarPago(evento.referencia_pasarela);
-    const nuevoEstado = verificacion.estado;
-    const eraPagado = pedidoRow.estado === 'pagado';
-    let pagoReclamado = false;
-    let estadoActualizado = false;
+    const decision = decidirEventoPago(
+      pedidoRow.estado,
+      verificacion,
+      estadoEvento,
+      Boolean(pedidoRow.metadata?.pago_confirmacion)
+    );
 
-    if (!eraPagado && nuevoEstado === 'pagado') {
-      const claim = await claimPaidTransition(
-        supabase as unknown as PaymentStateClient,
-        pedidoRow.id
+    if (decision.accion === 'reintentar') {
+      // Ni estado ni evento cambian: Wompi reenvía ante un no-2xx y el evento,
+      // al seguir sin procesar, se vuelve a evaluar completo.
+      void trackEvent(
+        FN_NAME,
+        'verificacion_no_concluyente',
+        { pedido_id: pedidoRow.id, motivo: decision.motivo },
+        { nivel: 'warn' }
       );
-      if (claim.error) {
-        return internalError(`error reclamando pago confirmado: ${claim.error}`, origin);
-      }
-      pagoReclamado = claim.claimed;
-      estadoActualizado = claim.claimed;
-    } else if (!eraPagado && nuevoEstado !== pedidoRow.estado) {
-      // El predicado evita que una respuesta de verificacion obsoleta degrade
-      // un pago confirmado en paralelo por el webhook o la reconciliacion.
-      const { data: actualizado, error: actualizarError } = await supabase
-        .from('pedidos')
-        .update({
-          estado: nuevoEstado,
-          metadata: { ...(pedidoRow.metadata ?? {}), ultimo_evento_wompi: evento.event_id },
-        })
-        .eq('id', pedidoRow.id)
-        .neq('estado', 'pagado')
-        .select('id')
-        .maybeSingle();
-      if (actualizarError) {
-        return internalError(`error actualizando pedido: ${actualizarError.message}`, origin);
-      }
-      estadoActualizado = actualizado !== null;
+      return serviceUnavailable(
+        'VERIFICACION_NO_DISPONIBLE',
+        'No se pudo verificar la transaccion; reintentar',
+        origin
+      );
     }
 
-    await supabase
-      .from('eventos_pago')
-      .update({ procesado: true })
-      .eq('proveedor_pago', 'wompi')
-      .eq('event_id', evento.event_id);
-
-    if (pagoReclamado) {
-      await registrarPedidoPagado(supabase, pedidoRow.id, 'wompi', evento.event_id);
-      await notificarFulfillmentDropship(supabase, pedidoRow.id, pedidoRow.items ?? []);
-      void trackEvent(FN_NAME, 'pago_confirmado', {
-        pedido_id: pedidoRow.id,
-        proveedor_pago: 'wompi',
+    if (decision.accion === 'esperar') {
+      // Wompi reutiliza el mismo event_id cuando la transacción cierra: si se
+      // marcara procesado aquí, la aprobación posterior se descartaría.
+      return new Response(JSON.stringify({ ok: true, estado: 'pendiente' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
       });
-    } else if (estadoActualizado && nuevoEstado !== 'pagado') {
-      await notificarEstadoPedido(pedidoRow.id, nuevoEstado, pedidoRow.estado);
+    }
+
+    const cerrarEvento = async () => {
+      await supabase
+        .from('eventos_pago')
+        .update({ procesado: true })
+        .eq('proveedor_pago', 'wompi')
+        .eq('event_id', evento.event_id);
+    };
+
+    if (decision.accion === 'confirmar_pago' || decision.accion === 'reanudar') {
+      const pago = await confirmarPagoPedido(supabase, {
+        pedidoId: pedidoRow.id,
+        provider: 'wompi',
+        eventId: evento.event_id,
+        referencia: evento.referencia_pasarela,
+        cobro: verificacion.ok ? verificacion.raw : null,
+      });
+      // El evento sigue abierto: el reenvio completa lo que falte.
+      if (!pago.ok) {
+        console.error('webhook-wompi: pago sin completar', pago.error);
+        return serviceUnavailable('PAGO_SIN_COMPLETAR', 'Pago sin completar; reintentar', origin);
+      }
+      await cerrarEvento();
+      if (pago.resultado !== 'ya_confirmado') {
+        void trackEvent(
+          FN_NAME,
+          pago.resultado === 'confirmado' ? 'pago_confirmado' : 'pago_por_revisar',
+          { pedido_id: pedidoRow.id, proveedor_pago: 'wompi', resultado: pago.resultado }
+        );
+      }
+    } else if (decision.accion === 'avisar_anulacion') {
+      if (!(await avisarPagoAnulado(supabase, pedidoRow.id, 'wompi', evento.event_id))) {
+        return serviceUnavailable('AVISO_PENDIENTE', 'No se registro la anulacion', origin);
+      }
+      await cerrarEvento();
+    } else {
+      let estadoActualizado = false;
+      if (decision.accion === 'guardar_estado') {
+        // El predicado evita que una verificacion obsoleta degrade un pago
+        // confirmado en paralelo por el webhook o la reconciliacion.
+        const { data: actualizado, error: actualizarError } = await supabase
+          .from('pedidos')
+          .update({
+            estado: decision.estado,
+            metadata: { ...(pedidoRow.metadata ?? {}), ultimo_evento_wompi: evento.event_id },
+          })
+          .eq('id', pedidoRow.id)
+          .in('estado', ESTADOS_ABIERTOS)
+          .select('id')
+          .maybeSingle();
+        if (actualizarError) {
+          return internalError(`error actualizando pedido: ${actualizarError.message}`, origin);
+        }
+        estadoActualizado = actualizado !== null;
+      }
+      await cerrarEvento();
+      if (estadoActualizado && decision.accion === 'guardar_estado') {
+        await notificarEstadoPedido(pedidoRow.id, decision.estado, pedidoRow.estado);
+      }
     }
 
     return new Response(JSON.stringify({ ok: true }), {

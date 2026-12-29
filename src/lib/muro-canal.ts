@@ -23,7 +23,9 @@ const INTERNAL_MARKERS: RegExp[] = [
   /kanban/i,
   /tabl[oó]n/i,
   /coordinador\s+habitual/i,
-  /gb-[a-z-]+/i,
+  // Sin letra ni dígito delante: «RGB-D» o «16GB-RAM» son texto de catálogo. No sirve \b,
+  // que cuenta «_» como parte de la palabra y dejaría pasar «_gb-medical_».
+  /(?<![a-z0-9])gb-[a-z]/i,
 ];
 
 export function contieneContenidoInterno(texto: string): boolean {

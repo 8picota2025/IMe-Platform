@@ -53,14 +53,11 @@ const jsonLd = combineJsonLd(
   ogImage={seo.ogImage}
   jsonLd={jsonLd}
 >
-  <div
-    class="page-hero"
-    style="padding-top:130px;padding-bottom:var(--space-lg);background:var(--off)"
-  >
-    <div class="container" style="max-width:760px">
-      <span class="section-tag">{city.region_es}</span>
+  <div class="page-hero">
+    <div class="container container--lectura">
+      <p class="page-hero__tema">{city.region_es}</p>
       <h1>{city.h1_es}</h1>
-      <p style="color:var(--text-mid);margin:0.75rem 0 0;line-height:1.55">{city.lead_es}</p>
+      <p>{city.lead_es}</p>
       <p style="margin-top:1.25rem">
         <a class="btn btn-primary" href="/es/contacto/">Solicitar cotización</a>
         <a class="btn btn-ghost" href="/es/catalogo/" style="margin-left:0.5rem">Ver catálogo</a>
@@ -68,14 +65,14 @@ const jsonLd = combineJsonLd(
     </div>
   </div>
 
-  <section class="container" style="padding:var(--space-xl) 0;max-width:760px">
+  <section class="container container--lectura" style="padding-block:var(--space-xl)">
     {
       city.body_es.map(p => (
         <p style="margin:0 0 1rem;line-height:1.6;color:var(--text-mid)">{p}</p>
       ))
     }
     <aside
-      style="margin-top:1.5rem;padding:1rem 1.25rem;background:var(--off);border-radius:8px;font-size:0.95rem;line-height:1.5"
+      style="margin-top:1.5rem;padding:1rem 1.25rem;background:var(--off);border-radius:var(--radius);font-size:0.95rem;line-height:1.5"
     >
       <strong>Sede I-ME (NAP):</strong> CR 43 A 1 50, Medellín, Antioquia ·
       <a href="tel:+573137247353">+57 313 724 7353</a> ·
@@ -87,7 +84,7 @@ const jsonLd = combineJsonLd(
 
   {
     focus.length > 0 && (
-      <section class="container" style="padding-bottom:var(--space-2xl);max-width:760px">
+      <section class="container container--lectura" style="padding-bottom:var(--space-2xl)">
         <h2>Categorías frecuentes para {name}</h2>
         <ul style="margin:1rem 0 0;padding:0;list-style:none;display:grid;gap:0.75rem">
           {focus.map(f => (
@@ -105,7 +102,7 @@ const jsonLd = combineJsonLd(
 
   {
     slug === 'medellin' && (
-      <section class="container" style="padding-bottom:var(--space-xl);max-width:760px">
+      <section class="container container--lectura" style="padding-bottom:var(--space-xl)">
         <h2>Repuestos de equipos biomédicos</h2>
         <p style="color:var(--text-mid);line-height:1.6">
           Desde la sede de Medellín, CR 43 A 1 50, puede cotizar repuestos por marca y número de
@@ -120,13 +117,4 @@ const jsonLd = combineJsonLd(
   {slug === 'medellin' && <BloqueUltrasonidoCiudad locale={locale} />}
 </Layout>
 
-<style>
-  .section-tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--teal, #0f4c5c);
-  }
-</style>
+<style></style>

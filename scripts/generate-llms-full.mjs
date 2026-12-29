@@ -107,6 +107,8 @@ function inline(html) {
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&#x27;|&apos;/gi, "'")
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
@@ -116,6 +118,40 @@ function mainText(html, limit) {
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
   const text = inline(main);
   return text.length > limit ? `${text.slice(0, limit).trim()}…` : text;
+}
+
+function productNode(html) {
+  for (const match of html.matchAll(
+    /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi
+  )) {
+    const data = JSON.parse(match[1]);
+    const node = (data['@graph'] ?? [data]).find(item => item['@type'] === 'Product');
+    if (node) return node;
+  }
+  return null;
+}
+
+/**
+ * Una línea por ficha, con los datos del JSON-LD Product ya publicado. El precio solo sale si la
+ * página publica una oferta; si no, se dice que va bajo cotización.
+ */
+export function productLine(html, url, locale) {
+  const product = productNode(html);
+  if (!product?.name) return '';
+  const en = locale === 'en';
+  const offer = product.offers;
+  const price =
+    typeof offer?.price === 'number' && offer.price > 0
+      ? `${en ? 'published price' : 'precio publicado'} ${offer.price} ${offer.priceCurrency}`
+      : en
+        ? 'price on request'
+        : 'precio bajo cotización';
+  const facts = [
+    product.brand?.name && `${en ? 'brand' : 'marca'} ${product.brand.name}`,
+    product.category,
+    price,
+  ].filter(Boolean);
+  return `- [${inline(product.name)}](${url}) · ${facts.map(inline).join('; ')}`;
 }
 
 async function sitemapUrls() {
@@ -132,11 +168,20 @@ async function sitemapUrls() {
   return [...urls].sort();
 }
 
+/** Un enlace a algo que no está en el sitemap (un PDF, un ancla vieja) se queda en su texto. */
+function onlySitemapLinks(markdown, urls) {
+  return markdown.replace(/\[([^\]]+)\]\((https:\/\/i-me\.com\.co[^)\s]*)\)/g, (link, text, url) =>
+    urls.has(url) ? link : text
+  );
+}
+
 async function main() {
   const urls = await sitemapUrls();
+  const inSitemap = new Set(urls);
   const published = urls.filter(url => !excluded(pathnameOf(url)));
   const families = [];
   const articles = [];
+  const products = { es: [], en: [] };
   let spare = '';
 
   for (const url of published) {
@@ -150,6 +195,10 @@ async function main() {
     if (/^\/(?:es\/familias|en\/families)\/[^/]+\/$/.test(pathname)) {
       const h1 = inline(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? pathname);
       families.push(`### ${h1}\n\n${url}\n\n${mainText(html, 500)}\n`);
+    } else if (/^\/(?:es\/productos|en\/products)\/[^/]+\/$/.test(pathname)) {
+      const locale = pathname.startsWith('/en/') ? 'en' : 'es';
+      const line = productLine(html, url, locale);
+      if (line) products[locale].push(line);
     } else if (/^\/(?:es\/conocimiento|en\/knowledge)\/[^/]+\/$/.test(pathname)) {
       const mdPath = htmlFile(pathname).replace(/index\.html$/, 'index.md');
       let body = '';
@@ -158,7 +207,7 @@ async function main() {
       } catch {
         body = mainText(html, 4000);
       }
-      articles.push(`### ${url}\n\n${body.trim()}\n`);
+      articles.push(`### ${url}\n\n${onlySitemapLinks(body.trim(), inSitemap)}\n`);
     } else if (pathname === '/es/repuestos-equipos-biomedicos/') {
       spare = `## Spare parts\n\n${url}\n\nPublished prices include 19% VAT (IVA). En el catálogo en español, el precio publicado incluye IVA del 19 %.\n\n${mainText(html, 1200)}\n`;
     }
@@ -175,6 +224,14 @@ async function main() {
     '## Families',
     '',
     families.join('\n') || '_No family pages in the sitemap._',
+    '',
+    '## Productos',
+    '',
+    products.es.join('\n') || '_No product pages in the sitemap._',
+    '',
+    '## Products',
+    '',
+    products.en.join('\n') || '_No product pages in the sitemap._',
     '',
     '## Knowledge',
     '',
@@ -204,7 +261,10 @@ async function main() {
   );
 }
 
-main().catch(error => {
-  console.error(error);
-  process.exit(1);
-});
+const invokedDirectly = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (invokedDirectly) {
+  main().catch(error => {
+    console.error(error);
+    process.exit(1);
+  });
+}
