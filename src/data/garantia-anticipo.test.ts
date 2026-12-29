@@ -82,6 +82,16 @@ describe('garantía de anticipo y cumplimiento', () => {
     const warranty = getLegalPage('en', 'warranty');
     expect(garantias?.sections.at(-1)?.body).toEqual([...GARANTIA_ANTICIPO_PARRAFOS.es]);
     expect(warranty?.sections.at(-1)?.body).toEqual([...GARANTIA_ANTICIPO_PARRAFOS.en]);
+    expect(
+      garantias?.sections.find(section => section.heading === 'Garantía de fábrica')?.body
+    ).toEqual([GARANTIA_PROPIETARIO.es]);
+    expect(
+      warranty?.sections.find(section => section.heading === 'Factory warranty')?.body
+    ).toEqual([
+      'The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty expires.',
+    ]);
+    expect(garantias?.sections[0]?.body.join(' ')).toMatch(/cotización formal, factura/);
+    expect(warranty?.sections[0]?.body.join(' ')).toMatch(/formal quote, invoice/);
     const devoluciones = [
       ...(getLegalPage('es', 'devoluciones')?.sections.flatMap(section => section.body) ?? []),
       ...(getLegalPage('en', 'returns')?.sections.flatMap(section => section.body) ?? []),
@@ -98,6 +108,8 @@ describe('garantía de anticipo y cumplimiento', () => {
       for (const parrafo of GARANTIA_ANTICIPO_PARRAFOS.es) expect(archivo).toContain(parrafo);
       for (const parrafo of GARANTIA_ANTICIPO_PARRAFOS.en) expect(archivo).toContain(parrafo);
       expect(archivo).toContain(GARANTIA_PROPIETARIO.es);
+      expect(archivo).not.toContain('The insurer is not named');
+      expect(archivo).not.toMatch(/aseguradora no se nombra|no se nombra la aseguradora/i);
       expect(archivo).not.toContain('MerchantReturnPolicy');
       expect(archivo).not.toContain('https://i-me.com.co/evento/');
     }
