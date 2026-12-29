@@ -83,7 +83,7 @@ describe('hub de mobiliario: camas hospitalarias eléctricas', () => {
     expect(articulo?.cuerpo_en).not.toContain('[furniture family](/en/families/mobiliario/)');
 
     const sql = readFileSync(
-      new URL('../../supabase/migrations/20261229181000_guia_cama_enlace_hub.sql', import.meta.url),
+      new URL('../../supabase/migrations/20261229183000_guia_cama_enlace_hub.sql', import.meta.url),
       'utf8'
     );
     expect(sql).toContain('[camas hospitalarias eléctricas](/es/familias/mobiliario/)');
