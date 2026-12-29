@@ -66,11 +66,14 @@ const ctaHref = esClusterInvima
   : esArticuloInvima
     ? '/es/registro-sanitario-invima-fabricantes/#invima-fabricantes-form'
     : '/es/contacto/';
-const ctaLabel = esClusterInvima
-  ? 'Evaluar mi producto y cotizar'
-  : esArticuloInvima
-    ? 'Solicitar evaluación INVIMA'
-    : t(locale, 'conocimiento.cta_contacto');
+const esSisdis = articulo.slug === 'sisdis-reporte-precios-dispositivos-medicos';
+const ctaLabel = esSisdis
+  ? 'Hable con nuestro equipo regulatorio'
+  : esClusterInvima
+    ? 'Evaluar mi producto y cotizar'
+    : esArticuloInvima
+      ? 'Solicitar evaluación INVIMA'
+      : t(locale, 'conocimiento.cta_contacto');
 const canonical = buildCanonical(`/es/conocimiento/${articulo.slug}`);
 const snippet = snippetConocimiento(articulo.slug, locale);
 // Checklist INVIMA: título SEO ≤60 pedido en arreglos011126 (la marca va al final).
@@ -271,6 +274,13 @@ const jsonLd = combineJsonLd(
             >← {t(locale, 'conocimiento.volver')}</a
           >
           <a href={ctaHref} class="btn btn-primary">{ctaLabel}</a>
+          {
+            esSisdis && (
+              <a href="https://wa.me/573137247353" class="btn btn-outline">
+                WhatsApp +57 313 724 7353
+              </a>
+            )
+          }
         </div>
       </div>
     </article>
