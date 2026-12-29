@@ -55,16 +55,21 @@ const { articulo, relacionados } = Astro.props as Props;
 const tema = articulo.cluster;
 const esClusterInvima = articulo.cluster?.slug === 'invima-regulacion';
 const esArticuloInvima = articulo.slug.includes('invima');
-const ctaHref = esClusterInvima
-  ? '#invima-prediagnostico'
-  : esArticuloInvima
-    ? '/en/medical-device-registration-colombia/#invima-fabricantes-form'
-    : '/en/contact/';
-const ctaLabel = esClusterInvima
-  ? 'Assess My Device & Get a Quote'
-  : esArticuloInvima
-    ? 'Request INVIMA assessment'
-    : t(locale, 'conocimiento.cta_contacto');
+const esSisdis = articulo.slug === 'sisdis-medical-device-price-reporting';
+const ctaHref = esSisdis
+  ? '/en/contact/'
+  : esClusterInvima
+    ? '#invima-prediagnostico'
+    : esArticuloInvima
+      ? '/en/medical-device-registration-colombia/#invima-fabricantes-form'
+      : '/en/contact/';
+const ctaLabel = esSisdis
+  ? 'Talk to our regulatory team'
+  : esClusterInvima
+    ? 'Assess My Device & Get a Quote'
+    : esArticuloInvima
+      ? 'Request INVIMA assessment'
+      : t(locale, 'conocimiento.cta_contacto');
 const canonical = buildCanonical(`/en/knowledge/${articulo.slug}`);
 const snippet = snippetConocimiento(articulo.slug, locale);
 // Checklist INVIMA: title ≤60 chars (brand suffix included), same wording as the ES page.
@@ -187,7 +192,7 @@ const jsonLd = combineJsonLd(
             set:html={renderArticleBody(cuerpo, t(locale, 'conocimiento.vacio'))}
           />
         </div>
-        {esClusterInvima && <InvimaConversion locale={locale} />}
+        {esClusterInvima && !esSisdis && <InvimaConversion locale={locale} />}
         {
           esChecklistInvima && (
             <section class="invima-valide" aria-labelledby="invima-valide-title">
@@ -261,6 +266,13 @@ const jsonLd = combineJsonLd(
         <div class="article-footer">
           <a href="/en/knowledge/" class="btn btn-outline">← {t(locale, 'conocimiento.volver')}</a>
           <a href={ctaHref} class="btn btn-primary">{ctaLabel}</a>
+          {
+            esSisdis && (
+              <a href="https://wa.me/573137247353" class="btn btn-outline">
+                WhatsApp +57 313 724 7353
+              </a>
+            )
+          }
         </div>
       </div>
     </article>

@@ -30,6 +30,8 @@ describe('sitemap-seo', () => {
       '/en/surgical-light/',
       '/es/conocimiento/robots-en-colombia/',
       '/en/knowledge/robots-in-colombia/',
+      '/es/conocimiento/sisdis-reporte-precios-dispositivos-medicos/',
+      '/en/knowledge/sisdis-medical-device-price-reporting/',
       '/es/robotica-rehabilitacion/comunicacion-videollamada/',
       '/en/robotics-rehabilitation/communication-video-calling/',
     ];
@@ -82,8 +84,14 @@ describe('sitemap-seo', () => {
     const langs = (es.links ?? []).map(link => link.lang);
     expect(langs).toContain('es');
     expect(langs).not.toContain('en');
-    expect(isIndexableSitemapUrl('https://i-me.com.co/en/knowledge/como-elegir-cama-hospitalaria-electrica/')).toBe(true);
-    expect(isIndexableSitemapUrl('https://i-me.com.co/en/knowledge/robots-in-colombia/')).toBe(true);
+    expect(
+      isIndexableSitemapUrl(
+        'https://i-me.com.co/en/knowledge/como-elegir-cama-hospitalaria-electrica/'
+      )
+    ).toBe(true);
+    expect(isIndexableSitemapUrl('https://i-me.com.co/en/knowledge/robots-in-colombia/')).toBe(
+      true
+    );
   });
 
   it('no anuncia hreflang en inglés para el catálogo de repuestos', () => {
