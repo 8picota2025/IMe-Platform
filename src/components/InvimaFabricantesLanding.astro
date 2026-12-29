@@ -323,6 +323,24 @@ const jsonLd = combineJsonLd(
       </div>
     </section>
 
+    <section class="ifl-section" aria-labelledby="ifl-holder">
+      <div class="container">
+        <header class="ifl-section__head">
+          <h2 id="ifl-holder">{content.holderTitle}</h2>
+        </header>
+        {content.holderBody.map(paragraph => <p>{paragraph}</p>)}
+        <p>
+          <a href={content.holderSourceHref} target="_blank" rel="noopener noreferrer">
+            {content.holderSourceLabel}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        </p>
+        <p>
+          <a class="btn btn-primary" href={quoteHref}>{content.holderCta}</a>
+        </p>
+      </div>
+    </section>
+
     <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-faq">
       <div class="container">
         <header class="ifl-section__head">

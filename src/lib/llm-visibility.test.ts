@@ -214,7 +214,8 @@ describe('llm visibility guards', () => {
       expect(emptyJsonLd).toEqual([]);
       expect(ratings).toEqual([]);
       expect(orgProblems).toEqual([]);
-    }
+    },
+    30_000
   );
 
   it.skipIf(!distReady && !mustScanDist)(

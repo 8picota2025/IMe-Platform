@@ -111,11 +111,11 @@ const SOURCES = {
   invimaFaq: {
     es: {
       label: 'INVIMA — Preguntas frecuentes de dispositivos',
-      href: 'https://www.invima.gov.co/productos-vigilados/dispositivos-medicos/preguntas-frecuentes-dispositivos',
+      href: 'https://www.invima.gov.co/node/184',
     },
     en: {
       label: 'INVIMA — Device FAQs',
-      href: 'https://www.invima.gov.co/productos-vigilados/dispositivos-medicos/preguntas-frecuentes-dispositivos',
+      href: 'https://www.invima.gov.co/node/184',
     },
   },
   invimaAbc: {
@@ -126,6 +126,16 @@ const SOURCES = {
     en: {
       label: 'INVIMA — ABC of medical devices',
       href: 'https://www.invima.gov.co/biblioteca/download/86991',
+    },
+  },
+  resolucion4816: {
+    es: {
+      label: 'Resolución 4816 de 2008 (MinSalud)',
+      href: 'https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/DIJ/Resoluci%C3%B3n_4816_de_2008.pdf',
+    },
+    en: {
+      label: 'Resolution 4816 of 2008 (MinSalud)',
+      href: 'https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/DIJ/Resoluci%C3%B3n_4816_de_2008.pdf',
     },
   },
   invimaCartilla: {
@@ -280,28 +290,26 @@ function classificationCopy(locale: Locale): InvimaClusterCopy {
       },
       {
         id: 'practice-examples',
-        title: isEn
-          ? 'Practice examples validated for this guide'
-          : 'Ejemplos de clase en la práctica',
+        title: isEn ? 'Common classification examples' : 'Ejemplos comunes de clasificación',
         paragraphs: [
           isEn
-            ? 'The manufacturer declares the class. The following working examples were validated against Decree 4725 of 2005 for this guide. They illustrate how a rule and the type of INVIMA act can line up. They do not classify a specific brand or model.'
-            : 'La clase la declara el fabricante. Los siguientes ejemplos de trabajo se validaron frente al Decreto 4725 de 2005 para esta guía. Ilustran cómo pueden alinearse una regla y el tipo de acto INVIMA. No clasifican una marca o un modelo concreto.',
+            ? 'These examples illustrate how a rule and the type of INVIMA act can line up. They do not classify a specific brand or model.'
+            : 'Estos ejemplos ilustran cómo pueden alinearse una regla y el tipo de acto INVIMA. No clasifican una marca o un modelo concreto.',
         ],
         bullets: isEn
           ? [
               'AED: class IIb under rule 9, with an EBC marketing permit.',
-              'Oxygen concentrator: class IIa under rule 11, with a DM sanitary registration.',
+              'Oxygen concentrator: usually class IIa (rule 11), with a DM sanitary registration. There are exceptions registered as class IIb, some with an EBC marketing permit. The manufacturer declares the class.',
               'Pulse oximeter: usually class IIb with an EBC permit, although rule 10 could place it in class IIa. The manufacturer declares the class.',
             ]
           : [
               'DEA: clase IIb (regla 9), con permiso de comercialización EBC.',
-              'Concentrador de oxígeno: clase IIa (regla 11), con registro sanitario DM.',
+              'Concentrador de oxígeno: por lo general clase IIa (regla 11), con registro sanitario DM. Hay excepciones registradas como clase IIb, algunas con permiso de comercialización EBC. La clase la declara el fabricante.',
               'Oxímetro de pulso: normalmente clase IIb con EBC, aunque por la regla 10 podría ser IIa. La clase la declara el fabricante.',
             ],
         note: isEn
-          ? 'Source: Decree 4725 of 2005, articles 5, 7, 16, 17 and 23; classification declared by the manufacturer. Validated by I-ME’s regulatory team for this page.'
-          : 'Fuente: Decreto 4725 de 2005, artículos 5, 7, 16, 17 y 23; la clasificación la declara el fabricante. Validado por el equipo regulatorio de I-ME para esta página.',
+          ? 'The final class is declared by the manufacturer and confirmed by INVIMA. Source: Decree 4725 of 2005, articles 5, 7, 16, 17 and 23.'
+          : 'La clase final la declara el fabricante y la confirma el INVIMA. Fuente: Decreto 4725 de 2005, artículos 5, 7, 16, 17 y 23.',
       },
       {
         id: 'rules',
@@ -393,7 +401,7 @@ function timelinesCopy(locale: Locale): InvimaClusterCopy {
       : 'Vigencia, renovación y modificación INVIMA | I-ME',
     description: isEn
       ? 'Ten-year validity, the three-month renewal window and automatic modifications under Decrees 4725 and 582. Not the filing service or the buyer checklist.'
-      : 'Vigencia de diez años, ventana de renovación de tres meses y modificaciones automáticas según los Decretos 4725 y 582. No es el servicio de radicación ni el checklist de compra.',
+      : 'Vigencia, renovación y modificación del registro INVIMA. No es el servicio de radicación ni el checklist.',
     h1: isEn
       ? 'INVIMA registration validity, renewal and modification rules'
       : 'Reglas de vigencia, renovación y modificación del registro INVIMA',
@@ -411,8 +419,8 @@ function timelinesCopy(locale: Locale): InvimaClusterCopy {
           : 'Términos legales publicados para una radicación completa',
         paragraphs: [
           isEn
-            ? 'INVIMA’s devices page states that risk classes I and IIa are issued in 2 business days following filing, and classes IIb and III in 90 business days following filing. Decree 4725, article 22, states that when all requirements are met, INVIMA issues the automatic registration within two (2) days after evaluation of the documents. Decree 582 of 2017, article 21, states that INVIMA processes class IIb and III registrations or marketing permits in ninety (90) business days once all technical and legal requirements are in place.'
-            : 'La página de dispositivos de INVIMA indica que las clases I y IIa se expiden en 2 días hábiles siguientes a la radicación, y las clases IIb y III en 90 días hábiles siguientes a la radicación. El Decreto 4725, artículo 22, indica que, cuando se cumplen todos los requisitos, INVIMA expide el registro automático dentro de los dos (2) días siguientes a la evaluación de los documentos. El Decreto 582 de 2017, artículo 21, indica que INVIMA tramita registros o permisos de clases IIb y III en noventa (90) días hábiles una vez se cuente con la totalidad de los requisitos técnicos y legales.',
+            ? 'INVIMA’s medical-device page publishes these terms: classes I and IIa, 2 business days following filing; classes IIb and III, 90 business days following filing. Decree 4725 of 2005 specifies the starting point: for automatic registration, article 22 provides that, when all requirements are met, INVIMA issues the act within two (2) days following evaluation of the documents; for classes IIb and III, article 21, paragraph 2, amended by Decree 582 of 2017, sets ninety (90) business days once all technical and legal requirements are in place. These are legal terms for INVIMA, not an I-ME delivery timeline.'
+            : 'La página de dispositivos médicos de INVIMA publica estos términos: clases I y IIa, 2 días hábiles siguientes a la radicación; clases IIb y III, 90 días hábiles siguientes a la radicación. El Decreto 4725 de 2005 precisa el punto de partida: para el registro automático, el artículo 22 dispone que, cuando se cumpla con todos los requisitos, INVIMA expide el acto dentro de los dos (2) días siguientes a la evaluación de los documentos; para las clases IIb y III, el artículo 21, parágrafo 2, modificado por el Decreto 582 de 2017, fija noventa (90) días hábiles una vez se cuente con la totalidad de los requisitos técnicos y legales. Son términos legales para INVIMA, no un plazo de entrega de I-ME.',
           isEn
             ? 'Those texts describe legal terms. They assume a complete filing. Preparation, translations, apostille, information requests and later review sit outside that published term. I-ME does not convert those terms into a delivery date.'
             : 'Esos textos describen términos legales. Presuponen una radicación completa. La preparación, las traducciones, la apostilla, los requerimientos y la revisión posterior quedan fuera de ese término publicado. I-ME no convierte esos términos en una fecha de entrega.',
@@ -426,8 +434,8 @@ function timelinesCopy(locale: Locale): InvimaClusterCopy {
             ? 'Article 31 of Decree 4725 of 2005 states that sanitary registrations and marketing permits are valid for ten (10) years from the date of the administrative act. INVIMA’s FAQ table repeats that ten-year validity for medical devices and biomedical equipment under the same article. The holder may request cancellation at any time.'
             : 'El artículo 31 del Decreto 4725 de 2005 indica que los registros sanitarios y permisos de comercialización tienen una vigencia de diez (10) años contados a partir de la expedición del acto administrativo. La tabla de preguntas frecuentes de INVIMA reitera esa vigencia de diez años para dispositivos médicos y equipos biomédicos según el mismo artículo. El titular puede solicitar la cancelación en cualquier momento.',
           isEn
-            ? 'Article 46 adds a commercialisation duty: holders of acts granted after the decree’s entry into force have thirty-six (36) months to market the product. Failure to market in that period leads to automatic cancellation, unless INVIMA grants a new term after a justified request.'
-            : 'El artículo 46 añade un deber de comercialización: los titulares de actos otorgados a partir de la vigencia del decreto disponen de treinta y seis (36) meses para comercializar el producto. La no comercialización en ese término da lugar a la cancelación automática, salvo que INVIMA fije un nuevo plazo tras una solicitud justificada.',
+            ? 'Article 46 adds a commercialisation duty: holders of sanitary registrations and marketing permits granted after the decree entered into force have thirty-six (36) months, counted from the act that granted them, to market the product. If the product is not marketed in that term, the registration or permit is cancelled automatically. If for fully justified reasons the holder cannot comply, the holder must state this to INVIMA within the month following expiry of the term, and INVIMA may, only once, set a new term by reasoned resolution.'
+            : 'El artículo 46 añade un deber de comercialización: los titulares de registros sanitarios y permisos de comercialización otorgados a partir de la vigencia del decreto disponen de treinta y seis (36) meses, contados desde el acto que los concedió, para comercializar el producto. Si no se comercializa en ese término, el registro o permiso se cancela automáticamente. Si por motivos plenamente justificados el titular no puede cumplir, debe manifestarlo ante INVIMA dentro del mes siguiente al vencimiento del plazo, y INVIMA puede, por una sola vez, fijar un nuevo término mediante resolución motivada.',
         ],
       },
       {
@@ -450,8 +458,8 @@ function timelinesCopy(locale: Locale): InvimaClusterCopy {
             ? 'Decree 582 of 2017 replaced article 30. Modification requests for sanitary registrations and marketing permits are processed automatically, using the term in article 22(b), with later review of the supporting documents. INVIMA may approve a modification when the applicant shows that the change does not affect safety and effectiveness.'
             : 'El Decreto 582 de 2017 sustituyó el artículo 30. Las solicitudes de modificación de registros sanitarios y permisos de comercialización se surten de manera automática, con el plazo del literal b) del artículo 22 y revisión posterior de los documentos. INVIMA puede aprobar una modificación cuando el solicitante demuestre que el cambio no afecta la seguridad y la efectividad.',
           isEn
-            ? 'The same article prohibits modification when there is a significant change that may affect safety and effectiveness, or when the change involves design, chemical composition of the material, energy source or manufacturing processes. In those cases a new filing may be required. INVIMA’s FAQ explains that a holder change is processed as an automatic modification and that the registration must be in force.'
-            : 'El mismo artículo prohíbe modificar cuando hay un cambio significativo que pueda afectar la seguridad y la efectividad, o cuando el cambio implica diseño, composición química del material, fuente de energía o procesos de manufactura. En esos casos puede exigirse una nueva solicitud. Las preguntas frecuentes de INVIMA explican que el cambio de titular se tramita como modificación automática y que el registro debe estar vigente.',
+            ? 'The same article prohibits modification when there is a significant change that may affect safety and effectiveness, or when the change involves design, chemical composition of the material, energy source or manufacturing processes. In those cases a new filing may be required. INVIMA’s FAQ states that assignment of a sanitary registration is processed as an automatic holder-change modification and that the registration must be in force. Article 30, replaced by Decree 582 of 2017, provides that modification requests are processed automatically.'
+            : 'El mismo artículo prohíbe modificar cuando hay un cambio significativo que pueda afectar la seguridad y la efectividad, o cuando el cambio implica diseño, composición química del material, fuente de energía o procesos de manufactura. En esos casos puede exigirse una nueva solicitud. Las preguntas frecuentes de INVIMA indican que la cesión de un registro sanitario se realiza mediante la modificación automática de cambio de titular y que el estado del registro debe ser vigente. El artículo 30, sustituido por el Decreto 582 de 2017, dispone que las modificaciones se surten de manera automática.',
         ],
       },
       {
@@ -462,8 +470,8 @@ function timelinesCopy(locale: Locale): InvimaClusterCopy {
             ? 'Automatic registration remains subject to later inspection. Article 22 allows INVIMA to request additional information once. The applicant then has ninety (90) business days to respond. If the information is not filed, the registration is suspended and, after three months without correction, cancelled.'
             : 'El registro automático sigue sujeto a inspección posterior. El artículo 22 permite a INVIMA pedir información adicional por una sola vez. El interesado tiene entonces noventa (90) días hábiles para responder. Si no se allega, el registro queda suspendido y, transcurridos tres meses sin corrección, se cancela.',
           isEn
-            ? 'INVIMA’s FAQ also states that an IPS may continue using biomedical equipment whose registration has expired if the equipment was sold while the act was in force, provided maintenance, calibration, spare parts and the manufacturer’s instructions are maintained. That FAQ concerns use of already sold equipment, not new import or sale.'
-            : 'Las preguntas frecuentes de INVIMA también indican que una IPS puede seguir usando un equipo biomédico cuyo registro esté vencido si el equipo se vendió cuando el acto estaba vigente, siempre que se garanticen mantenimiento, calibración, repuestos y las instrucciones del fabricante. Esa respuesta se refiere al uso de equipos ya vendidos, no a una nueva importación o venta.',
+            ? 'According to INVIMA’s FAQ, an IPS may continue using biomedical equipment whose registration or permit has expired if it was sold before expiry, provided it ensures calibration verification, maintenance, supplies and spare parts, and uses the equipment according to the manufacturer’s manual. The IPS must be able to provide the purchase invoice showing that it acquired the equipment while the registration or permit was in force.'
+            : 'Según las preguntas frecuentes de INVIMA, una IPS puede seguir usando un equipo biomédico cuyo registro o permiso esté vencido si fue vendido antes del vencimiento, siempre que garantice la verificación de calibración, el mantenimiento, los insumos y repuestos, y lo use según el manual del fabricante. La IPS debe poder aportar la factura de compra que muestre que lo adquirió con el registro o permiso vigente.',
         ],
       },
       {
@@ -482,8 +490,8 @@ function timelinesCopy(locale: Locale): InvimaClusterCopy {
           ? 'Does a 10-year validity mean the product can be sold without further duties?'
           : '¿La vigencia de 10 años permite vender sin más deberes?',
         a: isEn
-          ? 'No. Validity is one rule. Holders also have commercialisation, labelling, technovigilance and, where applicable, annual reporting duties under Decree 4725. Confirm the current act in INVIMA’s public consultation.'
-          : 'No. La vigencia es una regla. Los titulares también tienen deberes de comercialización, etiquetado, tecnovigilancia y, cuando aplique, reporte anual según el Decreto 4725. Confirme el acto vigente en la consulta pública de INVIMA.',
+          ? 'No. Validity is one rule. Holders also have commercialisation and labelling duties, technovigilance (article 61 of Decree 4725 of 2005 and Resolution 4816 of 2008) and information reports (article 88 of Decree 4725 of 2005). Confirm the current act in INVIMA’s public consultation.'
+          : 'No. La vigencia es una regla. Los titulares también tienen deberes de comercialización y etiquetado, tecnovigilancia (artículo 61 del Decreto 4725 de 2005 y Resolución 4816 de 2008) y reportes de información (artículo 88 del Decreto 4725 de 2005). Confirme el acto vigente en la consulta pública de INVIMA.',
       },
       {
         q: isEn
@@ -508,6 +516,7 @@ function timelinesCopy(locale: Locale): InvimaClusterCopy {
       SOURCES.decreto019[locale],
       SOURCES.invimaDevices[locale],
       SOURCES.invimaFaq[locale],
+      SOURCES.resolucion4816[locale],
     ],
     related: relatedFor(locale, 'timelines'),
     disclaimer: DISCLAIMER[locale],

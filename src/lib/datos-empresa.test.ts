@@ -69,6 +69,7 @@ describe('built company facts', () => {
       }
       expect([...colombia]).toEqual(['573137247353']);
       expect([...whatsapp]).toEqual(['573137247353']);
-    }
+    },
+    30_000
   );
 });

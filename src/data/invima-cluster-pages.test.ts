@@ -59,5 +59,22 @@ describe('invima-cluster-pages', () => {
     expect(JSON.stringify(getInvimaClusterCopy('classification', 'es'))).toContain(
       'DEA: clase IIb'
     );
+    expect(JSON.stringify(getInvimaClusterCopy('classification', 'es'))).not.toMatch(
+      /Validado por el equipo regulatorio|validated by I-ME/i
+    );
+    expect(getInvimaClusterCopy('timelines', 'es').description.length).toBeLessThanOrEqual(155);
+    expect(JSON.stringify(getInvimaClusterCopy('timelines', 'es'))).toContain(
+      'artículo 88 del Decreto 4725 de 2005'
+    );
+    expect(JSON.stringify(getInvimaClusterCopy('timelines', 'es'))).toContain(
+      'Resolución 4816 de 2008'
+    );
+    expect(JSON.stringify(getInvimaClusterCopy('timelines', 'en'))).not.toMatch(
+      /annual reporting/i
+    );
+    expect(JSON.stringify(getInvimaClusterCopy('timelines', 'es'))).toContain('factura de compra');
+    expect(JSON.stringify(getInvimaClusterCopy('classification', 'es'))).toContain(
+      'Hay excepciones registradas como clase IIb'
+    );
   });
 });

@@ -4,7 +4,7 @@
 
 ## Subpáginas INVIMA del clúster de fabricantes (2026-12-29)
 
-- [ ] BLOQUEANTE_LEGAL: el contenido de titular frente a importador no se publica en este PR; irá en el pilar en otra entrega.
+- [x] BLOQUEANTE_LEGAL: titular extranjero publicado solo con la redacción condicionada de la validación IMvima del 29-12-2026. No se afirma que un apoderado en Colombia sea requisito legal.
 - [ ] BLOQUEANTE_LEGAL: no publicar plazos de resolución como compromiso. Las páginas citan términos legales del decreto y de INVIMA, y aclaran que no son una promesa.
 - [ ] TODO_CLIENTE: extraer el texto operativo completo de la Circular Externa 1000-0085-18 de INVIMA antes de citarla. La ficha de biblioteca no entregó el PDF.
 
