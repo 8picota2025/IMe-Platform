@@ -24,6 +24,8 @@ import { t } from '../../../i18n/utils';
 import { formatMoneda, tienePrecioPublico } from '../../../lib/format';
 import NotaPromoPadbot from '../../../components/NotaPromoPadbot.astro';
 import FamiliaRobotsShowcase from '../../../components/FamiliaRobotsShowcase.astro';
+import GuiaRelacionada from '../../../components/GuiaRelacionada.astro';
+import { guiasQueFaltan, guiasRelacionadasDeFamilia } from '../../../data/guias-relacionadas';
 
 export function getStaticPaths() {
   return listFamiliaSeoSlugs().map(slug => ({ params: { slug } }));
@@ -55,6 +57,7 @@ const faq = content.faq.map(f => ({ q: f.q_en, a: f.a_en }));
 const criterios = getFamiliaGuide(slug, locale);
 const catalogoFamilia = '#equipment';
 const hubLinks = getFamiliaHubLinks(slug, locale);
+const guiasFamilia = guiasQueFaltan(hubLinks, guiasRelacionadasDeFamilia(slug, locale));
 const relatedProducts = content.relatedSlugs.flatMap(relatedSlug => {
   const item = catalogo.find(producto => producto.slug === relatedSlug);
   return item ? [item] : [];
@@ -216,6 +219,7 @@ const jsonLd = combineJsonLd(
               ))}
             </p>
           )}
+          <GuiaRelacionada locale={locale} guias={guiasFamilia} />
         </section>
 
         <section class="container container--lectura" style="padding-bottom:var(--space-xl)">

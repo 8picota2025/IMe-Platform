@@ -194,14 +194,14 @@ export const FAMILIA_SEO: FamiliaSeoContent[] = [
   },
   {
     slug: 'mobiliario',
-    name_es: 'Camas hospitalarias y mobiliario hospitalario',
-    name_en: 'Hospital beds and hospital furniture',
-    title_es: 'Camas hospitalarias y mobiliario en Colombia | I-ME',
-    title_en: 'Hospital beds and hospital furniture in Colombia | I-ME',
+    name_es: 'Camas hospitalarias eléctricas y mobiliario hospitalario',
+    name_en: 'Electric hospital beds and hospital furniture',
+    title_es: 'Camas hospitalarias eléctricas y mobiliario en Colombia | I-ME',
+    title_en: 'Electric hospital beds & furniture in Colombia | I-ME',
     description_es:
       'Cama hospitalaria eléctrica, manual, camilla, carro y mesa de sobrecama en Colombia. Una referencia publica precio con IVA; el resto, bajo cotización.',
     description_en:
-      'Electric and manual hospital beds, stretchers, trolleys and overbed tables in Colombia. One reference shows a VAT price; the rest are on quotation.',
+      'Electric hospital beds, manual beds, stretchers, trolleys and overbed tables in Colombia. One reference shows a VAT price; the rest are on quotation.',
     intro_es:
       'La cama hospitalaria se define por el servicio, el personal y el recorrido del área. La eléctrica cambia de posición con motores; la manual, con manivelas. La de 3 funciones KPC-BD02 publica precio en su ficha. El resto de la familia va bajo cotización.',
     intro_en:

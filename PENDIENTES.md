@@ -10,6 +10,11 @@
 
 - [ ] BLOQUEANTE_BACKEND: aplicar `supabase/migrations/20261219183000_nota_correo_search_path.sql` en la base real. `20261219163000` ya está aplicada; el seguimiento solo restaura `SET search_path` en `tg_bloquear_envio_sin_aprobacion()`. No reescribe `email_templates`. En producción las tres plantillas dañadas y el `search_path` se restauraron a mano.
 
+## Hub de camas hospitalarias eléctricas (2026-12-29)
+
+- [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229182000_familia_mobiliario_electricas.sql` solo con OK de Shoky. El build de producción lee el CMS: hasta aplicar el SQL, `/es/familias/mobiliario/` y `/en/families/mobiliario/` siguen con el title sin «eléctricas» / «Electric».
+- [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229183000_guia_cama_enlace_hub.sql` solo con OK de Shoky. El build de producción lee `articulos`: hasta aplicar el SQL, la guía publicada sigue enlazando el hub con «familia de mobiliario» / «furniture family».
+
 ## CTR de las 5 familias (2026-12-17)
 
 - [ ] TODO_CLIENTE: aplicar las migraciones `20261217150000` a `20261217151600` y `20261217150200` solo con OK de Shoky. El build ya publica los artículos desde el repo; la tabla `articulos` y el CMS de landings no cambian hasta aplicar el SQL.
