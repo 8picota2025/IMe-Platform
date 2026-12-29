@@ -18,7 +18,7 @@ import {
 } from '../../lib/seo';
 import { rutasConocimiento, type TemaConArticulos } from '../../lib/conocimiento-clusters';
 import { introTema } from '../../data/temas-conocimiento';
-import { INVIMA_TOPIC_EN } from '../../data/invima-seo';
+import { INVIMA_TOPIC_EN, INVIMA_TOPIC_ES } from '../../data/invima-seo';
 import InvimaConversion from './InvimaConversion.astro';
 import '../../styles/site-faithful.css';
 
@@ -36,15 +36,24 @@ const ruta = rutasConocimiento.tema(locale, cluster.slug);
 const canonical = buildCanonical(ruta);
 const intro = introTema(cluster.slug, locale);
 const tituloConocimiento = t(locale, 'conocimiento.titulo');
-// EN INVIMA topic: title ≤60 chars (brand suffix included) and a registration-focused meta.
+// INVIMA topic: title ≤60 chars (brand suffix included). ES targets the Spanish query «invima».
 const esTemaInvimaEn = esTemaInvima && locale === 'en';
+const esTemaInvimaEs = esTemaInvima && locale === 'es';
 const title = esTemaInvimaEn
   ? INVIMA_TOPIC_EN.title
-  : buildPageTitle(esTemaInvima ? cluster.nombre : `${cluster.nombre} · ${tituloConocimiento}`);
-const h1 = esTemaInvimaEn ? INVIMA_TOPIC_EN.h1 : cluster.nombre;
+  : esTemaInvimaEs
+    ? INVIMA_TOPIC_ES.title
+    : buildPageTitle(esTemaInvima ? cluster.nombre : `${cluster.nombre} · ${tituloConocimiento}`);
+const h1 = esTemaInvimaEn
+  ? INVIMA_TOPIC_EN.h1
+  : esTemaInvimaEs
+    ? INVIMA_TOPIC_ES.h1
+    : cluster.nombre;
 const description = esTemaInvimaEn
   ? INVIMA_TOPIC_EN.description
-  : (intro ?? `${tituloConocimiento}: ${cluster.nombre}`);
+  : esTemaInvimaEs
+    ? INVIMA_TOPIC_ES.description
+    : (intro ?? `${tituloConocimiento}: ${cluster.nombre}`);
 const inicio = locale === 'en' ? '/en/' : '/es/';
 const guiaInvima =
   locale === 'en'

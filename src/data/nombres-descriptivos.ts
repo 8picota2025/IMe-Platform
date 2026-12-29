@@ -9,7 +9,7 @@
 import type { Locale } from '../i18n/utils';
 
 const GENERICO =
-  /^(?:Equipo hospitalario|Cama hospitalaria|Mesa de examen ginecológico u obstétrico)\s+Ref\.?\s+/i;
+  /^(?:Equipo hospitalario|Equipo de esterilización|Cama hospitalaria|Mesa de examen ginecológico u obstétrico)\s+Ref\.?\s+/i;
 
 /** Tipo según el comienzo de la URL (la parte anterior a «-ref-»). */
 const TIPO_POR_URL: Record<string, string> = {
@@ -26,6 +26,7 @@ const TIPO_POR_URL: Record<string, string> = {
   'cortina-medica': 'Cortina médica',
   'cuna-hospitalaria': 'Cuna hospitalaria',
   electrocardiografo: 'Electrocardiógrafo',
+  'esterilizador-de-vapor': 'Esterilizador de vapor',
   'lampara-de-examen': 'Lámpara de examen',
   'mesa-de-examen-clinica': 'Mesa de examen clínica',
   'mesa-de-examen-ginecologico': 'Mesa de examen ginecológico',
