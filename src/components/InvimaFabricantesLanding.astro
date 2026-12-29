@@ -5,6 +5,8 @@
  */
 import Layout from '../layouts/Layout.astro';
 import InvimaFabricanteForm from './InvimaFabricanteForm.astro';
+import GuiaRelacionada from './GuiaRelacionada.astro';
+import { guiasRelacionadasDePagina } from '../data/guias-relacionadas';
 import type { Locale } from '../i18n/utils';
 import {
   getInvimaFabricantesCopy,
@@ -28,6 +30,7 @@ interface Props {
 const { locale } = Astro.props;
 const isEn = locale === 'en';
 const content = getInvimaFabricantesCopy(locale);
+const guiasSalaRx = guiasRelacionadasDePagina('invima-fabricantes', locale);
 const path = INVIMA_FABRICANTES_PATHS[locale];
 const titleSource = content.title.replace(/\s*\|\s*I-ME.*$/i, '').trim();
 const title = titleSource.length > 70 ? titleSource : buildPageTitle(titleSource);
@@ -371,6 +374,7 @@ const jsonLd = combineJsonLd(
             ))
           }
         </ul>
+        <GuiaRelacionada locale={locale} guias={guiasSalaRx} />
         <h3 class="ifl-related-sub">{content.officialTitle}</h3>
         <ul class="ifl-links">
           {

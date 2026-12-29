@@ -119,6 +119,12 @@ const NESTED_SLUG_PAIRS = [
     en: 'robots-in-colombia',
   },
   {
+    sectionEs: 'conocimiento',
+    sectionEn: 'knowledge',
+    es: 'sisdis-reporte-precios-dispositivos-medicos',
+    en: 'sisdis-medical-device-price-reporting',
+  },
+  {
     sectionEs: 'robotica-rehabilitacion',
     sectionEn: 'robotics-rehabilitation',
     es: 'comunicacion-videollamada',
@@ -170,6 +176,7 @@ const HIGH_PRIORITY_ES_PATHS = new Set([
   '/es/conocimiento/cama-manual-electrica-o-uci/',
   '/es/conocimiento/dimensionar-autoclave-central-esterilizacion/',
   '/es/conocimiento/monitor-signos-vitales-por-servicio/',
+  '/es/conocimiento/sisdis-reporte-precios-dispositivos-medicos/',
   '/es/registro-sanitario-invima-fabricantes/',
   '/es/conocimiento/clasificacion-riesgo-dispositivos-medicos/',
   '/es/conocimiento/renovacion-modificacion-registro-invima/',

@@ -184,6 +184,35 @@ export function lastmodForPathname(pathname) {
   return matchPagePattern(pathname);
 }
 
+/**
+ * Artículos publicados solo en el repo no tienen fila en el CMS.
+ * Su lastmod sale de la fecha del markdown, no del comodín del índice.
+ */
+function stampRepoArticles() {
+  const dir = join(ROOT, 'src/data/conocimiento-borradores');
+  for (const name of readdirSync(dir)) {
+    if (!name.endsWith('.md')) continue;
+    const raw = readFileSync(join(dir, name), 'utf8');
+    if (!/^publicado:\s*si\s*$/m.test(raw)) continue;
+    const slug = raw.match(/^slug:\s*(\S+)\s*$/m)?.[1];
+    const fecha = raw.match(/^fecha:\s*(\d{4}-\d{2}-\d{2})\s*$/m)?.[1];
+    const iso = honestIso(fecha ? `${fecha}T12:00:00.000Z` : undefined);
+    if (!slug || !iso) continue;
+    const enSlug =
+      slug === 'sisdis-reporte-precios-dispositivos-medicos'
+        ? 'sisdis-medical-device-price-reporting'
+        : slug === 'robots-en-colombia'
+          ? 'robots-in-colombia'
+          : slug;
+    const esPath = `/es/conocimiento/${slug}/`;
+    const enPath = `/en/knowledge/${enSlug}/`;
+    if (!contentDates.has(esPath)) contentDates.set(esPath, iso);
+    if (!contentDates.has(enPath)) contentDates.set(enPath, iso);
+  }
+}
+
+stampRepoArticles();
+
 async function fetchAll(base, key, table, select, filters) {
   const rows = [];
   const size = 1000;

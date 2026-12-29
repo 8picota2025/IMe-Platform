@@ -29,6 +29,7 @@ import {
 } from '../lib/zuowei-sin-venta';
 import { fichaSinMencionPrecio } from '../lib/ficha-sin-precio';
 import { muestraPromoPadbot } from '../data/promo-padbot';
+import { enlaceHubCamasFicha } from '../data/enlaces-hub-camas';
 import NotaPromoPadbot from './NotaPromoPadbot.astro';
 import ResumenLinea from './ResumenLinea.astro';
 
@@ -249,6 +250,7 @@ const altPrincipal = producto.alt_imagen?.trim() || h1Visible;
 const imagenAncho = producto.imagen_ancho ?? 640;
 const imagenAlto = producto.imagen_alto ?? 480;
 const enlaceTensiometros = enlaceFamiliaTensiometro(locale, producto.slug);
+const enlaceHubCamas = enlaceHubCamasFicha(producto.slug, locale);
 const serviciosHref = locale === 'en' ? '/en/services/' : '/es/servicios/';
 const contactoHref = locale === 'en' ? '/en/contact/' : '/es/contacto/';
 // En las camas, el enlace a la familia dice qué se encuentra allí.
@@ -428,6 +430,15 @@ const verFamiliaLabel =
             enlaceTensiometros && (
               <p class="pdp-identity__desc">
                 <a href={enlaceTensiometros.href}>{enlaceTensiometros.label}</a>
+              </p>
+            )
+          }
+          {
+            enlaceHubCamas && (
+              <p class="pdp-identity__desc">
+                {enlaceHubCamas.antes}
+                <a href={enlaceHubCamas.href}>{enlaceHubCamas.label}</a>
+                {enlaceHubCamas.despues}
               </p>
             )
           }

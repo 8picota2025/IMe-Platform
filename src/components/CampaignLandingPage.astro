@@ -21,6 +21,8 @@ import {
 } from '../lib/seo';
 import { buildWhatsAppUrl } from '../lib/comercial-leads';
 import { familyCatalogHref } from '../lib/seo-urls';
+import GuiaRelacionada from './GuiaRelacionada.astro';
+import { guiasQueFaltan, guiasRelacionadasDeCampana } from '../data/guias-relacionadas';
 import '../styles/site-faithful.css';
 
 interface Props {
@@ -52,6 +54,13 @@ const productBase = isEn ? '/en/products/' : '/es/productos/';
 const hubHref = content.hubPath ?? proyectosHref;
 const hubLabel = content.hubLabel ?? (isEn ? 'Projects' : 'Proyectos');
 const typologies = content.typologies ?? [];
+const guiasCampana = guiasQueFaltan(
+  [
+    ...(content.modalityLinks ?? []),
+    ...(content.relatedGuides ?? []).map(guide => ({ href: guide.href })),
+  ],
+  guiasRelacionadasDeCampana(content.id, locale)
+);
 
 const seedWa = buildWhatsAppUrl({
   nombre: isEn ? '[Name]' : '[Nombre]',
@@ -138,6 +147,7 @@ const sitTitle = isEn ? 'Common project moments' : 'Momentos típicos del proyec
               </nav>
             )
           }
+          <GuiaRelacionada locale={locale} guias={guiasCampana} />
           <div class="clp-hero-actions">
             <a class="btn btn-primary" href={`#${content.id}-form`}>{content.primaryCta}</a>
             <a class="btn btn-secondary" href={seedWa} target="_blank" rel="noopener noreferrer">

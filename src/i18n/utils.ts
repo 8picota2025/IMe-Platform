@@ -111,6 +111,12 @@ const NESTED_SLUG_PAIRS: Array<{
     en: 'robots-in-colombia',
   },
   {
+    sectionEs: 'conocimiento',
+    sectionEn: 'knowledge',
+    es: 'sisdis-reporte-precios-dispositivos-medicos',
+    en: 'sisdis-medical-device-price-reporting',
+  },
+  {
     sectionEs: 'robotica-rehabilitacion',
     sectionEn: 'robotics-rehabilitation',
     es: 'comunicacion-videollamada',

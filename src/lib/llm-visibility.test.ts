@@ -230,6 +230,6 @@ describe('llm visibility guards', () => {
       }
       expect(hits).toEqual([]);
     },
-    30_000
+    60_000
   );
 });

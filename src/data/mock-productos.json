@@ -52306,8 +52306,8 @@
     "familia_id": "7cbfd53b-91c4-4cd1-9c6c-7d4fd812520b",
     "familia_slug": "terapia-respiratoria-soporte-vital",
     "tipo_id": "543a282e-5343-4e71-8e7d-fe98333f2bb7",
-    "nombre_es": "Aspirador De Secreciones Portátil ADS100",
-    "nombre_en": "Portable Secretions Aspirator ADS100",
+    "nombre_es": "Aspirador de secreciones portátil ADS100",
+    "nombre_en": "ADS100 portable suction unit",
     "descripcion_corta_es": "El aspirador de secreciones ADS 100 es una unidad de succión portátil, diseñada para la eliminación efectiva de fluidos en las vías respiratorias y la extracción de material infec…",
     "descripcion_corta_en": "The ADS100 portable suction unit is designed for effective removal of fluids in the airways and extraction of infectious material from wounds.",
     "descripcion_larga_es": "El aspirador de secreciones ADS 100 es una unidad de succión portátil, diseñada para la eliminación efectiva de fluidos en las vías respiratorias y la extracción de material infeccioso de heridas. Su versatilidad permite su uso tanto en cirugías dentro de la sala de operaciones como en el cuidado postoperatorio en la habitación del paciente.\n\nEl aspirador de secreciones portátil ADS100 es una unidad de succión para eliminar fluidos de las vías respiratorias y material infeccioso de heridas, utilizable en quirófano o en la habitación del paciente, en adultos y niños. Genera presión de vacío de ≥ 0,07 MPa (525 mmHg), caudal ≥ 16 l/min y ruido ≤ 60 dB(A) a 1 m; funciona a 120 V (60 Hz), con válvula antidesborde y uso intermitente de máximo 30 minutos continuos. Tiene 3 años de garantía.",
@@ -78759,22 +78759,47 @@
     "familia_id": "12af966b-90d0-460c-a51a-a51b18b3f17d",
     "familia_slug": "esterilizacion-control-infecciones",
     "tipo_id": null,
-    "nombre_es": "Esterilizador de vapor Ref. SDL-D0313 Saikang",
-    "nombre_en": "SDL-D0313 Horizontal Cylindrical Pressure Steam Sterilizer",
-    "descripcion_corta_es": "Esterilizador de vapor Ref. SDL-D0313 Saikang para hospitales, clínicas y servicios de salud. Resuelve necesidades de equipo hospitalario con referencia, ficha técnica y cotización para Colombia.",
-    "descripcion_corta_en": "SDL-D0313 Horizontal Cylindrical Pressure Steam Sterilizer for hospitals, clinics and healthcare services. Address hospital equipment needs with an identifiable reference, datasheet and quotation support in Colombia.",
-    "descripcion_larga_es": "Esterilizador de vapor Ref. SDL-D0313 Saikang es la referencia SDL-D0313 de Saikang Medical para hospitales, clínicas y servicios de salud. Está pensada para instituciones que necesitan resolver fricción operativa, falta de trazabilidad y decisiones de compra basadas solo en precio, con una ficha técnica que permite validar la configuración antes de solicitar una cotización.\n\nEn este tipo de servicio, el problema no suele ser únicamente adquirir un equipo: es integrarlo a un flujo con tiempos, recorridos, personal y protocolos concretos. Esterilizador de vapor Ref. SDL-D0313 Saikang ayuda a ordenar la evaluación a partir de una referencia, sus especificaciones y el contexto real del servicio. La selección debe considerar espacio disponible, intensidad de uso, accesorios, instalación y soporte que la institución necesita.\n\nLa referencia queda identificada por modelo y marca, y la documentación del fabricante sirve como base para comparar alternativas de forma trazable. La ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido.\n\nPara comparar Esterilizador de vapor Ref. SDL-D0313 Saikang (SDL-D0313) con una opción genérica sin documentación ni acompañamiento de selección, conviene revisar en esta referencia la ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido. La decisión puede basarse en la adecuación de Esterilizador de vapor Ref. SDL-D0313 Saikang al servicio, sus accesorios, instalación, mantenimiento y coste total de operación, no solo en el precio inicial.\n\nAntes de comprar, el equipo biomédico y el responsable del servicio deberían confirmar recorrido o espacio, usuarios, frecuencia de uso, limpieza, consumibles o accesorios, capacitación y mantenimiento. I-ME puede orientar la cotización con la ficha técnica y el contexto de la institución.",
-    "descripcion_larga_en": "SDL-D0313 Horizontal Cylindrical Pressure Steam Sterilizer is reference SDL-D0313 from Saikang Medical for hospitals, clinics and healthcare services. It is intended for institutions dealing with operational friction, poor traceability and purchase decisions based only on price, with a datasheet that helps validate configuration before requesting a quote.\n\nIn this type of service, the challenge is not only buying equipment: it is fitting it into a workflow with specific times, routes, staff and protocols. SDL-D0313 Horizontal Cylindrical Pressure Steam Sterilizer helps to structure evaluation around an identifiable reference, its specifications and the actual service context. Selection should consider available space, workload, accessories, installation and the support the institution requires.\n\nThe reference is identified by model and brand, while the manufacturer's documentation supports a traceable comparison. The manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order.\n\nTo compare SDL-D0313 Horizontal Cylindrical Pressure Steam Sterilizer (SDL-D0313) with a generic option without documentation or selection support, review this reference's the manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. The decision can then consider how SDL-D0313 Horizontal Cylindrical Pressure Steam Sterilizer fits the service, its accessories, installation, maintenance and total operating cost—not only the initial price.\n\nBefore purchase, biomedical engineering and the service lead should confirm route or space, users, workload, cleaning, consumables or accessories, training and maintenance. I-ME can support the quote using the datasheet and institutional context.",
+    "nombre_es": "Esterilizador de vapor SDL-D0313 Saikang",
+    "nombre_en": "SDL-D0313 horizontal cylindrical pressure steam sterilizer",
+    "descripcion_corta_es": "Esterilizador de vapor Saikang SDL-D0313, horizontal cilíndrico a presión. Proceso automático, función de secado y cámara de acero inoxidable. Precio bajo cotización.",
+    "descripcion_corta_en": "Saikang SDL-D0313 horizontal cylindrical pressure steam sterilizer. Automatic cycle, drying function and stainless-steel chamber. Price on quotation.",
+    "descripcion_larga_es": "El SDL-D0313 de Saikang es un esterilizador de vapor horizontal cilíndrico a presión. La ficha del fabricante indica proceso automático, función de secado, protección por sobretemperatura y sobrepresión, y bloqueo de puerta cuando la presión de cámara supera 0,027 MPa. Cámara y puerta de acero inoxidable, bandejas deslizantes y camisa de vapor con aislamiento. Alimentación AC 220 V (control) y AC 380 V (calentamiento). No se publica volumen de cámara en esta ficha. Precio bajo cotización.",
+    "descripcion_larga_en": "The Saikang SDL-D0313 is a horizontal cylindrical pressure steam sterilizer. The manufacturer sheet lists an automatic cycle, a drying function, over-temperature and over-pressure protection, and a door lock when chamber pressure exceeds 0.027 MPa. Stainless-steel chamber and door, sliding trays and an insulated steam jacket. Power supply AC 220 V (control) and AC 380 V (heating). Chamber volume is not stated on this sheet. Price on quotation.",
     "especificaciones": [
       {
         "clave": "Modelo",
-        "valor": "SDL-D0313",
-        "grupo": "Identificación"
+        "grupo": "Identificación",
+        "valor": "SDL-D0313"
+      },
+      {
+        "clave": "Tipo",
+        "grupo": "Identificación",
+        "valor": "Esterilizador de vapor horizontal cilíndrico a presión"
       },
       {
         "clave": "Fabricante",
-        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd.",
-        "grupo": "Fabricante"
+        "grupo": "Fabricante",
+        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd."
+      },
+      {
+        "clave": "Cámara",
+        "grupo": "Construcción",
+        "valor": "Acero inoxidable"
+      },
+      {
+        "clave": "Secado",
+        "grupo": "Proceso",
+        "valor": "Función de secado"
+      },
+      {
+        "clave": "Bloqueo de puerta",
+        "grupo": "Seguridad",
+        "valor": "La puerta no abre si la presión de cámara supera 0,027 MPa"
+      },
+      {
+        "clave": "Alimentación",
+        "grupo": "Eléctrico",
+        "valor": "AC 220 V ±22 V, 50 Hz (control); AC 380 V ±38 V, 50 Hz (calentamiento)"
       }
     ],
     "imagen_principal": "/assets/productos/importados/saikang-sdl-d0313/imagen-principal.jpg",
@@ -80423,20 +80448,40 @@
     "tipo_id": null,
     "nombre_es": "Monitor de paciente Ref. SK-EM001 Saikang",
     "nombre_en": "SK-EM001 12-INCH PATIENT MONITOR",
-    "descripcion_corta_es": "Monitor de paciente Ref. SK-EM001 Saikang para urgencias, hospitalización, UCI y áreas de recuperación. Resuelve necesidades de monitor de paciente con referencia, ficha técnica y cotización para Colombia.",
-    "descripcion_corta_en": "SK-EM001 12-INCH PATIENT MONITOR for emergency, inpatient, ICU and recovery areas. Address patient monitor needs with an identifiable reference, datasheet and quotation support in Colombia.",
-    "descripcion_larga_es": "Monitor de paciente Ref. SK-EM001 Saikang es la referencia SK-EM001 de Saikang Medical para urgencias, hospitalización, UCI y áreas de recuperación. Está pensada para instituciones que necesitan resolver lecturas dispersas, alarmas difíciles de gestionar y falta de estandarización entre camas, con una ficha técnica que permite validar la configuración antes de solicitar una cotización.\n\nEn este tipo de servicio, el problema no suele ser únicamente adquirir un equipo: es integrarlo a un flujo con tiempos, recorridos, personal y protocolos concretos. Monitor de paciente Ref. SK-EM001 Saikang ayuda a seleccionar una referencia documentada según el entorno, los parámetros requeridos y el flujo de monitorización. La selección debe considerar espacio disponible, intensidad de uso, accesorios, instalación y soporte que la institución necesita.\n\nLa referencia queda identificada por modelo y marca, y la documentación del fabricante sirve como base para comparar alternativas de forma trazable. La ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido.\n\nPara comparar Monitor de paciente Ref. SK-EM001 Saikang (SK-EM001) con un monitor elegido por número de parámetros sin validar conectividad, accesorios ni uso real, conviene revisar en esta referencia la ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido. La decisión puede basarse en la adecuación de Monitor de paciente Ref. SK-EM001 Saikang al servicio, sus accesorios, instalación, mantenimiento y coste total de operación, no solo en el precio inicial.\n\nAntes de comprar, el equipo biomédico y el responsable del servicio deberían confirmar recorrido o espacio, usuarios, frecuencia de uso, limpieza, consumibles o accesorios, capacitación y mantenimiento. I-ME puede orientar la cotización con la ficha técnica y el contexto de la institución.",
-    "descripcion_larga_en": "SK-EM001 12-INCH PATIENT MONITOR is reference SK-EM001 from Saikang Medical for emergency, inpatient, ICU and recovery areas. It is intended for institutions dealing with scattered readings, difficult alarm management and inconsistent equipment between beds, with a datasheet that helps validate configuration before requesting a quote.\n\nIn this type of service, the challenge is not only buying equipment: it is fitting it into a workflow with specific times, routes, staff and protocols. SK-EM001 12-INCH PATIENT MONITOR helps to select a documented reference according to environment, required parameters and monitoring workflow. Selection should consider available space, workload, accessories, installation and the support the institution requires.\n\nThe reference is identified by model and brand, while the manufacturer's documentation supports a traceable comparison. The manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. Published information also states: SK-EM001 12-INCH PATIENT MONITOR for emergency, inpatient, ICU and recovery areas. Address patient monitor needs with an identifiable reference, datasheet and quotation support in Colombia.\n\nTo compare SK-EM001 12-INCH PATIENT MONITOR (SK-EM001) with a monitor chosen by parameter count without validating connectivity, accessories or actual use, review this reference's the manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. The decision can then consider how SK-EM001 12-INCH PATIENT MONITOR fits the service, its accessories, installation, maintenance and total operating cost—not only the initial price.\n\nBefore purchase, biomedical engineering and the service lead should confirm route or space, users, workload, cleaning, consumables or accessories, training and maintenance. I-ME can support the quote using the datasheet and institutional context.",
+    "descripcion_corta_es": "Monitor de paciente Saikang SK-EM001: pantalla TFT de 12,1 pulgadas (800×600). Parámetros estándar ECG, SpO₂, NIBP, RESP, TEMP y PR. Peso neto 3,5 kg. Precio bajo cotización.",
+    "descripcion_corta_en": "Saikang SK-EM001 patient monitor: 12.1-inch TFT display (800×600). Standard ECG, SpO₂, NIBP, RESP, TEMP and PR. Net weight 3.5 kg. Price on quotation.",
+    "descripcion_larga_es": "El SK-EM001 de Saikang es un monitor de paciente con pantalla TFT a color de 12,1 pulgadas y resolución 800×600. La ficha indica seis funciones de monitoreo: ECG, temperatura, presión arterial, SpO₂, respiración y frecuencia cardíaca. Configuración estándar ECG/FC, SpO₂, NIBP, RESP, TEMP y PR. Peso neto 3,5 kg; bruto 6 kg. Batería de litio externa con autonomía ≥ 3 horas. Precio bajo cotización.",
+    "descripcion_larga_en": "The Saikang SK-EM001 is a patient monitor with a 12.1-inch color TFT display and 800×600 resolution. The sheet lists six monitoring functions: ECG, temperature, blood pressure, SpO₂, respiration and heart rate. Standard configuration ECG/HR, SpO₂, NIBP, RESP, TEMP and PR. Net weight 3.5 kg; gross weight 6 kg. External lithium battery with runtime ≥ 3 hours. Price on quotation.",
     "especificaciones": [
       {
         "clave": "Modelo",
-        "valor": "SK-EM001",
-        "grupo": "Identificación"
+        "grupo": "Identificación",
+        "valor": "SK-EM001"
       },
       {
         "clave": "Fabricante",
-        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd.",
-        "grupo": "Fabricante"
+        "grupo": "Fabricante",
+        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd."
+      },
+      {
+        "clave": "Pantalla",
+        "grupo": "Pantalla",
+        "valor": "TFT a color de 12,1 pulgadas, 800×600"
+      },
+      {
+        "clave": "Parámetros estándar",
+        "grupo": "Parámetros",
+        "valor": "ECG/FC, SpO₂, NIBP, RESP, TEMP, PR"
+      },
+      {
+        "clave": "Peso neto",
+        "grupo": "Peso",
+        "valor": "3,5 kg"
+      },
+      {
+        "clave": "Batería",
+        "grupo": "Autonomía",
+        "valor": "Litio externa, ≥ 3 horas"
       }
     ],
     "imagen_principal": "/assets/productos/importados/saikang-sk-em001/imagen-principal.jpg",
@@ -80582,22 +80627,42 @@
     "familia_id": "3d631fe7-2f3b-4b43-a07c-861844755476",
     "familia_slug": "mobiliario",
     "tipo_id": null,
-    "nombre_es": "Monitor de paciente Ref. SK-EM005 Saikang",
-    "nombre_en": "SK-EM005 MATERNAL AND CHILD HEALTH MONITORING DEVICE",
-    "descripcion_corta_es": "Monitor de paciente Ref. SK-EM005 Saikang para urgencias, hospitalización, UCI y áreas de recuperación. Resuelve necesidades de monitor de paciente con referencia, ficha técnica y cotización para Colombia.",
-    "descripcion_corta_en": "SK-EM005 MATERNAL AND CHILD HEALTH MONITORING DEVICE for emergency, inpatient, ICU and recovery areas. Address patient monitor needs with an identifiable reference, datasheet and quotation support in Colombia.",
-    "descripcion_larga_es": "Monitor de paciente Ref. SK-EM005 Saikang es la referencia SK-EM005 de Saikang Medical para urgencias, hospitalización, UCI y áreas de recuperación. Está pensada para instituciones que necesitan resolver lecturas dispersas, alarmas difíciles de gestionar y falta de estandarización entre camas, con una ficha técnica que permite validar la configuración antes de solicitar una cotización.\n\nEn este tipo de servicio, el problema no suele ser únicamente adquirir un equipo: es integrarlo a un flujo con tiempos, recorridos, personal y protocolos concretos. Monitor de paciente Ref. SK-EM005 Saikang ayuda a seleccionar una referencia documentada según el entorno, los parámetros requeridos y el flujo de monitorización. La selección debe considerar espacio disponible, intensidad de uso, accesorios, instalación y soporte que la institución necesita.\n\nLa referencia queda identificada por modelo y marca, y la documentación del fabricante sirve como base para comparar alternativas de forma trazable. La ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido.\n\nPara comparar Monitor de paciente Ref. SK-EM005 Saikang (SK-EM005) con un monitor elegido por número de parámetros sin validar conectividad, accesorios ni uso real, conviene revisar en esta referencia la ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido. La decisión puede basarse en la adecuación de Monitor de paciente Ref. SK-EM005 Saikang al servicio, sus accesorios, instalación, mantenimiento y coste total de operación, no solo en el precio inicial.\n\nAntes de comprar, el equipo biomédico y el responsable del servicio deberían confirmar recorrido o espacio, usuarios, frecuencia de uso, limpieza, consumibles o accesorios, capacitación y mantenimiento. I-ME puede orientar la cotización con la ficha técnica y el contexto de la institución.",
-    "descripcion_larga_en": "SK-EM005 MATERNAL AND CHILD HEALTH MONITORING DEVICE is reference SK-EM005 from Saikang Medical for emergency, inpatient, ICU and recovery areas. It is intended for institutions dealing with scattered readings, difficult alarm management and inconsistent equipment between beds, with a datasheet that helps validate configuration before requesting a quote.\n\nIn this type of service, the challenge is not only buying equipment: it is fitting it into a workflow with specific times, routes, staff and protocols. SK-EM005 MATERNAL AND CHILD HEALTH MONITORING DEVICE helps to select a documented reference according to environment, required parameters and monitoring workflow. Selection should consider available space, workload, accessories, installation and the support the institution requires.\n\nThe reference is identified by model and brand, while the manufacturer's documentation supports a traceable comparison. The manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order.\n\nTo compare SK-EM005 MATERNAL AND CHILD HEALTH MONITORING DEVICE (SK-EM005) with a monitor chosen by parameter count without validating connectivity, accessories or actual use, review this reference's the manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. The decision can then consider how SK-EM005 MATERNAL AND CHILD HEALTH MONITORING DEVICE fits the service, its accessories, installation, maintenance and total operating cost—not only the initial price.\n\nBefore purchase, biomedical engineering and the service lead should confirm route or space, users, workload, cleaning, consumables or accessories, training and maintenance. I-ME can support the quote using the datasheet and institutional context.",
+    "nombre_es": "Monitor materno-infantil SK-EM005 Saikang",
+    "nombre_en": "SK-EM005 maternal and child health monitoring device",
+    "descripcion_corta_es": "Monitor materno-infantil Saikang SK-EM005: pantalla de 12,1 pulgadas no táctil, abatible 90°. Parámetros SpO₂, FC, NIBP, TEMP, ECG, RESP, FHR, TOCO y movimiento fetal. Precio bajo cotización.",
+    "descripcion_corta_en": "Saikang SK-EM005 maternal and child monitor: 12.1-inch non-touch screen, foldable 90°. SpO₂, HR, NIBP, TEMP, ECG, RESP, FHR, TOCO and fetal movement. Price on quotation.",
+    "descripcion_larga_es": "El SK-EM005 de Saikang es un monitor de salud materno-infantil. La ficha indica pantalla de 12,1 pulgadas no táctil, abatible 90°, resolución 800×600; parámetros estándar SpO₂, FC, NIBP, TEMP, ECG, RESP, FHR, TOCO y movimiento fetal; cable ECG de 5 derivaciones; batería recargable de 4400 mAh e impresora térmica de 152 mm. Precio bajo cotización.",
+    "descripcion_larga_en": "The Saikang SK-EM005 is a maternal and child health monitoring device. The sheet lists a 12.1-inch non-touch screen, foldable 90°, 800×600 resolution; standard SpO₂, HR, NIBP, TEMP, ECG, RESP, FHR, TOCO and fetal movement; a 5-lead ECG cable; a 4400 mAh rechargeable battery and a 152 mm thermal printer. Price on quotation.",
     "especificaciones": [
       {
         "clave": "Modelo",
-        "valor": "SK-EM005",
-        "grupo": "Identificación"
+        "grupo": "Identificación",
+        "valor": "SK-EM005"
       },
       {
         "clave": "Fabricante",
-        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd.",
-        "grupo": "Fabricante"
+        "grupo": "Fabricante",
+        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd."
+      },
+      {
+        "clave": "Pantalla",
+        "grupo": "Pantalla",
+        "valor": "12,1 pulgadas, no táctil, abatible 90°, 800×600"
+      },
+      {
+        "clave": "Parámetros estándar",
+        "grupo": "Parámetros",
+        "valor": "SpO₂, FC, NIBP, TEMP, ECG, RESP, FHR, TOCO, movimiento fetal"
+      },
+      {
+        "clave": "Batería",
+        "grupo": "Autonomía",
+        "valor": "4400 mAh recargable"
+      },
+      {
+        "clave": "Impresora",
+        "grupo": "Registro",
+        "valor": "Térmica de 152 mm"
       }
     ],
     "imagen_principal": "/assets/productos/importados/saikang-sk-em005/imagen-principal.jpg",
@@ -81065,22 +81130,52 @@
     "familia_id": "3d631fe7-2f3b-4b43-a07c-861844755476",
     "familia_slug": "mobiliario",
     "tipo_id": null,
-    "nombre_es": "Electrocardiógrafo Ref. SK-EM103 Saikang",
-    "nombre_en": "SK-EM103 12-CHANNEL ECG",
-    "descripcion_corta_es": "Electrocardiógrafo Ref. SK-EM103 Saikang para urgencias, hospitalización, UCI y áreas de recuperación. Resuelve necesidades de monitor de paciente con referencia, ficha técnica y cotización para Colombia.",
-    "descripcion_corta_en": "SK-EM103 12-CHANNEL ECG for emergency, inpatient, ICU and recovery areas. Address patient monitor needs with an identifiable reference, datasheet and quotation support in Colombia.",
-    "descripcion_larga_es": "Electrocardiógrafo Ref. SK-EM103 Saikang es la referencia SK-EM103 de Saikang Medical para urgencias, hospitalización, UCI y áreas de recuperación. Está pensada para instituciones que necesitan resolver lecturas dispersas, alarmas difíciles de gestionar y falta de estandarización entre camas, con una ficha técnica que permite validar la configuración antes de solicitar una cotización.\n\nEn este tipo de servicio, el problema no suele ser únicamente adquirir un equipo: es integrarlo a un flujo con tiempos, recorridos, personal y protocolos concretos. Electrocardiógrafo Ref. SK-EM103 Saikang ayuda a seleccionar una referencia documentada según el entorno, los parámetros requeridos y el flujo de monitorización. La selección debe considerar espacio disponible, intensidad de uso, accesorios, instalación y soporte que la institución necesita.\n\nLa referencia queda identificada por modelo y marca, y la documentación del fabricante sirve como base para comparar alternativas de forma trazable. La ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido.\n\nPara comparar Electrocardiógrafo Ref. SK-EM103 Saikang (SK-EM103) con un monitor elegido por número de parámetros sin validar conectividad, accesorios ni uso real, conviene revisar en esta referencia la ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido. La decisión puede basarse en la adecuación de Electrocardiógrafo Ref. SK-EM103 Saikang al servicio, sus accesorios, instalación, mantenimiento y coste total de operación, no solo en el precio inicial.\n\nAntes de comprar, el equipo biomédico y el responsable del servicio deberían confirmar recorrido o espacio, usuarios, frecuencia de uso, limpieza, consumibles o accesorios, capacitación y mantenimiento. I-ME puede orientar la cotización con la ficha técnica y el contexto de la institución.",
-    "descripcion_larga_en": "SK-EM103 12-CHANNEL ECG is reference SK-EM103 from Saikang Medical for emergency, inpatient, ICU and recovery areas. It is intended for institutions dealing with scattered readings, difficult alarm management and inconsistent equipment between beds, with a datasheet that helps validate configuration before requesting a quote.\n\nIn this type of service, the challenge is not only buying equipment: it is fitting it into a workflow with specific times, routes, staff and protocols. SK-EM103 12-CHANNEL ECG helps to select a documented reference according to environment, required parameters and monitoring workflow. Selection should consider available space, workload, accessories, installation and the support the institution requires.\n\nThe reference is identified by model and brand, while the manufacturer's documentation supports a traceable comparison. The manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order.\n\nTo compare SK-EM103 12-CHANNEL ECG (SK-EM103) with a monitor chosen by parameter count without validating connectivity, accessories or actual use, review this reference's the manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. The decision can then consider how SK-EM103 12-CHANNEL ECG fits the service, its accessories, installation, maintenance and total operating cost—not only the initial price.\n\nBefore purchase, biomedical engineering and the service lead should confirm route or space, users, workload, cleaning, consumables or accessories, training and maintenance. I-ME can support the quote using the datasheet and institutional context.",
+    "nombre_es": "Electrocardiógrafo SK-EM103 Saikang",
+    "nombre_en": "SK-EM103 12-channel ECG",
+    "descripcion_corta_es": "Electrocardiógrafo Saikang SK-EM103 de 12 canales. Imprime en papel térmico de 215 mm trazos de 3, 6 y 12 derivaciones. Pantalla LCD a color de 7 pulgadas. Precio bajo cotización.",
+    "descripcion_corta_en": "Saikang SK-EM103 12-channel ECG. Prints 3-, 6- and 12-lead traces on 215 mm thermal paper. 7-inch color LCD. Price on quotation.",
+    "descripcion_larga_es": "El SK-EM103 de Saikang es un electrocardiógrafo de 12 canales. La ficha del fabricante indica impresión térmica de alta resolución en papel de 215 mm, registro de 3, 6 y 12 derivaciones, modo automático con tiempo de registro de 3 a 12 segundos por grupo de derivaciones, pantalla LCD a color de 7 pulgadas y batería de litio recargable. Peso neto 3,5 kg. Precio bajo cotización.",
+    "descripcion_larga_en": "The Saikang SK-EM103 is a 12-channel ECG. The manufacturer sheet lists high-resolution thermal printing on 215 mm paper, 3-, 6- and 12-lead recording, automatic mode with 3 to 12 seconds per lead group, a 7-inch color LCD and a rechargeable lithium battery. Net weight 3.5 kg. Price on quotation.",
     "especificaciones": [
       {
         "clave": "Modelo",
-        "valor": "SK-EM103",
-        "grupo": "Identificación"
+        "grupo": "Identificación",
+        "valor": "SK-EM103"
+      },
+      {
+        "clave": "Tipo",
+        "grupo": "Identificación",
+        "valor": "Electrocardiógrafo de 12 canales"
       },
       {
         "clave": "Fabricante",
-        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd.",
-        "grupo": "Fabricante"
+        "grupo": "Fabricante",
+        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd."
+      },
+      {
+        "clave": "Derivaciones",
+        "grupo": "Registro",
+        "valor": "3, 6 y 12 derivaciones"
+      },
+      {
+        "clave": "Papel",
+        "grupo": "Registro",
+        "valor": "Papel térmico de 215 mm"
+      },
+      {
+        "clave": "Pantalla",
+        "grupo": "Pantalla",
+        "valor": "LCD a color de 7 pulgadas"
+      },
+      {
+        "clave": "Peso neto",
+        "grupo": "Peso",
+        "valor": "3,5 kg"
+      },
+      {
+        "clave": "Peso bruto",
+        "grupo": "Peso",
+        "valor": "6 kg"
       }
     ],
     "imagen_principal": "/assets/productos/importados/saikang-sk-em103/imagen-principal.jpg",
@@ -81386,20 +81481,40 @@
     "tipo_id": null,
     "nombre_es": "Monitor de paciente Ref. SK-EM402 Saikang",
     "nombre_en": "SK-EM402 12-INCH PATIENT MONITOR",
-    "descripcion_corta_es": "Monitor de paciente Ref. SK-EM402 Saikang para urgencias, hospitalización, UCI y áreas de recuperación. Resuelve necesidades de monitor de paciente con referencia, ficha técnica y cotización para Colombia.",
-    "descripcion_corta_en": "SK-EM402 12-INCH PATIENT MONITOR for emergency, inpatient, ICU and recovery areas. Address patient monitor needs with an identifiable reference, datasheet and quotation support in Colombia.",
-    "descripcion_larga_es": "Monitor de paciente Ref. SK-EM402 Saikang es la referencia SK-EM402 de Saikang Medical para urgencias, hospitalización, UCI y áreas de recuperación. Está pensada para instituciones que necesitan resolver lecturas dispersas, alarmas difíciles de gestionar y falta de estandarización entre camas, con una ficha técnica que permite validar la configuración antes de solicitar una cotización.\n\nEn este tipo de servicio, el problema no suele ser únicamente adquirir un equipo: es integrarlo a un flujo con tiempos, recorridos, personal y protocolos concretos. Monitor de paciente Ref. SK-EM402 Saikang ayuda a seleccionar una referencia documentada según el entorno, los parámetros requeridos y el flujo de monitorización. La selección debe considerar espacio disponible, intensidad de uso, accesorios, instalación y soporte que la institución necesita.\n\nLa referencia queda identificada por modelo y marca, y la documentación del fabricante sirve como base para comparar alternativas de forma trazable. La ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido.\n\nPara comparar Monitor de paciente Ref. SK-EM402 Saikang (SK-EM402) con un monitor elegido por número de parámetros sin validar conectividad, accesorios ni uso real, conviene revisar en esta referencia la ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido. La decisión puede basarse en la adecuación de Monitor de paciente Ref. SK-EM402 Saikang al servicio, sus accesorios, instalación, mantenimiento y coste total de operación, no solo en el precio inicial.\n\nAntes de comprar, el equipo biomédico y el responsable del servicio deberían confirmar recorrido o espacio, usuarios, frecuencia de uso, limpieza, consumibles o accesorios, capacitación y mantenimiento. I-ME puede orientar la cotización con la ficha técnica y el contexto de la institución.",
-    "descripcion_larga_en": "SK-EM402 12-INCH PATIENT MONITOR is reference SK-EM402 from Saikang Medical for emergency, inpatient, ICU and recovery areas. It is intended for institutions dealing with scattered readings, difficult alarm management and inconsistent equipment between beds, with a datasheet that helps validate configuration before requesting a quote.\n\nIn this type of service, the challenge is not only buying equipment: it is fitting it into a workflow with specific times, routes, staff and protocols. SK-EM402 12-INCH PATIENT MONITOR helps to select a documented reference according to environment, required parameters and monitoring workflow. Selection should consider available space, workload, accessories, installation and the support the institution requires.\n\nThe reference is identified by model and brand, while the manufacturer's documentation supports a traceable comparison. The manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. Published information also states: SK-EM402 12-INCH PATIENT MONITOR for emergency, inpatient, ICU and recovery areas. Address patient monitor needs with an identifiable reference, datasheet and quotation support in Colombia.\n\nTo compare SK-EM402 12-INCH PATIENT MONITOR (SK-EM402) with a monitor chosen by parameter count without validating connectivity, accessories or actual use, review this reference's the manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. The decision can then consider how SK-EM402 12-INCH PATIENT MONITOR fits the service, its accessories, installation, maintenance and total operating cost—not only the initial price.\n\nBefore purchase, biomedical engineering and the service lead should confirm route or space, users, workload, cleaning, consumables or accessories, training and maintenance. I-ME can support the quote using the datasheet and institutional context.",
+    "descripcion_corta_es": "Monitor de paciente Saikang SK-EM402: pantalla de 12,1 pulgadas no táctil (800×600). Parámetros estándar SpO₂, ECG, PR, PA, RESP y TEMP. Batería 2000 mAh. Peso neto 2,79 kg. Precio bajo cotización.",
+    "descripcion_corta_en": "Saikang SK-EM402 patient monitor: 12.1-inch non-touch screen (800×600). Standard SpO₂, ECG, PR, BP, RESP and TEMP. 2000 mAh battery. Net weight 2.79 kg. Price on quotation.",
+    "descripcion_larga_es": "El SK-EM402 de Saikang es un monitor de paciente de 12,1 pulgadas con pantalla no táctil y resolución 800×600. La ficha indica parámetros estándar SpO₂, ECG, PR, presión arterial, respiración y temperatura; cable ECG de 5 derivaciones; batería integrada de 2000 mAh y peso neto 2,79 kg. Precio bajo cotización.",
+    "descripcion_larga_en": "The Saikang SK-EM402 is a 12.1-inch patient monitor with a non-touch screen and 800×600 resolution. The sheet lists standard SpO₂, ECG, PR, blood pressure, respiration and temperature; a 5-lead ECG cable; a built-in 2000 mAh battery and 2.79 kg net weight. Price on quotation.",
     "especificaciones": [
       {
         "clave": "Modelo",
-        "valor": "SK-EM402",
-        "grupo": "Identificación"
+        "grupo": "Identificación",
+        "valor": "SK-EM402"
       },
       {
         "clave": "Fabricante",
-        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd.",
-        "grupo": "Fabricante"
+        "grupo": "Fabricante",
+        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd."
+      },
+      {
+        "clave": "Pantalla",
+        "grupo": "Pantalla",
+        "valor": "12,1 pulgadas, no táctil, 800×600"
+      },
+      {
+        "clave": "Parámetros estándar",
+        "grupo": "Parámetros",
+        "valor": "SpO₂, ECG, PR, PA, RESP, TEMP"
+      },
+      {
+        "clave": "Batería",
+        "grupo": "Autonomía",
+        "valor": "2000 mAh integrada"
+      },
+      {
+        "clave": "Peso neto",
+        "grupo": "Peso",
+        "valor": "2,79 kg"
       }
     ],
     "imagen_principal": "/assets/productos/importados/saikang-sk-em402/imagen-principal.jpg",
@@ -81547,20 +81662,40 @@
     "tipo_id": null,
     "nombre_es": "Monitor de paciente Ref. SK-EM401 Saikang",
     "nombre_en": "SK-EM401 12-INCH PATIENT MONITOR",
-    "descripcion_corta_es": "Monitor de paciente Ref. SK-EM401 Saikang para urgencias, hospitalización, UCI y áreas de recuperación. Resuelve necesidades de monitor de paciente con referencia, ficha técnica y cotización para Colombia.",
-    "descripcion_corta_en": "SK-EM401 12-INCH PATIENT MONITOR for emergency, inpatient, ICU and recovery areas. Address patient monitor needs with an identifiable reference, datasheet and quotation support in Colombia.",
-    "descripcion_larga_es": "Monitor de paciente Ref. SK-EM401 Saikang es la referencia SK-EM401 de Saikang Medical para urgencias, hospitalización, UCI y áreas de recuperación. Está pensada para instituciones que necesitan resolver lecturas dispersas, alarmas difíciles de gestionar y falta de estandarización entre camas, con una ficha técnica que permite validar la configuración antes de solicitar una cotización.\n\nEn este tipo de servicio, el problema no suele ser únicamente adquirir un equipo: es integrarlo a un flujo con tiempos, recorridos, personal y protocolos concretos. Monitor de paciente Ref. SK-EM401 Saikang ayuda a seleccionar una referencia documentada según el entorno, los parámetros requeridos y el flujo de monitorización. La selección debe considerar espacio disponible, intensidad de uso, accesorios, instalación y soporte que la institución necesita.\n\nLa referencia queda identificada por modelo y marca, y la documentación del fabricante sirve como base para comparar alternativas de forma trazable. La ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido.\n\nPara comparar Monitor de paciente Ref. SK-EM401 Saikang (SK-EM401) con un monitor elegido por número de parámetros sin validar conectividad, accesorios ni uso real, conviene revisar en esta referencia la ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido. La decisión puede basarse en la adecuación de Monitor de paciente Ref. SK-EM401 Saikang al servicio, sus accesorios, instalación, mantenimiento y coste total de operación, no solo en el precio inicial.\n\nAntes de comprar, el equipo biomédico y el responsable del servicio deberían confirmar recorrido o espacio, usuarios, frecuencia de uso, limpieza, consumibles o accesorios, capacitación y mantenimiento. I-ME puede orientar la cotización con la ficha técnica y el contexto de la institución.",
-    "descripcion_larga_en": "SK-EM401 12-INCH PATIENT MONITOR is reference SK-EM401 from Saikang Medical for emergency, inpatient, ICU and recovery areas. It is intended for institutions dealing with scattered readings, difficult alarm management and inconsistent equipment between beds, with a datasheet that helps validate configuration before requesting a quote.\n\nIn this type of service, the challenge is not only buying equipment: it is fitting it into a workflow with specific times, routes, staff and protocols. SK-EM401 12-INCH PATIENT MONITOR helps to select a documented reference according to environment, required parameters and monitoring workflow. Selection should consider available space, workload, accessories, installation and the support the institution requires.\n\nThe reference is identified by model and brand, while the manufacturer's documentation supports a traceable comparison. The manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. Published information also states: SK-EM401 12-INCH PATIENT MONITOR for emergency, inpatient, ICU and recovery areas. Address patient monitor needs with an identifiable reference, datasheet and quotation support in Colombia.\n\nTo compare SK-EM401 12-INCH PATIENT MONITOR (SK-EM401) with a monitor chosen by parameter count without validating connectivity, accessories or actual use, review this reference's the manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. The decision can then consider how SK-EM401 12-INCH PATIENT MONITOR fits the service, its accessories, installation, maintenance and total operating cost—not only the initial price.\n\nBefore purchase, biomedical engineering and the service lead should confirm route or space, users, workload, cleaning, consumables or accessories, training and maintenance. I-ME can support the quote using the datasheet and institutional context.",
+    "descripcion_corta_es": "Monitor de paciente Saikang SK-EM401: pantalla de 12,1 pulgadas no táctil (800×600). Parámetros estándar SpO₂, ECG, PR, PA, RESP y TEMP. Batería 2000 mAh. Peso neto 2,72 kg. Precio bajo cotización.",
+    "descripcion_corta_en": "Saikang SK-EM401 patient monitor: 12.1-inch non-touch screen (800×600). Standard SpO₂, ECG, PR, BP, RESP and TEMP. 2000 mAh battery. Net weight 2.72 kg. Price on quotation.",
+    "descripcion_larga_es": "El SK-EM401 de Saikang es un monitor de paciente de 12,1 pulgadas con pantalla no táctil y resolución 800×600. La ficha indica parámetros estándar SpO₂, ECG, PR, presión arterial, respiración y temperatura; cable ECG de 5 derivaciones; batería integrada de 2000 mAh y peso neto 2,72 kg. Precio bajo cotización.",
+    "descripcion_larga_en": "The Saikang SK-EM401 is a 12.1-inch patient monitor with a non-touch screen and 800×600 resolution. The sheet lists standard SpO₂, ECG, PR, blood pressure, respiration and temperature; a 5-lead ECG cable; a built-in 2000 mAh battery and 2.72 kg net weight. Price on quotation.",
     "especificaciones": [
       {
         "clave": "Modelo",
-        "valor": "SK-EM401",
-        "grupo": "Identificación"
+        "grupo": "Identificación",
+        "valor": "SK-EM401"
       },
       {
         "clave": "Fabricante",
-        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd.",
-        "grupo": "Fabricante"
+        "grupo": "Fabricante",
+        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd."
+      },
+      {
+        "clave": "Pantalla",
+        "grupo": "Pantalla",
+        "valor": "12,1 pulgadas, no táctil, 800×600"
+      },
+      {
+        "clave": "Parámetros estándar",
+        "grupo": "Parámetros",
+        "valor": "SpO₂, ECG, PR, PA, RESP, TEMP"
+      },
+      {
+        "clave": "Batería",
+        "grupo": "Autonomía",
+        "valor": "2000 mAh integrada"
+      },
+      {
+        "clave": "Peso neto",
+        "grupo": "Peso",
+        "valor": "2,72 kg"
       }
     ],
     "imagen_principal": "/assets/productos/importados/saikang-sk-em401/imagen-principal.jpg",
@@ -81708,20 +81843,40 @@
     "tipo_id": null,
     "nombre_es": "Monitor de paciente Ref. SK-EM403 Saikang",
     "nombre_en": "SK-EM403 14-INCH PATIENT MONITOR",
-    "descripcion_corta_es": "Monitor de paciente Ref. SK-EM403 Saikang para urgencias, hospitalización, UCI y áreas de recuperación. Resuelve necesidades de monitor de paciente con referencia, ficha técnica y cotización para Colombia.",
-    "descripcion_corta_en": "SK-EM403 14-INCH PATIENT MONITOR for emergency, inpatient, ICU and recovery areas. Address patient monitor needs with an identifiable reference, datasheet and quotation support in Colombia.",
-    "descripcion_larga_es": "Monitor de paciente Ref. SK-EM403 Saikang es la referencia SK-EM403 de Saikang Medical para urgencias, hospitalización, UCI y áreas de recuperación. Está pensada para instituciones que necesitan resolver lecturas dispersas, alarmas difíciles de gestionar y falta de estandarización entre camas, con una ficha técnica que permite validar la configuración antes de solicitar una cotización.\n\nEn este tipo de servicio, el problema no suele ser únicamente adquirir un equipo: es integrarlo a un flujo con tiempos, recorridos, personal y protocolos concretos. Monitor de paciente Ref. SK-EM403 Saikang ayuda a seleccionar una referencia documentada según el entorno, los parámetros requeridos y el flujo de monitorización. La selección debe considerar espacio disponible, intensidad de uso, accesorios, instalación y soporte que la institución necesita.\n\nLa referencia queda identificada por modelo y marca, y la documentación del fabricante sirve como base para comparar alternativas de forma trazable. La ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido.\n\nPara comparar Monitor de paciente Ref. SK-EM403 Saikang (SK-EM403) con un monitor elegido por número de parámetros sin validar conectividad, accesorios ni uso real, conviene revisar en esta referencia la ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido. La decisión puede basarse en la adecuación de Monitor de paciente Ref. SK-EM403 Saikang al servicio, sus accesorios, instalación, mantenimiento y coste total de operación, no solo en el precio inicial.\n\nAntes de comprar, el equipo biomédico y el responsable del servicio deberían confirmar recorrido o espacio, usuarios, frecuencia de uso, limpieza, consumibles o accesorios, capacitación y mantenimiento. I-ME puede orientar la cotización con la ficha técnica y el contexto de la institución.",
-    "descripcion_larga_en": "SK-EM403 14-INCH PATIENT MONITOR is reference SK-EM403 from Saikang Medical for emergency, inpatient, ICU and recovery areas. It is intended for institutions dealing with scattered readings, difficult alarm management and inconsistent equipment between beds, with a datasheet that helps validate configuration before requesting a quote.\n\nIn this type of service, the challenge is not only buying equipment: it is fitting it into a workflow with specific times, routes, staff and protocols. SK-EM403 14-INCH PATIENT MONITOR helps to select a documented reference according to environment, required parameters and monitoring workflow. Selection should consider available space, workload, accessories, installation and the support the institution requires.\n\nThe reference is identified by model and brand, while the manufacturer's documentation supports a traceable comparison. The manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. Published information also states: SK-EM403 14-INCH PATIENT MONITOR for emergency, inpatient, ICU and recovery areas. Address patient monitor needs with an identifiable reference, datasheet and quotation support in Colombia.\n\nTo compare SK-EM403 14-INCH PATIENT MONITOR (SK-EM403) with a monitor chosen by parameter count without validating connectivity, accessories or actual use, review this reference's the manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. The decision can then consider how SK-EM403 14-INCH PATIENT MONITOR fits the service, its accessories, installation, maintenance and total operating cost—not only the initial price.\n\nBefore purchase, biomedical engineering and the service lead should confirm route or space, users, workload, cleaning, consumables or accessories, training and maintenance. I-ME can support the quote using the datasheet and institutional context.",
+    "descripcion_corta_es": "Monitor de paciente Saikang SK-EM403: pantalla de 14 pulgadas no táctil (800×600). Parámetros estándar SpO₂, ECG, PR, PA, RESP y TEMP. Batería 2000 mAh. Peso neto 2,6 kg. Precio bajo cotización.",
+    "descripcion_corta_en": "Saikang SK-EM403 patient monitor: 14-inch non-touch screen (800×600). Standard SpO₂, ECG, PR, BP, RESP and TEMP. 2000 mAh battery. Net weight 2.6 kg. Price on quotation.",
+    "descripcion_larga_es": "El SK-EM403 de Saikang es un monitor de paciente de 14 pulgadas con pantalla no táctil y resolución 800×600. La ficha indica parámetros estándar SpO₂, ECG, PR, presión arterial, respiración y temperatura; cable ECG de 5 derivaciones; batería integrada de 2000 mAh y peso neto 2,6 kg. Precio bajo cotización.",
+    "descripcion_larga_en": "The Saikang SK-EM403 is a 14-inch patient monitor with a non-touch screen and 800×600 resolution. The sheet lists standard SpO₂, ECG, PR, blood pressure, respiration and temperature; a 5-lead ECG cable; a built-in 2000 mAh battery and 2.6 kg net weight. Price on quotation.",
     "especificaciones": [
       {
         "clave": "Modelo",
-        "valor": "SK-EM403",
-        "grupo": "Identificación"
+        "grupo": "Identificación",
+        "valor": "SK-EM403"
       },
       {
         "clave": "Fabricante",
-        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd.",
-        "grupo": "Fabricante"
+        "grupo": "Fabricante",
+        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd."
+      },
+      {
+        "clave": "Pantalla",
+        "grupo": "Pantalla",
+        "valor": "14 pulgadas, no táctil, 800×600"
+      },
+      {
+        "clave": "Parámetros estándar",
+        "grupo": "Parámetros",
+        "valor": "SpO₂, ECG, PR, PA, RESP, TEMP"
+      },
+      {
+        "clave": "Batería",
+        "grupo": "Autonomía",
+        "valor": "2000 mAh integrada"
+      },
+      {
+        "clave": "Peso neto",
+        "grupo": "Peso",
+        "valor": "2,6 kg"
       }
     ],
     "imagen_principal": "/assets/productos/importados/saikang-sk-em403/imagen-principal.jpg",
@@ -81869,20 +82024,40 @@
     "tipo_id": null,
     "nombre_es": "Monitor de paciente Ref. SK-EM404 Saikang",
     "nombre_en": "SK-EM404 15-INCH PATIENT MONITOR",
-    "descripcion_corta_es": "Monitor de paciente Ref. SK-EM404 Saikang para urgencias, hospitalización, UCI y áreas de recuperación. Resuelve necesidades de monitor de paciente con referencia, ficha técnica y cotización para Colombia.",
-    "descripcion_corta_en": "SK-EM404 15-INCH PATIENT MONITOR for emergency, inpatient, ICU and recovery areas. Address patient monitor needs with an identifiable reference, datasheet and quotation support in Colombia.",
-    "descripcion_larga_es": "Monitor de paciente Ref. SK-EM404 Saikang es la referencia SK-EM404 de Saikang Medical para urgencias, hospitalización, UCI y áreas de recuperación. Está pensada para instituciones que necesitan resolver lecturas dispersas, alarmas difíciles de gestionar y falta de estandarización entre camas, con una ficha técnica que permite validar la configuración antes de solicitar una cotización.\n\nEn este tipo de servicio, el problema no suele ser únicamente adquirir un equipo: es integrarlo a un flujo con tiempos, recorridos, personal y protocolos concretos. Monitor de paciente Ref. SK-EM404 Saikang ayuda a seleccionar una referencia documentada según el entorno, los parámetros requeridos y el flujo de monitorización. La selección debe considerar espacio disponible, intensidad de uso, accesorios, instalación y soporte que la institución necesita.\n\nLa referencia queda identificada por modelo y marca, y la documentación del fabricante sirve como base para comparar alternativas de forma trazable. La ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido.\n\nPara comparar Monitor de paciente Ref. SK-EM404 Saikang (SK-EM404) con un monitor elegido por número de parámetros sin validar conectividad, accesorios ni uso real, conviene revisar en esta referencia la ficha técnica del fabricante reúne la configuración y los parámetros que deben confirmarse para cada pedido. La decisión puede basarse en la adecuación de Monitor de paciente Ref. SK-EM404 Saikang al servicio, sus accesorios, instalación, mantenimiento y coste total de operación, no solo en el precio inicial.\n\nAntes de comprar, el equipo biomédico y el responsable del servicio deberían confirmar recorrido o espacio, usuarios, frecuencia de uso, limpieza, consumibles o accesorios, capacitación y mantenimiento. I-ME puede orientar la cotización con la ficha técnica y el contexto de la institución.",
-    "descripcion_larga_en": "SK-EM404 15-INCH PATIENT MONITOR is reference SK-EM404 from Saikang Medical for emergency, inpatient, ICU and recovery areas. It is intended for institutions dealing with scattered readings, difficult alarm management and inconsistent equipment between beds, with a datasheet that helps validate configuration before requesting a quote.\n\nIn this type of service, the challenge is not only buying equipment: it is fitting it into a workflow with specific times, routes, staff and protocols. SK-EM404 15-INCH PATIENT MONITOR helps to select a documented reference according to environment, required parameters and monitoring workflow. Selection should consider available space, workload, accessories, installation and the support the institution requires.\n\nThe reference is identified by model and brand, while the manufacturer's documentation supports a traceable comparison. The manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. Published information also states: SK-EM404 15-INCH PATIENT MONITOR for emergency, inpatient, ICU and recovery areas. Address patient monitor needs with an identifiable reference, datasheet and quotation support in Colombia.\n\nTo compare SK-EM404 15-INCH PATIENT MONITOR (SK-EM404) with a monitor chosen by parameter count without validating connectivity, accessories or actual use, review this reference's the manufacturer datasheet gathers the configuration and parameters that must be confirmed for each order. The decision can then consider how SK-EM404 15-INCH PATIENT MONITOR fits the service, its accessories, installation, maintenance and total operating cost—not only the initial price.\n\nBefore purchase, biomedical engineering and the service lead should confirm route or space, users, workload, cleaning, consumables or accessories, training and maintenance. I-ME can support the quote using the datasheet and institutional context.",
+    "descripcion_corta_es": "Monitor de paciente Saikang SK-EM404: pantalla de 15 pulgadas no táctil (800×600). Parámetros estándar SpO₂, ECG, PR, PA, RESP y TEMP. Batería 2000 mAh. Peso neto 3,8 kg. Precio bajo cotización.",
+    "descripcion_corta_en": "Saikang SK-EM404 patient monitor: 15-inch non-touch screen (800×600). Standard SpO₂, ECG, PR, BP, RESP and TEMP. 2000 mAh battery. Net weight 3.8 kg. Price on quotation.",
+    "descripcion_larga_es": "El SK-EM404 de Saikang es un monitor de paciente de 15 pulgadas con pantalla no táctil y resolución 800×600. La ficha indica parámetros estándar SpO₂, ECG, PR, presión arterial, respiración y temperatura; cable ECG de 5 derivaciones; batería integrada de 2000 mAh y peso neto 3,8 kg. Precio bajo cotización.",
+    "descripcion_larga_en": "The Saikang SK-EM404 is a 15-inch patient monitor with a non-touch screen and 800×600 resolution. The sheet lists standard SpO₂, ECG, PR, blood pressure, respiration and temperature; a 5-lead ECG cable; a built-in 2000 mAh battery and 3.8 kg net weight. Price on quotation.",
     "especificaciones": [
       {
         "clave": "Modelo",
-        "valor": "SK-EM404",
-        "grupo": "Identificación"
+        "grupo": "Identificación",
+        "valor": "SK-EM404"
       },
       {
         "clave": "Fabricante",
-        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd.",
-        "grupo": "Fabricante"
+        "grupo": "Fabricante",
+        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd."
+      },
+      {
+        "clave": "Pantalla",
+        "grupo": "Pantalla",
+        "valor": "15 pulgadas, no táctil, 800×600"
+      },
+      {
+        "clave": "Parámetros estándar",
+        "grupo": "Parámetros",
+        "valor": "SpO₂, ECG, PR, PA, RESP, TEMP"
+      },
+      {
+        "clave": "Batería",
+        "grupo": "Autonomía",
+        "valor": "2000 mAh integrada"
+      },
+      {
+        "clave": "Peso neto",
+        "grupo": "Peso",
+        "valor": "3,8 kg"
       }
     ],
     "imagen_principal": "/assets/productos/importados/saikang-sk-em404/imagen-principal.jpg",

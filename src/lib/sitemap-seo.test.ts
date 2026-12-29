@@ -34,6 +34,8 @@ describe('sitemap-seo', () => {
       '/en/medical-device-classification-colombia/',
       '/es/conocimiento/renovacion-modificacion-registro-invima/',
       '/en/invima-registration-timelines-renewals/',
+      '/es/conocimiento/sisdis-reporte-precios-dispositivos-medicos/',
+      '/en/knowledge/sisdis-medical-device-price-reporting/',
       '/es/robotica-rehabilitacion/comunicacion-videollamada/',
       '/en/robotics-rehabilitation/communication-video-calling/',
     ];
