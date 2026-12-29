@@ -120,6 +120,7 @@ describe('built agent corpus', () => {
     expect(facts).toContain('+57 313 724 7353');
     expect(facts).toContain('Calle 28 Sur 29 83');
     expect(facts).toContain('info@i-me.com.co');
+    expect(facts).toContain('https://www.wikidata.org/wiki/Q143297189');
 
     // Todas las fichas del sitemap, y ninguna otra, salen en el corpus.
     const listed = new Set(

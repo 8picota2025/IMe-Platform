@@ -84,6 +84,7 @@ I-ME runs a public MCP server. Reading this file is not enough to use it: the us
 
 - Contact address, also the one on the tax registry (RUT): CR 43 A 1 50, Medellín, Antioquia, Colombia. The Chamber of Commerce record lists the Envigado address above. NIT 901871720-1. Phone +57 313 724 7353.
 - Profiles: https://www.instagram.com/imebiomed/ · https://x.com/IMEbiomed · https://www.linkedin.com/company/ime-international-medical-enterprise/ · https://www.youtube.com/@IMEbiomed · https://www.facebook.com/profile.php?id=61592213295039
+- Wikidata: https://www.wikidata.org/wiki/Q143297189
 
 - About: https://i-me.com.co/es/nosotros/ | https://i-me.com.co/en/about/
 - Privacy: https://i-me.com.co/es/legal/privacidad/ | https://i-me.com.co/en/legal/privacy/
