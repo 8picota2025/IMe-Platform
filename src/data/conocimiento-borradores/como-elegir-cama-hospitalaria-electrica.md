@@ -9,7 +9,7 @@ publicado: si
 
 # Cómo elegir una cama hospitalaria eléctrica en Colombia
 
-Esta guía es para quien compra o compara camas para una clínica o un hospital en Colombia. No es un instructivo clínico ni una promesa de resultados para el paciente. El listado de referencias está en la [familia de mobiliario](/es/familias/mobiliario/). Esta página explica qué pedir en la cotización.
+Esta guía es para quien compra o compara camas para una clínica o un hospital en Colombia. No es un instructivo clínico ni una promesa de resultados para el paciente. El listado de referencias está en las [camas hospitalarias eléctricas](/es/familias/mobiliario/). Esta página explica qué pedir en la cotización.
 
 La aprobación de un registro sanitario no se garantiza. La verificación ante el INVIMA la hace quien corresponda; I-ME no sustituye esa consulta.
 
@@ -55,7 +55,7 @@ No. La aprobación no se garantiza. Hay que verificar el modelo en la consulta o
 
 # How to choose an electric hospital bed in Colombia
 
-This guide is for a clinic or hospital comparing electric beds in Colombia. It is not clinical instruction and it does not promise a patient outcome. The published list is the [furniture family](/en/families/mobiliario/).
+This guide is for a clinic or hospital comparing electric beds in Colombia. It is not clinical instruction and it does not promise a patient outcome. The published list is the [electric hospital beds](/en/families/mobiliario/).
 
 Regulatory approval is not guaranteed. Checking a registration with INVIMA is a separate step. I-ME does not replace that check.
 

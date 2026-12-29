@@ -9,6 +9,7 @@
 ## Hub de camas hospitalarias eléctricas (2026-12-29)
 
 - [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229180000_familia_mobiliario_electricas.sql` solo con OK de Shoky. El build de producción lee el CMS: hasta aplicar el SQL, `/es/familias/mobiliario/` y `/en/families/mobiliario/` siguen con el title sin «eléctricas» / «Electric».
+- [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229181000_guia_cama_enlace_hub.sql` solo con OK de Shoky. El build de producción lee `articulos`: hasta aplicar el SQL, la guía publicada sigue enlazando el hub con «familia de mobiliario» / «furniture family».
 
 ## CTR de las 5 familias (2026-12-17)
 

@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { getFamiliaSeo } from './familia-seo';
+import { enlaceHubCamasFicha } from './enlaces-hub-camas';
+import { parseBorrador } from '../lib/conocimiento-clusters';
 import { buildFamiliaSeo, buildPageTitle } from '../lib/seo';
 
 describe('hub de mobiliario: camas hospitalarias eléctricas', () => {
@@ -40,5 +43,52 @@ describe('hub de mobiliario: camas hospitalarias eléctricas', () => {
     expect(familia!.description_es).toContain('bajo cotización');
     expect(familia!.description_en).toContain('VAT price');
     expect(familia!.description_en).toContain('on quotation');
+  });
+
+  it('las fichas pedidas y la guía enlazan el hub con el ancla de camas eléctricas', () => {
+    const slugs = [
+      'cama-uci-electrica-ref-y8t-saikang',
+      'cama-de-hospital-ref-sk-c1-saikang',
+      'cama-electrica-3-funciones-ref-kpc-bd02',
+    ];
+    for (const slug of slugs) {
+      expect(enlaceHubCamasFicha(slug, 'es')).toEqual({
+        href: '/es/familias/mobiliario/',
+        label: 'camas hospitalarias eléctricas',
+        antes: 'Vea el catálogo de ',
+        despues: '.',
+      });
+      expect(enlaceHubCamasFicha(slug, 'en')).toEqual({
+        href: '/en/families/mobiliario/',
+        label: 'electric hospital beds',
+        antes: 'See the catalog of ',
+        despues: '.',
+      });
+    }
+    expect(enlaceHubCamasFicha('cama-hospitalaria-electrica-ref-v6k-saikang', 'es')).toBeNull();
+
+    const raw = readFileSync(
+      new URL(
+        './conocimiento-borradores/como-elegir-cama-hospitalaria-electrica.md',
+        import.meta.url
+      ),
+      'utf8'
+    );
+    const articulo = parseBorrador(raw);
+    expect(articulo?.cuerpo_es).toContain(
+      '[camas hospitalarias eléctricas](/es/familias/mobiliario/)'
+    );
+    expect(articulo?.cuerpo_en).toContain('[electric hospital beds](/en/families/mobiliario/)');
+    expect(articulo?.cuerpo_es).not.toContain('[familia de mobiliario](/es/familias/mobiliario/)');
+    expect(articulo?.cuerpo_en).not.toContain('[furniture family](/en/families/mobiliario/)');
+
+    const sql = readFileSync(
+      new URL('../../supabase/migrations/20261229181000_guia_cama_enlace_hub.sql', import.meta.url),
+      'utf8'
+    );
+    expect(sql).toContain('[camas hospitalarias eléctricas](/es/familias/mobiliario/)');
+    expect(sql).toContain('[electric hospital beds](/en/families/mobiliario/)');
+    expect(sql).toContain("slug = 'como-elegir-cama-hospitalaria-electrica'");
+    expect(sql).not.toMatch(/\b(DELETE|DROP|TRUNCATE)\b/i);
   });
 });
