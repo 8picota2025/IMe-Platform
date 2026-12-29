@@ -211,7 +211,7 @@ describe('migración y 301 de SDL-D0450', () => {
 
   it('el pulido posterior quita las notas internas y no reescribe otras filas', () => {
     const pulido = readFileSync(
-      join(process.cwd(), 'supabase/migrations/20261217190000_sdl_d0450_pulido_copy.sql'),
+      join(process.cwd(), 'supabase/migrations/20261229180000_sdl_d0450_pulido_copy.sql'),
       'utf8'
     );
     const cuerpo = pulido
