@@ -4,6 +4,8 @@ import { getProductosBySlugs } from '../../../lib/datos';
 import { TELEPRESENCIA_SLUG } from '../../../data/modalidades';
 import NotaPromoPadbot from '../../../components/NotaPromoPadbot.astro';
 import ResumenLinea from '../../../components/ResumenLinea.astro';
+import GuiaRelacionada from '../../../components/GuiaRelacionada.astro';
+import { guiasRelacionadasDePagina } from '../../../data/guias-relacionadas';
 import {
   buildBreadcrumbJsonLd,
   buildCanonical,
@@ -13,6 +15,7 @@ import {
 } from '../../../lib/seo';
 
 const locale = 'es' as const;
+const guiasRobotSede = guiasRelacionadasDePagina('comunicacion-videollamada', locale);
 const productos = await getProductosBySlugs([TELEPRESENCIA_SLUG], locale);
 const producto = productos[0];
 const title = buildPageTitle('Comunicación y recepción con PadBot P2 | I-ME');
@@ -86,6 +89,7 @@ const jsonLd = combineJsonLd(
         </p>
       )
     }
+    <GuiaRelacionada locale={locale} guias={guiasRobotSede} />
     <p>
       <a href="/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/"
         >Volver a distribuidores de robots en Colombia y Latinoamérica</a
