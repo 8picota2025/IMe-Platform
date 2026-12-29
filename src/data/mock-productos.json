@@ -1294,26 +1294,24 @@
     "activo": true,
     "orden": 0,
     "aplicaciones_es": [
-      "Esterilización hospitalaria",
-      "Esterilización industrial"
+      "Esterilización de laboratorio"
     ],
     "aplicaciones_en": [
-      "Hospital sterilization",
-      "Industrial sterilization"
+      "Laboratory sterilization"
     ],
     "marca": "Tuttnauer",
     "beneficios_es": [
-      "Puede procesar cargas de gran volumen en un solo ciclo gracias a sus 1010 litros de cámara.",
-      "Su doble puerta batiente con cierre automático le permite separar físicamente la zona sucia de la zona estéril, reforzando el flujo unidireccional de su central de esterilización.",
-      "Las dimensiones de cámara (610 x 910 x 1815 mm) le dan espacio suficiente para cargas voluminosas de instrumental y textiles en un solo ciclo."
+      "Cámara de 160 litros, según el PDF de laboratorio Tuttnauer.",
+      "Modelos 5075 ELV vertical y 5075 EL de sobremesa.",
+      "Cámara de acero inoxidable 316L."
     ],
     "beneficios_en": [
-      "You can process large-volume loads in a single cycle thanks to its 1,010-liter chamber.",
-      "Its double swing door with automatic closing lets you physically separate the dirty area from the sterile area, reinforcing the one-way flow of your sterilization unit.",
-      "The chamber dimensions (610 x 910 x 1,815 mm) give you enough room for bulky loads of instruments and textiles in a single cycle."
+      "160 litre chamber, according to the Tuttnauer laboratory PDF.",
+      "Vertical 5075 ELV and benchtop 5075 EL models.",
+      "316L stainless steel chamber."
     ],
-    "valor_es": "Una cámara de 1010 litros con doble puerta batiente, pensada para separar sin fisuras la zona sucia de la zona estéril.",
-    "valor_en": "A 1,010-liter chamber with a double swing door, built to keep the dirty side and the sterile side seamlessly apart.",
+    "valor_es": "Autoclave de laboratorio Tuttnauer 5075 con cámara de 160 litros.",
+    "valor_en": "Tuttnauer 5075 laboratory autoclave with a 160 litre chamber.",
     "atributos": {
       "legacy_slugs": [
         "autoclave-5075",
@@ -1400,7 +1398,19 @@
           "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
         }
       ],
-      "marca": "Tuttnauer"
+      "marca": "Tuttnauer",
+      "beneficios_es": [
+        "Cámara de 160 litros, según el PDF de laboratorio Tuttnauer.",
+        "Modelos 5075 ELV vertical y 5075 EL de sobremesa.",
+        "Cámara de acero inoxidable 316L."
+      ],
+      "beneficios_en": [
+        "160 litre chamber, according to the Tuttnauer laboratory PDF.",
+        "Vertical 5075 ELV and benchtop 5075 EL models.",
+        "316L stainless steel chamber."
+      ],
+      "valor_es": "Autoclave de laboratorio Tuttnauer 5075 con cámara de 160 litros.",
+      "valor_en": "Tuttnauer 5075 laboratory autoclave with a 160 litre chamber."
     },
     "seo_keywords_es": [
       "autoclave hospitalario",

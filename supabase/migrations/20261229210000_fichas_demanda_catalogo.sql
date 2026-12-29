@@ -261,3 +261,10 @@ UPDATE public.articulos SET
   updated_at = now()
 WHERE slug = 'guia-autoclave-central-esterilizacion-colombia'
   AND (cuerpo_es LIKE '%1010 L%' OR cuerpo_en LIKE '%1010 L%');
+
+UPDATE public.productos SET
+  aplicaciones_es = ARRAY['Esterilización de laboratorio'],
+  aplicaciones_en = ARRAY['Laboratory sterilization'],
+  atributos = COALESCE(atributos, '{}'::jsonb) || $j${"beneficios_es":["Cámara de 160 litros, según el PDF de laboratorio Tuttnauer.","Modelos 5075 ELV vertical y 5075 EL de sobremesa.","Cámara de acero inoxidable 316L."],"beneficios_en":["160 litre chamber, according to the Tuttnauer laboratory PDF.","Vertical 5075 ELV and benchtop 5075 EL models.","316L stainless steel chamber."],"valor_es":"Autoclave de laboratorio Tuttnauer 5075 con cámara de 160 litros.","valor_en":"Tuttnauer 5075 laboratory autoclave with a 160 litre chamber."}$j$::jsonb,
+  updated_at = now()
+WHERE slug = 'autoclave-horizontal-ref-5075-tuttnauer';
