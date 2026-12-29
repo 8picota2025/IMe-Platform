@@ -78,6 +78,8 @@ const PATH_SEGMENT_PAIRS: Array<{ es: string; en: string }> = [
   { es: 'compras-publicas', en: 'public-procurement' },
   { es: 'camas-hospitalarias', en: 'hospital-beds' },
   { es: 'conectar-asistente-ia', en: 'connect-ai-assistant' },
+  { es: 'electrocardiografos', en: 'ecg-machines' },
+  { es: 'ecografos-portatiles', en: 'portable-ultrasound' },
 ];
 
 /** Nested slug pairs under a localized section (e.g. conocimiento/publicar). */
@@ -109,6 +111,12 @@ const NESTED_SLUG_PAIRS: Array<{
     sectionEn: 'knowledge',
     es: 'robots-en-colombia',
     en: 'robots-in-colombia',
+  },
+  {
+    sectionEs: 'conocimiento',
+    sectionEn: 'knowledge',
+    es: 'dea-o-desfibrilador-con-monitor',
+    en: 'aed-or-defibrillator-with-monitor',
   },
   {
     sectionEs: 'robotica-rehabilitacion',

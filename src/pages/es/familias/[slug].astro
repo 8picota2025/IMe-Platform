@@ -27,6 +27,9 @@ import { t } from '../../../i18n/utils';
 import { formatMoneda, tienePrecioPublico } from '../../../lib/format';
 import NotaPromoPadbot from '../../../components/NotaPromoPadbot.astro';
 import FamiliaRobotsShowcase from '../../../components/FamiliaRobotsShowcase.astro';
+import GuiaModelosPrecio from '../../../components/GuiaModelosPrecio.astro';
+import { GUIA_MONITORES, faqGarantiaGuia } from '../../../data/guias-modelos-precio';
+import { getProductosBySlugs } from '../../../lib/datos';
 
 export function getStaticPaths() {
   return listFamiliaSeoSlugs().map(slug => ({ params: { slug } }));
@@ -54,7 +57,22 @@ const noindex = canonicalAlias !== null;
 const catalogo = await buildCatalogoIndex(locale);
 const productos = catalogo.filter(item => item.familia.slug === content.slug);
 const familyPage = paginateCatalogItems(productos, 1);
-const faq = content.faq.map(f => ({ q: f.q_es, a: f.a_es }));
+const faqBase = content.faq.map(f => ({ q: f.q_es, a: f.a_es }));
+const faq =
+  slug === 'monitores'
+    ? [
+        ...faqBase,
+        ...GUIA_MONITORES.faq.map(item => ({ q: item.q_es, a: item.a_es })),
+        faqGarantiaGuia('es'),
+      ]
+    : faqBase;
+const productosGuia =
+  slug === 'monitores'
+    ? await getProductosBySlugs(
+        GUIA_MONITORES.filas.map(fila => fila.slug),
+        locale
+      )
+    : [];
 const criterios = getFamiliaGuide(slug, locale);
 const catalogoFamilia = '#equipos';
 const hubLinks = getFamiliaHubLinks(slug, locale);
@@ -175,6 +193,14 @@ const jsonLd = combineJsonLd(
                 </p>
               </nav>
             )}
+            {slug === 'monitores' && (
+              <p style="margin-top:1rem">
+                <a class="btn btn-primary" href="#modelos-precio">Agregar a cotización</a>
+                <a class="btn btn-ghost" href="https://wa.me/573137247353" style="margin-left:0.5rem">
+                  Cotice por WhatsApp
+                </a>
+              </p>
+            )}
             <p style="margin-top:1.25rem">
               <a class="btn btn-primary" href={catalogoFamilia}>
                 Ver {productos.length} equipos de esta familia
@@ -185,6 +211,15 @@ const jsonLd = combineJsonLd(
             </p>
           </div>
         </div>
+
+        {slug === 'monitores' && (
+          <GuiaModelosPrecio
+            locale={locale}
+            guia={GUIA_MONITORES}
+            productos={productosGuia}
+            embebida
+          />
+        )}
 
         <section class="container container--lectura" style="padding-block:var(--space-xl)">
           {content.body_es.map(p => (

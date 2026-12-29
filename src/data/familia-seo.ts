@@ -1349,6 +1349,12 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       label_es: 'Ecógrafos para Medellín',
       label_en: 'Ultrasound for Medellín',
     },
+    {
+      href_es: '/es/ecografos-portatiles/',
+      href_en: '/en/portable-ultrasound/',
+      label_es: 'Ecógrafos portátiles: modelos y precio',
+      label_en: 'Portable ultrasound: models and price',
+    },
   ],
   radiologia: [
     {
@@ -1440,6 +1446,18 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       href_en: '/en/knowledge/desfibrilador-bifasico-que-incluye/',
       label_es: 'Qué incluye el desfibrilador bifásico',
       label_en: 'What the biphasic defibrillator includes',
+    },
+    {
+      href_es: '/es/electrocardiografos/',
+      href_en: '/en/ecg-machines/',
+      label_es: 'Electrocardiógrafos: modelos y precio',
+      label_en: 'ECG machines: models and price',
+    },
+    {
+      href_es: '/es/conocimiento/dea-o-desfibrilador-con-monitor/',
+      href_en: '/en/knowledge/aed-or-defibrillator-with-monitor/',
+      label_es: 'DEA o desfibrilador con monitor',
+      label_en: 'AED or defibrillator with monitor',
     },
   ],
   'terapia-respiratoria-soporte-vital': [

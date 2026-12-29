@@ -1,5 +1,7 @@
 ---
+import GuiaModelosPrecio from '../../../components/GuiaModelosPrecio.astro';
 import ModalidadLanding from '../../../components/ModalidadLanding.astro';
+import { GUIA_AUTOCLAVES } from '../../../data/guias-modelos-precio';
 import { getProductosBySlugs } from '../../../lib/datos';
 import {
   MODALIDADES_ESTERILIZACION,
@@ -14,14 +16,24 @@ export function getStaticPaths() {
 const locale = 'en' as const;
 const pagina = getModalidad(MODALIDADES_ESTERILIZACION, Astro.params.slug ?? '');
 if (!pagina) throw new Error('Sterilization modality is not published');
-const productos = await getProductosBySlugs(slugsDeModalidad(pagina), locale);
+const esAutoclaves = pagina.slug === 'autoclaves-hospitalarios';
+const productos = await getProductosBySlugs(
+  esAutoclaves ? GUIA_AUTOCLAVES.filas.map(fila => fila.slug) : slugsDeModalidad(pagina),
+  locale
+);
 ---
 
-<ModalidadLanding
-  locale={locale}
-  pagina={pagina}
-  productos={productos}
-  currentPath={`/en/sterilization/${pagina.slug}`}
-  parentHref="/en/sterilization/"
-  parentLabel="Sterilization"
-/>
+{
+  esAutoclaves ? (
+    <GuiaModelosPrecio locale={locale} guia={GUIA_AUTOCLAVES} productos={productos} />
+  ) : (
+    <ModalidadLanding
+      locale={locale}
+      pagina={pagina}
+      productos={productos}
+      currentPath={`/en/sterilization/${pagina.slug}`}
+      parentHref="/en/sterilization/"
+      parentLabel="Sterilization"
+    />
+  )
+}

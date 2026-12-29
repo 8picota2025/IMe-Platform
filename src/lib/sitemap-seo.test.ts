@@ -32,6 +32,12 @@ describe('sitemap-seo', () => {
       '/en/knowledge/robots-in-colombia/',
       '/es/robotica-rehabilitacion/comunicacion-videollamada/',
       '/en/robotics-rehabilitation/communication-video-calling/',
+      '/es/electrocardiografos/',
+      '/en/ecg-machines/',
+      '/es/ecografos-portatiles/',
+      '/en/portable-ultrasound/',
+      '/es/conocimiento/dea-o-desfibrilador-con-monitor/',
+      '/en/knowledge/aed-or-defibrillator-with-monitor/',
     ];
     for (const ruta of rutas) {
       const links = serializeSitemapItem({ url: `https://i-me.com.co${ruta}` }).links ?? [];

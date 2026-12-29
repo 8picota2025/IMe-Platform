@@ -1,0 +1,364 @@
+---
+/**
+ * Guía de modelos y precio. La tabla solo muestra datos ya publicados.
+ */
+import Layout from '../layouts/Layout.astro';
+import type { Locale } from '../i18n/utils';
+import type { Producto } from '../lib/datos';
+import {
+  faqGarantiaGuia,
+  textoGuia,
+  type GuiaModelos,
+} from '../data/guias-modelos-precio';
+import {
+  DEMO_PROPIETARIO,
+  GARANTIA_ANTICIPO_PARRAFOS,
+  GARANTIA_PROPIETARIO,
+} from '../data/identidad-publica';
+import {
+  celdaPublicada,
+  textoDocumentacionInvima,
+  textoPrecioGuia,
+  WHATSAPP_IME,
+} from '../lib/guia-precio';
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonical,
+  buildFaqJsonLd,
+  buildOrganizationJsonLd,
+  buildPageTitle,
+  buildUrlItemList,
+  combineJsonLd,
+} from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  guia: GuiaModelos;
+  productos: Producto[];
+  /** Si true, no pinta el Layout: el hub de familia ya lo tiene. */
+  embebida?: boolean;
+}
+
+const { locale, guia, productos, embebida = false } = Astro.props;
+const es = locale === 'es';
+const texto = textoGuia(guia, locale);
+const porSlug = new Map(productos.map(producto => [producto.slug, producto]));
+const filas = guia.filas.flatMap(fila => {
+  const producto = porSlug.get(fila.slug);
+  return producto ? [{ fila, producto }] : [];
+});
+const faqs = [
+  ...guia.faq.map(item => ({
+    q: es ? item.q_es : item.q_en,
+    a: es ? item.a_es : item.a_en,
+  })),
+  faqGarantiaGuia(locale),
+];
+const canonical = buildCanonical(texto.path);
+const productoBase = es ? '/es/productos/' : '/en/products/';
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  buildBreadcrumbJsonLd([
+    { name: es ? 'Inicio' : 'Home', url: buildCanonical(es ? '/es/' : '/en/') },
+    { name: texto.familiaNombre, url: buildCanonical(texto.familiaHref) },
+    { name: texto.h1, url: canonical },
+  ]),
+  buildFaqJsonLd(faqs, canonical),
+  buildUrlItemList({
+    name: texto.h1,
+    items: filas.map(({ producto }) => ({
+      name: producto.nombre,
+      url: buildCanonical(`${productoBase}${producto.slug}`),
+    })),
+  })
+);
+const ctaCotizar = guia.cta === 'cotizacion' || guia.cta === 'ambos';
+const ctaWhatsapp = guia.cta === 'whatsapp' || guia.cta === 'ambos';
+---
+
+{
+  embebida ? null : (
+    <Layout
+      title={buildPageTitle(texto.title)}
+      description={texto.description}
+      canonical={canonical}
+      locale={locale}
+      currentPath={texto.path}
+      jsonLd={jsonLd}
+    >
+      <div class="page-hero">
+        <div class="container container--lectura">
+          <nav class="breadcrumb" aria-label={es ? 'Ruta' : 'Breadcrumb'}>
+            <a href={es ? '/es/' : '/en/'}>{es ? 'Inicio' : 'Home'}</a>
+            <span aria-hidden="true"> / </span>
+            <a href={texto.familiaHref}>{texto.familiaNombre}</a>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">{texto.h1}</span>
+          </nav>
+          <h1>{texto.h1}</h1>
+          <p>{texto.lead}</p>
+          <p class="guia-cta">
+            {ctaCotizar && (
+              <a class="btn btn-primary" href="#modelos">
+                {es ? 'Agregar a cotización' : 'Add to quote'}
+              </a>
+            )}
+            {ctaWhatsapp && (
+              <a class="btn btn-primary" href={WHATSAPP_IME}>
+                {es ? 'Cotice por WhatsApp' : 'Quote on WhatsApp'}
+              </a>
+            )}
+          </p>
+        </div>
+      </div>
+      <section class="container container--lectura guia" id="modelos">
+        <h2>{es ? 'Modelos y precio en Colombia' : 'Models and price in Colombia'}</h2>
+        <p>
+          {es
+            ? 'La tabla copia solo lo que la ficha, la base o el PDF ya publican. Si un dato no está, la celda lo dice. El precio sale de la base.'
+            : 'The table copies only what the sheet, the database or the PDF already publishes. If a figure is missing, the cell says so. Price comes from the database.'}
+        </p>
+        <div class="guia__tabla" role="region" tabindex="0" aria-label={texto.h1}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{es ? 'Modelo' : 'Model'}</th>
+                {texto.columnas.map(col => (
+                  <th scope="col">{col}</th>
+                ))}
+                <th scope="col">{es ? 'Precio' : 'Price'}</th>
+                <th scope="col">{es ? 'Documentación' : 'Documentation'}</th>
+                {ctaCotizar && <th scope="col">{es ? 'Cotización' : 'Quote'}</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {filas.map(({ fila, producto }) => (
+                <tr>
+                  <th scope="row">
+                    <a href={`${productoBase}${producto.slug}/`}>{producto.nombre}</a>
+                    {(es ? fila.nota_es : fila.nota_en) && (
+                      <p class="guia__nota">{es ? fila.nota_es : fila.nota_en}</p>
+                    )}
+                  </th>
+                  <td>{celdaPublicada(es ? fila.parametros_es : fila.parametros_en, locale)}</td>
+                  <td>{celdaPublicada(es ? fila.pantalla_es : fila.pantalla_en, locale)}</td>
+                  <td>{celdaPublicada(es ? fila.extra_es : fila.extra_en, locale)}</td>
+                  <td>{textoPrecioGuia(producto.precio, producto.moneda, locale)}</td>
+                  <td>{textoDocumentacionInvima(producto.slug, locale)}</td>
+                  {ctaCotizar && (
+                    <td>
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-add-cotizacion={producto.slug}
+                        data-nombre={producto.nombre}
+                        data-imagen={producto.imagen_principal ?? ''}
+                        data-url={`${productoBase}${producto.slug}/`}
+                        data-label-agregar={es ? 'Agregar a cotización' : 'Add to quote'}
+                        data-label-agregado={es ? 'Agregado' : 'Added'}
+                      >
+                        {es ? 'Agregar a cotización' : 'Add to quote'}
+                      </button>
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {guia.bloques.map(bloque => (
+          <>
+            <h2>{es ? bloque.titulo_es : bloque.titulo_en}</h2>
+            {(es ? bloque.parrafos_es : bloque.parrafos_en).map(parrafo => (
+              <p>{parrafo}</p>
+            ))}
+          </>
+        ))}
+
+        <h2>{es ? 'Garantía, respaldo y demostración' : 'Warranty, backing and demonstration'}</h2>
+        <p>{GARANTIA_PROPIETARIO[locale]}</p>
+        {GARANTIA_ANTICIPO_PARRAFOS[locale].map(parrafo => (
+          <p>{parrafo}</p>
+        ))}
+        <p>{DEMO_PROPIETARIO[locale]}</p>
+
+        <h2>{es ? 'Guías relacionadas' : 'Related guides'}</h2>
+        <ul>
+          {guia.enlaces.map(enlace => (
+            <li>
+              <a href={es ? enlace.href_es : enlace.href_en}>{es ? enlace.label_es : enlace.label_en}</a>
+            </li>
+          ))}
+        </ul>
+
+        <h2>{es ? 'Preguntas frecuentes' : 'Frequently asked questions'}</h2>
+        {faqs.map(item => (
+          <div>
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+
+        <p class="guia-cta">
+          {ctaWhatsapp && (
+            <a class="btn btn-primary" href={WHATSAPP_IME}>
+              {es ? 'Cotice por WhatsApp' : 'Quote on WhatsApp'}
+            </a>
+          )}
+          <a href="tel:+573137247353">+57 313 724 7353</a>
+        </p>
+      </section>
+    </Layout>
+  )
+}
+
+{
+  embebida && (
+    <section class="container container--lectura guia" id="modelos-precio">
+      <h2>{texto.h1}</h2>
+      <p>{texto.lead}</p>
+      <p class="guia-cta">
+        {ctaCotizar && (
+          <a class="btn btn-primary" href="#modelos-precio">
+            {es ? 'Agregar a cotización' : 'Add to quote'}
+          </a>
+        )}
+        {ctaWhatsapp && (
+          <a class="btn btn-ghost" href={WHATSAPP_IME}>
+            {es ? 'Cotice por WhatsApp' : 'Quote on WhatsApp'}
+          </a>
+        )}
+      </p>
+      <div class="guia__tabla" role="region" tabindex="0" aria-label={texto.h1}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{es ? 'Modelo' : 'Model'}</th>
+              {texto.columnas.map(col => (
+                <th scope="col">{col}</th>
+              ))}
+              <th scope="col">{es ? 'Precio' : 'Price'}</th>
+              <th scope="col">{es ? 'Documentación' : 'Documentation'}</th>
+              {ctaCotizar && <th scope="col">{es ? 'Cotización' : 'Quote'}</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {filas.map(({ fila, producto }) => (
+              <tr>
+                <th scope="row">
+                  <a href={`${productoBase}${producto.slug}/`}>{producto.nombre}</a>
+                  {(es ? fila.nota_es : fila.nota_en) && (
+                    <p class="guia__nota">{es ? fila.nota_es : fila.nota_en}</p>
+                  )}
+                </th>
+                <td>{celdaPublicada(es ? fila.parametros_es : fila.parametros_en, locale)}</td>
+                <td>{celdaPublicada(es ? fila.pantalla_es : fila.pantalla_en, locale)}</td>
+                <td>{celdaPublicada(es ? fila.extra_es : fila.extra_en, locale)}</td>
+                <td>{textoPrecioGuia(producto.precio, producto.moneda, locale)}</td>
+                <td>{textoDocumentacionInvima(producto.slug, locale)}</td>
+                {ctaCotizar && (
+                  <td>
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-add-cotizacion={producto.slug}
+                      data-nombre={producto.nombre}
+                      data-imagen={producto.imagen_principal ?? ''}
+                      data-url={`${productoBase}${producto.slug}/`}
+                    >
+                      {es ? 'Agregar a cotización' : 'Add to quote'}
+                    </button>
+                  </td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {guia.bloques.map(bloque => (
+        <>
+          <h2>{es ? bloque.titulo_es : bloque.titulo_en}</h2>
+          {(es ? bloque.parrafos_es : bloque.parrafos_en).map(parrafo => (
+            <p>{parrafo}</p>
+          ))}
+        </>
+      ))}
+      <h2>{es ? 'Garantía, respaldo y demostración' : 'Warranty, backing and demonstration'}</h2>
+      <p>{GARANTIA_PROPIETARIO[locale]}</p>
+      <p>
+        {es
+          ? 'Para compras de más de $10.000.000 COP: certificado de garantía de anticipo y cumplimiento respaldado por una entidad aseguradora.'
+          : 'For purchases above COP $10,000,000: an advance-payment and performance guarantee certificate backed by an insurance company.'}
+      </p>
+      <p>{DEMO_PROPIETARIO[locale]}</p>
+      <h2>{es ? 'Guías relacionadas' : 'Related guides'}</h2>
+      <ul>
+        {guia.enlaces.map(enlace => (
+          <li>
+            <a href={es ? enlace.href_es : enlace.href_en}>{es ? enlace.label_es : enlace.label_en}</a>
+          </li>
+        ))}
+      </ul>
+      <h2>{es ? 'Preguntas frecuentes de modelos y precio' : 'Model and price questions'}</h2>
+      {faqs.map(item => (
+        <div>
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+<style>
+  .guia {
+    padding-block: var(--space-xl);
+    line-height: 1.6;
+  }
+  .guia h2 {
+    margin-block: 2rem 0.75rem;
+  }
+  .guia h2:first-child {
+    margin-top: 0;
+  }
+  .guia p,
+  .guia li {
+    color: var(--text-mid);
+  }
+  .guia a:not(.btn) {
+    color: var(--t900);
+  }
+  .guia__tabla {
+    overflow-x: auto;
+  }
+  .guia__tabla table {
+    width: 100%;
+    min-width: 52rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .guia__tabla th,
+  .guia__tabla td {
+    padding: 0.65rem 0.75rem 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .guia__nota {
+    margin: 0.35rem 0 0;
+    font-weight: 400;
+    font-size: 0.9rem;
+  }
+  .guia-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .guia button:focus-visible,
+  .guia a:focus-visible {
+    outline: 2px solid var(--t900);
+    outline-offset: 2px;
+  }
+</style>

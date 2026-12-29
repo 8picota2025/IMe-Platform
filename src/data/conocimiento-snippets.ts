@@ -364,6 +364,28 @@ const SNIPPETS: Record<string, Partial<Record<Locale, ConocimientoSnippet>>> = {
     es: CHECKLIST_DESFIBRILADOR_ES,
     en: CHECKLIST_DESFIBRILADOR_EN,
   },
+  'dea-o-desfibrilador-con-monitor': {
+    es: {
+      title: 'DEA o desfibrilador con monitor | I-ME',
+      h1: 'DEA o desfibrilador con monitor: cuál según el servicio',
+      description:
+        'DEA o desfibrilador con monitor según el servicio y la documentación. El catálogo no tiene DEA. I-ME puede cotizarlo a solicitud.',
+    },
+    en: {
+      title: 'AED or defibrillator with monitor | I-ME',
+      h1: 'AED or defibrillator with monitor: which one by service',
+      description:
+        'AED or defibrillator with monitor by service and documentation. The catalog has no AED. I-ME can quote one on request.',
+    },
+  },
+  'aed-or-defibrillator-with-monitor': {
+    en: {
+      title: 'AED or defibrillator with monitor | I-ME',
+      h1: 'AED or defibrillator with monitor: which one by service',
+      description:
+        'AED or defibrillator with monitor by service and documentation. The catalog has no AED. I-ME can quote one on request.',
+    },
+  },
 };
 
 export function snippetConocimiento(slug: string, locale: Locale): ConocimientoSnippet | undefined {

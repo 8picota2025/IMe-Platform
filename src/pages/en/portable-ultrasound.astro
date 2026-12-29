@@ -1,0 +1,13 @@
+---
+import GuiaModelosPrecio from '../../components/GuiaModelosPrecio.astro';
+import { GUIA_ECOGRAFOS } from '../../data/guias-modelos-precio';
+import { getProductosBySlugs } from '../../lib/datos';
+
+const locale = 'en' as const;
+const productos = await getProductosBySlugs(
+  GUIA_ECOGRAFOS.filas.map(fila => fila.slug),
+  locale
+);
+---
+
+<GuiaModelosPrecio locale={locale} guia={GUIA_ECOGRAFOS} productos={productos} />

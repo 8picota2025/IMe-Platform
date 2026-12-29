@@ -23,6 +23,8 @@ import { parseBorrador, type TopicClusterRef } from './conocimiento-clusters';
 const FECHA_ARTICULO_REPO = '2026-12-13T03:00:00.000Z';
 const SLUG_ROBOTS_ES = 'robots-en-colombia';
 const SLUG_ROBOTS_EN = 'robots-in-colombia';
+const SLUG_DEA_ES = 'dea-o-desfibrilador-con-monitor';
+const SLUG_DEA_EN = 'aed-or-defibrillator-with-monitor';
 
 export const PREVIEW_DRAFTS = import.meta.env['PREVIEW_DRAFTS'] === 'true';
 
@@ -66,6 +68,7 @@ async function cargarBorradores(
 
 function slugPublico(slug: string, locale: Locale): string {
   if (slug === SLUG_ROBOTS_ES && locale === 'en') return SLUG_ROBOTS_EN;
+  if (slug === SLUG_DEA_ES && locale === 'en') return SLUG_DEA_EN;
   return slug;
 }
 
@@ -102,11 +105,12 @@ async function articulosPublicadosEnRepo(locale: Locale): Promise<Articulo[]> {
 }
 
 export async function getArticulosConocimiento(locale: Locale): Promise<Articulo[]> {
-  const publicados = (await getArticulos(locale)).map(articulo =>
-    locale === 'en' && articulo.slug === SLUG_ROBOTS_ES
-      ? { ...articulo, slug: SLUG_ROBOTS_EN }
-      : articulo
-  );
+  const publicados = (await getArticulos(locale)).map(articulo => {
+    if (locale !== 'en') return articulo;
+    if (articulo.slug === SLUG_ROBOTS_ES) return { ...articulo, slug: SLUG_ROBOTS_EN };
+    if (articulo.slug === SLUG_DEA_ES) return { ...articulo, slug: SLUG_DEA_EN };
+    return articulo;
+  });
   const deRepo = await articulosPublicadosEnRepo(locale);
   const slugs = new Set(publicados.map(articulo => articulo.slug));
   const base = [...deRepo.filter(articulo => !slugs.has(articulo.slug)), ...publicados];

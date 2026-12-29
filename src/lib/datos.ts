@@ -359,6 +359,8 @@ function mapProductoSupabase(raw: any, locale: Locale): Producto {
     fulfillment_mode: raw.fulfillment_mode,
     precio: resolvePrecioPublico(raw),
     moneda: raw.moneda,
+    invima_estado: typeof raw.invima_estado === 'string' ? raw.invima_estado : null,
+    invima_rs: typeof raw.invima_rs === 'string' && raw.invima_rs.trim() ? raw.invima_rs : null,
     sku: typeof raw.sku === 'string' ? raw.sku : null,
     stock: raw.stock ?? null,
     disponible: raw.disponible ?? true,
@@ -424,6 +426,10 @@ export interface Producto {
   fulfillment_mode: 'dropship' | 'cotizacion' | 'individualizado';
   precio: number | null;
   moneda: string;
+  /** Estado INVIMA tal como está en la base. Null si el origen no lo trae. */
+  invima_estado?: string | null;
+  /** Número de registro solo si la base lo trae. No se inventa. */
+  invima_rs?: string | null;
   sku: string | null;
   stock: number | null;
   // Escenario A: el proveedor flaguea disponibilidad en tiempo real.
@@ -618,6 +624,15 @@ function mapProducto(raw: (typeof mockProductos)[0], locale: Locale): Producto {
     fulfillment_mode: raw.fulfillment_mode as Producto['fulfillment_mode'],
     precio: resolvePrecioPublico(raw),
     moneda: raw.moneda,
+    invima_estado:
+      typeof (raw as unknown as { invima_estado?: unknown }).invima_estado === 'string'
+        ? (raw as unknown as { invima_estado: string }).invima_estado
+        : null,
+    invima_rs:
+      typeof (raw as unknown as { invima_rs?: unknown }).invima_rs === 'string' &&
+      (raw as unknown as { invima_rs: string }).invima_rs.trim()
+        ? (raw as unknown as { invima_rs: string }).invima_rs
+        : null,
     sku: typeof raw.sku === 'string' ? raw.sku : null,
     stock: (raw as { stock?: number | null }).stock ?? null,
     disponible: (raw as { disponible?: boolean }).disponible ?? true,
