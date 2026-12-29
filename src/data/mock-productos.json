@@ -1220,39 +1220,69 @@
     "familia_id": "12af966b-90d0-460c-a51a-a51b18b3f17d",
     "familia_slug": "esterilizacion-control-infecciones",
     "tipo_id": "aa8955e0-4e11-43f1-a345-32771ef9c614",
-    "nombre_es": "Autoclave Horizontal 5075",
-    "nombre_en": "Horizontal Autoclave 5075",
-    "descripcion_corta_es": "Autoclave horizontal de 1010 litros con doble puerta",
-    "descripcion_corta_en": "Horizontal autoclave, 1010 liters, with double door",
-    "descripcion_larga_es": "Autoclave horizontal de 1010 litros con doble puerta batiente y cierre automático, diseñado para esterilización hospitalaria e industrial. Su cámara de acero inoxidable con bandejas y canastas de carga 316L garantiza una distribución uniforme de vapor y una esterilización reproducible. Dimensiones de cámara de 610×910×1815 mm, ideal para volúmenes altos de carga.",
-    "descripcion_larga_en": "Horizontal autoclave of 1010 liters with double swing doors and automatic locking, designed for hospital and industrial sterilization. Its stainless steel chamber with trays and 316L loading baskets ensures uniform steam distribution and reproducible sterilization. Chamber dimensions 610×910×1815 mm, ideal for high loading volumes.",
+    "nombre_es": "Autoclave de laboratorio 5075",
+    "nombre_en": "5075 Laboratory Autoclave",
+    "descripcion_corta_es": "Autoclave Tuttnauer 5075 de laboratorio con cámara de 160 litros. El PDF no describe 1010 litros ni doble puerta hospitalaria.",
+    "descripcion_corta_en": "Tuttnauer 5075 laboratory autoclave with a 160 litre chamber. The PDF does not describe 1010 litres or a hospital double door.",
+    "descripcion_larga_es": "La ficha PDF publicada del 5075 es la línea de laboratorio Tuttnauer de autoclaves verticales y de sobremesa. El modelo 5075 ELV es vertical: cámara de 500 × 750 mm, volumen de 160 litros y medidas externas de 870 × 1090 × 770 mm. El modelo 5075 EL es de sobremesa, también de 160 litros, con cámara de 500 × 750 mm. La cámara es de acero inoxidable 316L. El PDF no describe un autoclave horizontal de 1010 litros con doble puerta.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The published 5075 PDF is the Tuttnauer laboratory line of vertical and benchtop autoclaves. Model 5075 ELV is vertical: 500 × 750 mm chamber, 160 litre volume and external size 870 × 1090 × 770 mm. Model 5075 EL is benchtop, also 160 litres, with a 500 × 750 mm chamber. The chamber is 316L stainless steel. The PDF does not describe a 1010 litre horizontal autoclave with a double door.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
-        "clave": "Función principal",
-        "grupo": "Función principal",
-        "valor": "Autoclave horizontal de vapor con doble puerta batiente y cierre automático, para esterilización central de alto volumen"
+        "grupo": "Identificación",
+        "clave": "Fabricante",
+        "valor": "Tuttnauer"
       },
       {
-        "clave": "Capacidad",
+        "grupo": "Identificación",
+        "clave": "Modelo",
+        "valor": "5075"
+      },
+      {
+        "grupo": "Identificación",
+        "clave": "Línea",
+        "valor": "Autoclaves de laboratorio verticales y de sobremesa"
+      },
+      {
         "grupo": "Capacidad",
-        "valor": "1010 litros de volumen de cámara"
+        "clave": "Volumen de cámara",
+        "valor": "160 litros"
       },
       {
-        "clave": "Dimensiones de cámara",
         "grupo": "Dimensiones",
-        "valor": "610 x 910 x 1815 mm"
+        "clave": "Cámara 5075 ELV",
+        "valor": "500 × 750 mm"
       },
       {
-        "clave": "Configuración de puertas",
-        "grupo": "Configuración",
-        "valor": "Doble puerta batiente con cierre automático, para separación de zona sucia y zona estéril"
+        "grupo": "Dimensiones",
+        "clave": "Externas 5075 ELV",
+        "valor": "870 × 1090 × 770 mm"
+      },
+      {
+        "grupo": "Dimensiones",
+        "clave": "Cámara 5075 EL",
+        "valor": "500 × 750 mm"
+      },
+      {
+        "grupo": "Material",
+        "clave": "Cámara",
+        "valor": "Acero inoxidable 316L"
+      },
+      {
+        "grupo": "Documentación",
+        "clave": "INVIMA",
+        "valor": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+      },
+      {
+        "grupo": "Garantía",
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "imagen_principal": "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/fc6d02da-6eac-4331-80da-207320b90ef5/1783210073775-1000012793-webp",
     "galeria": [
       "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/fc6d02da-6eac-4331-80da-207320b90ef5/galeria/1783210174210-0-1000012794-webp"
     ],
-    "ficha_pdf": "ficha_Autoclave_Horizontal_5075_EN.pdf",
+    "ficha_pdf": "/assets/productos/importados/5075/ficha-autoclave-horizontal-5075-es.pdf",
     "tipo_comercial": "equipo",
     "fulfillment_mode": "cotizacion",
     "precio": null,
@@ -1271,7 +1301,7 @@
       "Hospital sterilization",
       "Industrial sterilization"
     ],
-    "marca": "Autoclave 5075",
+    "marca": "Tuttnauer",
     "beneficios_es": [
       "Puede procesar cargas de gran volumen en un solo ciclo gracias a sus 1010 litros de cámara.",
       "Su doble puerta batiente con cierre automático le permite separar físicamente la zona sucia de la zona estéril, reforzando el flujo unidireccional de su central de esterilización.",
@@ -1289,7 +1319,88 @@
         "autoclave-5075",
         "autoclave-horizontal-5075",
         "autoclave-horizontal-5075-tuttnauer"
-      ]
+      ],
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Tuttnauer"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Model",
+          "valor": "5075"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Line",
+          "valor": "Vertical and benchtop laboratory autoclaves"
+        },
+        {
+          "grupo": "Capacity",
+          "clave": "Chamber volume",
+          "valor": "160 litres"
+        },
+        {
+          "grupo": "Dimensions",
+          "clave": "5075 ELV chamber",
+          "valor": "500 × 750 mm"
+        },
+        {
+          "grupo": "Dimensions",
+          "clave": "5075 ELV external",
+          "valor": "870 × 1090 × 770 mm"
+        },
+        {
+          "grupo": "Dimensions",
+          "clave": "5075 EL chamber",
+          "valor": "500 × 750 mm"
+        },
+        {
+          "grupo": "Material",
+          "clave": "Chamber",
+          "valor": "316L stainless steel"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿El 5075 es de 1010 litros?",
+          "a": "No. El PDF publicado describe una cámara de 160 litros."
+        },
+        {
+          "q": "¿Es vertical o de sobremesa?",
+          "a": "El PDF incluye el 5075 ELV vertical y el 5075 EL de sobremesa. La configuración se confirma en la cotización."
+        },
+        {
+          "q": "¿Cómo se confirma la documentación INVIMA?",
+          "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "Is the 5075 a 1010 litre unit?",
+          "a": "No. The published PDF describes a 160 litre chamber."
+        },
+        {
+          "q": "Is it vertical or benchtop?",
+          "a": "The PDF includes the vertical 5075 ELV and the benchtop 5075 EL. Configuration is confirmed in the quotation."
+        },
+        {
+          "q": "How is INVIMA documentation confirmed?",
+          "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        }
+      ],
+      "marca": "Tuttnauer"
     },
     "seo_keywords_es": [
       "autoclave hospitalario",
@@ -1300,6 +1411,34 @@
       "hospital autoclave",
       "CSSD sterilization",
       "infection control hospital"
+    ],
+    "preguntas_frecuentes_es": [
+      {
+        "q": "¿El 5075 es de 1010 litros?",
+        "a": "No. El PDF publicado describe una cámara de 160 litros."
+      },
+      {
+        "q": "¿Es vertical o de sobremesa?",
+        "a": "El PDF incluye el 5075 ELV vertical y el 5075 EL de sobremesa. La configuración se confirma en la cotización."
+      },
+      {
+        "q": "¿Cómo se confirma la documentación INVIMA?",
+        "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+      }
+    ],
+    "preguntas_frecuentes_en": [
+      {
+        "q": "Is the 5075 a 1010 litre unit?",
+        "a": "No. The published PDF describes a 160 litre chamber."
+      },
+      {
+        "q": "Is it vertical or benchtop?",
+        "a": "The PDF includes the vertical 5075 ELV and the benchtop 5075 EL. Configuration is confirmed in the quotation."
+      },
+      {
+        "q": "How is INVIMA documentation confirmed?",
+        "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+      }
     ]
   },
   {
@@ -1405,55 +1544,65 @@
     "tipo_id": "4ee8572c-0766-4463-9adf-e77056fb1338",
     "nombre_es": "Cama Hospitalaria Eléctrica B-1000 Pro",
     "nombre_en": "Electric Hospital Bed B-1000 Pro",
-    "descripcion_corta_es": "Cama hospitalaria eléctrica para pacientes hospitalizados",
-    "descripcion_corta_en": "Electric hospital bed for inpatients",
-    "descripcion_larga_es": "La cama eléctrica Advanced B-1000 Pro está diseñada para pacientes hospitalizados y personas que requieren atención médica, con ocho funciones motorizadas, estructura de acero, barandas plegables de plástico con resorte de gas y batería de respaldo. Incluye teclados táctiles para paciente y enfermería, función CPR de reinicio a posición plana y baja, indicadores de ángulo y atril de suero ajustable.",
-    "descripcion_larga_en": "The Advanced B-1000 Pro electric bed is designed for hospitalized patients and people who need medical care, with eight motorized functions, a steel frame, folding plastic side rails with gas springs and a backup battery. It includes touch keypads for patient and nursing staff, a CPR reset function to a flat low position, angle indicators and an adjustable IV pole.",
+    "descripcion_corta_es": "Cama eléctrica B-1000 Pro: 2133 × 1041 mm, capacidad de 250 kg y 8 funciones.",
+    "descripcion_corta_en": "B-1000 Pro electric bed: 2133 × 1041 mm, 250 kg capacity and 8 functions.",
+    "descripcion_larga_es": "Cama eléctrica B-1000 Pro de Advanced Instrumentations. La ficha b-1000-pro-esp.pdf publica dimensiones totales de 2133 × 1041 mm, superficie de 1930 × 889 mm, capacidad de 250 kg, altura de 508 a 711 mm, respaldo de 0 a 60° y rodillas de 0 a 40°. Trendelenburg ±12°. Ocho funciones, batería de respaldo y peso de 178 kg.\n\nConsulte con I-ME la documentación regulatoria vigente de la referencia.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "Advanced Instrumentations B-1000 Pro electric bed. Datasheet b-1000-pro-esp.pdf publishes overall size 2133 × 1041 mm, surface 1930 × 889 mm, 250 kg capacity, height 508 to 711 mm, backrest 0 to 60° and knee section 0 to 40°. Trendelenburg ±12°. Eight functions, backup battery and 178 kg weight.\n\nConsult I-ME for the current regulatory documentation of the reference.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
-        "clave": "Modelo",
         "grupo": "Identificación",
+        "clave": "Modelo",
         "valor": "B-1000 Pro"
       },
       {
-        "clave": "Fabricante",
         "grupo": "Identificación",
+        "clave": "Fabricante",
         "valor": "Advanced Instrumentations Inc."
       },
       {
-        "clave": "Funciones motorizadas",
         "grupo": "Funciones",
+        "clave": "Funciones motorizadas",
         "valor": "8"
       },
       {
+        "grupo": "Dimensiones",
         "clave": "Dimensiones totales",
+        "valor": "2133 × 1041 mm"
+      },
+      {
         "grupo": "Dimensiones",
-        "valor": "2133 mm x 1041 mm (84\" x 41\")"
+        "clave": "Superficie",
+        "valor": "1930 × 889 mm"
       },
       {
-        "clave": "Superficie de cama",
-        "grupo": "Dimensiones",
-        "valor": "1930 mm x 889 mm (76\" x 35\")"
+        "grupo": "Carga",
+        "clave": "Capacidad",
+        "valor": "250 kg"
       },
       {
-        "clave": "Alimentación",
-        "grupo": "Eléctrico",
-        "valor": "AC 100/240 V, 50/60 Hz; batería de respaldo"
+        "grupo": "Ajustes",
+        "clave": "Altura",
+        "valor": "508-711 mm"
       },
       {
-        "clave": "Garantía del fabricante",
+        "grupo": "Ajustes",
+        "clave": "Respaldo",
+        "valor": "0-60°"
+      },
+      {
+        "grupo": "Peso",
+        "clave": "Peso",
+        "valor": "178 kg"
+      },
+      {
+        "grupo": "Documentación",
+        "clave": "INVIMA",
+        "valor": "Consulte con I-ME la documentación regulatoria vigente de la referencia."
+      },
+      {
         "grupo": "Garantía",
-        "valor": "1 año"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Eléctrica"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Diseñada para comodidad del paciente y conveniencia del personal"
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "imagen_principal": "/assets/productos/importados/b-1000-pro/legacy-img7.jpg",
@@ -1493,7 +1642,92 @@
         "descargada": "2026-10-17"
       },
       "fabricante": "Advanced Instrumentations",
-      "marca": "Advanced Instrumentations"
+      "marca": "Advanced Instrumentations",
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Model",
+          "valor": "B-1000 Pro"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Advanced Instrumentations Inc."
+        },
+        {
+          "grupo": "Functions",
+          "clave": "Motorized functions",
+          "valor": "8"
+        },
+        {
+          "grupo": "Dimensions",
+          "clave": "Overall size",
+          "valor": "2133 × 1041 mm"
+        },
+        {
+          "grupo": "Dimensions",
+          "clave": "Surface",
+          "valor": "1930 × 889 mm"
+        },
+        {
+          "grupo": "Load",
+          "clave": "Capacity",
+          "valor": "250 kg"
+        },
+        {
+          "grupo": "Adjustment",
+          "clave": "Height",
+          "valor": "508-711 mm"
+        },
+        {
+          "grupo": "Adjustment",
+          "clave": "Backrest",
+          "valor": "0-60°"
+        },
+        {
+          "grupo": "Weight",
+          "clave": "Weight",
+          "valor": "178 kg"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "Consult I-ME for the current regulatory documentation of the reference."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué capacidad publica la B-1000 Pro?",
+          "a": "250 kg."
+        },
+        {
+          "q": "¿Cuántas funciones tiene?",
+          "a": "Ocho funciones, según la ficha del fabricante."
+        },
+        {
+          "q": "¿Cómo se consulta la documentación regulatoria?",
+          "a": "Consulte con I-ME la documentación regulatoria vigente de la referencia."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "What capacity does the B-1000 Pro publish?",
+          "a": "250 kg."
+        },
+        {
+          "q": "How many functions does it have?",
+          "a": "Eight functions, according to the manufacturer datasheet."
+        },
+        {
+          "q": "How is regulatory documentation checked?",
+          "a": "Consult I-ME for the current regulatory documentation of the reference."
+        }
+      ]
     },
     "beneficios_es": [
       "Ocho funciones: cama arriba/abajo, espaldar, piernas, movimiento conjunto, Trendelenburg e inverso y reinicio a posición plana y baja.",
@@ -1509,38 +1743,30 @@
     "valor_en": "An eight-function electric bed with backup battery and dual patient/staff control, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Cuántas funciones motorizadas tiene?",
+        "q": "¿Qué capacidad publica la B-1000 Pro?",
+        "a": "250 kg."
+      },
+      {
+        "q": "¿Cuántas funciones tiene?",
         "a": "Ocho funciones, según la ficha del fabricante."
       },
       {
-        "q": "¿Tiene batería de respaldo?",
-        "a": "Sí, incorpora batería de respaldo y funciona con AC 100/240 V."
-      },
-      {
-        "q": "¿Qué dimensiones tiene?",
-        "a": "Dimensiones totales de 84\" x 41\" (2133 mm x 1041 mm); superficie de cama de 76\" x 35\" (1930 mm x 889 mm)."
-      },
-      {
-        "q": "¿Dónde descargo la ficha técnica de Cama Hospitalaria Eléctrica B-1000 Pro?",
-        "a": "En esta página, con el botón «Descargar ficha técnica»: es el PDF oficial de Advanced Instrumentations (en español)."
+        "q": "¿Cómo se consulta la documentación regulatoria?",
+        "a": "Consulte con I-ME la documentación regulatoria vigente de la referencia."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "How many motorized functions does it have?",
+        "q": "What capacity does the B-1000 Pro publish?",
+        "a": "250 kg."
+      },
+      {
+        "q": "How many functions does it have?",
         "a": "Eight functions, according to the manufacturer datasheet."
       },
       {
-        "q": "Does it have a backup battery?",
-        "a": "Yes, it includes a backup battery and runs on AC 100/240 V."
-      },
-      {
-        "q": "What are its dimensions?",
-        "a": "Overall 84\" x 41\" (2133 mm x 1041 mm); bed surface 76\" x 35\" (1930 mm x 889 mm)."
-      },
-      {
-        "q": "Where can I download the Electric Hospital Bed B-1000 Pro datasheet?",
-        "a": "On this page, with the “Download datasheet” button: it is the official Advanced Instrumentations PDF (in Spanish)."
+        "q": "How is regulatory documentation checked?",
+        "a": "Consult I-ME for the current regulatory documentation of the reference."
       }
     ],
     "seo_keywords_es": [
@@ -5203,110 +5429,55 @@
     "tipo_id": "9a87c70f-b873-45e7-9746-ed4f1774e6d7",
     "nombre_es": "Sistema de Rayos X DR Móvil",
     "nombre_en": "Mobile DR X-Ray System",
-    "descripcion_corta_es": "Sistema de rayos X DR móvil con pantalla táctil de 19 pulgadas",
-    "descripcion_corta_en": "Mobile DR X-ray system with 19-inch touch screen",
-    "descripcion_larga_es": "Sistema de Rayos X DR Móvil (Angell Technology) en catálogo IME Colombia para instituciones de salud.\n\nEn IME la referencia comercial es dr-mobile; la página del fabricante describe la serie indicada. Confirme equivalencia al cotizar.\n\nSegún la página oficial Angell Technology: DTP 326: Mobiles digitales Röntgen am Bett | Angell.\n\nCódigos visibles en fabricante: DR-MOBILE, dr-mobile, Skeleton.\n\nParámetros: la página consultada no mostró tabla estructurada; revise el enlace del fabricante.\n\nReferencia: https://angell-tech.com/en/dtp-326-mobile-digital-radiography/",
-    "descripcion_larga_en": "Sistema de Rayos X DR Móvil (Angell Technology) in the IME Colombia catalog for healthcare institutions.\n\nIn IME the commercial reference is dr-mobile; the manufacturer page describes the indicated series. Confirm equivalence when requesting a quote.\n\nPer Angell Technology official page: DTP 326: Mobiles digitales Röntgen am Bett | Angell.\n\nCodes on manufacturer page: DR-MOBILE, dr-mobile, Skeleton.\n\nParameters: the consulted page had no structured table; see manufacturer link.\n\nReference: https://angell-tech.com/en/dtp-326-mobile-digital-radiography/",
+    "descripcion_corta_es": "DR móvil DP326 de Angell: pantalla táctil de 19 pulgadas, generador de 32 kW y detector FPD inalámbrico.",
+    "descripcion_corta_en": "Angell DP326 mobile DR: 19-inch touch screen, 32 kW generator and wireless FPD.",
+    "descripcion_larga_es": "El catálogo enlaza este DR móvil con la página del fabricante DTP/DP326. El folleto DP326 Series publica cuerpo de 580 mm, generador de alta frecuencia de 32 kW, capacidad térmica del ánodo de 300 KHU, pantalla táctil de 19 pulgadas, detector FPD inalámbrico, medición láser de SID y hasta 1200 disparos continuos. El folleto indica autonomía de 30 km.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The catalog links this mobile DR to the manufacturer DP326 page. The DP326 Series flyer lists a 580 mm body, 32 kW high-frequency generator, 300 KHU anode heat capacity, 19-inch touch screen, wireless FPD, laser SID measurement and up to 1200 continuous shots. The flyer states 30 km runtime.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
-        "clave": "Fabricante",
         "grupo": "Identificación",
+        "clave": "Fabricante",
         "valor": "Angell Technology"
       },
       {
-        "clave": "Modelo IME / SKU",
         "grupo": "Identificación",
-        "valor": "dr-mobile"
+        "clave": "Modelo",
+        "valor": "DP326"
       },
       {
-        "clave": "Código Angell Technology (página)",
-        "grupo": "Identificación",
-        "valor": "DR-MOBILE"
+        "grupo": "Generador",
+        "clave": "Potencia",
+        "valor": "32 kW de alta frecuencia"
       },
       {
-        "clave": "Código Angell Technology (página)",
-        "grupo": "Identificación",
-        "valor": "dr-mobile"
+        "grupo": "Tubo",
+        "clave": "Capacidad térmica del ánodo",
+        "valor": "300 KHU"
       },
       {
-        "clave": "Código Angell Technology (página)",
-        "grupo": "Identificación",
-        "valor": "Skeleton"
+        "grupo": "Pantalla",
+        "clave": "Pantalla",
+        "valor": "Táctil de 19 pulgadas"
       },
       {
-        "clave": "Modelo / SKU",
-        "grupo": "Identificación",
-        "valor": "DR-MOBILE"
+        "grupo": "Detector",
+        "clave": "Detector",
+        "valor": "FPD inalámbrico"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Pantalla táctil 19\""
+        "grupo": "Uso",
+        "clave": "Disparos continuos",
+        "valor": "Hasta 1200"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Exposición retardada y remota"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Hasta 1200 películas continuas"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "30 km de larga duración"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Detector FPD inalámbrico"
-      },
-      {
-        "clave": "URL fabricante",
         "grupo": "Documentación",
-        "valor": "https://angell-tech.com/en/dtp-326-mobile-digital-radiography/"
+        "clave": "INVIMA",
+        "valor": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Pantalla táctil 19\""
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Exposición retardada y remota"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Hasta 1200 películas continuas"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "30 km de larga duración"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Detector FPD inalámbrico"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Modo de sueño"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Cámara HD y audio"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Medición distancia láser SID"
+        "grupo": "Garantía",
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "imagen_principal": "/assets/productos/importados/dr-mobile/imagen-principal-dr-mobile.jpg",
@@ -5314,7 +5485,7 @@
       "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/79f64215-9d98-4ba7-a627-fcedfbaf9249/galeria/1783031700853-0-1000012112-jpg",
       "https://nnfbucwiasuggyfoyydo.supabase.co/storage/v1/object/public/productos/79f64215-9d98-4ba7-a627-fcedfbaf9249/galeria/1783031701645-1-1000012113-jpg"
     ],
-    "ficha_pdf": null,
+    "ficha_pdf": "/assets/productos/fichas/angell/dp326-mobile-dr-flyer-en.pdf",
     "tipo_comercial": "equipo",
     "fulfillment_mode": "cotizacion",
     "precio": null,
@@ -5348,7 +5519,82 @@
         "tipo": "sin_ficha_pdf",
         "fecha": "2026-10-18",
         "nota": "Landing ligera sin inventar specs; PDF pendiente de fabricante"
-      }
+      },
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Angell Technology"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Model",
+          "valor": "DP326"
+        },
+        {
+          "grupo": "Generator",
+          "clave": "Power",
+          "valor": "32 kW high frequency"
+        },
+        {
+          "grupo": "Tube",
+          "clave": "Anode heat capacity",
+          "valor": "300 KHU"
+        },
+        {
+          "grupo": "Display",
+          "clave": "Screen",
+          "valor": "19-inch touch screen"
+        },
+        {
+          "grupo": "Detector",
+          "clave": "Detector",
+          "valor": "Wireless FPD"
+        },
+        {
+          "grupo": "Use",
+          "clave": "Continuous shots",
+          "valor": "Up to 1200"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué modelo es el DR móvil?",
+          "a": "DP326, según el folleto y el enlace de fabricante ya publicado en el catálogo."
+        },
+        {
+          "q": "¿Qué pantalla publica el folleto?",
+          "a": "Pantalla táctil de 19 pulgadas."
+        },
+        {
+          "q": "¿Cómo se confirma la documentación INVIMA?",
+          "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "Which model is the mobile DR?",
+          "a": "DP326, according to the flyer and the manufacturer link already published in the catalog."
+        },
+        {
+          "q": "What screen does the flyer publish?",
+          "a": "19-inch touch screen."
+        },
+        {
+          "q": "How is INVIMA documentation confirmed?",
+          "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        }
+      ]
     },
     "beneficios_es": [
       "DTP 326: Mobiles digitales Röntgen am Bett | Angell Skip to content Home (página Angell Technology)",
@@ -5364,46 +5610,30 @@
     "valor_en": "Sistema de Rayos X DR Móvil (Angell Technology) — SEO content from official page, no PDF in IME mock.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Qué producto es Sistema de Rayos X DR Móvil?",
-        "a": "Equipo Angell Technology en catálogo IME Colombia. Referencia oficial: https://angell-tech.com/en/dtp-326-mobile-digital-radiography/."
+        "q": "¿Qué modelo es el DR móvil?",
+        "a": "DP326, según el folleto y el enlace de fabricante ya publicado en el catálogo."
       },
       {
-        "q": "¿Qué datos técnicos publica Angell Technology en su página?",
-        "a": "Sin tabla de parámetros visible; IME puede confirmar al cotizar."
+        "q": "¿Qué pantalla publica el folleto?",
+        "a": "Pantalla táctil de 19 pulgadas."
       },
       {
-        "q": "¿Hay ficha PDF en IME?",
-        "a": "Este landing se enriquece con la página del fabricante; IME puede confirmar PDF al cotizar."
-      },
-      {
-        "q": "¿Aplicaciones habituales?",
-        "a": "UCI; Sala de operaciones; Aislamiento; Radiografía móvil"
-      },
-      {
-        "q": "¿Cómo cotizar con IME Colombia?",
-        "a": "Indique el modelo dr-mobile y el uso clínico; IME valida referencia Angell Technology y disponibilidad."
+        "q": "¿Cómo se confirma la documentación INVIMA?",
+        "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "What is Sistema de Rayos X DR Móvil?",
-        "a": "Angell Technology device in IME Colombia catalog. Manufacturer page: https://angell-tech.com/en/dtp-326-mobile-digital-radiography/."
+        "q": "Which model is the mobile DR?",
+        "a": "DP326, according to the flyer and the manufacturer link already published in the catalog."
       },
       {
-        "q": "What specs does Angell Technology publish on its product page?",
-        "a": "No parameter table visible; confirm with IME when quoting."
+        "q": "What screen does the flyer publish?",
+        "a": "19-inch touch screen."
       },
       {
-        "q": "Is there a PDF datasheet on IME?",
-        "a": "This landing uses the manufacturer page; IME can confirm PDF when quoting."
-      },
-      {
-        "q": "Typical applications?",
-        "a": "UCI; Sala de operaciones; Aislamiento; Radiografía móvil"
-      },
-      {
-        "q": "How to quote with IME Colombia?",
-        "a": "Provide model dr-mobile and clinical use; IME validates Angell Technology reference and availability."
+        "q": "How is INVIMA documentation confirmed?",
+        "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
       }
     ],
     "seo_keywords_es": [
@@ -5432,95 +5662,50 @@
     "tipo_id": "efce83ff-2266-4c66-8d97-ae48b04b9825",
     "nombre_es": "Sistema DR de Mesa Telecomandada",
     "nombre_en": "Remote-Table DR System",
-    "descripcion_corta_es": "Sistema DR de mesa telecomandada dinámico de 4ta generación",
-    "descripcion_corta_en": "4th generation dynamic remote-table DR system",
-    "descripcion_larga_es": "Sistema DR de Mesa Telecomandada (Angell Technology) en catálogo IME Colombia para instituciones de salud.\n\nEn IME la referencia comercial es dr-telecomand; la página del fabricante describe la serie indicada. Confirme equivalencia al cotizar.\n\nSegún la página oficial Angell Technology: DTP 576: Ferngesteuerter R/F-Untersuchungstisch | Angell.\n\nCódigos visibles en fabricante: dr-telecomand, DR-TELECOMAND, skeleton.\n\nParámetros: la página consultada no mostró tabla estructurada; revise el enlace del fabricante.\n\nReferencia: https://angell-tech.com/en/dtp-576-dynamic-table-digital-r-f/",
-    "descripcion_larga_en": "Sistema DR de Mesa Telecomandada (Angell Technology) in the IME Colombia catalog for healthcare institutions.\n\nIn IME the commercial reference is dr-telecomand; the manufacturer page describes the indicated series. Confirm equivalence when requesting a quote.\n\nPer Angell Technology official page: DTP 576: Ferngesteuerter R/F-Untersuchungstisch | Angell.\n\nCodes on manufacturer page: dr-telecomand, DR-TELECOMAND, skeleton.\n\nParameters: the consulted page had no structured table; see manufacturer link.\n\nReference: https://angell-tech.com/en/dtp-576-dynamic-table-digital-r-f/",
+    "descripcion_corta_es": "Mesa DR dinámica DTP576: FPD de 17 × 17 pulgadas, altura de mesa de 727 mm y SID de hasta 1,8 m.",
+    "descripcion_corta_en": "DTP576 dynamic DR table: 17 × 17 inch FPD, 727 mm table height and SID up to 1.8 m.",
+    "descripcion_larga_es": "El catálogo enlaza esta mesa telecomandada con la página DTP576. El folleto publica radiografía digital, contraste, fluoroscopia, stitching y examen de neumoconiosis. Detector FPD de 17 × 17 pulgadas y 9 millones de píxeles, altura de mesa de 727 mm, rotación del tubo de -35° a 35° y SID de hasta 1,8 m. Cambio entre radiografía y fluoroscopia en 0,8 s.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The catalog links this remote table to the DTP576 page. The flyer lists digital radiography, contrast, fluoroscopy, stitching and pneumoconiosis examination. 17 × 17 inch FPD with 9 million pixels, 727 mm table height, tube rotation from -35° to 35° and SID up to 1.8 m. Radiography and fluoroscopy switch in 0.8 s.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
-        "clave": "Fabricante",
         "grupo": "Identificación",
+        "clave": "Fabricante",
         "valor": "Angell Technology"
       },
       {
-        "clave": "Modelo IME / SKU",
         "grupo": "Identificación",
-        "valor": "dr-telecomand"
+        "clave": "Modelo",
+        "valor": "DTP576"
       },
       {
-        "clave": "Código Angell Technology (página)",
-        "grupo": "Identificación",
-        "valor": "dr-telecomand"
+        "grupo": "Detector",
+        "clave": "FPD",
+        "valor": "17 × 17 pulgadas, 9 millones de píxeles"
       },
       {
-        "clave": "Código Angell Technology (página)",
-        "grupo": "Identificación",
-        "valor": "DR-TELECOMAND"
+        "grupo": "Mesa",
+        "clave": "Altura",
+        "valor": "727 mm"
       },
       {
-        "clave": "Código Angell Technology (página)",
-        "grupo": "Identificación",
-        "valor": "skeleton"
+        "grupo": "Geometría",
+        "clave": "SID",
+        "valor": "Hasta 1,8 m"
       },
       {
-        "clave": "Modelo / SKU",
-        "grupo": "Identificación",
-        "valor": "DR-TELECOMAND"
+        "grupo": "Geometría",
+        "clave": "Rotación del tubo",
+        "valor": "-35° a 35°"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "DR dinámico de mesa remota 4ta generación"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Radiografía digital"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Fluoroscopia"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Costura de cuerpo completo"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Examen de neumoconiosis"
-      },
-      {
-        "clave": "URL fabricante",
         "grupo": "Documentación",
-        "valor": "https://angell-tech.com/en/dtp-576-dynamic-table-digital-r-f/"
+        "clave": "INVIMA",
+        "valor": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "DR dinámico de mesa remota 4ta generación"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Radiografía digital"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Fluoroscopia"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Costura de cuerpo completo"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Examen de neumoconiosis"
+        "grupo": "Garantía",
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "imagen_principal": "/assets/productos/importados/dr-telecomand/imagen-principal-dr-telecomand.jpg",
@@ -5528,7 +5713,7 @@
       "/assets/productos/importados/dr-telecomand/imagen-principal-dr-telecomand.jpg",
       "imagen_principal_DR-TELECOMAND.jpg"
     ],
-    "ficha_pdf": null,
+    "ficha_pdf": "/assets/productos/fichas/angell/dtp576-dr-table-flyer-en.pdf",
     "tipo_comercial": "equipo",
     "fulfillment_mode": "cotizacion",
     "precio": null,
@@ -5561,7 +5746,77 @@
         "tipo": "sin_ficha_pdf",
         "fecha": "2026-10-18",
         "nota": "Landing ligera sin inventar specs; PDF pendiente de fabricante"
-      }
+      },
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Angell Technology"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Model",
+          "valor": "DTP576"
+        },
+        {
+          "grupo": "Detector",
+          "clave": "FPD",
+          "valor": "17 × 17 inch, 9 million pixels"
+        },
+        {
+          "grupo": "Table",
+          "clave": "Height",
+          "valor": "727 mm"
+        },
+        {
+          "grupo": "Geometry",
+          "clave": "SID",
+          "valor": "Up to 1.8 m"
+        },
+        {
+          "grupo": "Geometry",
+          "clave": "Tube rotation",
+          "valor": "-35° to 35°"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué modelo es la mesa telecomandada?",
+          "a": "DTP576, según el folleto y el enlace de fabricante del catálogo."
+        },
+        {
+          "q": "¿Qué altura de mesa publica el folleto?",
+          "a": "727 mm."
+        },
+        {
+          "q": "¿Cómo se confirma la documentación INVIMA?",
+          "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "Which model is the remote table?",
+          "a": "DTP576, according to the flyer and the catalog manufacturer link."
+        },
+        {
+          "q": "What table height does the flyer publish?",
+          "a": "727 mm."
+        },
+        {
+          "q": "How is INVIMA documentation confirmed?",
+          "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        }
+      ]
     },
     "beneficios_es": [
       "DTP 576: Ferngesteuerter R/F-Untersuchungstisch | Angell Skip to content Home (página Angell Technology)",
@@ -5577,46 +5832,30 @@
     "valor_en": "Sistema DR de Mesa Telecomandada (Angell Technology) — SEO content from official page, no PDF in IME mock.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Qué producto es Sistema DR de Mesa Telecomandada?",
-        "a": "Equipo Angell Technology en catálogo IME Colombia. Referencia oficial: https://angell-tech.com/en/dtp-576-dynamic-table-digital-r-f/."
+        "q": "¿Qué modelo es la mesa telecomandada?",
+        "a": "DTP576, según el folleto y el enlace de fabricante del catálogo."
       },
       {
-        "q": "¿Qué datos técnicos publica Angell Technology en su página?",
-        "a": "Sin tabla de parámetros visible; IME puede confirmar al cotizar."
+        "q": "¿Qué altura de mesa publica el folleto?",
+        "a": "727 mm."
       },
       {
-        "q": "¿Hay ficha PDF en IME?",
-        "a": "Este landing se enriquece con la página del fabricante; IME puede confirmar PDF al cotizar."
-      },
-      {
-        "q": "¿Aplicaciones habituales?",
-        "a": "Radiología general; Fluoroscopia; Neumoconiosis"
-      },
-      {
-        "q": "¿Cómo cotizar con IME Colombia?",
-        "a": "Indique el modelo dr-telecomand y el uso clínico; IME valida referencia Angell Technology y disponibilidad."
+        "q": "¿Cómo se confirma la documentación INVIMA?",
+        "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "What is Sistema DR de Mesa Telecomandada?",
-        "a": "Angell Technology device in IME Colombia catalog. Manufacturer page: https://angell-tech.com/en/dtp-576-dynamic-table-digital-r-f/."
+        "q": "Which model is the remote table?",
+        "a": "DTP576, according to the flyer and the catalog manufacturer link."
       },
       {
-        "q": "What specs does Angell Technology publish on its product page?",
-        "a": "No parameter table visible; confirm with IME when quoting."
+        "q": "What table height does the flyer publish?",
+        "a": "727 mm."
       },
       {
-        "q": "Is there a PDF datasheet on IME?",
-        "a": "This landing uses the manufacturer page; IME can confirm PDF when quoting."
-      },
-      {
-        "q": "Typical applications?",
-        "a": "Radiología general; Fluoroscopia; Neumoconiosis"
-      },
-      {
-        "q": "How to quote with IME Colombia?",
-        "a": "Provide model dr-telecomand and clinical use; IME validates Angell Technology reference and availability."
+        "q": "How is INVIMA documentation confirmed?",
+        "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
       }
     ],
     "seo_keywords_es": [
@@ -5645,100 +5884,50 @@
     "tipo_id": "efce83ff-2266-4c66-8d97-ae48b04b9825",
     "nombre_es": "DR Dinámico de Brazo-UC",
     "nombre_en": "Dynamic DR with UC Arm",
-    "descripcion_corta_es": "Primer DR dinámico FPD de Brazo-UC en el mundo",
-    "descripcion_corta_en": "World's first UC-Arm dynamic FPD DR system",
-    "descripcion_larga_es": "DR Dinámico de Brazo-UC (Angell Technology) en catálogo IME Colombia para instituciones de salud.\n\nEn IME la referencia comercial es dr-uc-arm; la página del fabricante describe la serie indicada. Confirme equivalencia al cotizar.\n\nSegún la página oficial Angell Technology: DTP 580: Dynamisches DR-System mit UC-Arm | Angell.\n\nCódigos visibles en fabricante: dr-uc-arm, DR-UC-ARM, Skeleton.\n\nParámetros: la página consultada no mostró tabla estructurada; revise el enlace del fabricante.\n\nReferencia: https://angell-tech.com/en/dtp-580-dynamic-uc-arm-digital-r-f/",
-    "descripcion_larga_en": "DR Dinámico de Brazo-UC (Angell Technology) in the IME Colombia catalog for healthcare institutions.\n\nIn IME the commercial reference is dr-uc-arm; the manufacturer page describes the indicated series. Confirm equivalence when requesting a quote.\n\nPer Angell Technology official page: DTP 580: Dynamisches DR-System mit UC-Arm | Angell.\n\nCodes on manufacturer page: dr-uc-arm, DR-UC-ARM, Skeleton.\n\nParameters: the consulted page had no structured table; see manufacturer link.\n\nReference: https://angell-tech.com/en/dtp-580-dynamic-uc-arm-digital-r-f/",
+    "descripcion_corta_es": "DR dinámico UC-Arm DTP580: FPD de 17 × 17 pulgadas, SID de hasta 1,8 m y rotación del brazo de -30° a 120°.",
+    "descripcion_corta_en": "DTP580 UC-Arm dynamic DR: 17 × 17 inch FPD, SID up to 1.8 m and arm rotation from -30° to 120°.",
+    "descripcion_larga_es": "El catálogo asocia esta ficha a la serie DTP580 de Angell. El folleto UC-Arm publica radiografía digital, contraste, fluoroscopia, stitching y neumoconiosis. FPD de 17 × 17 pulgadas y 9 millones de píxeles, SID de hasta 1,8 m, rotación del brazo UC de -30° a 120° y del detector de -30° a 30°. Cambio entre radiografía y fluoroscopia en 0,8 s. La especificación DTP580B-3 no se aplica aquí porque el catálogo no nombra esa variante.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The catalog associates this page with the Angell DTP580 series. The UC-Arm flyer lists digital radiography, contrast, fluoroscopy, stitching and pneumoconiosis. 17 × 17 inch FPD with 9 million pixels, SID up to 1.8 m, UC-arm rotation from -30° to 120° and detector rotation from -30° to 30°. Radiography and fluoroscopy switch in 0.8 s. The DTP580B-3 specification is not applied here because the catalog does not name that variant.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
-        "clave": "Fabricante",
         "grupo": "Identificación",
+        "clave": "Fabricante",
         "valor": "Angell Technology"
       },
       {
-        "clave": "Modelo IME / SKU",
         "grupo": "Identificación",
-        "valor": "dr-uc-arm"
+        "clave": "Modelo",
+        "valor": "DTP580"
       },
       {
-        "clave": "Código Angell Technology (página)",
-        "grupo": "Identificación",
-        "valor": "dr-uc-arm"
+        "grupo": "Detector",
+        "clave": "FPD",
+        "valor": "17 × 17 pulgadas, 9 millones de píxeles"
       },
       {
-        "clave": "Código Angell Technology (página)",
-        "grupo": "Identificación",
-        "valor": "DR-UC-ARM"
+        "grupo": "Geometría",
+        "clave": "SID",
+        "valor": "Hasta 1,8 m"
       },
       {
-        "clave": "Código Angell Technology (página)",
-        "grupo": "Identificación",
-        "valor": "Skeleton"
+        "grupo": "Geometría",
+        "clave": "Rotación del brazo UC",
+        "valor": "-30° a 120°"
       },
       {
-        "clave": "Modelo / SKU",
-        "grupo": "Identificación",
-        "valor": "DR-UC-ARM"
+        "grupo": "Geometría",
+        "clave": "Rotación del detector",
+        "valor": "-30° a 30°"
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Radiografía digital"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Fluoroscopia digital"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Costura de imágenes"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Examen de neumoconiosis"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Detector FPD dinámico HD"
-      },
-      {
-        "clave": "URL fabricante",
         "grupo": "Documentación",
-        "valor": "https://angell-tech.com/en/dtp-580-dynamic-uc-arm-digital-r-f/"
+        "clave": "INVIMA",
+        "valor": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       },
       {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Radiografía digital"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Fluoroscopia digital"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Costura de imágenes"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Examen de neumoconiosis"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Detector FPD dinámico HD"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "CsI 600 micrones"
+        "grupo": "Garantía",
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "imagen_principal": "/assets/productos/importados/dr-uc-arm/imagen-principal-dr-uc-arm.jpg",
@@ -5746,7 +5935,7 @@
       "/assets/productos/importados/dr-uc-arm/imagen-principal-dr-uc-arm.jpg",
       "imagen_principal_DR-UC-ARM.jpg"
     ],
-    "ficha_pdf": null,
+    "ficha_pdf": "/assets/productos/fichas/angell/dtp580-uc-arm-flyer-en.pdf",
     "tipo_comercial": "equipo",
     "fulfillment_mode": "cotizacion",
     "precio": null,
@@ -5780,7 +5969,77 @@
         "tipo": "sin_ficha_pdf",
         "fecha": "2026-10-18",
         "nota": "Landing ligera sin inventar specs; PDF pendiente de fabricante"
-      }
+      },
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Angell Technology"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Model",
+          "valor": "DTP580"
+        },
+        {
+          "grupo": "Detector",
+          "clave": "FPD",
+          "valor": "17 × 17 inch, 9 million pixels"
+        },
+        {
+          "grupo": "Geometry",
+          "clave": "SID",
+          "valor": "Up to 1.8 m"
+        },
+        {
+          "grupo": "Geometry",
+          "clave": "UC-arm rotation",
+          "valor": "-30° to 120°"
+        },
+        {
+          "grupo": "Geometry",
+          "clave": "Detector rotation",
+          "valor": "-30° to 30°"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué serie es?",
+          "a": "DTP580, según el folleto UC-Arm y el enlace de fabricante del catálogo."
+        },
+        {
+          "q": "¿Hasta dónde llega el SID?",
+          "a": "Hasta 1,8 m, según el folleto."
+        },
+        {
+          "q": "¿Cómo se confirma la documentación INVIMA?",
+          "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "Which series is it?",
+          "a": "DTP580, according to the UC-Arm flyer and the catalog manufacturer link."
+        },
+        {
+          "q": "How far does the SID reach?",
+          "a": "Up to 1.8 m, according to the flyer."
+        },
+        {
+          "q": "How is INVIMA documentation confirmed?",
+          "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        }
+      ]
     },
     "beneficios_es": [
       "DTP 580: Dynamisches DR-System mit UC-Arm | Angell Skip to content Home (página Angell Technology)",
@@ -5796,46 +6055,30 @@
     "valor_en": "DR Dinámico de Brazo-UC (Angell Technology) — SEO content from official page, no PDF in IME mock.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Qué producto es DR Dinámico de Brazo-UC?",
-        "a": "Equipo Angell Technology en catálogo IME Colombia. Referencia oficial: https://angell-tech.com/en/dtp-580-dynamic-uc-arm-digital-r-f/."
+        "q": "¿Qué serie es?",
+        "a": "DTP580, según el folleto UC-Arm y el enlace de fabricante del catálogo."
       },
       {
-        "q": "¿Qué datos técnicos publica Angell Technology en su página?",
-        "a": "Sin tabla de parámetros visible; IME puede confirmar al cotizar."
+        "q": "¿Hasta dónde llega el SID?",
+        "a": "Hasta 1,8 m, según el folleto."
       },
       {
-        "q": "¿Hay ficha PDF en IME?",
-        "a": "Este landing se enriquece con la página del fabricante; IME puede confirmar PDF al cotizar."
-      },
-      {
-        "q": "¿Aplicaciones habituales?",
-        "a": "Radiografía; Fluoroscopia; Contraste digital"
-      },
-      {
-        "q": "¿Cómo cotizar con IME Colombia?",
-        "a": "Indique el modelo dr-uc-arm y el uso clínico; IME valida referencia Angell Technology y disponibilidad."
+        "q": "¿Cómo se confirma la documentación INVIMA?",
+        "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "What is DR Dinámico de Brazo-UC?",
-        "a": "Angell Technology device in IME Colombia catalog. Manufacturer page: https://angell-tech.com/en/dtp-580-dynamic-uc-arm-digital-r-f/."
+        "q": "Which series is it?",
+        "a": "DTP580, according to the UC-Arm flyer and the catalog manufacturer link."
       },
       {
-        "q": "What specs does Angell Technology publish on its product page?",
-        "a": "No parameter table visible; confirm with IME when quoting."
+        "q": "How far does the SID reach?",
+        "a": "Up to 1.8 m, according to the flyer."
       },
       {
-        "q": "Is there a PDF datasheet on IME?",
-        "a": "This landing uses the manufacturer page; IME can confirm PDF when quoting."
-      },
-      {
-        "q": "Typical applications?",
-        "a": "Radiografía; Fluoroscopia; Contraste digital"
-      },
-      {
-        "q": "How to quote with IME Colombia?",
-        "a": "Provide model dr-uc-arm and clinical use; IME validates Angell Technology reference and availability."
+        "q": "How is INVIMA documentation confirmed?",
+        "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
       }
     ],
     "seo_keywords_es": [
@@ -6504,60 +6747,55 @@
     "tipo_id": "909ab976-4e78-4756-bfbe-00640c63b2b7",
     "nombre_es": "Sistema de Ultrasonido DUS-5000 Plus",
     "nombre_en": "Ultrasound System DUS-5000 Plus",
-    "descripcion_corta_es": "Sistema de ultrasonido digital compacto Plus con Doppler color",
-    "descripcion_corta_en": "Compact Plus digital ultrasound system with color Doppler",
-    "descripcion_larga_es": "El DUS-5000 Plus amplía el sistema compacto de Advanced con imagen armónica de tejido e inversión de fase, Doppler color, de potencia direccional, tisular, pulsado y continuo, modo M anatómico, imagen compuesta espacial, panorámica en tiempo real, medición automática de IMT y guía de biopsia con visualización de aguja. Admite transductores convexo, lineal, endocavitario, microconvexo y phased array, y conectividad DICOM 3.0 con WiFi.",
-    "descripcion_larga_en": "The DUS-5000 Plus expands the compact Advanced system with tissue and phase-inversion harmonic imaging, colour, directional power, tissue, pulsed and continuous-wave Doppler, anatomic M-mode, spatial compound imaging, real-time panoramic imaging, automatic IMT measurement and biopsy guide with needle visualization. It supports convex, linear, endocavity, micro-convex and phased-array transducers and DICOM 3.0 connectivity with WiFi.",
+    "descripcion_corta_es": "Ecógrafo DUS-5000 Plus: pantalla de 15,6 pulgadas, modos B, Doppler y DICOM 3.0 por WiFi.",
+    "descripcion_corta_en": "DUS-5000 Plus ultrasound: 15.6-inch display, B and Doppler modes, and DICOM 3.0 over WiFi.",
+    "descripcion_larga_es": "Sistema de ultrasonido DUS-5000 Plus de Advanced Instrumentations. La ficha dus-5000-plus.pdf publica pantalla LCD a color de 15,6 pulgadas, 1920 × 1080 y 256 niveles de gris. Modos B, THI, PHI, CFM, PDI, DPDI, TDI, PW, CW, M, Color M y M anatómico. DICOM 3.0 con WiFi. Cumple ISO 13485.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "Advanced Instrumentations DUS-5000 Plus ultrasound. Datasheet dus-5000-plus.pdf publishes a 15.6-inch color LCD, 1920 × 1080 and 256 gray levels. Modes B, THI, PHI, CFM, PDI, DPDI, TDI, PW, CW, M, Color M and anatomic M. DICOM 3.0 with WiFi. Meets ISO 13485.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
-        "clave": "Modelo",
         "grupo": "Identificación",
+        "clave": "Modelo",
         "valor": "DUS-5000 Plus"
       },
       {
-        "clave": "Fabricante",
         "grupo": "Identificación",
+        "clave": "Fabricante",
         "valor": "Advanced Instrumentations Inc."
       },
       {
-        "clave": "Modos de imagen",
+        "grupo": "Pantalla",
+        "clave": "Pantalla",
+        "valor": "LCD a color de 15,6 pulgadas, 1920 × 1080"
+      },
+      {
+        "grupo": "Imagen",
+        "clave": "Escala de grises",
+        "valor": "256 niveles"
+      },
+      {
         "grupo": "Modos",
+        "clave": "Modos de imagen",
         "valor": "B, THI, PHI, CFM, PDI, DPDI, TDI, PW, CW, M, Color M, M anatómico"
       },
       {
-        "clave": "Funciones",
-        "grupo": "Funciones",
-        "valor": "Imagen compuesta espacial, panorámica en tiempo real, IMT automático, guía de biopsia"
-      },
-      {
-        "clave": "DICOM",
         "grupo": "Conectividad",
+        "clave": "DICOM",
         "valor": "DICOM 3.0 con WiFi"
       },
       {
-        "clave": "Cumplimiento",
         "grupo": "Normativa",
+        "clave": "Calidad",
         "valor": "ISO 13485"
       },
       {
-        "clave": "Garantía del fabricante",
+        "grupo": "Documentación",
+        "clave": "INVIMA",
+        "valor": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+      },
+      {
         "grupo": "Garantía",
-        "valor": "1 año"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Soporte PW/CW Doppler"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Doppler color, potencia y onda pulsada"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Compacto y portátil"
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "imagen_principal": "/assets/productos/importados/dus-5000-plus/legacy-img26.jpg",
@@ -6595,7 +6833,82 @@
         "descargada": "2026-10-17"
       },
       "fabricante": "Advanced Instrumentations",
-      "marca": "Advanced Instrumentations"
+      "marca": "Advanced Instrumentations",
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Model",
+          "valor": "DUS-5000 Plus"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Advanced Instrumentations Inc."
+        },
+        {
+          "grupo": "Display",
+          "clave": "Screen",
+          "valor": "15.6-inch color LCD, 1920 × 1080"
+        },
+        {
+          "grupo": "Image",
+          "clave": "Gray scale",
+          "valor": "256 levels"
+        },
+        {
+          "grupo": "Modes",
+          "clave": "Imaging modes",
+          "valor": "B, THI, PHI, CFM, PDI, DPDI, TDI, PW, CW, M, Color M, anatomic M"
+        },
+        {
+          "grupo": "Connectivity",
+          "clave": "DICOM",
+          "valor": "DICOM 3.0 with WiFi"
+        },
+        {
+          "grupo": "Compliance",
+          "clave": "Quality",
+          "valor": "ISO 13485"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué pantalla tiene el DUS-5000 Plus?",
+          "a": "LCD a color de 15,6 pulgadas, 1920 × 1080."
+        },
+        {
+          "q": "¿Tiene DICOM?",
+          "a": "Sí. DICOM 3.0 con WiFi, según la ficha."
+        },
+        {
+          "q": "¿Cómo se confirma la documentación INVIMA?",
+          "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "What screen does the DUS-5000 Plus have?",
+          "a": "15.6-inch color LCD, 1920 × 1080."
+        },
+        {
+          "q": "Does it have DICOM?",
+          "a": "Yes. DICOM 3.0 with WiFi, according to the datasheet."
+        },
+        {
+          "q": "How is INVIMA documentation confirmed?",
+          "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        }
+      ]
     },
     "beneficios_es": [
       "Doppler color, de potencia, tisular, pulsado (PW) y continuo (CW) en un equipo compacto.",
@@ -6611,38 +6924,30 @@
     "valor_en": "A compact ultrasound with full Doppler and advanced imaging tools, backed by a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Qué transductores admite?",
-        "a": "Convexo 3C-A (1-7 MHz), lineal L741 (4-16 MHz), endocavitario 6V1 (3-15 MHz), microconvexo C613 (4-13 MHz) y phased array, según la ficha."
+        "q": "¿Qué pantalla tiene el DUS-5000 Plus?",
+        "a": "LCD a color de 15,6 pulgadas, 1920 × 1080."
       },
       {
-        "q": "¿Tiene Doppler continuo?",
-        "a": "Sí, incluye Doppler pulsado (PW) y continuo (CW), además de color y de potencia."
+        "q": "¿Tiene DICOM?",
+        "a": "Sí. DICOM 3.0 con WiFi, según la ficha."
       },
       {
-        "q": "¿Qué garantía tiene?",
-        "a": "Un año de garantía."
-      },
-      {
-        "q": "¿Dónde descargo la ficha técnica de Sistema de Ultrasonido DUS-5000 Plus?",
-        "a": "En esta página, con el botón «Descargar ficha técnica»: es el PDF oficial de Advanced Instrumentations (en inglés)."
+        "q": "¿Cómo se confirma la documentación INVIMA?",
+        "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "Which transducers does it support?",
-        "a": "Convex 3C-A (1-7 MHz), linear L741 (4-16 MHz), endocavity 6V1 (3-15 MHz), micro-convex C613 (4-13 MHz) and phased array, per the datasheet."
+        "q": "What screen does the DUS-5000 Plus have?",
+        "a": "15.6-inch color LCD, 1920 × 1080."
       },
       {
-        "q": "Does it have continuous-wave Doppler?",
-        "a": "Yes, it includes pulsed (PW) and continuous (CW) Doppler, plus colour and power."
+        "q": "Does it have DICOM?",
+        "a": "Yes. DICOM 3.0 with WiFi, according to the datasheet."
       },
       {
-        "q": "What warranty does it have?",
-        "a": "One-year warranty."
-      },
-      {
-        "q": "Where can I download the Ultrasound System DUS-5000 Plus datasheet?",
-        "a": "On this page, with the “Download datasheet” button: it is the official Advanced Instrumentations PDF (in English)."
+        "q": "How is INVIMA documentation confirmed?",
+        "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
       }
     ],
     "seo_keywords_es": [
@@ -37170,77 +37475,62 @@
     "familia_id": "d0c65bfa-4208-40dc-a021-8e98909456ad",
     "familia_slug": "cardiologia",
     "tipo_id": "178735ae-ee5c-44ee-b9a9-d77c6d716d12",
-    "nombre_es": "Monitor Multiparamétrico Básico",
-    "nombre_en": "Basic Multiparameter Monitor",
-    "descripcion_corta_es": "Monitor de signos vitales para hospitalización general. SpO2, NIBP, ECG 3 derivaciones, temperatura. Pantalla 10\".",
-    "descripcion_corta_en": "Vital signs monitor for general hospitalization. SpO2, NIBP, 3-lead ECG, temperature. 10\" screen.",
-    "descripcion_larga_es": "El Monitor de signos vitales VSM-300 de Advanced Instrumentations está en el catálogo IME Colombia con ficha técnica PDF oficial descargable en esta landing.\n\nEl monitor de signos vitales Advanced VSM-300 captura y documenta SpO2, frecuencia de pulso, presión arterial no invasiva (SYS, DIA, MAP) y temperatura para pacientes adultos, pediátricos y neonatales. Tiene pantalla TFT LCD a color, llamada de enfermera, comunicación bidireccional por red cableada o inalámbrica con la estación central, impresora térmica opcional, lector de código de barras compatible y batería recargable. Pesa 3.5 kg con batería.\n\nSegún la ficha técnica Advanced (vsm-300-spa.pdf): Parámetros: SpO2, pulso, PANI (SYS/DIA/MAP), temperatura; Tamaño / peso: 200.8 x 241 x 189 mm; 3.5 kg con batería; Puertos: USB, Ethernet RJ-45; Alimentación: AC 100-240 V, 50/60 Hz; batería recargable.\n\nModelo / SKU: VSM-300. Use la ficha PDF del fabricante para validar parámetros, accesorios y normativa antes de cotizar; IME apoya compras de equipos médicos en Colombia.",
-    "descripcion_larga_en": "The VSM-300 vital signs monitor from Advanced Instrumentations is listed in the IME Colombia catalog with an official manufacturer PDF datasheet available on this page.\n\nThe Advanced VSM-300 vital signs monitor captures and documents SpO2, pulse rate, non-invasive blood pressure (SYS, DIA, MAP) and temperature for adult, pediatric and neonatal patients. It has a colour TFT LCD, nurse call, two-way communication over wired or wireless network with the central station, optional thermal printer, compatible barcode reader and a rechargeable battery. It weighs 3.5 kg with battery.\n\nModel / SKU: VSM-300. Use the manufacturer PDF to validate parameters, accessories and compliance before quoting; IME supports medical equipment procurement in Colombia.",
+    "nombre_es": "Monitor de Signos Vitales VSM-300",
+    "nombre_en": "VSM-300 Vital Signs Monitor",
+    "descripcion_corta_es": "Monitor de signos vitales VSM-300: SpO2, pulso, PANI y temperatura. Pantalla de 5,7 pulgadas y 3,5 kg con batería.",
+    "descripcion_corta_en": "VSM-300 vital signs monitor: SpO2, pulse, NIBP and temperature. 5.7-inch screen and 3.5 kg with battery.",
+    "descripcion_larga_es": "El monitor básico del catálogo es el VSM-300 de Advanced Instrumentations. La ficha técnica vsm-300-spa.pdf indica captura de SpO2, frecuencia de pulso, presión arterial no invasiva (sistólica, diastólica y media) y temperatura, para pacientes adultos, pediátricos y neonatales. La pantalla es LCD TFT a color de 5,7 pulgadas. Mide 200,8 × 241 × 189 mm y pesa 3,5 kg con batería. No publica ECG ni una pantalla de 10 pulgadas.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The catalog basic monitor is the Advanced Instrumentations VSM-300. Datasheet vsm-300-spa.pdf lists SpO2, pulse rate, non-invasive blood pressure (systolic, diastolic and mean) and temperature, for adult, pediatric and neonatal patients. The screen is a 5.7-inch color TFT LCD. Size is 200.8 × 241 × 189 mm and weight is 3.5 kg with battery. It does not publish ECG or a 10-inch screen.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
-        "clave": "Modelo",
         "grupo": "Identificación",
+        "clave": "Modelo",
         "valor": "VSM-300"
       },
       {
-        "clave": "Fabricante",
         "grupo": "Identificación",
+        "clave": "Fabricante",
         "valor": "Advanced Instrumentations Inc."
       },
       {
-        "clave": "Parámetros",
         "grupo": "Parámetros",
+        "clave": "Parámetros",
         "valor": "SpO2, pulso, PANI (SYS/DIA/MAP), temperatura"
       },
       {
-        "clave": "Tamaño / peso",
-        "grupo": "Dimensiones",
-        "valor": "200.8 x 241 x 189 mm; 3.5 kg con batería"
+        "grupo": "Pantalla",
+        "clave": "Pantalla",
+        "valor": "LCD TFT a color de 5,7 pulgadas, 640 × 480"
       },
       {
-        "clave": "Puertos",
+        "grupo": "Dimensiones",
+        "clave": "Tamaño / peso",
+        "valor": "200,8 × 241 × 189 mm; 3,5 kg con batería"
+      },
+      {
         "grupo": "Comunicación",
+        "clave": "Puertos",
         "valor": "USB, Ethernet RJ-45"
       },
       {
-        "clave": "Alimentación",
         "grupo": "Eléctrico",
-        "valor": "AC 100-240 V, 50/60 Hz; batería recargable"
+        "clave": "Alimentación",
+        "valor": "AC 100-240 V, 50/60 Hz; batería recargable 14,8 V, 4.400 mAh"
       },
       {
-        "clave": "Cumplimiento",
-        "grupo": "Normativa",
-        "valor": "IEC 60601-1-2; ISO 13485; FDA 510(k)"
+        "grupo": "Eléctrico",
+        "clave": "Autonomía",
+        "valor": "Periodo de trabajo 480 min"
       },
       {
-        "clave": "Garantía del fabricante",
+        "grupo": "Documentación",
+        "clave": "INVIMA",
+        "valor": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+      },
+      {
         "grupo": "Garantía",
-        "valor": "1 año"
-      },
-      {
-        "clave": "Modelo / SKU",
-        "grupo": "Identificación",
-        "valor": "VSM-300"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Captura de signos vitales"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Documentación clínica"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Captura de signos vitales"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Documentación clínica"
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "imagen_principal": "/assets/extraccion/img/Img1.jpg",
@@ -37304,54 +37594,38 @@
     "valor_en": "A portable vital signs monitor with central station connectivity, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Qué parámetros mide?",
-        "a": "SpO2, frecuencia de pulso, presión arterial no invasiva y temperatura."
+        "q": "¿Qué mide el VSM-300?",
+        "a": "SpO2, frecuencia de pulso, presión arterial no invasiva y temperatura. La ficha no incluye ECG."
+      },
+      {
+        "q": "¿Qué pantalla tiene?",
+        "a": "LCD TFT a color de 5,7 pulgadas, resolución 640 × 480."
       },
       {
         "q": "¿Cuánto pesa?",
-        "a": "3.5 kg con batería; 200.8 x 241 x 189 mm."
+        "a": "3,5 kg con batería. Medidas: 200,8 × 241 × 189 mm."
       },
       {
-        "q": "¿Se conecta a red?",
-        "a": "Sí, puerto Ethernet RJ-45 y comunicación por red cableada o inalámbrica."
-      },
-      {
-        "q": "¿Dónde obtengo la ficha técnica?",
-        "a": "Descargue el PDF oficial de Advanced Instrumentations en esta landing (modelo VSM-300)."
-      },
-      {
-        "q": "¿Cómo solicito cotización a IME?",
-        "a": "Indique el modelo exacto (VSM-300), el área clínica y las aplicaciones previstas (Toma de decisiones clínicas; Seguridad del paciente); IME confirma disponibilidad, ficha técnica y condiciones en Colombia."
-      },
-      {
-        "q": "¿Dónde descargo la ficha técnica de Monitor Multiparamétrico Básico?",
-        "a": "En esta página, con el botón «Descargar ficha técnica»: es el PDF oficial de Advanced Instrumentations (en español)."
+        "q": "¿Cómo se confirma la documentación INVIMA?",
+        "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "Which parameters does it measure?",
-        "a": "SpO2, pulse rate, non-invasive blood pressure and temperature."
+        "q": "What does the VSM-300 measure?",
+        "a": "SpO2, pulse rate, non-invasive blood pressure and temperature. The datasheet does not include ECG."
+      },
+      {
+        "q": "What screen does it have?",
+        "a": "5.7-inch color TFT LCD, 640 × 480 resolution."
       },
       {
         "q": "How much does it weigh?",
-        "a": "3.5 kg with battery; 200.8 x 241 x 189 mm."
+        "a": "3.5 kg with battery. Size: 200.8 × 241 × 189 mm."
       },
       {
-        "q": "Does it connect to a network?",
-        "a": "Yes, RJ-45 Ethernet and wired or wireless network communication."
-      },
-      {
-        "q": "Where is the datasheet?",
-        "a": "Download the official Advanced Instrumentations PDF on this page (model VSM-300)."
-      },
-      {
-        "q": "How do I get a quote?",
-        "a": "Provide exact model (VSM-300), clinical area and intended applications (Clinical decision-making; Patient safety); IME confirms availability, datasheet and terms in Colombia."
-      },
-      {
-        "q": "Where can I download the Basic Multiparameter Monitor datasheet?",
-        "a": "On this page, with the “Download datasheet” button: it is the official Advanced Instrumentations PDF (in Spanish)."
+        "q": "How is INVIMA documentation confirmed?",
+        "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
       }
     ],
     "atributos": {
@@ -37360,7 +37634,95 @@
         "fecha": "2026-10-18",
         "nota": "Landing ligera sin inventar specs; PDF pendiente de fabricante"
       },
-      "marca": "Advanced Instrumentations"
+      "marca": "Advanced Instrumentations",
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Model",
+          "valor": "VSM-300"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Advanced Instrumentations Inc."
+        },
+        {
+          "grupo": "Parameters",
+          "clave": "Parameters",
+          "valor": "SpO2, pulse, NIBP (SYS/DIA/MAP), temperature"
+        },
+        {
+          "grupo": "Display",
+          "clave": "Screen",
+          "valor": "5.7-inch color TFT LCD, 640 × 480"
+        },
+        {
+          "grupo": "Dimensions",
+          "clave": "Size / weight",
+          "valor": "200.8 × 241 × 189 mm; 3.5 kg with battery"
+        },
+        {
+          "grupo": "Communication",
+          "clave": "Ports",
+          "valor": "USB, RJ-45 Ethernet"
+        },
+        {
+          "grupo": "Power",
+          "clave": "Supply",
+          "valor": "AC 100-240 V, 50/60 Hz; rechargeable battery 14.8 V, 4,400 mAh"
+        },
+        {
+          "grupo": "Power",
+          "clave": "Runtime",
+          "valor": "Working period 480 min"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué mide el VSM-300?",
+          "a": "SpO2, frecuencia de pulso, presión arterial no invasiva y temperatura. La ficha no incluye ECG."
+        },
+        {
+          "q": "¿Qué pantalla tiene?",
+          "a": "LCD TFT a color de 5,7 pulgadas, resolución 640 × 480."
+        },
+        {
+          "q": "¿Cuánto pesa?",
+          "a": "3,5 kg con batería. Medidas: 200,8 × 241 × 189 mm."
+        },
+        {
+          "q": "¿Cómo se confirma la documentación INVIMA?",
+          "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "What does the VSM-300 measure?",
+          "a": "SpO2, pulse rate, non-invasive blood pressure and temperature. The datasheet does not include ECG."
+        },
+        {
+          "q": "What screen does it have?",
+          "a": "5.7-inch color TFT LCD, 640 × 480 resolution."
+        },
+        {
+          "q": "How much does it weigh?",
+          "a": "3.5 kg with battery. Size: 200.8 × 241 × 189 mm."
+        },
+        {
+          "q": "How is INVIMA documentation confirmed?",
+          "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        }
+      ]
     },
     "marca": "Advanced Instrumentations"
   },
@@ -37526,65 +37888,60 @@
     "tipo_id": "fa5c6802-1910-414a-bb41-2d86a64fc548",
     "nombre_es": "Monitor de Transporte Prehospitalario",
     "nombre_en": "Pre-hospital Transport Monitor",
-    "descripcion_corta_es": "Monitor compacto para ambulancias y traslados. Batería 4 horas, resistente a golpes, todas las variables vitales.",
-    "descripcion_corta_en": "Compact monitor for ambulances and transfers. 4-hour battery, shock-resistant, all vital variables.",
-    "descripcion_larga_es": "El Sistema de monitorización PM-2000XL de Advanced Instrumentations está en el catálogo IME Colombia con ficha técnica PDF oficial descargable en esta landing.\n\nEl Advanced PM-2000XL es una solución de monitorización multifuncional portátil para atención ambulatoria, de emergencia, intermedia y rehabilitación. Ofrece ECG de 3/5 derivaciones, OxyCRG neonatal, letra grande, tendencias (hasta 120 h), revisión de 1200 mediciones de PANI y comunicación con la estación central CMS-2000 por cable o WiFi con protocolo HL7. Admite CO2 de flujo lateral o principal como opcional.\n\nSegún la ficha técnica Advanced (pm-2000xl-spa.pdf): ECG: 3/5 derivaciones; OxyCRG neonatal; Tendencias / PANI: 120 h / 1200 mediciones; Conectividad: CMS-2000, HL7, LAN, USB, WiFi; Cumplimiento: ISO 13485.\n\nModelo / SKU: PM-2000XL. Use la ficha PDF del fabricante para validar parámetros, accesorios y normativa antes de cotizar; IME apoya compras de equipos médicos en Colombia.",
-    "descripcion_larga_en": "The PM-2000XL monitoring system from Advanced Instrumentations is listed in the IME Colombia catalog with an official manufacturer PDF datasheet available on this page.\n\nThe Advanced PM-2000XL is a portable multifunction monitoring solution for ambulatory, emergency, intermediate care and rehabilitation. It offers 3/5-lead ECG, neonatal OxyCRG, large font, trends (up to 120 h), review of 1200 NIBP measurements and communication with the CMS-2000 central station by cable or WiFi with HL7 protocol. Sidestream or mainstream CO2 is optional.\n\nModel / SKU: PM-2000XL. Use the manufacturer PDF to validate parameters, accessories and compliance before quoting; IME supports medical equipment procurement in Colombia.",
+    "descripcion_corta_es": "Monitor PM-2000XL: pantalla táctil de 8,4 pulgadas, 3,6 kg y batería de hasta 6 horas. ECG de 3/5 derivaciones.",
+    "descripcion_corta_en": "PM-2000XL monitor: 8.4-inch touchscreen, 3.6 kg and battery up to 6 hours. 3/5-lead ECG.",
+    "descripcion_larga_es": "El monitor de transporte del catálogo es el PM-2000XL de Advanced Instrumentations. La ficha pm-2000xl-spa.pdf lo presenta como monitorización portátil para atención ambulatoria, de emergencia, intermedia y rehabilitación. Pantalla táctil TFT de 8,4 pulgadas, peso de 3,6 kg en configuración estándar y batería de hasta 6 horas. ECG de 3/5 derivaciones, SpO2, PANI y dos canales de temperatura. CO2 e IBP son opcionales. Se comunica con la estación central CMS-2000. La ficha no indica una batería de 4 horas.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The catalog transport monitor is the Advanced Instrumentations PM-2000XL. Datasheet pm-2000xl-spa.pdf presents it as portable monitoring for ambulatory, emergency, intermediate care and rehabilitation. 8.4-inch TFT touchscreen, 3.6 kg in standard configuration and battery up to 6 hours. 3/5-lead ECG, SpO2, NIBP and two temperature channels. CO2 and IBP are optional. It communicates with the CMS-2000 central station. The datasheet does not state a 4-hour battery.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
-        "clave": "Modelo",
         "grupo": "Identificación",
+        "clave": "Modelo",
         "valor": "PM-2000XL"
       },
       {
-        "clave": "Fabricante",
         "grupo": "Identificación",
+        "clave": "Fabricante",
         "valor": "Advanced Instrumentations Inc."
       },
       {
-        "clave": "ECG",
+        "grupo": "Pantalla",
+        "clave": "Pantalla",
+        "valor": "Táctil TFT LCD a color de 8,4 pulgadas, 800 × 600"
+      },
+      {
+        "grupo": "Dimensiones",
+        "clave": "Tamaño / peso",
+        "valor": "260 × 140 × 205 mm; 3,6 kg en configuración estándar"
+      },
+      {
+        "grupo": "Eléctrico",
+        "clave": "Batería",
+        "valor": "Ion de litio 14,8 V / 4200 mAh; hasta 6 horas"
+      },
+      {
         "grupo": "Parámetros",
-        "valor": "3/5 derivaciones; OxyCRG neonatal"
+        "clave": "ECG",
+        "valor": "3/5 derivaciones"
       },
       {
-        "clave": "Tendencias / PANI",
-        "grupo": "Revisión",
-        "valor": "120 h / 1200 mediciones"
+        "grupo": "Parámetros",
+        "clave": "Otros parámetros",
+        "valor": "SpO2, PANI, dos canales de temperatura; IBP y CO2 opcionales"
       },
       {
-        "clave": "Conectividad",
         "grupo": "Comunicación",
+        "clave": "Central",
         "valor": "CMS-2000, HL7, LAN, USB, WiFi"
       },
       {
-        "clave": "Cumplimiento",
-        "grupo": "Normativa",
-        "valor": "ISO 13485"
+        "grupo": "Documentación",
+        "clave": "INVIMA",
+        "valor": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       },
       {
-        "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "1 año"
-      },
-      {
-        "clave": "Modelo / SKU",
-        "grupo": "Identificación",
-        "valor": "PM-2000XL"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Portátil"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Multifuncional"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Todo en uno"
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "imagen_principal": "/assets/extraccion/img/Img19.jpg",
@@ -37628,54 +37985,38 @@
     "valor_en": "A portable multifunction monitor with CMS-2000/HL7 and optional CO2, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Para qué entornos está pensado?",
-        "a": "Atención ambulatoria, emergencia, atención intermedia y rehabilitación."
+        "q": "¿Qué modelo es el monitor de transporte?",
+        "a": "PM-2000XL de Advanced Instrumentations, según la ficha PDF enlazada."
       },
       {
-        "q": "¿Se conecta a estación central?",
-        "a": "Sí, comunicación bidireccional con CMS-2000 por cable o WiFi."
+        "q": "¿Cuánto dura la batería?",
+        "a": "Hasta 6 horas, según pm-2000xl-spa.pdf."
       },
       {
-        "q": "¿Mide CO2?",
-        "a": "Opcionalmente, de flujo lateral o principal."
+        "q": "¿Qué pantalla y peso publica la ficha?",
+        "a": "Pantalla táctil de 8,4 pulgadas y 3,6 kg en configuración estándar."
       },
       {
-        "q": "¿Dónde obtengo la ficha técnica?",
-        "a": "Descargue el PDF oficial de Advanced Instrumentations en esta landing (modelo PM-2000XL)."
-      },
-      {
-        "q": "¿Cómo solicito cotización a IME?",
-        "a": "Indique el modelo exacto (PM-2000XL), el área clínica y las aplicaciones previstas (Según indicación clínica del fabricante y evaluación hospitalaria.); IME confirma disponibilidad, ficha técnica y condiciones en Colombia."
-      },
-      {
-        "q": "¿Dónde descargo la ficha técnica de Monitor de Transporte Prehospitalario?",
-        "a": "En esta página, con el botón «Descargar ficha técnica»: es el PDF oficial de Advanced Instrumentations (en español)."
+        "q": "¿Cómo se confirma la documentación INVIMA?",
+        "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "Which settings is it designed for?",
-        "a": "Ambulatory care, emergency, intermediate care and rehabilitation."
+        "q": "Which model is the transport monitor?",
+        "a": "Advanced Instrumentations PM-2000XL, according to the linked PDF."
       },
       {
-        "q": "Does it connect to a central station?",
-        "a": "Yes, two-way communication with the CMS-2000 by cable or WiFi."
+        "q": "How long does the battery last?",
+        "a": "Up to 6 hours, according to pm-2000xl-spa.pdf."
       },
       {
-        "q": "Does it measure CO2?",
-        "a": "Optionally, sidestream or mainstream."
+        "q": "What screen and weight does the datasheet publish?",
+        "a": "8.4-inch touchscreen and 3.6 kg in standard configuration."
       },
       {
-        "q": "Where is the datasheet?",
-        "a": "Download the official Advanced Instrumentations PDF on this page (model PM-2000XL)."
-      },
-      {
-        "q": "How do I get a quote?",
-        "a": "Provide exact model (PM-2000XL), clinical area and intended applications (Per manufacturer indication and hospital evaluation.); IME confirms availability, datasheet and terms in Colombia."
-      },
-      {
-        "q": "Where can I download the Pre-hospital Transport Monitor datasheet?",
-        "a": "On this page, with the “Download datasheet” button: it is the official Advanced Instrumentations PDF (in Spanish)."
+        "q": "How is INVIMA documentation confirmed?",
+        "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
       }
     ],
     "seo_keywords_es": [
@@ -37708,7 +38049,95 @@
         "fecha": "2026-10-18",
         "nota": "Landing ligera sin inventar specs; PDF pendiente de fabricante"
       },
-      "marca": "Advanced Instrumentations"
+      "marca": "Advanced Instrumentations",
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Model",
+          "valor": "PM-2000XL"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Advanced Instrumentations Inc."
+        },
+        {
+          "grupo": "Display",
+          "clave": "Screen",
+          "valor": "8.4-inch color TFT LCD touchscreen, 800 × 600"
+        },
+        {
+          "grupo": "Dimensions",
+          "clave": "Size / weight",
+          "valor": "260 × 140 × 205 mm; 3.6 kg standard configuration"
+        },
+        {
+          "grupo": "Power",
+          "clave": "Battery",
+          "valor": "Li-ion 14.8 V / 4200 mAh; up to 6 hours"
+        },
+        {
+          "grupo": "Parameters",
+          "clave": "ECG",
+          "valor": "3/5 lead"
+        },
+        {
+          "grupo": "Parameters",
+          "clave": "Other parameters",
+          "valor": "SpO2, NIBP, two temperature channels; optional IBP and CO2"
+        },
+        {
+          "grupo": "Communication",
+          "clave": "Central",
+          "valor": "CMS-2000, HL7, LAN, USB, WiFi"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué modelo es el monitor de transporte?",
+          "a": "PM-2000XL de Advanced Instrumentations, según la ficha PDF enlazada."
+        },
+        {
+          "q": "¿Cuánto dura la batería?",
+          "a": "Hasta 6 horas, según pm-2000xl-spa.pdf."
+        },
+        {
+          "q": "¿Qué pantalla y peso publica la ficha?",
+          "a": "Pantalla táctil de 8,4 pulgadas y 3,6 kg en configuración estándar."
+        },
+        {
+          "q": "¿Cómo se confirma la documentación INVIMA?",
+          "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "Which model is the transport monitor?",
+          "a": "Advanced Instrumentations PM-2000XL, according to the linked PDF."
+        },
+        {
+          "q": "How long does the battery last?",
+          "a": "Up to 6 hours, according to pm-2000xl-spa.pdf."
+        },
+        {
+          "q": "What screen and weight does the datasheet publish?",
+          "a": "8.4-inch touchscreen and 3.6 kg in standard configuration."
+        },
+        {
+          "q": "How is INVIMA documentation confirmed?",
+          "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        }
+      ]
     },
     "marca": "Advanced Instrumentations"
   },
@@ -37873,97 +38302,37 @@
     "tipo_id": "fa5c6802-1910-414a-bb41-2d86a64fc548",
     "nombre_es": "Monitor Central UCI Multicama",
     "nombre_en": "Multi-Bed ICU Central Monitor",
-    "descripcion_corta_es": "Estación central de monitoreo para gestión de camas en UCI. Hasta 32 monitores por central, alertas inteligentes.",
-    "descripcion_corta_en": "Central monitoring station for ICU bed management. Up to 32 monitors per station, smart alerts.",
-    "descripcion_larga_es": "El Monitor modular PM-2000M de Advanced Instrumentations está en el catálogo IME Colombia con ficha técnica PDF oficial descargable en esta landing.\n\nEl monitor modular Advanced PM-2000M se usa para monitorizar, almacenar, revisar, registrar y alertar durante el tratamiento hospitalario. Su bastidor modular con módulos plug-and-play admite una amplia gama de parámetros simultáneos, desde cuidados críticos hasta anestesia, con capacidades opcionales como ICG, RM y BIS. La ficha también describe el módulo neonatal PM-2000TM, ligero y silencioso, con pantalla OxyCRG.\n\nSegún la ficha técnica Advanced (pm-2000m-spa.pdf): Tipo: Modular, módulos plug-and-play; Opcionales: ICG, RM, BIS; Módulo: PM-2000TM con pantalla OxyCRG; Cumplimiento: Estándares de seguridad IEC; ISO 13485.\n\nModelo / SKU: PM-2000M. Use la ficha PDF del fabricante para validar parámetros, accesorios y normativa antes de cotizar; IME apoya compras de equipos médicos en Colombia.",
-    "descripcion_larga_en": "The PM-2000M modular monitor from Advanced Instrumentations is listed in the IME Colombia catalog with an official manufacturer PDF datasheet available on this page.\n\nThe Advanced PM-2000M modular monitor is used to monitor, store, review, record and alert during hospital treatment. Its modular rack with plug-and-play modules supports a wide range of simultaneous parameters, from critical care to anaesthesia, with optional capabilities such as ICG, RM and BIS. The datasheet also describes the PM-2000TM neonatal module, lightweight and quiet, with OxyCRG display.\n\nModel / SKU: PM-2000M. Use the manufacturer PDF to validate parameters, accessories and compliance before quoting; IME supports medical equipment procurement in Colombia.",
+    "descripcion_corta_es": "Central de monitoreo UCI multicama. Esta ficha no publica un PDF propio de la estación central.",
+    "descripcion_corta_en": "Multi-bed ICU central monitoring. This page does not publish a central-station datasheet of its own.",
+    "descripcion_larga_es": "Esta ficha es la central de monitoreo UCI multicama del catálogo. Las especificaciones anteriores repetían el monitor modular PM-2000M, y el PDF enlazado era pm-2000m-spa.pdf. Ese PDF describe un monitor modular de paciente, no una estación central. No hay en el repo ni en la base un PDF de la central, así que no se publican número de camas, pantallas ni parámetros de la estación.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "This page is the catalog multi-bed ICU central monitoring station. Previous specifications repeated the PM-2000M modular monitor, and the linked PDF was pm-2000m-spa.pdf. That PDF describes a modular patient monitor, not a central station. The repo and the database have no central-station PDF, so bed count, displays and station parameters are not published.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
-        "clave": "Modelo",
         "grupo": "Identificación",
-        "valor": "PM-2000M"
-      },
-      {
-        "clave": "Fabricante",
-        "grupo": "Identificación",
-        "valor": "Advanced Instrumentations Inc."
-      },
-      {
         "clave": "Tipo",
-        "grupo": "Arquitectura",
-        "valor": "Modular, módulos plug-and-play"
+        "valor": "Central de monitoreo UCI multicama"
       },
       {
-        "clave": "Opcionales",
-        "grupo": "Opcionales",
-        "valor": "ICG, RM, BIS"
+        "grupo": "Documentación",
+        "clave": "PDF",
+        "valor": "No hay ficha técnica propia de la central en el catálogo"
       },
       {
-        "clave": "Módulo",
-        "grupo": "Neonatal",
-        "valor": "PM-2000TM con pantalla OxyCRG"
+        "grupo": "Documentación",
+        "clave": "INVIMA",
+        "valor": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       },
       {
-        "clave": "Cumplimiento",
-        "grupo": "Normativa",
-        "valor": "Estándares de seguridad IEC; ISO 13485"
-      },
-      {
-        "clave": "Garantía del fabricante",
         "grupo": "Garantía",
-        "valor": "1 año"
-      },
-      {
-        "clave": "Modelo / SKU",
-        "grupo": "Identificación",
-        "valor": "PM-2000M"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Módulos plug-and-play"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Amplio bastidor modular"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Soporte ICG, RM y BIS"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo IME",
-        "valor": "Almacenamiento y revisión de datos"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Módulos plug-and-play"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Amplio bastidor modular"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Soporte ICG, RM y BIS"
-      },
-      {
-        "clave": "Característica",
-        "grupo": "Catálogo",
-        "valor": "Almacenamiento y revisión de datos"
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "imagen_principal": "/assets/extraccion/img/Img18.jpg",
     "galeria": [
       "/assets/extraccion/img/Img18.jpg"
     ],
-    "ficha_pdf": "/assets/productos/fichas/advanced-instrumentations/pm-2000m-spa.pdf",
+    "ficha_pdf": null,
     "tipo_comercial": "equipo",
     "fulfillment_mode": "cotizacion",
     "precio": null,
@@ -38020,54 +38389,30 @@
     "valor_en": "A plug-and-play modular monitor for critical care and anaesthesia with advanced options, with a one-year warranty.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Es modular?",
-        "a": "Sí, usa un bastidor modular con módulos plug-and-play."
+        "q": "¿Esta ficha es el monitor PM-2000M?",
+        "a": "No. El PM-2000M es un monitor modular. Esta página es la central multicama, y no debe repetir las especificaciones de ese monitor."
       },
       {
-        "q": "¿Sirve para anestesia?",
-        "a": "La ficha lo presenta para cuidados críticos y monitorización en anestesia."
+        "q": "¿Hay PDF de la central?",
+        "a": "No. El PDF que estaba enlazado es el del PM-2000M. La ficha de la central se confirma en la cotización."
       },
       {
-        "q": "¿Qué garantía tiene?",
-        "a": "Un año de garantía."
-      },
-      {
-        "q": "¿Dónde obtengo la ficha técnica?",
-        "a": "Descargue el PDF oficial de Advanced Instrumentations en esta landing (modelo PM-2000M)."
-      },
-      {
-        "q": "¿Cómo solicito cotización a IME?",
-        "a": "Indique el modelo exacto (PM-2000M), el área clínica y las aplicaciones previstas (Cuidados críticos; Monitorización en anestesia); IME confirma disponibilidad, ficha técnica y condiciones en Colombia."
-      },
-      {
-        "q": "¿Dónde descargo la ficha técnica de Monitor Central UCI Multicama?",
-        "a": "En esta página, con el botón «Descargar ficha técnica»: es el PDF oficial de Advanced Instrumentations (en español)."
+        "q": "¿Cómo se confirma la documentación INVIMA?",
+        "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "Is it modular?",
-        "a": "Yes, it uses a modular rack with plug-and-play modules."
+        "q": "Is this page the PM-2000M monitor?",
+        "a": "No. The PM-2000M is a modular monitor. This page is the multi-bed central station and must not repeat that monitor's specifications."
       },
       {
-        "q": "Is it suitable for anaesthesia?",
-        "a": "The datasheet presents it for critical care and anaesthesia monitoring."
+        "q": "Is there a central-station PDF?",
+        "a": "No. The previously linked PDF is the PM-2000M datasheet. The central-station sheet is confirmed in the quotation."
       },
       {
-        "q": "What warranty does it have?",
-        "a": "One-year warranty."
-      },
-      {
-        "q": "Where is the datasheet?",
-        "a": "Download the official Advanced Instrumentations PDF on this page (model PM-2000M)."
-      },
-      {
-        "q": "How do I get a quote?",
-        "a": "Provide exact model (PM-2000M), clinical area and intended applications (Critical care; Anesthesia monitoring); IME confirms availability, datasheet and terms in Colombia."
-      },
-      {
-        "q": "Where can I download the Multi-Bed ICU Central Monitor datasheet?",
-        "a": "On this page, with the “Download datasheet” button: it is the official Advanced Instrumentations PDF (in Spanish)."
+        "q": "How is INVIMA documentation confirmed?",
+        "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
       }
     ],
     "atributos": {
@@ -38076,7 +38421,57 @@
         "fecha": "2026-10-18",
         "nota": "Landing ligera sin inventar specs; PDF pendiente de fabricante"
       },
-      "marca": "Advanced Instrumentations"
+      "marca": "Advanced Instrumentations",
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Type",
+          "valor": "Multi-bed ICU central monitoring"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "PDF",
+          "valor": "No central-station datasheet is published on this page"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Esta ficha es el monitor PM-2000M?",
+          "a": "No. El PM-2000M es un monitor modular. Esta página es la central multicama, y no debe repetir las especificaciones de ese monitor."
+        },
+        {
+          "q": "¿Hay PDF de la central?",
+          "a": "No. El PDF que estaba enlazado es el del PM-2000M. La ficha de la central se confirma en la cotización."
+        },
+        {
+          "q": "¿Cómo se confirma la documentación INVIMA?",
+          "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "Is this page the PM-2000M monitor?",
+          "a": "No. The PM-2000M is a modular monitor. This page is the multi-bed central station and must not repeat that monitor's specifications."
+        },
+        {
+          "q": "Is there a central-station PDF?",
+          "a": "No. The previously linked PDF is the PM-2000M datasheet. The central-station sheet is confirmed in the quotation."
+        },
+        {
+          "q": "How is INVIMA documentation confirmed?",
+          "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        }
+      ]
     },
     "marca": "Advanced Instrumentations"
   },
@@ -38442,11 +38837,27 @@
     "tipo_id": "a44c7e80-bdc5-4bf1-a57b-f87b75c500d0",
     "nombre_es": "Desfibrilador Bifásico con Monitor",
     "nombre_en": "Biphasic Defibrillator with Monitor",
-    "descripcion_corta_es": "Desfibrilador bifásico con monitoreo ECG, marcapasos externo y capnografía. Carga en menos de 7 segundos.",
-    "descripcion_corta_en": "Biphasic defibrillator with ECG monitoring, external pacemaker and capnography. Charges in under 7 seconds.",
-    "descripcion_larga_es": "Desfibrilador bifásico de uso hospitalario y prehospitalario. Integra monitoreo ECG continuo, funciones de marcapasos externo no invasivo y medición de capnografía. El sistema de carga ofrece tiempo inferior a 7 segundos, optimizando la respuesta en paros cardiorrespiratorios. Dispone de interfaz intuitiva para operación en condiciones de alta presión.",
-    "descripcion_larga_en": "Biphasic defibrillator for hospital and prehospital use. Integrates continuous ECG monitoring, external non-invasive pacemaker functions and capnography measurement. The charging system offers delivery in under 7 seconds, optimizing response in cardiorespiratory arrests. Features an intuitive interface for operation under high-pressure conditions.",
-    "especificaciones": [],
+    "descripcion_corta_es": "Desfibrilador bifásico con monitor. Marca, modelo y documentación se informan en la cotización.",
+    "descripcion_corta_en": "Biphasic defibrillator with monitor. Brand, model and documentation are provided in the quotation.",
+    "descripcion_larga_es": "Desfibrilador bifásico con monitor del catálogo I-ME. No hay ficha PDF publicada ni marca o modelo confirmados en la base. No se añaden especificaciones.\n\nMarca, modelo y documentación INVIMA se informan en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "Catalog biphasic defibrillator with monitor from I-ME. There is no published PDF and no confirmed brand or model in the database. No specifications are added.\n\nBrand, model and INVIMA documentation are provided in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
+    "especificaciones": [
+      {
+        "grupo": "Identificación",
+        "clave": "Tipo",
+        "valor": "Desfibrilador bifásico con monitor"
+      },
+      {
+        "grupo": "Documentación",
+        "clave": "INVIMA",
+        "valor": "Marca, modelo y documentación INVIMA se informan en la cotización."
+      },
+      {
+        "grupo": "Garantía",
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
+      }
+    ],
     "imagen_principal": "/assets/extraccion/img/Img6.jpg",
     "galeria": [
       "/assets/extraccion/img/Img6.jpg"
@@ -38496,30 +38907,30 @@
     "valor_en": "Biphasic Defibrillator with Monitor for institutional evaluation; Biphasic defibrillator with ECG monitoring, external pacemaker and capnography.. Quoting and datasheet validation with I-ME; no undocumented claims.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Cómo cotizar Desfibrilador Bifásico con Monitor para mi institución?",
-        "a": "Solicite cotización en esta página o por WhatsApp I-ME. Indicamos disponibilidad, plazo y documentación del fabricante."
+        "q": "¿Qué marca y modelo es?",
+        "a": "Marca, modelo y documentación INVIMA se informan en la cotización."
       },
       {
-        "q": "¿Hay ficha técnica PDF de Desfibrilador Bifásico con Monitor?",
-        "a": "En este momento no hay PDF publicado en la ficha web. I-ME gestiona la ficha oficial del fabricante al cotizar, sin inventar especificaciones."
+        "q": "¿Hay ficha PDF?",
+        "a": "No hay PDF publicado en esta ficha. La documentación se comparte en la cotización."
       },
       {
-        "q": "¿Qué problema resuelve Desfibrilador Bifásico con Monitor en piso o servicio?",
-        "a": "Desfibrilador bifásico con monitoreo ECG, marcapasos externo y capnografía. Carga en menos de 7 segundos. La adecuación exacta se confirma con contexto clínico-operativo en asesoría I-ME."
+        "q": "¿Cuál es la garantía?",
+        "a": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "How do I quote Biphasic Defibrillator with Monitor for my institution?",
-        "a": "Request a quote on this page or via I-ME WhatsApp. We confirm availability, lead time and manufacturer documentation."
+        "q": "What brand and model is it?",
+        "a": "Brand, model and INVIMA documentation are provided in the quotation."
       },
       {
-        "q": "Is there a PDF datasheet for Biphasic Defibrillator with Monitor?",
-        "a": "No PDF is published on this web sheet yet. I-ME obtains the official manufacturer datasheet when quoting — without inventing specs."
+        "q": "Is there a PDF datasheet?",
+        "a": "No PDF is published on this page. Documentation is shared in the quotation."
       },
       {
-        "q": "What floor/service problem does Biphasic Defibrillator with Monitor address?",
-        "a": "Biphasic defibrillator with ECG monitoring, external pacemaker and capnography. Charges in under 7 seconds. Exact fit is confirmed with clinical-operational context in I-ME advisory."
+        "q": "What is the warranty?",
+        "a": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
       }
     ],
     "atributos": {
@@ -38527,7 +38938,52 @@
         "tipo": "sin_ficha_pdf",
         "fecha": "2026-10-18",
         "nota": "Landing ligera sin inventar specs; PDF pendiente de fabricante"
-      }
+      },
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Type",
+          "valor": "Biphasic defibrillator with monitor"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "Brand, model and INVIMA documentation are provided in the quotation."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué marca y modelo es?",
+          "a": "Marca, modelo y documentación INVIMA se informan en la cotización."
+        },
+        {
+          "q": "¿Hay ficha PDF?",
+          "a": "No hay PDF publicado en esta ficha. La documentación se comparte en la cotización."
+        },
+        {
+          "q": "¿Cuál es la garantía?",
+          "a": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "What brand and model is it?",
+          "a": "Brand, model and INVIMA documentation are provided in the quotation."
+        },
+        {
+          "q": "Is there a PDF datasheet?",
+          "a": "No PDF is published on this page. Documentation is shared in the quotation."
+        },
+        {
+          "q": "What is the warranty?",
+          "a": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ]
     }
   },
   {
@@ -45503,47 +45959,57 @@
     "tipo_id": "efce83ff-2266-4c66-8d97-ae48b04b9825",
     "nombre_es": "Sistema de Radiografía Digital Dinámica UC-ARM DTP580",
     "nombre_en": "DTP580 Series UC-ARM Dynamic DR System",
-    "descripcion_corta_es": "Sistema multifuncional de radiografía digital con arco en U y detector giratorio, para fluoroscopia, radiografía, estudios con contraste, stitching de cuerpo completo y neumoconiosis.",
-    "descripcion_corta_en": "Multifunctional digital radiography system with a U-shaped arm and rotating detector, for fluoroscopy, radiography, contrast studies, full-body stitching and pneumoconiosis exams.",
-    "descripcion_larga_es": "Sistema de Radiografía Digital Dinámica UC-ARM DTP580 (Angell Technology) en catálogo IME Colombia para instituciones de salud.\n\nEn IME la referencia comercial es dtp580; la página del fabricante describe la serie indicada. Confirme equivalencia al cotizar.\n\nSegún la página oficial Angell Technology: DTP 580: Dynamisches DR-System mit UC-Arm | Angell.\n\nCódigos visibles en fabricante: dtp580, DTP580, Skeleton.\n\nParámetros: la página consultada no mostró tabla estructurada; revise el enlace del fabricante.\n\nReferencia: https://angell-tech.com/en/dtp-580-dynamic-uc-arm-digital-r-f/",
-    "descripcion_larga_en": "Sistema de Radiografía Digital Dinámica UC-ARM DTP580 (Angell Technology) in the IME Colombia catalog for healthcare institutions.\n\nIn IME the commercial reference is dtp580; the manufacturer page describes the indicated series. Confirm equivalence when requesting a quote.\n\nPer Angell Technology official page: DTP 580: Dynamisches DR-System mit UC-Arm | Angell.\n\nCodes on manufacturer page: dtp580, DTP580, Skeleton.\n\nParameters: the consulted page had no structured table; see manufacturer link.\n\nReference: https://angell-tech.com/en/dtp-580-dynamic-uc-arm-digital-r-f/",
+    "descripcion_corta_es": "DR dinámico UC-Arm DTP580: FPD de 17 × 17 pulgadas, SID de hasta 1,8 m y rotación del brazo de -30° a 120°.",
+    "descripcion_corta_en": "DTP580 UC-Arm dynamic DR: 17 × 17 inch FPD, SID up to 1.8 m and arm rotation from -30° to 120°.",
+    "descripcion_larga_es": "El catálogo asocia esta ficha a la serie DTP580 de Angell. El folleto UC-Arm publica radiografía digital, contraste, fluoroscopia, stitching y neumoconiosis. FPD de 17 × 17 pulgadas y 9 millones de píxeles, SID de hasta 1,8 m, rotación del brazo UC de -30° a 120° y del detector de -30° a 30°. Cambio entre radiografía y fluoroscopia en 0,8 s. La especificación DTP580B-3 no se aplica aquí porque el catálogo no nombra esa variante.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "The catalog associates this page with the Angell DTP580 series. The UC-Arm flyer lists digital radiography, contrast, fluoroscopy, stitching and pneumoconiosis. 17 × 17 inch FPD with 9 million pixels, SID up to 1.8 m, UC-arm rotation from -30° to 120° and detector rotation from -30° to 30°. Radiography and fluoroscopy switch in 0.8 s. The DTP580B-3 specification is not applied here because the catalog does not name that variant.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
-        "clave": "Fabricante",
         "grupo": "Identificación",
+        "clave": "Fabricante",
         "valor": "Angell Technology"
       },
       {
-        "clave": "Modelo IME / SKU",
         "grupo": "Identificación",
-        "valor": "dtp580"
-      },
-      {
-        "clave": "Código Angell Technology (página)",
-        "grupo": "Identificación",
-        "valor": "dtp580"
-      },
-      {
-        "clave": "Código Angell Technology (página)",
-        "grupo": "Identificación",
+        "clave": "Modelo",
         "valor": "DTP580"
       },
       {
-        "clave": "Código Angell Technology (página)",
-        "grupo": "Identificación",
-        "valor": "Skeleton"
+        "grupo": "Detector",
+        "clave": "FPD",
+        "valor": "17 × 17 pulgadas, 9 millones de píxeles"
       },
       {
-        "clave": "Modelo / SKU",
-        "grupo": "Identificación",
-        "valor": "dtp580"
+        "grupo": "Geometría",
+        "clave": "SID",
+        "valor": "Hasta 1,8 m"
+      },
+      {
+        "grupo": "Geometría",
+        "clave": "Rotación del brazo UC",
+        "valor": "-30° a 120°"
+      },
+      {
+        "grupo": "Geometría",
+        "clave": "Rotación del detector",
+        "valor": "-30° a 30°"
+      },
+      {
+        "grupo": "Documentación",
+        "clave": "INVIMA",
+        "valor": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+      },
+      {
+        "grupo": "Garantía",
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "imagen_principal": "/assets/productos/radiologia/dtp580-series.jpg",
     "galeria": [
       "/assets/productos/radiologia/dtp580-series.jpg"
     ],
-    "ficha_pdf": null,
+    "ficha_pdf": "/assets/productos/fichas/angell/dtp580-uc-arm-flyer-en.pdf",
     "tipo_comercial": "equipo",
     "fulfillment_mode": "cotizacion",
     "precio": null,
@@ -45573,7 +46039,77 @@
       },
       "marca": "Angell Technology",
       "marca_inferida_fuente": "inferencia-sin-marca-20261018",
-      "marca_inferida_evidence": "Serie DTP580 en nombre/slug; misma nomenclatura que línea DR Angell Technology (DTP573, DR-mobile, etc.)."
+      "marca_inferida_evidence": "Serie DTP580 en nombre/slug; misma nomenclatura que línea DR Angell Technology (DTP573, DR-mobile, etc.).",
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Angell Technology"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Model",
+          "valor": "DTP580"
+        },
+        {
+          "grupo": "Detector",
+          "clave": "FPD",
+          "valor": "17 × 17 inch, 9 million pixels"
+        },
+        {
+          "grupo": "Geometry",
+          "clave": "SID",
+          "valor": "Up to 1.8 m"
+        },
+        {
+          "grupo": "Geometry",
+          "clave": "UC-arm rotation",
+          "valor": "-30° to 120°"
+        },
+        {
+          "grupo": "Geometry",
+          "clave": "Detector rotation",
+          "valor": "-30° to 30°"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué serie es?",
+          "a": "DTP580, según el folleto UC-Arm y el enlace de fabricante del catálogo."
+        },
+        {
+          "q": "¿Hasta dónde llega el SID?",
+          "a": "Hasta 1,8 m, según el folleto."
+        },
+        {
+          "q": "¿Cómo se confirma la documentación INVIMA?",
+          "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "Which series is it?",
+          "a": "DTP580, according to the UC-Arm flyer and the catalog manufacturer link."
+        },
+        {
+          "q": "How far does the SID reach?",
+          "a": "Up to 1.8 m, according to the flyer."
+        },
+        {
+          "q": "How is INVIMA documentation confirmed?",
+          "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        }
+      ]
     },
     "beneficios_es": [
       "DTP 580: Dynamisches DR-System mit UC-Arm | Angell Skip to content Home (página Angell Technology)",
@@ -45589,46 +46125,30 @@
     "valor_en": "Sistema de Radiografía Digital Dinámica UC-ARM DTP580 (Angell Technology) — SEO content from official page, no PDF in IME mock.",
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Qué producto es Sistema de Radiografía Digital Dinámica UC-ARM DTP580?",
-        "a": "Equipo Angell Technology en catálogo IME Colombia. Referencia oficial: https://angell-tech.com/en/dtp-580-dynamic-uc-arm-digital-r-f/."
+        "q": "¿Qué serie es?",
+        "a": "DTP580, según el folleto UC-Arm y el enlace de fabricante del catálogo."
       },
       {
-        "q": "¿Qué datos técnicos publica Angell Technology en su página?",
-        "a": "Sin tabla de parámetros visible; IME puede confirmar al cotizar."
+        "q": "¿Hasta dónde llega el SID?",
+        "a": "Hasta 1,8 m, según el folleto."
       },
       {
-        "q": "¿Hay ficha PDF en IME?",
-        "a": "Este landing se enriquece con la página del fabricante; IME puede confirmar PDF al cotizar."
-      },
-      {
-        "q": "¿Aplicaciones habituales?",
-        "a": "Hospitalización; Servicios clínicos"
-      },
-      {
-        "q": "¿Cómo cotizar con IME Colombia?",
-        "a": "Indique el modelo dtp580 y el uso clínico; IME valida referencia Angell Technology y disponibilidad."
+        "q": "¿Cómo se confirma la documentación INVIMA?",
+        "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "What is Sistema de Radiografía Digital Dinámica UC-ARM DTP580?",
-        "a": "Angell Technology device in IME Colombia catalog. Manufacturer page: https://angell-tech.com/en/dtp-580-dynamic-uc-arm-digital-r-f/."
+        "q": "Which series is it?",
+        "a": "DTP580, according to the UC-Arm flyer and the catalog manufacturer link."
       },
       {
-        "q": "What specs does Angell Technology publish on its product page?",
-        "a": "No parameter table visible; confirm with IME when quoting."
+        "q": "How far does the SID reach?",
+        "a": "Up to 1.8 m, according to the flyer."
       },
       {
-        "q": "Is there a PDF datasheet on IME?",
-        "a": "This landing uses the manufacturer page; IME can confirm PDF when quoting."
-      },
-      {
-        "q": "Typical applications?",
-        "a": "Hospitalización; Servicios clínicos"
-      },
-      {
-        "q": "How to quote with IME Colombia?",
-        "a": "Provide model dtp580 and clinical use; IME validates Angell Technology reference and availability."
+        "q": "How is INVIMA documentation confirmed?",
+        "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
       }
     ],
     "seo_keywords_es": [
@@ -73923,50 +74443,60 @@
     "tipo_id": "4ee8572c-0766-4463-9adf-e77056fb1338",
     "nombre_es": "Cama hospitalaria eléctrica Ref. V6K Saikang",
     "nombre_en": "V6k Electric Hospital Bed",
-    "descripcion_corta_es": "Cama hospitalaria eléctrica Ref. V6K Saikang para hospitalización, cuidado intensivo y atención institucional. Resuelve necesidades de cama hospitalaria con referencia, ficha técnica y cotización para Colombia.",
-    "descripcion_corta_en": "V6k Electric Hospital Bed for inpatient care, intensive care and institutional healthcare. Address hospital bed needs with an identifiable reference, datasheet and quotation support in Colombia.",
-    "descripcion_larga_es": "Cama hospitalaria eléctrica Ref. V6K Saikang es la referencia V6K de Saikang Medical para hospitalización, cuidado intensivo y atención institucional. Está pensada para instituciones que necesitan resolver posturas poco consistentes, transferencias exigentes y falta de continuidad entre turnos, con una ficha técnica que permite validar la configuración antes de solicitar una cotización.\n\nEn este tipo de servicio, el problema no suele ser únicamente adquirir un equipo: es integrarlo a un flujo con tiempos, recorridos, personal y protocolos concretos. Cama hospitalaria eléctrica Ref. V6K Saikang ayuda a organizar el posicionamiento y el cuidado alrededor del paciente, con una referencia identificable y una configuración que se valida antes de la compra. La selección debe considerar espacio disponible, intensidad de uso, accesorios, instalación y soporte que la institución necesita.\n\nLa referencia queda identificada por modelo y marca, y la documentación del fabricante sirve como base para comparar alternativas de forma trazable. Entre los datos publicados que conviene revisar están: Parámetro técnico 1: External size (LxW): 2085x995 mm; Parámetro técnico 2: Safe working load: 200 kg; Parámetro técnico 3: Height adjustment: 420-730mm; Parámetro técnico 4: Back-rest adjustment: 0-75° (±5°).\n\nPara comparar Cama hospitalaria eléctrica Ref. V6K Saikang (V6K) con una cama sin trazabilidad de configuración o sin soporte local, conviene revisar en esta referencia entre los datos publicados que conviene revisar están: parámetro técnico 1: external size (lxw): 2085x995 mm; parámetro técnico 2: safe working load: 200 kg; parámetro técnico 3: height adjustment: 420-730mm; parámetro técnico 4: back-rest adjustment: 0-75° (±5°). La decisión puede basarse en la adecuación de Cama hospitalaria eléctrica Ref. V6K Saikang al servicio, sus accesorios, instalación, mantenimiento y coste total de operación, no solo en el precio inicial.\n\nAntes de comprar, el equipo biomédico y el responsable del servicio deberían confirmar recorrido o espacio, usuarios, frecuencia de uso, limpieza, consumibles o accesorios, capacitación y mantenimiento. I-ME puede orientar la cotización con la ficha técnica y el contexto de la institución.",
-    "descripcion_larga_en": "V6k Electric Hospital Bed is reference V6K from Saikang Medical for inpatient care, intensive care and institutional healthcare. It is intended for institutions dealing with inconsistent positioning, demanding transfers and poor continuity between shifts, with a datasheet that helps validate configuration before requesting a quote.\n\nIn this type of service, the challenge is not only buying equipment: it is fitting it into a workflow with specific times, routes, staff and protocols. V6k Electric Hospital Bed helps to organize patient positioning and care around an identifiable reference whose configuration is confirmed before purchase. Selection should consider available space, workload, accessories, installation and the support the institution requires.\n\nThe reference is identified by model and brand, while the manufacturer's documentation supports a traceable comparison. Published data worth reviewing include: Parámetro técnico 1: External size (LxW): 2085x995 mm; Parámetro técnico 2: Safe working load: 200 kg; Parámetro técnico 3: Height adjustment: 420-730mm; Parámetro técnico 4: Back-rest adjustment: 0-75° (±5°).\n\nTo compare V6k Electric Hospital Bed (V6K) with a bed without configuration traceability or local support, review this reference's published data worth reviewing include: parámetro técnico 1: external size (lxw): 2085x995 mm; parámetro técnico 2: safe working load: 200 kg; parámetro técnico 3: height adjustment: 420-730mm; parámetro técnico 4: back-rest adjustment: 0-75° (±5°). The decision can then consider how V6k Electric Hospital Bed fits the service, its accessories, installation, maintenance and total operating cost—not only the initial price.\n\nBefore purchase, biomedical engineering and the service lead should confirm route or space, users, workload, cleaning, consumables or accessories, training and maintenance. I-ME can support the quote using the datasheet and institutional context.",
+    "descripcion_corta_es": "Cama eléctrica V6K: 2085 × 995 mm, carga de 200 kg y altura de 420 a 730 mm.",
+    "descripcion_corta_en": "V6K electric bed: 2085 × 995 mm, 200 kg safe working load and height from 420 to 730 mm.",
+    "descripcion_larga_es": "Cama hospitalaria eléctrica V6K de Saikang. La ficha publica medida externa de 2085 × 995 mm, plataforma de 1925 × 900 mm, carga segura de 200 kg, altura de 420 a 730 mm, respaldo de 0 a 75° y rodillas de 0 a 46°. Tres motores lineales y mando de mano.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "Saikang V6K electric hospital bed. The datasheet publishes external size 2085 × 995 mm, platform 1925 × 900 mm, 200 kg safe working load, height 420 to 730 mm, backrest 0 to 75° and knee rest 0 to 46°. Three linear motors and a hand controller.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
+        "grupo": "Identificación",
         "clave": "Modelo",
-        "grupo": "Identificación",
-        "valor": "V6k"
+        "valor": "V6K"
       },
       {
-        "clave": "Tipo de equipo",
         "grupo": "Identificación",
-        "valor": "Cama Eléctrica Hospitalaria V6k"
-      },
-      {
         "clave": "Fabricante",
-        "grupo": "Fabricante",
-        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd."
+        "valor": "Saikang Medical"
       },
       {
-        "clave": "Documentación",
+        "grupo": "Dimensiones",
+        "clave": "Medida externa",
+        "valor": "2085 × 995 mm"
+      },
+      {
+        "grupo": "Dimensiones",
+        "clave": "Plataforma",
+        "valor": "1925 × 900 mm"
+      },
+      {
+        "grupo": "Carga",
+        "clave": "Carga segura",
+        "valor": "200 kg"
+      },
+      {
+        "grupo": "Ajustes",
+        "clave": "Altura",
+        "valor": "420-730 mm"
+      },
+      {
+        "grupo": "Ajustes",
+        "clave": "Respaldo",
+        "valor": "0-75° (±5°)"
+      },
+      {
+        "grupo": "Ajustes",
+        "clave": "Rodillas",
+        "valor": "0-46° (±5°)"
+      },
+      {
         "grupo": "Documentación",
-        "valor": "Ficha técnica del fabricante disponible para descarga"
+        "clave": "INVIMA",
+        "valor": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       },
       {
-        "clave": "Parámetro técnico 1",
-        "grupo": "Ficha técnica",
-        "valor": "External size (LxW): 2085x995 mm"
-      },
-      {
-        "clave": "Parámetro técnico 2",
-        "grupo": "Ficha técnica",
-        "valor": "Safe working load: 200 kg"
-      },
-      {
-        "clave": "Parámetro técnico 3",
-        "grupo": "Ficha técnica",
-        "valor": "Height adjustment: 420-730mm"
-      },
-      {
-        "clave": "Parámetro técnico 4",
-        "grupo": "Ficha técnica",
-        "valor": "Back-rest adjustment: 0-75° (±5°)"
+        "grupo": "Garantía",
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "imagen_principal": "/assets/productos/importados/saikang-v6k/imagen-principal-ficha-tecnica.png",
@@ -74010,7 +74540,7 @@
     ],
     "valor_es": "La referencia V6K se evalúa con ficha técnica, configuración y contexto de servicio para evitar compras genéricas que no resuelven el flujo real.",
     "valor_en": "Reference V6K should be evaluated with its datasheet, configuration and service context to avoid generic purchases that do not fit the real workflow.",
-    "marca": "Saikang",
+    "marca": "Saikang Medical",
     "seo_keywords_es": [
       "Cama hospitalaria eléctrica Ref. V6K Saikang",
       "cama hospitalaria Saikang",
@@ -74036,53 +74566,118 @@
     ],
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Para qué sirve Cama hospitalaria eléctrica Ref. V6K Saikang?",
-        "a": "Cama hospitalaria eléctrica Ref. V6K Saikang está destinado a hospitalización, cuidado intensivo y atención institucional. Su utilidad concreta depende del protocolo, configuración y condiciones de cada institución; la ficha técnica ayuda a validar ese encaje antes de comprar."
+        "q": "¿Qué carga publica la V6K?",
+        "a": "Carga segura de 200 kg."
       },
       {
-        "q": "¿Qué problema ayuda a resolver la referencia V6K?",
-        "a": "Ayuda a abordar posturas poco consistentes, transferencias exigentes y falta de continuidad entre turnos. No reemplaza protocolos ni personal: aporta una referencia documentada para ordenar el flujo y reducir incertidumbre durante la evaluación."
+        "q": "¿Qué altura publica la ficha?",
+        "a": "De 420 a 730 mm."
       },
       {
-        "q": "¿Qué debo revisar antes de cotizar este equipo?",
-        "a": "Confirme espacio y recorrido, intensidad de uso, usuarios, accesorios, instalación, capacitación, mantenimiento y requisitos regulatorios aplicables. I-ME revisa estos datos junto con la ficha del fabricante."
-      },
-      {
-        "q": "¿Dónde consulto las especificaciones de V6K?",
-        "a": "La ficha técnica está disponible en esta página para descarga. Las dimensiones, configuración y parámetros definitivos deben confirmarse en el documento del fabricante y en la cotización."
-      },
-      {
-        "q": "¿Es mejor que una marca o producto similar?",
-        "a": "No existe una respuesta universal. La comparación debe considerar adecuación al servicio, documentación, accesorios, soporte, mantenimiento y coste total. Esta referencia facilita una comparación trazable frente a opciones sin información suficiente."
+        "q": "¿Cómo se confirma la documentación INVIMA?",
+        "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "What is V6k Electric Hospital Bed used for?",
-        "a": "V6k Electric Hospital Bed is intended for inpatient care, intensive care and institutional healthcare. Its suitability depends on each institution's protocol, configuration and conditions; the datasheet helps validate the fit before purchase."
+        "q": "What load does the V6K publish?",
+        "a": "200 kg safe working load."
       },
       {
-        "q": "What problem can reference V6K help solve?",
-        "a": "It helps address inconsistent positioning, demanding transfers and poor continuity between shifts. It does not replace protocols or staff; it provides documented equipment for a more predictable evaluation and workflow."
+        "q": "What height does the datasheet publish?",
+        "a": "420 to 730 mm."
       },
       {
-        "q": "What should I confirm before requesting a quote?",
-        "a": "Confirm space and route, workload, users, accessories, installation, training, maintenance and applicable regulatory requirements. I-ME reviews these details with the manufacturer's datasheet."
-      },
-      {
-        "q": "Where can I find V6K specifications?",
-        "a": "The technical datasheet is available for download on this page. Final dimensions, configuration and parameters must be confirmed in the manufacturer document and quotation."
-      },
-      {
-        "q": "Is it better than a similar brand or product?",
-        "a": "There is no universal answer. Compare service fit, documentation, accessories, support, maintenance and total cost. This reference enables a traceable comparison against options with insufficient information."
+        "q": "How is INVIMA documentation confirmed?",
+        "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
       }
     ],
     "atributos": {
       "legacy_slugs": [
         "saikang-v6k",
         "cama-hospitalaria-ref-v6k-saikang"
-      ]
+      ],
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Model",
+          "valor": "V6K"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Saikang Medical"
+        },
+        {
+          "grupo": "Dimensions",
+          "clave": "External size",
+          "valor": "2085 × 995 mm"
+        },
+        {
+          "grupo": "Dimensions",
+          "clave": "Platform",
+          "valor": "1925 × 900 mm"
+        },
+        {
+          "grupo": "Load",
+          "clave": "Safe working load",
+          "valor": "200 kg"
+        },
+        {
+          "grupo": "Adjustment",
+          "clave": "Height",
+          "valor": "420-730 mm"
+        },
+        {
+          "grupo": "Adjustment",
+          "clave": "Backrest",
+          "valor": "0-75° (±5°)"
+        },
+        {
+          "grupo": "Adjustment",
+          "clave": "Knee rest",
+          "valor": "0-46° (±5°)"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué carga publica la V6K?",
+          "a": "Carga segura de 200 kg."
+        },
+        {
+          "q": "¿Qué altura publica la ficha?",
+          "a": "De 420 a 730 mm."
+        },
+        {
+          "q": "¿Cómo se confirma la documentación INVIMA?",
+          "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "What load does the V6K publish?",
+          "a": "200 kg safe working load."
+        },
+        {
+          "q": "What height does the datasheet publish?",
+          "a": "420 to 730 mm."
+        },
+        {
+          "q": "How is INVIMA documentation confirmed?",
+          "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        }
+      ],
+      "marca": "Saikang Medical"
     }
   },
   {
@@ -74564,50 +75159,70 @@
     "tipo_id": "4ee8572c-0766-4463-9adf-e77056fb1338",
     "nombre_es": "Cama UCI eléctrica Ref. Y8T Saikang",
     "nombre_en": "Y8t Electric ICU Bed",
-    "descripcion_corta_es": "Cama UCI eléctrica Ref. Y8T Saikang para hospitalización, cuidado intensivo y atención institucional. Resuelve necesidades de cama hospitalaria con referencia, ficha técnica y cotización para Colombia.",
-    "descripcion_corta_en": "Y8t Electric ICU Bed for inpatient care, intensive care and institutional healthcare. Address hospital bed needs with an identifiable reference, datasheet and quotation support in Colombia.",
-    "descripcion_larga_es": "Cama UCI eléctrica Ref. Y8T Saikang es la referencia Y8T de Saikang Medical para hospitalización, cuidado intensivo y atención institucional. Está pensada para instituciones que necesitan resolver posturas poco consistentes, transferencias exigentes y falta de continuidad entre turnos, con una ficha técnica que permite validar la configuración antes de solicitar una cotización.\n\nEn este tipo de servicio, el problema no suele ser únicamente adquirir un equipo: es integrarlo a un flujo con tiempos, recorridos, personal y protocolos concretos. Cama UCI eléctrica Ref. Y8T Saikang ayuda a organizar el posicionamiento y el cuidado alrededor del paciente, con una referencia identificable y una configuración que se valida antes de la compra. La selección debe considerar espacio disponible, intensidad de uso, accesorios, instalación y soporte que la institución necesita.\n\nLa referencia queda identificada por modelo y marca, y la documentación del fabricante sirve como base para comparar alternativas de forma trazable. Entre los datos publicados que conviene revisar están: Parámetro técnico 1: size ( l xW): 2140x1060 mm; Parámetro técnico 2: Safe working load: 250 kg; Parámetro técnico 3: Height adjustment Instant release Angle indicator t echnical parameters; Parámetro técnico 4: Back-rest adjustment: 0-75° (±10°).\n\nPara comparar Cama UCI eléctrica Ref. Y8T Saikang (Y8T) con una cama sin trazabilidad de configuración o sin soporte local, conviene revisar en esta referencia entre los datos publicados que conviene revisar están: parámetro técnico 1: size ( l xw): 2140x1060 mm; parámetro técnico 2: safe working load: 250 kg; parámetro técnico 3: height adjustment instant release angle indicator t echnical parameters; parámetro técnico 4: back-rest adjustment: 0-75° (±10°). La decisión puede basarse en la adecuación de Cama UCI eléctrica Ref. Y8T Saikang al servicio, sus accesorios, instalación, mantenimiento y coste total de operación, no solo en el precio inicial.\n\nAntes de comprar, el equipo biomédico y el responsable del servicio deberían confirmar recorrido o espacio, usuarios, frecuencia de uso, limpieza, consumibles o accesorios, capacitación y mantenimiento. I-ME puede orientar la cotización con la ficha técnica y el contexto de la institución.",
-    "descripcion_larga_en": "Y8t Electric ICU Bed is reference Y8T from Saikang Medical for inpatient care, intensive care and institutional healthcare. It is intended for institutions dealing with inconsistent positioning, demanding transfers and poor continuity between shifts, with a datasheet that helps validate configuration before requesting a quote.\n\nIn this type of service, the challenge is not only buying equipment: it is fitting it into a workflow with specific times, routes, staff and protocols. Y8t Electric ICU Bed helps to organize patient positioning and care around an identifiable reference whose configuration is confirmed before purchase. Selection should consider available space, workload, accessories, installation and the support the institution requires.\n\nThe reference is identified by model and brand, while the manufacturer's documentation supports a traceable comparison. Published data worth reviewing include: Parámetro técnico 1: size ( l xW): 2140x1060 mm; Parámetro técnico 2: Safe working load: 250 kg; Parámetro técnico 3: Height adjustment Instant release Angle indicator t echnical parameters; Parámetro técnico 4: Back-rest adjustment: 0-75° (±10°).\n\nTo compare Y8t Electric ICU Bed (Y8T) with a bed without configuration traceability or local support, review this reference's published data worth reviewing include: parámetro técnico 1: size ( l xw): 2140x1060 mm; parámetro técnico 2: safe working load: 250 kg; parámetro técnico 3: height adjustment instant release angle indicator t echnical parameters; parámetro técnico 4: back-rest adjustment: 0-75° (±10°). The decision can then consider how Y8t Electric ICU Bed fits the service, its accessories, installation, maintenance and total operating cost—not only the initial price.\n\nBefore purchase, biomedical engineering and the service lead should confirm route or space, users, workload, cleaning, consumables or accessories, training and maintenance. I-ME can support the quote using the datasheet and institutional context.",
+    "descripcion_corta_es": "Cama UCI eléctrica Y8T: 2140 × 1060 mm, carga de 250 kg y altura de 480 a 770 mm.",
+    "descripcion_corta_en": "Y8T electric ICU bed: 2140 × 1060 mm, 250 kg safe working load and height from 480 to 770 mm.",
+    "descripcion_larga_es": "Cama UCI eléctrica Y8T de Saikang. La ficha técnica publica medida externa de 2140 × 1060 mm, plataforma de 1925 × 900 mm, carga segura de 250 kg, altura de 480 a 770 mm, respaldo de 0 a 75° y rodillas de 0 a 35°. Trendelenburg y Trendelenburg inverso de 0 a 12°. Alimentación de 100-240 V, 50/60 Hz.\n\nLa documentación regulatoria INVIMA de la referencia se confirma en la cotización.\n\nLa garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.",
+    "descripcion_larga_en": "Saikang Y8T electric ICU bed. The datasheet publishes external size 2140 × 1060 mm, mattress platform 1925 × 900 mm, 250 kg safe working load, height 480 to 770 mm, backrest 0 to 75° and knee rest 0 to 35°. Trendelenburg and reverse Trendelenburg 0 to 12°. Supply 100-240 V, 50/60 Hz.\n\nINVIMA regulatory documentation for the reference is confirmed in the quotation.\n\nThe factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends.",
     "especificaciones": [
       {
+        "grupo": "Identificación",
         "clave": "Modelo",
-        "grupo": "Identificación",
-        "valor": "Y8t"
+        "valor": "Y8T"
       },
       {
-        "clave": "Tipo de equipo",
         "grupo": "Identificación",
-        "valor": "Cama UCI Eléctrica Y8t"
-      },
-      {
         "clave": "Fabricante",
-        "grupo": "Fabricante",
-        "valor": "Jiangsu Saikang Medical Equipment Co., Ltd."
+        "valor": "Saikang Medical"
       },
       {
-        "clave": "Documentación",
+        "grupo": "Dimensiones",
+        "clave": "Medida externa",
+        "valor": "2140 × 1060 mm"
+      },
+      {
+        "grupo": "Dimensiones",
+        "clave": "Plataforma",
+        "valor": "1925 × 900 mm"
+      },
+      {
+        "grupo": "Carga",
+        "clave": "Carga segura",
+        "valor": "250 kg"
+      },
+      {
+        "grupo": "Ajustes",
+        "clave": "Altura",
+        "valor": "480-770 mm"
+      },
+      {
+        "grupo": "Ajustes",
+        "clave": "Respaldo",
+        "valor": "0-75° (±10°)"
+      },
+      {
+        "grupo": "Ajustes",
+        "clave": "Rodillas",
+        "valor": "0-35° (±10°)"
+      },
+      {
+        "grupo": "Ajustes",
+        "clave": "Trendelenburg",
+        "valor": "0-12° (±2°)"
+      },
+      {
+        "grupo": "Eléctrico",
+        "clave": "Alimentación",
+        "valor": "100-240 V, 50/60 Hz"
+      },
+      {
         "grupo": "Documentación",
-        "valor": "Ficha técnica del fabricante disponible para descarga"
+        "clave": "INVIMA",
+        "valor": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       },
       {
-        "clave": "Parámetro técnico 1",
-        "grupo": "Ficha técnica",
-        "valor": "size ( l xW): 2140x1060 mm"
-      },
-      {
-        "clave": "Parámetro técnico 2",
-        "grupo": "Ficha técnica",
-        "valor": "Safe working load: 250 kg"
-      },
-      {
-        "clave": "Parámetro técnico 3",
-        "grupo": "Ficha técnica",
-        "valor": "Height adjustment Instant release Angle indicator t echnical parameters"
-      },
-      {
-        "clave": "Parámetro técnico 4",
-        "grupo": "Ficha técnica",
-        "valor": "Back-rest adjustment: 0-75° (±10°)"
+        "grupo": "Garantía",
+        "clave": "Garantía de fábrica",
+        "valor": "La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía."
       }
     ],
     "imagen_principal": "/assets/productos/importados/saikang-y8t/imagen-principal-ficha-tecnica.png",
@@ -74651,7 +75266,7 @@
     ],
     "valor_es": "La referencia Y8T se evalúa con ficha técnica, configuración y contexto de servicio para evitar compras genéricas que no resuelven el flujo real.",
     "valor_en": "Reference Y8T should be evaluated with its datasheet, configuration and service context to avoid generic purchases that do not fit the real workflow.",
-    "marca": "Saikang",
+    "marca": "Saikang Medical",
     "seo_keywords_es": [
       "Cama UCI eléctrica Ref. Y8T Saikang",
       "cama hospitalaria Saikang",
@@ -74677,52 +75292,127 @@
     ],
     "preguntas_frecuentes_es": [
       {
-        "q": "¿Para qué sirve Cama UCI eléctrica Ref. Y8T Saikang?",
-        "a": "Cama UCI eléctrica Ref. Y8T Saikang está destinado a hospitalización, cuidado intensivo y atención institucional. Su utilidad concreta depende del protocolo, configuración y condiciones de cada institución; la ficha técnica ayuda a validar ese encaje antes de comprar."
+        "q": "¿Qué carga publica la Y8T?",
+        "a": "Carga segura de 250 kg."
       },
       {
-        "q": "¿Qué problema ayuda a resolver la referencia Y8T?",
-        "a": "Ayuda a abordar posturas poco consistentes, transferencias exigentes y falta de continuidad entre turnos. No reemplaza protocolos ni personal: aporta una referencia documentada para ordenar el flujo y reducir incertidumbre durante la evaluación."
+        "q": "¿Qué medidas publica la ficha?",
+        "a": "2140 × 1060 mm de medida externa y plataforma de 1925 × 900 mm."
       },
       {
-        "q": "¿Qué debo revisar antes de cotizar este equipo?",
-        "a": "Confirme espacio y recorrido, intensidad de uso, usuarios, accesorios, instalación, capacitación, mantenimiento y requisitos regulatorios aplicables. I-ME revisa estos datos junto con la ficha del fabricante."
-      },
-      {
-        "q": "¿Dónde consulto las especificaciones de Y8T?",
-        "a": "La ficha técnica está disponible en esta página para descarga. Las dimensiones, configuración y parámetros definitivos deben confirmarse en el documento del fabricante y en la cotización."
-      },
-      {
-        "q": "¿Es mejor que una marca o producto similar?",
-        "a": "No existe una respuesta universal. La comparación debe considerar adecuación al servicio, documentación, accesorios, soporte, mantenimiento y coste total. Esta referencia facilita una comparación trazable frente a opciones sin información suficiente."
+        "q": "¿Cómo se confirma la documentación INVIMA?",
+        "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
       }
     ],
     "preguntas_frecuentes_en": [
       {
-        "q": "What is Y8t Electric ICU Bed used for?",
-        "a": "Y8t Electric ICU Bed is intended for inpatient care, intensive care and institutional healthcare. Its suitability depends on each institution's protocol, configuration and conditions; the datasheet helps validate the fit before purchase."
+        "q": "What load does the Y8T publish?",
+        "a": "250 kg safe working load."
       },
       {
-        "q": "What problem can reference Y8T help solve?",
-        "a": "It helps address inconsistent positioning, demanding transfers and poor continuity between shifts. It does not replace protocols or staff; it provides documented equipment for a more predictable evaluation and workflow."
+        "q": "What dimensions does the datasheet publish?",
+        "a": "2140 × 1060 mm external size and 1925 × 900 mm platform."
       },
       {
-        "q": "What should I confirm before requesting a quote?",
-        "a": "Confirm space and route, workload, users, accessories, installation, training, maintenance and applicable regulatory requirements. I-ME reviews these details with the manufacturer's datasheet."
-      },
-      {
-        "q": "Where can I find Y8T specifications?",
-        "a": "The technical datasheet is available for download on this page. Final dimensions, configuration and parameters must be confirmed in the manufacturer document and quotation."
-      },
-      {
-        "q": "Is it better than a similar brand or product?",
-        "a": "There is no universal answer. Compare service fit, documentation, accessories, support, maintenance and total cost. This reference enables a traceable comparison against options with insufficient information."
+        "q": "How is INVIMA documentation confirmed?",
+        "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
       }
     ],
     "atributos": {
       "legacy_slugs": [
         "saikang-y8t"
-      ]
+      ],
+      "especificaciones_en": [
+        {
+          "grupo": "Identification",
+          "clave": "Model",
+          "valor": "Y8T"
+        },
+        {
+          "grupo": "Identification",
+          "clave": "Manufacturer",
+          "valor": "Saikang Medical"
+        },
+        {
+          "grupo": "Dimensions",
+          "clave": "External size",
+          "valor": "2140 × 1060 mm"
+        },
+        {
+          "grupo": "Dimensions",
+          "clave": "Mattress platform",
+          "valor": "1925 × 900 mm"
+        },
+        {
+          "grupo": "Load",
+          "clave": "Safe working load",
+          "valor": "250 kg"
+        },
+        {
+          "grupo": "Adjustment",
+          "clave": "Height",
+          "valor": "480-770 mm"
+        },
+        {
+          "grupo": "Adjustment",
+          "clave": "Backrest",
+          "valor": "0-75° (±10°)"
+        },
+        {
+          "grupo": "Adjustment",
+          "clave": "Knee rest",
+          "valor": "0-35° (±10°)"
+        },
+        {
+          "grupo": "Adjustment",
+          "clave": "Trendelenburg",
+          "valor": "0-12° (±2°)"
+        },
+        {
+          "grupo": "Power",
+          "clave": "Supply",
+          "valor": "100-240 V, 50/60 Hz"
+        },
+        {
+          "grupo": "Documentation",
+          "clave": "INVIMA",
+          "valor": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        },
+        {
+          "grupo": "Warranty",
+          "clave": "Factory warranty",
+          "valor": "The factory warranty covers repair or replacement during the first year after purchase. In addition, we offer repair service for a minimum of five years after the warranty ends."
+        }
+      ],
+      "preguntas_frecuentes_es": [
+        {
+          "q": "¿Qué carga publica la Y8T?",
+          "a": "Carga segura de 250 kg."
+        },
+        {
+          "q": "¿Qué medidas publica la ficha?",
+          "a": "2140 × 1060 mm de medida externa y plataforma de 1925 × 900 mm."
+        },
+        {
+          "q": "¿Cómo se confirma la documentación INVIMA?",
+          "a": "La documentación regulatoria INVIMA de la referencia se confirma en la cotización."
+        }
+      ],
+      "preguntas_frecuentes_en": [
+        {
+          "q": "What load does the Y8T publish?",
+          "a": "250 kg safe working load."
+        },
+        {
+          "q": "What dimensions does the datasheet publish?",
+          "a": "2140 × 1060 mm external size and 1925 × 900 mm platform."
+        },
+        {
+          "q": "How is INVIMA documentation confirmed?",
+          "a": "INVIMA regulatory documentation for the reference is confirmed in the quotation."
+        }
+      ],
+      "marca": "Saikang Medical"
     }
   },
   {

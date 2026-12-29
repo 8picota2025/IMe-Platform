@@ -80,7 +80,7 @@ export function textoSeoTienda(
       ? `${nombre} desde ${min} hasta ${max}, IVA incluido. ${entrega} El flete no está incluido.`
       : `${nombre} from ${min} to ${max}, VAT included. ${entrega} Freight is not included.`
   );
-  const h1 = es ? `${nombre} con precio publicado` : `${nombre} with a published price`;
+  const h1 = es ? `${nombre} en Colombia` : `${nombre} in Colombia`;
   const lead = es
     ? `${nombre} desde ${min} hasta ${max} COP, IVA incluido. Envío a Colombia. ${entrega} El flete no está incluido en el precio.`
     : `${nombre} from ${min} to ${max} COP, VAT included. Shipping to Colombia. ${entrega} Freight is not included in the price.`;

@@ -29,7 +29,7 @@ Con eso se descarta equipo. Sin eso, cualquier litro «cabe».
 
 La clasificación EN 13060 aplica a esterilizadores de vapor pequeños. En corto: la clase N es para instrumental sólido sin envolver; la S, para lo que el fabricante declare; la B, con prevacío, para carga porosa, hueca y envuelta. Es un criterio de compra. No es la clase del [5075](/es/productos/autoclave-horizontal-ref-5075-tuttnauer/) ni la del [T-Max 6](/es/productos/autoclave-ref-t-max-6-tuttnauer/). Esas clases no están asignadas en esta página. Si la ficha del fabricante no la trae, no la invente en la orden de compra.
 
-Lo que sí está publicado: el 5075 figura como horizontal de 1010 litros con doble puerta, y el T-Max 6 como 430 litros. Esos números salen de las fichas ya publicadas. El [SDL-D0313](/es/productos/esterilizador-de-vapor-ref-sdl-d0313-saikang/) está en el hub; si su ficha no trae litros, no le ponga un volumen de memoria.
+Lo que sí está publicado: el PDF del 5075 describe un autoclave de laboratorio Tuttnauer de 160 litros, y el T-Max 6 figura con 430 litros. El 5075 no se presenta aquí como equipo horizontal de 1010 litros. El [SDL-D0313](/es/productos/esterilizador-de-vapor-ref-sdl-d0313-saikang/) está en el hub; si su ficha no trae litros, no le ponga un volumen de memoria.
 
 ## Alquiler
 
@@ -49,7 +49,7 @@ WhatsApp +57 313 724 7353. info@i-me.com.co. CR 43 A 1 50, Medellín. [Contacto]
 
 The [autoclave guide](/en/knowledge/guia-autoclave-central-esterilizacion-colombia/) covers the project. This note is only the sizing. Published units are on [sterilization](/en/sterilization/) and [hospital autoclaves](/en/sterilization/autoclaves-hospitalarios/).
 
-Count a normal week: packs per shift, whether the load is unwrapped solid, wrapped, textile or lumen, whether a double door already exists, and the utilities and free floor. EN 13060 classes for small steam sterilizers, in short: N for unwrapped solid instruments, S for what the manufacturer states, B with pre-vacuum for porous, hollow and wrapped loads. Do not assign a class to the [5075](/en/products/autoclave-horizontal-ref-5075-tuttnauer/) or the [T-Max 6](/en/products/autoclave-ref-t-max-6-tuttnauer/) from this page. The published sheets state 1010 liters and a double door for the 5075, and 430 liters for the T-Max 6. The [SDL-D0313](/en/products/esterilizador-de-vapor-ref-sdl-d0313-saikang/) stays without an invented volume if its sheet has none.
+Count a normal week: packs per shift, whether the load is unwrapped solid, wrapped, textile or lumen, whether a double door already exists, and the utilities and free floor. EN 13060 classes for small steam sterilizers, in short: N for unwrapped solid instruments, S for what the manufacturer states, B with pre-vacuum for porous, hollow and wrapped loads. Do not assign a class to the [5075](/en/products/autoclave-horizontal-ref-5075-tuttnauer/) or the [T-Max 6](/en/products/autoclave-ref-t-max-6-tuttnauer/) from this page. The 5075 PDF describes a 160 litre Tuttnauer laboratory autoclave, and the T-Max 6 sheet states 430 litres. The 5075 is not presented here as a 1010 litre horizontal unit. The [SDL-D0313](/en/products/esterilizador-de-vapor-ref-sdl-d0313-saikang/) stays without an invented volume if its sheet has none.
 
 I-ME does not advertise autoclave rental. These references are **on quotation**. Resolution 3100 of 2019 is still the habilitation frame; it does not name a chamber size.
 
