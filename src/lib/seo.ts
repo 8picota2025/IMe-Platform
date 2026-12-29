@@ -642,10 +642,47 @@ function postalAddress(streetAddress: string, addressLocality: string): Record<s
   };
 }
 
+/** JSON-LD de la página de conexión: artículo técnico y API pública, publicados por I-ME. */
+export function buildConnectAssistantJsonLd(input: {
+  locale: 'es' | 'en';
+  title: string;
+  description: string;
+  pageUrl: string;
+}): Record<string, unknown> {
+  const publisher = organizationReference();
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TechArticle',
+        '@id': `${input.pageUrl}#article`,
+        headline: input.title,
+        description: input.description,
+        url: input.pageUrl,
+        inLanguage: input.locale,
+        publisher,
+        about: publisher,
+      },
+      {
+        '@type': 'WebAPI',
+        '@id': `${SITE}/openapi.json#api`,
+        name: 'I-ME public catalog API',
+        description:
+          input.locale === 'en'
+            ? 'Read-only JSON catalog of I-ME products and families. No key. Quotes, orders and payments are not part of this API.'
+            : 'Catálogo JSON de solo lectura de productos y familias de I-ME. Sin clave. Esta API no recibe cotizaciones, pedidos ni pagos.',
+        url: `${SITE}/openapi.json`,
+        documentation: input.pageUrl,
+        provider: publisher,
+        publisher,
+      },
+    ],
+  };
+}
+
 /**
  * JSON-LD Organization + MedicalBusiness.
- * `address` y el teléfono son la sede operativa actual (Medellín).
- * El domicilio registrado ante la Cámara de Comercio Aburrá Sur va en `location`.
+ * `address` y el teléfono son la sede oficial publicada (Medellín).
  */
 export function buildOrganizationJsonLd(catalogItemCount?: number): Record<string, unknown> {
   const contactPoint = (contactType: string): Record<string, unknown> => ({
@@ -696,18 +733,11 @@ export function buildOrganizationJsonLd(catalogItemCount?: number): Record<strin
       },
     ],
     address: postalAddress(IME_STREET, IME_LOCALITY),
-    location: [
-      {
-        '@type': 'Place',
-        name: 'Sede operativa',
-        address: postalAddress(IME_STREET, IME_LOCALITY),
-      },
-      {
-        '@type': 'Place',
-        name: 'Domicilio registrado (Cámara de Comercio Aburrá Sur)',
-        address: postalAddress('Calle 28 Sur 29 83', 'Envigado'),
-      },
-    ],
+    location: {
+      '@type': 'Place',
+      name: 'Sede operativa',
+      address: postalAddress(IME_STREET, IME_LOCALITY),
+    },
     contactPoint: [contactPoint('sales'), contactPoint('customer service')],
     sameAs: [...IME_SAME_AS],
     areaServed: {

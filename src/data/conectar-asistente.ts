@@ -118,6 +118,10 @@ export const CONECTAR_ASISTENTE = {
     apiSpec: 'Especificación OpenAPI',
     apiNota:
       'Si el precio aparece como «null», el producto se cotiza. Para no descargar el archivo sin cambios, envíe la cabecera If-None-Match con el último ETag recibido.',
+    botsTitulo: 'Para bots personales y corporativos',
+    botsTexto:
+      'Un asistente personal o corporativo puede consultar el catálogo y las familias con la API JSON de solo lectura. También puede usar el servidor MCP público para buscar equipos y, si usted lo autoriza, pedir una cotización. La API JSON no recibe cotizaciones, pedidos ni pagos. La documentación regulatoria INVIMA de la referencia se confirma en la cotización.',
+    whatsapp: 'Hablar por WhatsApp +57 313 724 7353',
     datosTitulo: 'Sus datos',
     datos:
       'Para descargar fichas o pedir una cotización, el asistente registra su nombre, correo, empresa y teléfono. Solo debe hacerlo después de que usted acepte la',
@@ -184,6 +188,10 @@ export const CONECTAR_ASISTENTE = {
     apiSpec: 'OpenAPI specification',
     apiNota:
       'A price of “null” means the product needs a quote. To avoid downloading an unchanged file, send the If-None-Match header with the last ETag you received.',
+    botsTitulo: 'For personal and corporate bots',
+    botsTexto:
+      'A personal or corporate assistant can query the catalog and families through the read-only JSON API. It can also use the public MCP server to search equipment and, if you authorize it, request a quote. The JSON API does not take quotes, orders or payments. INVIMA regulatory documentation for the reference is confirmed in the quote.',
+    whatsapp: 'Talk on WhatsApp +57 313 724 7353',
     datosTitulo: 'Your data',
     datos:
       'To download datasheets or request a quote, the assistant registers your name, email, company and phone. It should only do so after you accept the',

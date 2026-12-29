@@ -24,13 +24,12 @@ const FACTS = `## Facts
 
 ## Datos legales y de contacto
 
-La dirección de Medellín y el teléfono +57 313 724 7353 son los datos de contacto actuales. El domicilio de Envigado es el registrado ante la Cámara de Comercio.
+La dirección oficial y el teléfono +57 313 724 7353 son los datos de contacto publicados.
 
 - Razón social: International Medical Enterprise IME S.A.S.
 - NIT: 901871720-1
 - Matrícula mercantil: 277293, Cámara de Comercio Aburrá Sur (desde 18-sep-2024)
-- Domicilio registrado: Calle 28 Sur 29 83, Envigado, Antioquia, Colombia
-- Sede operativa y dirección de contacto actual: CR 43 A 1 50, Medellín, Antioquia, Colombia
+- Dirección: CR 43 A 1 50, Medellín, Antioquia, Colombia
 - Teléfono único: +57 313 724 7353 (WhatsApp)
 - Correo: info@i-me.com.co
 - Web: https://i-me.com.co
@@ -68,11 +67,23 @@ This backing complements the factory warranty above. It applies to equipment pur
 - In addition, the sales contract will set out the conditions for maintenance, technical service and support, ensuring the backing needed for the equipment to work properly and for after-sales care.
 - Our commitment is to offer much more than a piece of equipment: we provide security for your investment, fulfillment in delivery, and backing throughout the service and maintenance process.
 
-## MCP server for AI assistants
+## API and MCP access for agents
 
-- Server URL (Streamable HTTP, no authentication to connect): https://nnfbucwiasuggyfoyydo.supabase.co/functions/v1/mcp-cliente
+Read-only catalog files and a public MCP server already published on this site. Personal and corporate assistants can query the catalog and families. A quote request exists only through the MCP tools, after the user consents to registration. The JSON API does not take quotes, orders or payments.
+
+- All products: https://i-me.com.co/api/v1/es/products.json | https://i-me.com.co/api/v1/en/products.json
+- Families: https://i-me.com.co/api/v1/es/families.json | https://i-me.com.co/api/v1/en/families.json
+- OpenAPI 3.1: https://i-me.com.co/openapi.json
+- API catalog (RFC 9727): https://i-me.com.co/.well-known/api-catalog
+- MCP discovery: https://i-me.com.co/.well-known/mcp
+- Machine-readable: https://i-me.com.co/.well-known/ai-catalog.json and https://i-me.com.co/ia/server-card.json
 - How to connect: https://i-me.com.co/es/conectar-asistente-ia/ | https://i-me.com.co/en/connect-ai-assistant/
+- Agent indexes: https://i-me.com.co/llms.txt and https://i-me.com.co/llms-full.txt
+- Server URL (Streamable HTTP, no authentication to connect): https://nnfbucwiasuggyfoyydo.supabase.co/functions/v1/mcp-cliente
+- Open tools: v1_client_list_catalog, v1_client_search_catalog, v1_client_register_client
+- Tools that need prior registration with the user's consent: v1_client_get_product_sheet, v1_client_request_quote, v1_client_request_contact
 - It searches the catalog and sends quote requests. It does not take orders or payments.
+- La documentación regulatoria INVIMA de la referencia se confirma en la cotización.
 `;
 
 function excluded(pathname) {
