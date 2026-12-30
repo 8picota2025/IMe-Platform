@@ -16,6 +16,15 @@
 
 - [ ] BLOQUEANTE_BACKEND: aplicar `supabase/migrations/20261219183000_nota_correo_search_path.sql` en la base real. `20261219163000` ya está aplicada; el seguimiento solo restaura `SET search_path` en `tg_bloquear_envio_sin_aprobacion()`. No reescribe `email_templates`. En producción las tres plantillas dañadas y el `search_path` se restauraron a mano.
 
+## Fichas de demanda (2026-12-29)
+
+- [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229210000_fichas_demanda_catalogo.sql` solo con OK de Shoky. El build de producción lee Supabase: hasta aplicar el SQL, las fichas siguen con los textos anteriores.
+- [ ] BLOQUEANTE_CONTENIDO: no hay PDF del Biolight S12 en el repo ni en la base. No se añadieron especificaciones nuevas.
+- [ ] BLOQUEANTE_CONTENIDO: la central UCI multicama no tiene PDF propio. Se retiraron las especificaciones copiadas del PM-2000M; no se inventó capacidad de camas.
+- [ ] BLOQUEANTE_CONTENIDO: el catálogo MTP de piso no dice si la referencia es MTP50-B o MTP65-D. Los PDF quedan en el repo y no se asignan a la ficha.
+- [ ] BLOQUEANTE_CONTENIDO: el desfibrilador bifásico con monitor no tiene PDF, marca ni modelo en la base.
+- [ ] BLOQUEANTE_CONTENIDO: el PDF del mamógrafo DM166 es una imagen en ruso y no permitió extraer especificaciones nuevas.
+
 ## Hub de camas hospitalarias eléctricas (2026-12-29)
 
 - [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229182000_familia_mobiliario_electricas.sql` solo con OK de Shoky. El build de producción lee el CMS: hasta aplicar el SQL, `/es/familias/mobiliario/` y `/en/families/mobiliario/` siguen con el title sin «eléctricas» / «Electric».
