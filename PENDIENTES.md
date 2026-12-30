@@ -2,6 +2,16 @@
 
 > Actualizar en cada fase. Usar exactamente las etiquetas definidas.
 
+## SEO INVIMA, CTR y fichas Saikang (2026-12-29)
+
+- [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229200000_seo_fichas_saikang_invima.sql` en la base real solo con OK de Shoky. El SQL corrige nombres y descripciones; no cambia slugs. No hay ficha SKB04 que fusionar: SKB041-3 de respaldo y de cuerpo completo son PDF distintos.
+
+## Subpáginas INVIMA del clúster de fabricantes (2026-12-29)
+
+- [x] BLOQUEANTE_LEGAL: titular extranjero publicado solo con la redacción condicionada de la validación IMvima del 29-12-2026. No se afirma que un apoderado en Colombia sea requisito legal.
+- [ ] BLOQUEANTE_LEGAL: no publicar plazos de resolución como compromiso. Las páginas citan términos legales del decreto y de INVIMA, y aclaran que no son una promesa.
+- [ ] TODO_CLIENTE: extraer el texto operativo completo de la Circular Externa 1000-0085-18 de INVIMA antes de citarla. La ficha de biblioteca no entregó el PDF.
+
 ## Nota del correo de cotización (2026-12-19)
 
 - [ ] BLOQUEANTE_BACKEND: aplicar `supabase/migrations/20261219183000_nota_correo_search_path.sql` en la base real. `20261219163000` ya está aplicada; el seguimiento solo restaura `SET search_path` en `tg_bloquear_envio_sin_aprobacion()`. No reescribe `email_templates`. En producción las tres plantillas dañadas y el `search_path` se restauraron a mano.
@@ -10,6 +20,15 @@
 
 - [ ] TODO_CLIENTE: aplicar la migración `20261218120000_condiciones_generales_oferta` al desplegar, después del OK de Shoky. Actualiza las plantillas de correo ya guardadas. El envío también sustituye el bloque monoespaciado si esa migración aún no corrió.
 - [ ] COPY_CLIENTE_REVISAR: el castellano de la página, el PDF y el correo es el texto de Jurídico del 17-12-2026. La versión en inglés es traducción fiel y no viene firmada por Jurídico.
+
+## Fichas de demanda (2026-12-29)
+
+- [ ] TODO_CLIENTE: aplicar `supabase/migrations/20261229210000_fichas_demanda_catalogo.sql` solo con OK de Shoky. El build de producción lee Supabase: hasta aplicar el SQL, las fichas siguen con los textos anteriores.
+- [ ] BLOQUEANTE_CONTENIDO: no hay PDF del Biolight S12 en el repo ni en la base. No se añadieron especificaciones nuevas.
+- [ ] BLOQUEANTE_CONTENIDO: la central UCI multicama no tiene PDF propio. Se retiraron las especificaciones copiadas del PM-2000M; no se inventó capacidad de camas.
+- [ ] BLOQUEANTE_CONTENIDO: el catálogo MTP de piso no dice si la referencia es MTP50-B o MTP65-D. Los PDF quedan en el repo y no se asignan a la ficha.
+- [ ] BLOQUEANTE_CONTENIDO: el desfibrilador bifásico con monitor no tiene PDF, marca ni modelo en la base.
+- [ ] BLOQUEANTE_CONTENIDO: el PDF del mamógrafo DM166 es una imagen en ruso y no permitió extraer especificaciones nuevas.
 
 ## Hub de camas hospitalarias eléctricas (2026-12-29)
 

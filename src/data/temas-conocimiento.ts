@@ -23,9 +23,9 @@ export const TEMAS_CONOCIMIENTO: Record<string, TextoTema> = {
   },
   'invima-regulacion': {
     es: {
-      nombre: 'INVIMA: registro sanitario de dispositivos médicos',
+      nombre: 'INVIMA: registro sanitario en Colombia',
       intro:
-        'Cómo consultar registros INVIMA y planificar el registro sanitario de dispositivos médicos en Colombia (Decreto 4725 de 2005): requisitos y tarifas. I-ME.',
+        'INVIMA en Colombia: consulte registros y planifique el registro sanitario de dispositivos médicos (Decreto 4725 de 2005). I-ME.',
     },
     en: {
       nombre: 'INVIMA: Medical Device Registration in Colombia',

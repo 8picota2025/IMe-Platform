@@ -5,6 +5,13 @@ import type { Locale } from '../i18n/utils';
  * Copy stays inside what the pages already explain: steps, risk classes,
  * documents, and a quote. No fees, timelines, or registration numbers.
  */
+export const INVIMA_TOPIC_ES = {
+  title: 'INVIMA: registro sanitario en Colombia | I-ME',
+  h1: 'INVIMA en Colombia: registro sanitario de dispositivos médicos',
+  description:
+    'INVIMA en Colombia: consulte registros y planifique el registro sanitario de dispositivos médicos (Decreto 4725 de 2005). I-ME.',
+} as const;
+
 export const INVIMA_TOPIC_EN = {
   title: 'INVIMA: medical devices in Colombia | I-ME',
   h1: 'INVIMA: medical device regulation in Colombia',

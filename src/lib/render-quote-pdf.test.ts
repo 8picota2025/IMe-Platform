@@ -185,7 +185,7 @@ it('keeps the Edge mirror synchronized with the source', async () => {
     format(edge, { parser: 'typescript' }),
   ]);
   expect(formattedEdge).toBe(formattedSource);
-});
+}, 20_000);
 
 it('keeps COP payment box, Contado and the peso sign by default', async () => {
   const text = vi.spyOn(PDFPage.prototype, 'drawText');

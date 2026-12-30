@@ -96,17 +96,17 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
   },
   'monitor-modular-de-paciente-ref-pm-200m-advanced': {
     es: {
-      title: 'Monitor modular PM-200M en Colombia | I-ME',
+      title: 'Monitor modular PM-200M Advanced | I-ME',
       description:
-        'Monitor modular de paciente PM-200M en Colombia. Precio bajo cotización. Ficha y soporte por WhatsApp +57 313 724 7353.',
-      h1: 'Monitor modular de paciente PM-200M en Colombia',
+        'Monitor modular PM-200M de Advanced: ECG de 12 derivaciones, 4,5 kg y tendencias de hasta 168 h. Precio bajo cotización. WhatsApp.',
+      h1: 'Monitor modular de paciente PM-200M',
       intro:
-        'Monitor modular de paciente PM-200M en Colombia. Precio bajo cotización. La ficha y el soporte se confirman por referencia.',
+        'Monitor modular PM-200M de Advanced Instrumentations. Pantalla TFT de 12,1 pulgadas, ECG de 12 derivaciones y peso de 4,5 kg. Precio bajo cotización.',
     },
     en: {
-      title: 'PM-200M modular patient monitor in Colombia | I-ME',
+      title: 'PM-200M 12-lead modular patient monitor | I-ME',
       description:
-        'PM-200M modular patient monitor in Colombia. Price on quotation. Datasheet and support by WhatsApp.',
+        'PM-200M modular patient monitor: 12-lead ECG, 4.5 kg and trends up to 168 h. Price on quotation. WhatsApp +57 313 724 7353.',
       h1: 'PM-200M modular patient monitor in Colombia',
       intro: 'PM-200M modular patient monitor in Colombia. Request a quote by WhatsApp or online.',
     },
@@ -211,6 +211,46 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'KBE-9125T transport wheelchair, Konfort Plus, in Colombia. The sheet publishes a VAT price. Ask about shipping by WhatsApp.',
     },
   },
+  'esterilizador-de-vapor-ref-sdl-d0313-saikang': {
+    es: {
+      title: 'Esterilizador de vapor SDL-D0313 Saikang | I-ME',
+      description:
+        'Esterilizador de vapor SDL-D0313 Saikang, horizontal cilíndrico a presión. Proceso automático y función de secado. Precio bajo cotización.',
+      h1: 'Esterilizador de vapor SDL-D0313 Saikang',
+    },
+    en: {
+      title: 'SDL-D0313 pressure steam sterilizer | I-ME',
+      description:
+        'SDL-D0313 horizontal cylindrical pressure steam sterilizer. Automatic cycle and drying function. Price on quotation.',
+      h1: 'SDL-D0313 horizontal cylindrical pressure steam sterilizer',
+    },
+  },
+  'aspirador-de-secreciones-portatil-ads100-ref-gmr-sm181': {
+    es: {
+      title: 'Aspirador portátil ADS100 GMR-SM181 | $\u00a0496.767 | I-ME',
+      description:
+        'Aspirador de secreciones portátil ADS100, ref. GMR-SM181. $\u00a0496.767 con IVA 19% incluido. Vacío ≥ 0,07 MPa y caudal ≥ 16 l/min.',
+    },
+    en: {
+      title: 'ADS100 portable suction unit GMR-SM181 | COP\u00a0496,767 | I-ME',
+      description:
+        'ADS100 portable suction unit, ref. GMR-SM181. COP\u00a0496,767 with 19% VAT included. Vacuum ≥ 0.07 MPa and flow ≥ 16 l/min.',
+    },
+  },
+  'cilindro-de-oxigeno-680-l-ref-me-2015': {
+    en: {
+      title: '680 L oxygen cylinder ME-2015 | COP\u00a0561,496 | I-ME',
+      description:
+        '680 L aluminium oxygen cylinder ME-2015, 3.4 kg empty. COP\u00a0561,496 with 19% VAT included. Medical oxygen tanks in Colombia.',
+    },
+  },
+  'cilindro-de-oxigeno-416-l-ref-md15-015': {
+    en: {
+      title: '416 L oxygen cylinder Luxfer MD15-015 | I-ME',
+      description:
+        '416 L oxygen cylinder Luxfer, reference MD15-015. Request a quote for medical oxygen tanks in Colombia from I-ME.',
+    },
+  },
   'analizador-hematologico-automatico-mindray-ref-bc-30s-mindray': {
     en: {
       title: 'Mindray BC-30S Hematology Analyzer – Colombia | I-ME',
@@ -230,9 +270,9 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
       h1: 'Monitor de paciente Biolight M12 en Colombia',
     },
     en: {
-      title: 'Biolight M12 patient monitor in Colombia | I-ME',
+      title: 'Biolight M12 12.1-inch patient monitor | I-ME',
       description:
-        'Biolight M12 patient monitor in Colombia: 12.1-inch touchscreen, ECG, SpO₂, NIBP and temperature; optional IBP, CO₂ and C.O. Price on quotation.',
+        'Biolight M12 patient monitor: 12.1-inch touchscreen, ECG, SpO₂, NIBP and temperature. Optional IBP, CO₂ and C.O. Price on quotation.',
       h1: 'Biolight M12 patient monitor in Colombia',
       intro:
         'Biolight M12 patient monitor in Colombia. Price on quotation. Shipping and technical support.',
@@ -292,40 +332,271 @@ const COPY: Record<string, { es?: ProductoSeoCopy; en?: ProductoSeoCopy }> = {
         'Saikang Y8T electric ICU bed for inpatient and intensive care. Price on quotation. Configuration is confirmed on the sheet.',
     },
   },
-  'sistema-de-rayos-x-dr-movil-ref-dr-mobile-angell': {
+  // Fichas de demanda. El title EN de PM-200M y de M12 ya quedó en main con el PR 383.
+  'monitor-central-uci-multicama': {
     es: {
-      title: 'Sistema de rayos X DR móvil para hospitales en Colombia | I-ME',
+      title: 'Central de monitoreo UCI multicama | I-ME',
       description:
-        'Sistema de rayos X DR móvil para hospitales en Colombia, con pantalla táctil de 19 pulgadas. Precio bajo cotización. Instalación en la propuesta.',
-      h1: 'Sistema de rayos X DR móvil para hospitales',
+        'Central de monitoreo UCI multicama para seguir varios monitores PM-2000M. Precio bajo cotización. WhatsApp I-ME.',
+      h1: 'Central de monitoreo UCI multicama',
       intro:
-        'Esta ficha es el sistema de rayos X DR móvil del catálogo. La descripción publicada incluye pantalla táctil de 19 pulgadas. El precio va bajo cotización; la instalación y el servicio técnico se confirman por referencia.',
+        'Central de monitoreo multicama para UCI, pensada para los monitores PM-2000M. La configuración y la documentación técnica se entregan en la cotización.',
     },
     en: {
-      title: 'Mobile DR X-ray system for hospitals in Colombia | I-ME',
+      title: 'Multi-bed ICU central monitoring | I-ME',
       description:
-        'Mobile DR X-ray system for hospitals in Colombia, with a 19-inch touch screen. Price on quotation. Installation in the proposal.',
-      h1: 'Mobile DR system for hospitals in Colombia',
+        'Multi-bed ICU central monitoring for several PM-2000M monitors. Price on quotation. WhatsApp I-ME.',
+      h1: 'Multi-bed ICU central monitoring station',
       intro:
-        'This page is the catalog mobile DR X-ray system. The published summary includes a 19-inch touch screen. The price is on quotation; installation and technical service are confirmed per reference.',
+        'Multi-bed ICU central monitoring for PM-2000M monitors. Configuration and technical documentation are provided in the quotation.',
+    },
+  },
+  'monitor-multiparametrico-basico': {
+    es: {
+      title: 'Monitor de signos vitales VSM-300 | I-ME',
+      description:
+        'Monitor de signos vitales VSM-300: SpO2, pulso, PANI y temperatura. Pantalla de 5,7 pulgadas y 3,5 kg. Precio bajo cotización.',
+      h1: 'Monitor de signos vitales VSM-300',
+      intro:
+        'Monitor de signos vitales VSM-300 de Advanced Instrumentations. Mide SpO2, pulso, presión no invasiva y temperatura. Precio bajo cotización.',
+    },
+    en: {
+      title: 'VSM-300 vital signs monitor | I-ME',
+      description:
+        'VSM-300 vital signs monitor: SpO2, pulse, NIBP and temperature. 5.7-inch screen and 3.5 kg. Price on quotation. WhatsApp I-ME.',
+      h1: 'VSM-300 vital signs monitor',
+      intro:
+        'Advanced Instrumentations VSM-300 vital signs monitor. It measures SpO2, pulse, NIBP and temperature. Price on quotation.',
+    },
+  },
+  'monitor-de-transporte-prehospitalario': {
+    es: {
+      title: 'Monitor de transporte PM-2000XL | I-ME',
+      description:
+        'Monitor PM-2000XL de transporte: pantalla táctil de 8,4 pulgadas, 3,6 kg y batería de hasta 6 horas. Precio bajo cotización.',
+      h1: 'Monitor de transporte PM-2000XL',
+      intro:
+        'Monitor portátil PM-2000XL de Advanced Instrumentations para atención ambulatoria, de emergencia, intermedia y rehabilitación. Precio bajo cotización.',
+    },
+    en: {
+      title: 'PM-2000XL transport patient monitor | I-ME',
+      description:
+        'PM-2000XL transport monitor: 8.4-inch touchscreen, 3.6 kg and battery up to 6 hours. Price on quotation. WhatsApp I-ME.',
+      h1: 'PM-2000XL transport patient monitor',
+      intro:
+        'Portable PM-2000XL monitor from Advanced Instrumentations for ambulatory, emergency, intermediate care and rehabilitation. Price on quotation.',
+    },
+  },
+  'cama-hospitalaria-electrica-ref-v6k-saikang': {
+    es: {
+      title: 'Cama hospitalaria eléctrica V6K Saikang | I-ME',
+      description:
+        'Cama eléctrica V6K de Saikang: 2085 × 995 mm, carga de 200 kg y altura de 420 a 730 mm. Precio bajo cotización. WhatsApp.',
+      h1: 'Cama hospitalaria eléctrica V6K Saikang',
+      intro:
+        'Cama hospitalaria eléctrica V6K de Saikang. Medidas y carga salen de la ficha técnica del fabricante. Precio bajo cotización.',
+    },
+    en: {
+      title: 'Saikang V6K electric hospital bed | I-ME',
+      description:
+        'Saikang V6K electric hospital bed: 2085 × 995 mm, 200 kg safe working load, height 420 to 730 mm. Price on quotation.',
+      h1: 'Saikang V6K electric hospital bed',
+      intro:
+        'Saikang V6K electric hospital bed. Dimensions and load come from the manufacturer datasheet. Price on quotation.',
+    },
+  },
+  'cama-hospitalaria-electrica-ref-b-1000-pro-advanced': {
+    es: {
+      title: 'Cama hospitalaria B-1000 Pro Advanced | I-ME',
+      description:
+        'Cama eléctrica B-1000 Pro: 2133 × 1041 mm, capacidad de 250 kg y 8 funciones. Precio bajo cotización. WhatsApp I-ME.',
+      h1: 'Cama hospitalaria eléctrica B-1000 Pro',
+      intro:
+        'Cama eléctrica B-1000 Pro de Advanced Instrumentations para pacientes hospitalizados. Precio bajo cotización.',
+    },
+    en: {
+      title: 'Advanced B-1000 Pro hospital bed | I-ME',
+      description:
+        'B-1000 Pro electric hospital bed: 2133 × 1041 mm, 250 kg capacity and 8 functions. Price on quotation. WhatsApp I-ME.',
+      h1: 'B-1000 Pro electric hospital bed',
+      intro:
+        'Advanced Instrumentations B-1000 Pro electric bed for hospitalized patients. Price on quotation.',
+    },
+  },
+  'mamografo-digital-dm166-series-ref-dm166-angell': {
+    es: {
+      title: 'Mamógrafo digital DM166 Angell | I-ME',
+      description:
+        'Mamógrafo digital DM166 Series de Angell. Precio bajo cotización. La configuración se confirma por referencia en WhatsApp.',
+      h1: 'Mamógrafo digital DM166 Series Angell',
+      intro:
+        'Mamógrafo digital DM166 Series de Angell Technology. El precio va bajo cotización. La configuración se confirma en la cotización.',
+    },
+    en: {
+      title: 'Angell DM166 digital mammography | I-ME',
+      description:
+        'Angell DM166 Series digital mammography system. Price on quotation. Configuration is confirmed by reference on WhatsApp.',
+      h1: 'Angell DM166 Series digital mammography',
+      intro:
+        'Angell Technology DM166 Series digital mammography system. Price on quotation. Configuration is confirmed in the quotation.',
+    },
+  },
+  'sistema-de-rayos-x-dr-movil-ref-dr-mobile-angell': {
+    es: {
+      title: 'Rayos X DR móvil DP326 Angell | I-ME',
+      description:
+        'Equipo de rayos X DR móvil DP326 de Angell: pantalla táctil de 19 pulgadas y detector FPD inalámbrico. Precio bajo cotización.',
+      h1: 'Sistema de rayos X DR móvil DP326',
+      intro:
+        'DR móvil DP326 de Angell. El folleto publica pantalla táctil de 19 pulgadas, generador de 32 kW y detector FPD inalámbrico. Precio bajo cotización.',
+    },
+    en: {
+      title: 'Angell DP326 mobile DR X-ray | I-ME',
+      description:
+        'Angell DP326 mobile DR X-ray: 19-inch touch screen and wireless FPD detector. Price on quotation. WhatsApp I-ME.',
+      h1: 'DP326 mobile DR X-ray system',
+      intro:
+        'Angell DP326 mobile DR. The flyer lists a 19-inch touch screen, a 32 kW generator and a wireless FPD. Price on quotation.',
+    },
+  },
+  'sistema-dr-de-mesa-telecomandada-ref-dr-telecomand-angell': {
+    es: {
+      title: 'Mesa DR telecomandada DTP576 Angell | I-ME',
+      description:
+        'Mesa DR dinámica DTP576 de Angell: detector FPD de 17 × 17 pulgadas y altura de mesa de 727 mm. Precio bajo cotización.',
+      h1: 'Mesa DR telecomandada DTP576',
+      intro:
+        'Sistema DR de mesa telecomandada DTP576 de Angell. El folleto publica radiografía, fluoroscopia y stitching. Precio bajo cotización.',
+    },
+    en: {
+      title: 'Angell DTP576 remote DR table | I-ME',
+      description:
+        'Angell DTP576 dynamic DR table: 17 × 17 inch FPD and 727 mm table height. Price on quotation. WhatsApp I-ME.',
+      h1: 'DTP576 remote-controlled DR table',
+      intro:
+        'Angell DTP576 remote DR table. The flyer lists radiography, fluoroscopy and image stitching. Price on quotation.',
+    },
+  },
+  'rx-multifuncional-uc-arm-ref-dtp580': {
+    es: {
+      title: 'DR dinámico UC-Arm DTP580 Angell | I-ME',
+      description:
+        'DR dinámico UC-Arm DTP580 de Angell: FPD de 17 × 17 pulgadas y SID de hasta 1,8 m. Precio bajo cotización. WhatsApp.',
+      h1: 'DR dinámico UC-Arm DTP580',
+      intro:
+        'Sistema de radiografía digital dinámica UC-Arm DTP580 de Angell. Precio bajo cotización.',
+    },
+    en: {
+      title: 'Angell DTP580 UC-Arm dynamic DR | I-ME',
+      description:
+        'Angell DTP580 UC-Arm dynamic DR: 17 × 17 inch FPD and SID up to 1.8 m. Price on quotation. WhatsApp I-ME.',
+      h1: 'DTP580 UC-Arm dynamic DR',
+      intro: 'Angell DTP580 UC-Arm dynamic digital radiography system. Price on quotation.',
     },
   },
   'dr-dinamico-de-brazo-ref-dr-uc-arm-angell': {
     es: {
-      title: 'DR de brazo UC-arm para hospitales en Colombia | I-ME',
+      title: 'DR de brazo UC DTP580 Angell | I-ME',
       description:
-        'DR dinámico de brazo UC-arm para hospitales en Colombia. Precio bajo cotización. La instalación se acuerda en la propuesta.',
-      h1: 'DR de brazo UC-arm en Colombia',
+        'DR dinámico de brazo UC DTP580 de Angell. Precio bajo cotización. WhatsApp I-ME.',
+      h1: 'DR dinámico de brazo UC DTP580',
       intro:
-        'I-ME cotiza el DR dinámico de brazo por referencia. La instalación y el servicio técnico se escriben en la propuesta.',
+        'DR dinámico de brazo UC DTP580 de Angell, según la ficha del fabricante. Precio bajo cotización.',
     },
     en: {
-      title: 'UC-arm DR for hospitals in Colombia | I-ME',
+      title: 'Angell DTP580 UC-arm DR system | I-ME',
       description:
-        'Dynamic UC-arm DR for hospitals in Colombia. Price on quotation. Installation is agreed in the proposal.',
-      h1: 'UC-arm DR in Colombia',
+        'Angell DTP580 UC-arm dynamic DR. Price on quotation. WhatsApp I-ME.',
+      h1: 'DTP580 UC-arm dynamic DR',
       intro:
-        'I-ME quotes the dynamic UC-arm DR by reference. Installation and technical service are written in the proposal.',
+        'Angell DTP580 UC-arm dynamic DR, according to the manufacturer datasheet. Price on quotation.',
+    },
+  },
+  'rx-piso-mtp': {
+    es: {
+      title: 'Sistema radiográfico de piso MTP | I-ME',
+      description:
+        'Sistema radiográfico de piso MTP de Angell. El modelo exacto se confirma en la cotización. Precio bajo cotización.',
+      h1: 'Sistema radiográfico de piso MTP Angell',
+      intro:
+        'Sistema radiográfico de piso de la serie MTP de Angell. El modelo exacto se confirma en la cotización. Precio bajo cotización.',
+    },
+    en: {
+      title: 'Angell MTP floor X-ray system | I-ME',
+      description:
+        'Angell MTP floor-mounted radiographic system. The exact model is confirmed in the quotation. Price on quotation.',
+      h1: 'Angell MTP floor radiographic system',
+      intro:
+        'Angell MTP floor radiographic system. The exact model is confirmed in the quotation. Price on quotation.',
+    },
+  },
+  'desfibrilador-bifasico-con-monitor': {
+    es: {
+      title: 'Desfibrilador bifásico con monitor | I-ME',
+      description:
+        'Desfibrilador bifásico con monitor. Marca, modelo y documentación se informan en la cotización. Precio bajo cotización.',
+      h1: 'Desfibrilador bifásico con monitor',
+      intro:
+        'Desfibrilador bifásico con monitor. Marca, modelo y documentación INVIMA se informan en la cotización. Precio bajo cotización.',
+    },
+    en: {
+      title: 'Biphasic defibrillator with monitor | I-ME',
+      description:
+        'Biphasic defibrillator with monitor. Brand, model and documentation are given in the quotation. Price on quotation.',
+      h1: 'Biphasic defibrillator with monitor',
+      intro:
+        'Biphasic defibrillator with monitor. Brand, model and INVIMA documentation are given in the quotation. Price on quotation.',
+    },
+  },
+  'sistema-de-ultrasonido-ref-dus-5000-plus-advanced': {
+    es: {
+      title: 'Ecógrafo DUS-5000 Plus Advanced | I-ME',
+      description:
+        'Ecógrafo DUS-5000 Plus: pantalla de 15,6 pulgadas, Doppler color y DICOM 3.0 por WiFi. Precio bajo cotización.',
+      h1: 'Ecógrafo DUS-5000 Plus',
+      intro:
+        'Sistema de ultrasonido DUS-5000 Plus de Advanced Instrumentations. Precio bajo cotización.',
+    },
+    en: {
+      title: 'Advanced DUS-5000 Plus ultrasound | I-ME',
+      description:
+        'DUS-5000 Plus ultrasound: 15.6-inch display, color Doppler and DICOM 3.0 over WiFi. Price on quotation.',
+      h1: 'DUS-5000 Plus ultrasound system',
+      intro: 'Advanced Instrumentations DUS-5000 Plus ultrasound system. Price on quotation.',
+    },
+  },
+  'autoclave-horizontal-ref-5075-tuttnauer': {
+    es: {
+      title: 'Autoclave de laboratorio 5075 | I-ME',
+      description:
+        'Autoclave Tuttnauer 5075 de laboratorio: cámara de 160 litros, vertical ELV o de sobremesa EL. Precio bajo cotización.',
+      h1: 'Autoclave de laboratorio 5075 Tuttnauer',
+      intro:
+        'Autoclave de laboratorio Tuttnauer 5075 de 160 litros, según la ficha del fabricante. Precio bajo cotización.',
+    },
+    en: {
+      title: 'Tuttnauer 5075 laboratory autoclave | I-ME',
+      description:
+        'Tuttnauer 5075 laboratory autoclave: 160 litre chamber, vertical ELV or benchtop EL. Price on quotation.',
+      h1: 'Tuttnauer 5075 laboratory autoclave',
+      intro:
+        'Tuttnauer 5075 laboratory autoclave of 160 litres, according to the manufacturer datasheet. Price on quotation.',
+    },
+  },
+  'autoclave-ref-t-max-6-tuttnauer': {
+    es: {
+      title: 'Autoclave hospitalario T-Max 6 | I-ME',
+      description:
+        'Autoclave Tuttnauer T-Max 6: cámara de 430 litros y 6 STU. Precio bajo cotización. WhatsApp +57 313 724 7353.',
+      h1: 'Autoclave hospitalario T-Max 6 Tuttnauer',
+      intro: 'Autoclave T-Max 6 de Tuttnauer con cámara de 430 litros. Precio bajo cotización.',
+    },
+    en: {
+      title: 'Tuttnauer T-Max 6 hospital autoclave | I-ME',
+      description:
+        'Tuttnauer T-Max 6 autoclave: 430 litre chamber and 6 STU. Price on quotation. WhatsApp +57 313 724 7353.',
+      h1: 'Tuttnauer T-Max 6 hospital autoclave',
+      intro: 'Tuttnauer T-Max 6 autoclave with a 430 litre chamber. Price on quotation.',
     },
   },
 };

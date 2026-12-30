@@ -23,6 +23,8 @@ import { parseBorrador, type TopicClusterRef } from './conocimiento-clusters';
 const FECHA_ARTICULO_REPO = '2026-12-13T03:00:00.000Z';
 const SLUG_ROBOTS_ES = 'robots-en-colombia';
 const SLUG_ROBOTS_EN = 'robots-in-colombia';
+const SLUG_SISDIS_ES = 'sisdis-reporte-precios-dispositivos-medicos';
+const SLUG_SISDIS_EN = 'sisdis-medical-device-price-reporting';
 
 export const PREVIEW_DRAFTS = import.meta.env['PREVIEW_DRAFTS'] === 'true';
 
@@ -66,6 +68,7 @@ async function cargarBorradores(
 
 function slugPublico(slug: string, locale: Locale): string {
   if (slug === SLUG_ROBOTS_ES && locale === 'en') return SLUG_ROBOTS_EN;
+  if (slug === SLUG_SISDIS_ES && locale === 'en') return SLUG_SISDIS_EN;
   return slug;
 }
 

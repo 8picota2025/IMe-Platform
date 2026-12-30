@@ -51,6 +51,7 @@ describe('IMEIA evals — WhatsApp Business oficial', () => {
     const sameAs = org.sameAs as string[];
     expect(sameAs[0]).toBe(IME_WHATSAPP_URL);
     expect(sameAs).toContain('https://x.com/IMEbiomed');
+    expect(sameAs).toContain('https://www.wikidata.org/wiki/Q143297189');
     expect(JSON.stringify(org)).not.toContain('310-333-2607');
   });
 });

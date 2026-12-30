@@ -87,6 +87,7 @@ const FICHAS: Record<string, ArticuloCincoFamilias> = {
   'cama-electrica-3-funciones-ref-kpc-bd02': 'cama-manual-electrica-o-uci',
   'cama-uci-electrica-ref-y8t-saikang': 'cama-manual-electrica-o-uci',
   'cama-hospitalaria-electrica-ref-v6k-saikang': 'cama-manual-electrica-o-uci',
+  'cama-hospitalaria-electrica-ref-b-1000-pro-advanced': 'cama-manual-electrica-o-uci',
   'cama-hospitalaria-manual-ref-b-2000-advanced': 'cama-manual-electrica-o-uci',
   'autoclave-horizontal-ref-5075-tuttnauer': 'dimensionar-autoclave-central-esterilizacion',
   'autoclave-ref-t-max-6-tuttnauer': 'dimensionar-autoclave-central-esterilizacion',
@@ -97,6 +98,11 @@ const FICHAS: Record<string, ArticuloCincoFamilias> = {
   'monitor-modular-de-paciente-ref-pm-200m-advanced': 'monitor-signos-vitales-por-servicio',
   'monitor-de-signos-vitales-ref-vsm-300-advanced': 'monitor-signos-vitales-por-servicio',
   'monitor-de-transporte-prehospitalario': 'monitor-signos-vitales-por-servicio',
+  'monitor-central-uci-multicama': 'monitor-signos-vitales-por-servicio',
+  'monitor-multiparametrico-basico': 'monitor-signos-vitales-por-servicio',
+  'mamografo-digital-dm166-series-ref-dm166-angell': 'sala-rayos-x-licencia-colombia',
+  'rx-multifuncional-uc-arm-ref-dtp580': 'sala-rayos-x-licencia-colombia',
+  'dr-dinamico-de-brazo-ref-dr-uc-arm-angell': 'sala-rayos-x-licencia-colombia',
 };
 
 const CAMPANAS: Record<string, ArticuloCincoFamilias> = {

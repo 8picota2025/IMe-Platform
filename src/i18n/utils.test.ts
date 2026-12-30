@@ -65,6 +65,26 @@ describe('getLocalizedPath · carrito, cuenta, pago y cotización', () => {
   });
 });
 
+describe('getLocalizedPath · subpáginas INVIMA del clúster', () => {
+  it('clasificación EN ↔ conocimiento ES', () => {
+    expect(getLocalizedPath('/en/medical-device-classification-colombia/', 'es')).toBe(
+      '/es/conocimiento/clasificacion-riesgo-dispositivos-medicos/'
+    );
+    expect(
+      getLocalizedPath('/es/conocimiento/clasificacion-riesgo-dispositivos-medicos', 'en')
+    ).toBe('/en/medical-device-classification-colombia/');
+  });
+
+  it('plazos EN ↔ renovación ES', () => {
+    expect(getLocalizedPath('/en/invima-registration-timelines-renewals/', 'es')).toBe(
+      '/es/conocimiento/renovacion-modificacion-registro-invima/'
+    );
+    expect(
+      getLocalizedPath('/es/conocimiento/renovacion-modificacion-registro-invima/', 'en')
+    ).toBe('/en/invima-registration-timelines-renewals/');
+  });
+});
+
 describe('getLocalizedPath · landing INVIMA fabricantes', () => {
   it('registro-sanitario-invima-fabricantes ↔ medical-device-registration-colombia', () => {
     expect(getLocalizedPath('/es/registro-sanitario-invima-fabricantes/', 'en')).toBe(

@@ -79,10 +79,10 @@ const TENSIOMETRO_ES: ConocimientoSnippet = {
 };
 
 const TENSIOMETRO_EN: ConocimientoSnippet = {
-  title: 'How to choose a blood pressure monitor | I-ME',
+  title: 'How to choose a blood pressure monitor in Colombia | I-ME',
   h1: 'How to choose a blood pressure monitor',
   description:
-    'Wrist or upper arm? See where each blood pressure monitor is worn, its intended setting and its price in Colombia, side by side in one short table.',
+    'Wrist or upper arm? Compare digital blood pressure monitors in Colombia, with the VAT price when the sheet publishes one.',
   faq: [
     {
       q: 'How do I choose a wrist or an upper-arm monitor?',
@@ -106,10 +106,10 @@ const TENSIOMETRO_EN: ConocimientoSnippet = {
 };
 
 const CENTRAL_EN: ConocimientoSnippet = {
-  title: 'Bedside monitors vs central station | I-ME',
+  title: 'Central monitoring or bedside monitors | I-ME',
   h1: 'Bedside monitors or a central monitoring station',
   description:
-    'Compare independent bedside monitors with a multi-bed central station. Confirm the layout, training and quote with I-ME. No clinical claims.',
+    'Central monitoring station or bedside monitors: what each setup covers and what to confirm before you request a quote from I-ME.',
   links: [
     { href: '/en/families/monitores/', label: 'Patient monitor family' },
     { href: '/en/biolight-icu-monitors/', label: 'Biolight ICU monitors' },
@@ -317,6 +317,40 @@ const CHECKLIST_DESFIBRILADOR_EN: ConocimientoSnippet = {
   description:
     'What to check before buying a defibrillator for a clinic: intended use, documentation, training, consumables and support.',
 };
+const SISDIS_ES: ConocimientoSnippet = {
+  title: 'SISDIS: reporte de precios de dispositivos | I-ME',
+  h1: 'SISDIS: reporte de precios de dispositivos médicos',
+  description:
+    'SISDIS según la Circular Externa 023 de 2026: quién reporta y el plazo 15-02-2027 del trimestre octubre a diciembre de 2026.',
+  links: [
+    {
+      href: '/es/conocimiento/registro-sanitario-invima-equipos-biomedicos/',
+      label: 'Registro sanitario INVIMA de equipos biomédicos',
+    },
+    {
+      href: '/es/registro-sanitario-invima-fabricantes/',
+      label: 'Registro sanitario para fabricantes',
+    },
+  ],
+};
+
+const SISDIS_EN: ConocimientoSnippet = {
+  title: 'SISDIS medical device price reporting | I-ME',
+  h1: 'SISDIS: medical device price reporting',
+  description:
+    'SISDIS under External Circular 023 of 2026: who reports and the 15-02-2027 deadline for October to December 2026.',
+  links: [
+    {
+      href: '/en/knowledge/registro-sanitario-invima-equipos-biomedicos/',
+      label: 'INVIMA registration for biomedical equipment',
+    },
+    {
+      href: '/en/medical-device-registration-colombia/',
+      label: 'Medical device registration for manufacturers',
+    },
+  ],
+};
+
 const AUTOCLAVE_GUIA_EN: ConocimientoSnippet = {
   title: 'Autoclave and sterile processing in Colombia | I-ME',
   h1: 'Guide: hospital autoclave and sterile processing in Colombia',
@@ -339,6 +373,8 @@ const SNIPPETS: Record<string, Partial<Record<Locale, ConocimientoSnippet>>> = {
     en: AUTOCLAVE_GUIA_EN,
   },
   'registro-sanitario-invima-equipos-biomedicos': { es: REGISTRO_ES, en: REGISTRO_EN },
+  'sisdis-reporte-precios-dispositivos-medicos': { es: SISDIS_ES },
+  'sisdis-medical-device-price-reporting': { en: SISDIS_EN },
   'como-elegir-tensiometro-digital': { es: TENSIOMETRO_ES, en: TENSIOMETRO_EN },
   'central-monitoreo-multicama-o-monitores-independientes': { en: CENTRAL_EN, es: CENTRAL_ES },
   'avances-tecnologicos-diagnostico-tratamiento-institucional': { es: AVANCES_ES, en: AVANCES_EN },

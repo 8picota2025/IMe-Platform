@@ -111,6 +111,12 @@ const NESTED_SLUG_PAIRS: Array<{
     en: 'robots-in-colombia',
   },
   {
+    sectionEs: 'conocimiento',
+    sectionEn: 'knowledge',
+    es: 'sisdis-reporte-precios-dispositivos-medicos',
+    en: 'sisdis-medical-device-price-reporting',
+  },
+  {
     sectionEs: 'robotica-rehabilitacion',
     sectionEn: 'robotics-rehabilitation',
     es: 'comunicacion-videollamada',
@@ -128,6 +134,21 @@ const LEGAL_SLUG_PAIRS: Array<{ es: string; en: string }> = [
   { es: 'garantias', en: 'warranty' },
   { es: 'copyright', en: 'copyright' },
   { es: 'condiciones-generales', en: 'general-conditions' },
+];
+
+/**
+ * Pares cuya ruta completa no se deduce traduciendo solo la sección.
+ * Las landings EN del clúster INVIMA no viven bajo /en/knowledge/.
+ */
+const FULL_PATH_PAIRS: Array<{ es: string; en: string }> = [
+  {
+    es: '/es/conocimiento/clasificacion-riesgo-dispositivos-medicos/',
+    en: '/en/medical-device-classification-colombia/',
+  },
+  {
+    es: '/es/conocimiento/renovacion-modificacion-registro-invima/',
+    en: '/en/invima-registration-timelines-renewals/',
+  },
 ];
 
 const PATH_SEGMENT_LOOKUP = new Map<string, { es: string; en: string }>();
@@ -168,6 +189,10 @@ function withTrailingSlash(path: string): string {
  * if needed (e.g. /catalogo <-> /catalog), and adds the target locale.
  */
 export function getLocalizedPath(path: string, targetLocale: Locale): string {
+  const normalized = withTrailingSlash(path.startsWith('/') ? path : `/${path}`);
+  const fullPair = FULL_PATH_PAIRS.find(pair => pair.es === normalized || pair.en === normalized);
+  if (fullPair) return fullPair[targetLocale];
+
   // Solo el segmento de idioma. `/esterilizacion` no debe perder la «es» inicial.
   const stripped = path.replace(/^\/(es|en)(?=\/|$)/, '');
   if (!stripped || stripped === '/') return `/${targetLocale}/`;

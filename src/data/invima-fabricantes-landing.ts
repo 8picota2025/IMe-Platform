@@ -51,6 +51,11 @@ export interface InvimaFabricantesCopy {
   docsTitle: string;
   docsIntro: string;
   docs: InvimaDocRow[];
+  holderTitle: string;
+  holderBody: string[];
+  holderSourceLabel: string;
+  holderSourceHref: string;
+  holderCta: string;
   costsTitle: string;
   costsBody: string;
   trustTitle: string;
@@ -185,6 +190,14 @@ const ES: InvimaFabricantesCopy = {
       note: 'Habilitación paralela del importador; no sustituye el registro o permiso del producto.',
     },
   ],
+  holderTitle: 'Titular del registro e importador',
+  holderBody: [
+    'El registro sanitario queda a nombre del titular e indica el importador (Decreto 4725 de 2005, artículo 20, literales c y j); el permiso de comercialización EBC, a nombre del titular del permiso, indica también el importador (artículo 25, literales c y f). Para productos importados, el fabricante o su autorizado indica a quién faculta para importar, comercializar o ser titular (artículo 29, literal d). Para importar, el distribuidor tiene que figurar como importador en el registro o permiso, o tramitar uno propio con autorización del fabricante. Los establecimientos importadores y comercializadores de dispositivos médicos deben cumplir los requisitos de capacidad de almacenamiento y acondicionamiento (artículo 10); INVIMA expide el Certificado de Capacidad de Almacenamiento y Acondicionamiento, CCAA (artículo 11).',
+    'Un fabricante extranjero puede figurar como titular de un registro sanitario o permiso de comercialización en Colombia. En los registros vigentes consultados en datos.gov.co, titulares como Breas Medical AB, Löwenstein Medical Technology y Advanced Instrumentations Inc. aparecen junto con importadores establecidos en Colombia. Para productos importados, el Decreto 4725 de 2005 pide la prueba de existencia del titular expedida en el país de origen (artículo 29, literal c) y el documento del fabricante que indica a quién faculta para importar o comercializar (artículo 29, literal d).',
+  ],
+  holderSourceLabel: 'Decreto 4725 de 2005 (compilación INVIMA)',
+  holderSourceHref: 'https://normograma.invima.gov.co/compilacion/docs/decreto_4725_2005.htm',
+  holderCta: 'Solicitar evaluación regulatoria',
   costsTitle: 'Plazos, costes y viabilidad',
   costsBody:
     'Los costes combinan tarifas oficiales INVIMA, preparación documental, traducciones, ensayos cuando apliquen, acompañamiento profesional y tiempo interno. Los plazos publicados (p. ej. orientativos para RSA o evaluación previa) asumen expediente completo y no garantizan aprobación. Cotizamos alcance y presupuesto de acompañamiento de forma individualizada tras la evaluación.',
@@ -259,6 +272,14 @@ const ES: InvimaFabricantesCopy = {
       title: 'Checklist INVIMA al comprar equipos médicos',
       href: '/es/conocimiento/checklist-invima-compra-equipos-medicos/',
     },
+    {
+      title: 'Clasificación de riesgo de dispositivos médicos',
+      href: '/es/conocimiento/clasificacion-riesgo-dispositivos-medicos/',
+    },
+    {
+      title: 'Renovación y modificación del registro INVIMA',
+      href: '/es/conocimiento/renovacion-modificacion-registro-invima/',
+    },
   ],
   officialTitle: 'Fuentes oficiales',
   officialLinks: [
@@ -273,6 +294,10 @@ const ES: InvimaFabricantesCopy = {
     {
       label: 'INVIMA — Tarifas',
       href: 'https://www.invima.gov.co/tramites-y-servicios/tarifas',
+    },
+    {
+      label: 'datos.gov.co — registros sanitarios de dispositivos médicos',
+      href: 'https://www.datos.gov.co/Salud-y-Protecci-n-Social/Registros-Sanitarios-de-Dispositivos-M-dicos-y-Equ/ui32-p9f2',
     },
   ],
   disclaimer:
@@ -403,6 +428,14 @@ const EN: InvimaFabricantesCopy = {
       note: 'Parallel importer capability certificate; does not replace the product act.',
     },
   ],
+  holderTitle: 'Registration holder and importer',
+  holderBody: [
+    'The sanitary registration is issued in the holder’s name and names the importer (Decree 4725 of 2005, article 20, literals c and j); the EBC marketing permit, issued in the name of the permit holder, also names the importer (article 25, literals c and f). For imported products, the manufacturer or its authorised party states whom it authorises to import, market or be the holder (article 29, literal d). To import, the distributor must be named as importer on the registration or permit, or obtain its own with the manufacturer’s authorization. Importer and marketer establishments of medical devices must meet the storage and conditioning capacity requirements (article 10); INVIMA issues the Storage and Conditioning Capacity Certificate, CCAA (article 11).',
+    'A foreign manufacturer may appear as holder of a sanitary registration or marketing permit in Colombia. In the current registrations consulted on datos.gov.co, holders such as Breas Medical AB, Löwenstein Medical Technology and Advanced Instrumentations Inc. appear together with importers established in Colombia. For imported products, Decree 4725 of 2005 requires proof of the holder’s existence issued in the country of origin (article 29, literal c) and the manufacturer’s document stating whom it authorises to import or market (article 29, literal d).',
+  ],
+  holderSourceLabel: 'Decree 4725 of 2005 (INVIMA compilation)',
+  holderSourceHref: 'https://normograma.invima.gov.co/compilacion/docs/decreto_4725_2005.htm',
+  holderCta: 'Request a regulatory assessment',
   costsTitle: 'Timelines, costs and viability',
   costsBody:
     'Costs combine official INVIMA fees, dossier preparation, translations, testing when needed, professional support and internal time. Published indicative timelines assume a complete file and do not guarantee approval. We quote support scope after assessment.',
@@ -477,6 +510,14 @@ const EN: InvimaFabricantesCopy = {
       title: 'INVIMA checklist for buying equipment',
       href: '/en/knowledge/checklist-invima-compra-equipos-medicos/',
     },
+    {
+      title: 'How medical devices are classified by risk in Colombia',
+      href: '/en/medical-device-classification-colombia/',
+    },
+    {
+      title: 'INVIMA registration validity, renewal and modification rules',
+      href: '/en/invima-registration-timelines-renewals/',
+    },
   ],
   officialTitle: 'Official sources',
   officialLinks: [
@@ -491,6 +532,10 @@ const EN: InvimaFabricantesCopy = {
     {
       label: 'INVIMA — Fees',
       href: 'https://www.invima.gov.co/tramites-y-servicios/tarifas',
+    },
+    {
+      label: 'datos.gov.co — medical device sanitary registrations',
+      href: 'https://www.datos.gov.co/Salud-y-Protecci-n-Social/Registros-Sanitarios-de-Dispositivos-M-dicos-y-Equ/ui32-p9f2',
     },
   ],
   disclaimer:

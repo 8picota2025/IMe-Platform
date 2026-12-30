@@ -22,7 +22,7 @@ const SITIO = 'https://i-me.com.co';
 const tarjeta = JSON.parse(leer('public', 'ia', 'server-card.json'));
 const catalogo = JSON.parse(leer('public', '.well-known', 'ai-catalog.json'));
 const llms = leer('public', 'llms.txt');
-const seccionMcp = llms.split('## MCP server for AI assistants')[1]?.split('\n## ')[0] ?? '';
+const seccionMcp = llms.split('## API and MCP access for agents')[1]?.split('\n## ')[0] ?? '';
 
 describe('anuncio público del MCP de clientes', () => {
   it('la página lista exactamente las herramientas del servidor y cuáles piden registro', () => {
@@ -100,6 +100,8 @@ describe('anuncio público del MCP de clientes', () => {
     expect(seccionMcp).toContain(`${SITIO}${CONECTAR_ASISTENTE_PATH.es}`);
     expect(seccionMcp).toContain(`${SITIO}${CONECTAR_ASISTENTE_PATH.en}`);
     expect(seccionMcp).toContain(`${SITIO}/.well-known/ai-catalog.json`);
+    expect(seccionMcp).toContain(`${SITIO}/.well-known/mcp`);
+    expect(seccionMcp).toContain(`${SITIO}/openapi.json`);
     const [abiertas = '', registradas = ''] = seccionMcp.split(
       'Tools that need prior registration'
     );
