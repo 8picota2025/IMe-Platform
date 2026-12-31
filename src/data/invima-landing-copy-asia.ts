@@ -189,7 +189,7 @@ export const JA: InvimaLandingCopy = {
 
 export const DE: InvimaLandingCopy = {
   heroAlt: 'Behandlungsraum mit Liege und Diagnosegerät, Referenzbild des regulatorischen Dienstes',
-  title: 'INVIMA-Zulassung (Registro Sanitario) für Medizinprodukte für Hersteller | I-ME',
+  title: 'INVIMA-Zulassung (Registro Sanitario) für Medizinprodukte – Herstellerservice | I-ME',
   description:
     'INVIMA-Registrierung für Hersteller und Exporteure, die Medizinprodukte in Kolumbien verkaufen möchten. Produktbewertung anfragen.',
   h1: 'INVIMA-Zulassung (Registro Sanitario) für Medizinprodukte',
