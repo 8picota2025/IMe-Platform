@@ -56,11 +56,7 @@ function conBaseSrcset(srcset: string): string {
 {
   esHero ? (
     <picture>
-      <source
-        media="(max-width: 860px)"
-        srcset={conBaseSrcset(movilSrcset)}
-        sizes="100vw"
-      />
+      <source media="(max-width: 860px)" srcset={conBaseSrcset(movilSrcset)} sizes="100vw" />
       <source srcset={conBaseSrcset(foto.srcset)} sizes={foto.sizes} />
       <img
         src={conBaseVistaPrevia(foto.src)}
@@ -82,6 +78,7 @@ function conBaseSrcset(srcset: string): string {
       height={foto.height}
       loading="lazy"
       decoding="async"
+      fetchpriority="low"
     />
   )
 }

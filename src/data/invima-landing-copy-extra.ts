@@ -246,9 +246,9 @@ export const PT: InvimaLandingCopy = {
   ],
   rolesTitle: 'Titular, importador e CCAA',
   rolesBody: [
-    'O titular é quem figura no registro sanitário. O fabricante produz o equipamento. O importador introduz o produto na Colômbia. Esses papéis podem coincidir ou não.',
-    'É preciso definir desde o início quem será o titular e quem será o importador, porque isso muda os documentos e a carta de autorização. A I-ME pode atuar como importadora e distribuidora e, se for necessário, como titular do registro. A I-ME quer ser mais um distribuidor, não exclusivo, para que a marca do fabricante cresça o máximo possível na Colômbia. A I-ME não é dona do registro da marca.',
-    'O CCAA é o certificado de capacidade de armazenamento e acondicionamento expedido pelo INVIMA. Os estabelecimentos importadores e comercializadores de dispositivos médicos devem cumprir os requisitos de capacidade de armazenamento e acondicionamento. A I-ME tem CCAA (Certificado de Capacidade de Armazenamento e Acondicionamento). Se o seu esquema de importação tiver alguma particularidade, ela é revista com o produto e com a norma vigente.',
+    'O INVIMA expede o registro em nome do titular. O fabricante produz o equipamento e o importador o introduz na Colômbia.',
+    'Convém definir desde o início quem será o titular e quem será o importador. A I-ME pode atuar como importadora e distribuidora e, se for necessário, como titular. Quer ser mais um distribuidor, não exclusivo, e não é dona do registro da marca.',
+    'O CCAA é o certificado de capacidade de armazenamento e acondicionamento expedido pelo INVIMA. Importadores e comercializadores devem cumprir esses requisitos. A I-ME tem CCAA.',
   ],
   docsTitle: 'Documentos habituais',
   docsIntro:
@@ -314,7 +314,7 @@ export const PT: InvimaLandingCopy = {
     email: 'E-mail corporativo',
     phone: 'Telefone ou WhatsApp',
     manufacturer: 'Fabricante / marca',
-    productType: 'Tipo de produto',
+    productType: 'Produto',
     productPlaceholder: 'Ex.: monitor de sinais, autoclave…',
     skus: 'Modelos ou referências',
     skusPlaceholder: 'Ex.: 3, 12, 40…',

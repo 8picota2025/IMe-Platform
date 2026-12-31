@@ -51,10 +51,24 @@ const cookiesHref = conBaseVistaPrevia(chrome.cookiesHref);
               {INVIMA_LANDING_NAV[code]}
             </a>
           ))}
-          <a class="ilc-header__cta" href="#invima-fabricantes-form">
-            {chrome.navForm}
-          </a>
         </nav>
+        <details class="ilc-header__langs">
+          <summary aria-label={chrome.navLabel}>{locale.toUpperCase()} ▾</summary>
+          <div>
+            {INVIMA_LANDING_LOCALES.map(code => (
+              <a
+                href={conBaseVistaPrevia(INVIMA_LANDING_PATHS[code])}
+                hreflang={code === 'zh' ? 'zh-Hans' : code}
+                aria-current={code === locale ? 'page' : undefined}
+              >
+                {code.toUpperCase()}
+              </a>
+            ))}
+          </div>
+        </details>
+        <a class="ilc-header__cta" href="#invima-fabricantes-form">
+          {chrome.navForm}
+        </a>
       </div>
     </header>
   ) : (
@@ -140,8 +154,65 @@ const cookiesHref = conBaseVistaPrevia(chrome.cookiesHref);
     font-size: 0.92rem;
   }
   .ilc-header a:focus-visible,
-  .ilc-footer a:focus-visible {
+  .ilc-footer a:focus-visible,
+  .ilc-header__langs summary:focus-visible {
     outline: 2px solid #0f4c5c;
     outline-offset: 3px;
+  }
+  .ilc-header__langs {
+    display: none;
+    position: relative;
+  }
+  .ilc-header__langs summary {
+    list-style: none;
+    cursor: pointer;
+    border: 1px solid #e3e6ea;
+    border-radius: 4px;
+    padding: 0.3rem 0.5rem;
+    color: #0b1f3a;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .ilc-header__langs summary::-webkit-details-marker {
+    display: none;
+  }
+  .ilc-header__langs div {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    z-index: 5;
+    display: grid;
+    min-width: 5.5rem;
+    padding: 0.35rem;
+    border: 1px solid #e3e6ea;
+    border-radius: 4px;
+    background: #fff;
+  }
+  .ilc-header__langs a {
+    padding: 0.35rem 0.45rem;
+    color: #0b1f3a;
+    text-decoration: none;
+  }
+  @media (max-width: 860px) {
+    .ilc-header__inner {
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      min-height: 3.5rem;
+    }
+    .ilc-header__logo img {
+      width: 84px;
+    }
+    .ilc-header__nav {
+      display: none;
+    }
+    .ilc-header__langs {
+      display: block;
+      margin-left: auto;
+    }
+    .ilc-header__cta {
+      white-space: nowrap;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.5rem;
+    }
   }
 </style>

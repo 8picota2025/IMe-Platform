@@ -10,7 +10,6 @@ import {
   INVIMA_FABRICANTES_CAMPAIGN,
   INVIMA_FABRICANTES_FAMILIA,
 } from '../data/invima-fabricantes-landing';
-import PhoneField from './PhoneField.astro';
 import {
   chromeLandingInvima,
   esChromeLandingInvima,
@@ -34,7 +33,6 @@ interface Props {
 const {
   locale,
   primaryCta,
-  projectOptions,
   formId = 'invima-fabricante-form',
   labels,
   legalLocale,
@@ -49,7 +47,6 @@ const privacyHref = conBaseVistaPrevia(
 const habeasHref = conBaseVistaPrevia(
   legal === 'en' ? '/en/legal/data-authorization/' : '/es/legal/habeas-data/'
 );
-const phoneLocale: Locale = locale === 'es' ? 'es' : 'en';
 const ui = uiLocale && esChromeLandingInvima(uiLocale) ? chromeLandingInvima(uiLocale).form : null;
 const landingPath = uiLocale ? INVIMA_LANDING_PATHS[uiLocale] : '';
 const turnstileOpcional = uiLocale === 'zh';
@@ -97,6 +94,9 @@ const turnstileSiteKey = (
   <input type="hidden" name="tipo_slug" value="fabricantes" />
   <input type="hidden" name="campaign" value={INVIMA_FABRICANTES_CAMPAIGN} />
   <input type="hidden" name="form_started_at" value="" data-form-started />
+  <input type="hidden" name="tipo_proyecto" value="evaluacion_producto" />
+  <input type="hidden" name="horizonte" value="exploracion" />
+  <input type="hidden" name="fabricante" value="" />
   <label class="lqf-honeypot" aria-hidden="true">
     {ui?.honeypot ?? 'Website'}
     <input name="website" type="text" tabindex="-1" autocomplete="off" />
@@ -154,32 +154,9 @@ const turnstileSiteKey = (
         >
         <input id={`${formId}-email`} name="email" type="email" autocomplete="email" required />
       </div>
-      <div class="lqf-field">
-        <label for={`${formId}-telefono`}
-          >{labels?.phone ?? (isEn ? 'Phone (optional)' : 'Teléfono (opcional)')}</label
-        >
-        <PhoneField
-          id={`${formId}-telefono`}
-          locale={phoneLocale}
-          {...ui
-            ? {
-                nombresPais: ui.countries,
-                etiquetaOtro: ui.otherCountry,
-                etiquetaIndicativo: ui.countryCode,
-              }
-            : {}}
-        />
-      </div>
-      <div class="lqf-field">
-        <label for={`${formId}-fabricante`}
-          >{labels?.manufacturer ?? (isEn ? 'Manufacturer / brand' : 'Fabricante / marca')}
-          <span class="req" aria-hidden="true">*</span></label
-        >
-        <input id={`${formId}-fabricante`} name="fabricante" type="text" required />
-      </div>
-      <div class="lqf-field">
+      <div class="lqf-field lqf-field--full">
         <label for={`${formId}-tipo_producto`}
-          >{labels?.productType ?? (isEn ? 'Product type' : 'Tipo de producto')}
+          >{labels?.productType ?? (isEn ? 'Product' : 'Producto')}
           <span class="req" aria-hidden="true">*</span></label
         >
         <input
@@ -190,46 +167,6 @@ const turnstileSiteKey = (
           placeholder={labels?.productPlaceholder ??
             (isEn ? 'e.g. patient monitor, autoclave…' : 'Ej. monitor de signos, autoclave…')}
         />
-      </div>
-      <div class="lqf-field">
-        <label for={`${formId}-referencias`}
-          >{labels?.skus ?? (isEn ? 'Approx. number of SKUs' : 'Referencias (aprox.)')}</label
-        >
-        <input
-          id={`${formId}-referencias`}
-          name="referencias"
-          type="text"
-          inputmode="numeric"
-          placeholder={labels?.skusPlaceholder ?? (isEn ? 'e.g. 3, 12, 40…' : 'Ej. 3, 12, 40…')}
-        />
-      </div>
-      <div class="lqf-field lqf-field--full">
-        <label for={`${formId}-tipo_proyecto`}
-          >{labels?.requestType ?? (isEn ? 'Request type' : 'Tipo de solicitud')}
-          <span class="req" aria-hidden="true">*</span></label
-        >
-        <select id={`${formId}-tipo_proyecto`} name="tipo_proyecto" required class="lqf-select">
-          <option value="">{labels?.select ?? (isEn ? 'Select…' : 'Selecciona…')}</option>
-          {projectOptions.map(opt => <option value={opt.value}>{opt.label}</option>)}
-        </select>
-      </div>
-      <div class="lqf-field">
-        <label for={`${formId}-horizonte`}
-          >{labels?.timeline ?? (isEn ? 'Timeline' : 'Horizonte')}
-          <span class="req" aria-hidden="true">*</span></label
-        >
-        <select id={`${formId}-horizonte`} name="horizonte" required class="lqf-select">
-          <option value="">{labels?.select ?? (isEn ? 'Select…' : 'Selecciona…')}</option>
-          <option value="0-3">{labels?.timeline03 ?? (isEn ? '0–3 months' : '0–3 meses')}</option>
-          <option value="4-12"
-            >{labels?.timeline412 ?? (isEn ? '4–12 months' : '4–12 meses')}</option
-          >
-          <option value="exploracion"
-            >{
-              labels?.timelineExplore ?? (isEn ? 'Early exploration' : 'Exploración temprana')
-            }</option
-          >
-        </select>
       </div>
       <div class="lqf-field lqf-field--full">
         <label for={`${formId}-mensaje`}>{labels?.message ?? (isEn ? 'Message' : 'Mensaje')}</label>
@@ -545,16 +482,9 @@ const turnstileSiteKey = (
       // name=institucion/ciudad (API); fallback empresa/pais por si hay HTML cacheado.
       const institucion = String(fd.get('institucion') ?? fd.get('empresa') ?? '').trim();
       const ciudad = String(fd.get('ciudad') ?? fd.get('pais') ?? '').trim();
-      const fabricante = String(fd.get('fabricante') ?? '').trim();
       const tipoProducto = String(fd.get('tipo_producto') ?? '').trim();
-      const referencias = String(fd.get('referencias') ?? '').trim();
       const mensaje = String(fd.get('mensaje') ?? '').trim();
-      const necesidad = [
-        `Fabricante/marca: ${fabricante}`,
-        `Tipo de producto: ${tipoProducto}`,
-        referencias ? `Referencias aprox.: ${referencias}` : null,
-        mensaje ? `Mensaje: ${mensaje}` : null,
-      ]
+      const necesidad = [`Producto: ${tipoProducto}`, mensaje ? `Mensaje: ${mensaje}` : null]
         .filter(Boolean)
         .join('\n');
 

@@ -206,9 +206,9 @@ const ES: InvimaLandingCopy = {
   ],
   rolesTitle: 'Titular, importador y CCAA',
   rolesBody: [
-    'El titular es quien figura en el registro sanitario. El fabricante es quien produce el equipo. El importador es quien introduce el producto en Colombia. Esos papeles pueden coincidir o no, según el caso.',
-    'Hay que definir desde el principio quién será el titular y quién el importador, porque eso cambia los documentos y la carta de autorización. I-ME puede actuar como importador y distribuidor y, si hace falta, como titular del registro. I-ME quiere ser un distribuidor más, no exclusivo, para que la marca del fabricante crezca todo lo posible en Colombia. I-ME no es dueño del registro de la marca.',
-    'El CCAA es el certificado de capacidad de almacenamiento y acondicionamiento que expide INVIMA. Los establecimientos importadores y comercializadores de dispositivos médicos deben cumplir los requisitos de capacidad de almacenamiento y acondicionamiento. I-ME tiene CCAA (Certificado de Capacidad de Almacenamiento y Acondicionamiento). Si su esquema de importación tiene alguna particularidad, se revisa con el producto y con la norma vigente.',
+    'INVIMA expide el registro a nombre del titular. El fabricante produce el equipo y el importador lo introduce en Colombia.',
+    'Conviene definir desde el inicio quién será el titular y quién el importador. I-ME puede actuar como importador y distribuidor y, si hace falta, como titular. Quiere ser un distribuidor más, no exclusivo, y no es dueño del registro de la marca.',
+    'El CCAA es el certificado de capacidad de almacenamiento y acondicionamiento que expide INVIMA. Los importadores y comercializadores deben cumplir esos requisitos. I-ME tiene CCAA.',
   ],
   docsTitle: 'Documentos habituales',
   docsIntro:
@@ -273,7 +273,7 @@ const ES: InvimaLandingCopy = {
     email: 'Email corporativo',
     phone: 'Teléfono o WhatsApp',
     manufacturer: 'Fabricante / marca',
-    productType: 'Tipo de producto',
+    productType: 'Producto',
     productPlaceholder: 'Ej. monitor de signos, autoclave…',
     skus: 'Referencias o modelos',
     skusPlaceholder: 'Ej. 3, 12, 40…',
@@ -405,9 +405,9 @@ const EN: InvimaLandingCopy = {
   ],
   rolesTitle: 'Holder, importer and CCAA',
   rolesBody: [
-    'The holder is the party named on the sanitary registration. The manufacturer makes the device. The importer brings the product into Colombia. Those roles may or may not be the same party.',
-    'The holder and the importer must be defined from the start, because that changes the documents and the authorization letter. I-ME can act as importer and distributor and, if needed, as holder of the registration. I-ME wants to be one more distributor, not an exclusive one, so the manufacturer’s brand can grow as much as possible in Colombia. I-ME is not the owner of the brand’s registration.',
-    'The CCAA is the storage and conditioning capacity certificate issued by INVIMA. Establishments that import and market medical devices must meet the storage and conditioning capacity requirements. I-ME holds a CCAA (storage and conditioning capacity certificate). If your import setup has any particular feature, we review it against the product and the current rules.',
+    'INVIMA issues the registration in the holder’s name. The manufacturer makes the device and the importer brings it into Colombia.',
+    'The holder and the importer should be defined from the start. I-ME can act as importer and distributor and, if needed, as holder. It wants to be one more distributor, not an exclusive one, and it is not the owner of the brand’s registration.',
+    'The CCAA is the storage and conditioning capacity certificate issued by INVIMA. Importers and marketers must meet those requirements. I-ME holds a CCAA.',
   ],
   docsTitle: 'Documents usually requested',
   docsIntro:
@@ -472,7 +472,7 @@ const EN: InvimaLandingCopy = {
     email: 'Corporate email',
     phone: 'Phone or WhatsApp',
     manufacturer: 'Manufacturer / brand',
-    productType: 'Product type',
+    productType: 'Product',
     productPlaceholder: 'e.g. patient monitor, autoclave…',
     skus: 'Models or references',
     skusPlaceholder: 'e.g. 3, 12, 40…',
