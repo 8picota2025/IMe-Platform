@@ -31,14 +31,15 @@
   color: #fff;
 }
 
-.idb-hero__grid {
+.idb-hero .idb-hero__grid {
+  width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   min-height: 28rem;
 }
 
 .idb-hero__copy {
-  padding: 4.5rem 0 4rem;
+  padding: 4.5rem 2rem 4rem max(1rem, calc((100vw - 1120px) / 2));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -392,7 +393,8 @@
     grid-template-columns: 1fr;
   }
 
-  .idb-hero__grid {
+  .idb-hero .idb-hero__grid {
+    grid-template-columns: 1fr;
     min-height: 0;
   }
 
@@ -408,7 +410,13 @@
   }
 
   .idb-hero__copy {
+    width: min(1120px, calc(100% - 2rem));
+    margin-inline: auto;
     padding: 2rem 0 1.25rem;
+  }
+
+  .idb-hero__media {
+    width: 100%;
   }
 
   .idb-bars li {

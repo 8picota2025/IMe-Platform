@@ -169,7 +169,7 @@ export const INVIMA_ZH = {
   guidesTitle: '相关说明（英文指南）',
   guides: [],
   formTitle: '申请评估',
-  formIntro: '请填写公司、国家、制造商和产品类型。接收技术资料前可先签署保密协议（NDA）。',
+  formIntro: '请填写公司、国家和产品。接收技术资料前可先签署保密协议（NDA）。',
   formNote: '可用中文书面沟通：可通过邮件、微信和本页表格用中文写信，我们借助翻译处理。不提供中文电话或中文会议。',
   closeTitle: '联系I-ME',
   closeBody:

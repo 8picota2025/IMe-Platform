@@ -52,7 +52,7 @@ export const ZH: InvimaLandingCopy = {
   ],
   processTitle: '我们如何开展工作',
   process: [
-    { title: '初步诊断', body: '请提供制造商、国家、产品类型、型号和已有证书。' },
+    { title: '初步诊断', body: '请提供公司、国家和产品，以及已有证书。' },
     { title: '分类与路径', body: '评估可能的类别和注册路径。这是专业判断，不是 INVIMA 的决定。' },
     { title: '文件审核', body: '对照自由销售证明或其他证书、厂家授权、质量文件、技术资料和标签。' },
     { title: '准备与递交', body: '在方案范围内准备资料，并协调持有人、进口商和递交。' },
@@ -99,7 +99,7 @@ export const ZH: InvimaLandingCopy = {
   ],
   formTitle: '申请产品评估',
   formIntro:
-    '请填写公司、国家、制造商、产品类型和型号。我们会回复可能的范围和下一步。服务内容以方案为准。',
+    '请填写公司、国家和产品。我们会回复可能的范围和下一步。服务内容以方案为准。',
   closeTitle: '告诉我们您的产品',
   closeBody:
     'International Medical Enterprise IME S.A.S. · CR 43 A 1 50, Medellín · +57 313 724 7353 · info@i-me.com.co · NIT 901871720-1',
@@ -216,7 +216,7 @@ export const PT: InvimaLandingCopy = {
   process: [
     {
       title: 'Diagnóstico',
-      body: 'Você envia fabricante, país, tipo de produto, modelos e os certificados que já possui.',
+      body: 'Você envia a empresa, o país, o produto e os certificados que já possui.',
     },
     {
       title: 'Classificação e rota',
@@ -299,7 +299,7 @@ export const PT: InvimaLandingCopy = {
   guides: [],
   formTitle: 'Solicite a avaliação do seu produto',
   formIntro:
-    'Informe empresa, país, fabricante, tipo de produto e modelos. Respondemos com o alcance possível e o próximo passo. A proposta confirma o serviço.',
+    'Informe empresa, país e produto. Respondemos com o alcance possível e o próximo passo. A proposta confirma o serviço.',
   closeTitle: 'Fale conosco sobre o seu produto',
   closeBody:
     'Antes de receber a documentação técnica, oferecemos um acordo de confidencialidade (NDA). International Medical Enterprise IME S.A.S. · CR 43 A 1 50, Medellín · NIT 901871720-1',

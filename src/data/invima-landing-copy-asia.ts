@@ -66,7 +66,7 @@ export const JA: InvimaLandingCopy = {
   ],
   processTitle: '進め方',
   process: [
-    { title: '診断', body: 'メーカー、国、製品種別、型式を送ってください。' },
+    { title: '診断', body: '会社、国、製品、手元の証明を送ってください。' },
     {
       title: '分類と経路',
       body: '想定されるクラスと登録経路を確認します。INVIMA の決定ではありません。',
@@ -144,7 +144,7 @@ export const JA: InvimaLandingCopy = {
   guides: [],
   formTitle: '製品評価を依頼する',
   formIntro:
-    '会社、国、メーカー、製品種別、型式を記入してください。可能な範囲と次の一歩を返信します。サービス内容は提案で確定します。',
+    '会社、国、製品を記入してください。可能な範囲と次の一歩を返信します。サービス内容は提案で確定します。',
   closeTitle: '製品についてご連絡ください',
   closeBody:
     '技術資料を受け取る前に、秘密保持契約（NDA）を提示します。International Medical Enterprise IME S.A.S. · CR 43 A 1 50, Medellín · NIT 901871720-1',
@@ -260,7 +260,7 @@ export const DE: InvimaLandingCopy = {
   process: [
     {
       title: 'Diagnose',
-      body: 'Sie senden Hersteller, Land, Produktart, Modelle und die Zertifikate, die Sie bereits haben.',
+      body: 'Sie senden Unternehmen, Land, Produkt und die Zertifikate, die Sie bereits haben.',
     },
     {
       title: 'Klassifizierung und Weg',
@@ -343,7 +343,7 @@ export const DE: InvimaLandingCopy = {
   guides: [],
   formTitle: 'Bewertung Ihres Produkts anfragen',
   formIntro:
-    'Nennen Sie Unternehmen, Land, Hersteller, Produktart und Modelle. Wir antworten mit dem möglichen Umfang und dem nächsten Schritt. Das Angebot bestätigt den Service.',
+    'Nennen Sie Unternehmen, Land und Produkt. Wir antworten mit dem möglichen Umfang und dem nächsten Schritt. Das Angebot bestätigt den Service.',
   closeTitle: 'Sprechen wir über Ihr Produkt',
   closeBody:
     'Vor dem Erhalt technischer Unterlagen bieten wir eine Geheimhaltungsvereinbarung (NDA) an. International Medical Enterprise IME S.A.S. · CR 43 A 1 50, Medellín · NIT 901871720-1',
@@ -453,7 +453,7 @@ export const KO: InvimaLandingCopy = {
   ],
   processTitle: '진행 방식',
   process: [
-    { title: '진단', body: '제조사, 국가, 제품 유형, 모델, 이미 보유한 증명서를 보내 주십시오.' },
+    { title: '진단', body: '회사, 국가, 제품, 이미 보유한 증명서를 보내 주십시오.' },
     {
       title: '분류와 경로',
       body: '예상 등급과 검토할 등록 경로를 확인합니다. 안내이며 INVIMA의 결정이 아닙니다.',
@@ -535,7 +535,7 @@ export const KO: InvimaLandingCopy = {
   guides: [],
   formTitle: '제품 평가를 요청하십시오',
   formIntro:
-    '회사, 국가, 제조사, 제품 유형, 모델을 적어 주십시오. 가능한 범위와 다음 단계를 회신합니다. 서비스 내용은 제안서에서 확정합니다.',
+    '회사, 국가, 제품을 적어 주십시오. 가능한 범위와 다음 단계를 회신합니다. 서비스 내용은 제안서에서 확정합니다.',
   closeTitle: '제품에 대해 알려 주십시오',
   closeBody:
     '기술 자료를 받기 전에 비밀유지계약(NDA)을 제안합니다. International Medical Enterprise IME S.A.S. · CR 43 A 1 50, Medellín · NIT 901871720-1',

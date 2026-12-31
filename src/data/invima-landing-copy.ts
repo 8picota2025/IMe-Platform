@@ -176,7 +176,7 @@ const ES: InvimaLandingCopy = {
   process: [
     {
       title: 'Diagnóstico',
-      body: 'Usted envía fabricante, país, tipo de producto, referencias y los certificados que ya tiene.',
+      body: 'Usted envía la empresa, el país, el producto y los certificados que ya tiene.',
     },
     {
       title: 'Clasificación y ruta',
@@ -258,7 +258,7 @@ const ES: InvimaLandingCopy = {
   guidesTitle: 'Guías informativas',
   guides: GUIDES_ES,
   formTitle: 'Solicite la evaluación de su producto',
-  formIntro: 'Indique empresa, país, fabricante y tipo de producto.',
+  formIntro: 'Indique empresa, país y producto.',
   closeTitle: 'Hablemos de su producto',
   closeBody:
     'Antes de recibir la documentación técnica, ofrecemos un acuerdo de confidencialidad (NDA). International Medical Enterprise IME S.A.S. · CR 43 A 1 50, Medellín · NIT 901871720-1',
@@ -375,7 +375,7 @@ const EN: InvimaLandingCopy = {
   process: [
     {
       title: 'Diagnosis',
-      body: 'You send the manufacturer, country, product type, models and the certificates you already hold.',
+      body: 'You send the company, country, product and the certificates you already hold.',
     },
     {
       title: 'Classification and route',
@@ -457,7 +457,7 @@ const EN: InvimaLandingCopy = {
   guidesTitle: 'Informational guides',
   guides: GUIDES_EN,
   formTitle: 'Request an assessment of your product',
-  formIntro: 'Share company, country, manufacturer and product type.',
+  formIntro: 'Share the company, country and product.',
   closeTitle: 'Tell us about your product',
   closeBody:
     'Before we receive technical documentation, we offer a confidentiality agreement (NDA). International Medical Enterprise IME S.A.S. · CR 43 A 1 50, Medellín · NIT 901871720-1',
