@@ -24,7 +24,8 @@ import {
 } from '../lib/seo';
 import { buildWhatsAppHref, IME_EMAIL } from '../lib/contacto-oficial';
 import { conBaseVistaPrevia } from '../lib/preview-base';
-import '../styles/site-faithful.css';
+import InvimaMercadoCifras from './InvimaMercadoCifras.astro';
+import '../styles/invima-direccion-b.css';
 
 interface Props {
   locale: Exclude<InvimaLandingLocale, 'zh'>;
@@ -89,75 +90,101 @@ const alternates = alternatesLandingInvima().map(item => ({
   chromeInvima={chromeInvima}
   chromeWhatsappPrefill={content.whatsappPrefill}
   omitirDescubrimientoIa={true}
-  lcpImage="/assets/img/registro-sanitario-invima-fabricantes.webp"
+  lcpImage={conBaseVistaPrevia('/assets/img/invima-landings/hero-consulta.jpg')}
 >
-  <article class="site-faithful ifl" data-ifl-root>
-    <header class="ifl-hero" aria-labelledby="ifl-h1">
-      <div class="ifl-hero__bg">
-        <img
-          src="/assets/img/registro-sanitario-invima-fabricantes.webp"
-          alt={content.heroAlt}
-          width="1600"
-          height="900"
-          loading="eager"
-          decoding="async"
-        />
-      </div>
-      <div class="container ifl-hero__inner">
-        <h1 id="ifl-h1">{content.h1}</h1>
-        <p class="ifl-hero__lead">{content.lead}</p>
-        <div class="ifl-actions">
-          <a class="btn btn-primary" href={`#${formAnchor}`} data-cta="invima-hero-primary"
+  <article class="idb">
+    <header class="idb-hero" aria-labelledby="ifl-h1">
+      <div class="idb-wrap idb-hero__grid">
+        <div class="idb-hero__copy">
+          <h1 id="ifl-h1">{content.h1}</h1>
+          <p>{content.lead}</p>
+          <a class="idb-btn" href={`#${formAnchor}`} data-cta="invima-hero-primary"
             >{content.primaryCta}</a
           >
+        </div>
+        <div class="idb-hero__media">
+          <img
+            src={conBaseVistaPrevia('/assets/img/invima-landings/hero-consulta.jpg')}
+            alt={content.heroAlt}
+            width="512"
+            height="286"
+            loading="eager"
+            decoding="async"
+          />
         </div>
       </div>
     </header>
 
-    <section class="ifl-section" aria-labelledby="ifl-proc">
-      <div class="container">
-        <h2 id="ifl-proc">{content.processTitle}</h2>
-        <ol class="ifl-steps">
-          {
-            content.process.slice(0, 4).map((step, i) => (
-              <li>
-                <span class="ifl-steps__n" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
+    <section class="idb-section" aria-labelledby="ifl-proc">
+      <div class="idb-wrap idb-split">
+        <figure>
+          <img
+            src={conBaseVistaPrevia('/assets/img/invima-landings/proceso-expediente.jpg')}
+            alt={content.heroAlt}
+            width="512"
+            height="343"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div>
+          <h2 id="ifl-proc">{content.processTitle}</h2>
+          <ol class="idb-steps">
+            {
+              content.process.slice(0, 4).map((step, i) => (
+                <li>
+                  <span class="idb-steps__n" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
       </div>
     </section>
 
-    <section class="ifl-section" aria-labelledby="ifl-roles">
-      <div class="container">
+    <section class="idb-navy" aria-labelledby="ifl-roles">
+      <div class="idb-wrap idb-navy__grid">
         <h2 id="ifl-roles">{content.rolesTitle}</h2>
-        {content.rolesBody.map(paragraph => <p>{paragraph}</p>)}
-      </div>
-    </section>
-
-    <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-docs">
-      <div class="container">
-        <header class="ifl-section__head">
-          <h2 id="ifl-docs">{content.docsTitle}</h2>
-          <p>{content.docsIntro}</p>
-        </header>
-        <ul class="ifl-list ifl-list--check">
-          {content.docs.map(item => <li>{item}</li>)}
+        <ul>
+          {content.rolesBody.map(paragraph => <li>{paragraph}</li>)}
         </ul>
       </div>
     </section>
 
-    <section class="ifl-section" aria-labelledby="ifl-faq">
-      <div class="container">
+    <InvimaMercadoCifras locale={locale} />
+
+    <section class="idb-section" aria-labelledby="ifl-docs">
+      <div class="idb-wrap idb-split">
+        <div>
+          <h2 id="ifl-docs">{content.docsTitle}</h2>
+          <p>{content.docsIntro}</p>
+          <ul class="idb-list">
+            {content.docs.map(item => <li>{item}</li>)}
+          </ul>
+        </div>
+        <figure>
+          <img
+            src={conBaseVistaPrevia('/assets/img/invima-landings/documentacion-mesa.jpg')}
+            alt={content.heroAlt}
+            width="512"
+            height="343"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <section class="idb-section idb-section--muted" aria-labelledby="ifl-faq">
+      <div class="idb-wrap idb-split">
         <h2 id="ifl-faq">{content.faqTitle}</h2>
-        <div class="ifl-faq">
+        <div class="idb-faq">
           {
             content.faqs.map(item => (
               <details>
@@ -172,10 +199,10 @@ const alternates = alternatesLandingInvima().map(item => ({
 
     {
       content.guides.length > 0 && (
-        <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-guides">
-          <div class="container">
+        <section class="idb-section" aria-labelledby="ifl-guides">
+          <div class="idb-wrap">
             <h2 id="ifl-guides">{content.guidesTitle}</h2>
-            <ul class="ifl-links">
+            <ul class="idb-links">
               {content.guides.map(guide => (
                 <li>
                   <a href={conBaseVistaPrevia(guide.href)}>{guide.title}</a>
@@ -187,21 +214,21 @@ const alternates = alternatesLandingInvima().map(item => ({
       )
     }
 
-    <section class="ifl-section ifl-section--form" id={formAnchor} aria-labelledby="ifl-form-title">
-      <div class="container">
-        <div class="ifl-form-panel">
-          <header class="ifl-section__head">
-            <h2 id="ifl-form-title">{content.formTitle}</h2>
-            <p>{content.formIntro}</p>
-            <p>{content.closeBody}</p>
-            <p>
-              <a href={`mailto:${IME_EMAIL}`}>{IME_EMAIL}</a>
-              {' · '}
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer"
-                >{content.whatsappCta}</a
-              >
-            </p>
-          </header>
+    <section class="idb-section" id={formAnchor} aria-labelledby="ifl-form-title">
+      <div class="idb-wrap idb-contact">
+        <div>
+          <h2 id="ifl-form-title">{content.formTitle}</h2>
+          <p>{content.formIntro}</p>
+          <p>{content.closeBody}</p>
+          <p>
+            <a href={`mailto:${IME_EMAIL}`}>{IME_EMAIL}</a>
+            {' · '}
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer"
+              >{content.whatsappCta}</a
+            >
+          </p>
+        </div>
+        <div>
           {
             locale === 'es' || locale === 'en' ? (
               <InvimaFabricanteForm
@@ -230,245 +257,3 @@ const alternates = alternatesLandingInvima().map(item => ({
     </section>
   </article>
 </Layout>
-
-<script>
-  import { enCadaPagina } from '../lib/ciclo-pagina';
-
-  enCadaPagina<HTMLButtonElement>('wechat-copy', '[data-copy-wechat]', (button, signal) => {
-    button.addEventListener(
-      'click',
-      async () => {
-        const id = button.dataset.copyWechat ?? '';
-        if (!id) return;
-        try {
-          await navigator.clipboard.writeText(id);
-          button.textContent = button.dataset.copied ?? button.textContent;
-        } catch {
-          button.textContent = id;
-        }
-      },
-      { signal }
-    );
-  });
-</script>
-
-<style>
-  .ifl {
-    padding-top: 5.5rem;
-  }
-  .ifl-langs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 0.85rem;
-    padding-top: 1rem;
-  }
-  .ifl-langs a {
-    color: var(--t800);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .ifl-langs a[aria-current='page'] {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-  .ifl-hero {
-    position: relative;
-    min-height: 28rem;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-  }
-  .ifl-hero__bg,
-  .ifl-hero__bg img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .ifl-hero__bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      var(--off) 28%,
-      color-mix(in srgb, var(--off) 35%, transparent)
-    );
-  }
-  .ifl-hero__inner {
-    position: relative;
-    z-index: 1;
-    padding-block: 5rem 2.5rem;
-  }
-  .ifl-hero h1 {
-    margin: 0.75rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem);
-    line-height: 1.15;
-    max-width: 22ch;
-    color: var(--ink);
-  }
-  .ifl-hero__lead {
-    margin: 1rem 0 0;
-    max-width: 40rem;
-    line-height: 1.55;
-  }
-  .ifl-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-  }
-  .ifl-trustbar {
-    background: var(--t900);
-    color: var(--white);
-    padding: 0.9rem 0;
-  }
-  .ifl-trustbar ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    font-weight: 600;
-  }
-  .ifl-trustbar li {
-    max-width: 100%;
-  }
-  .ifl-section {
-    padding: 3.25rem 0;
-  }
-  .ifl-section--tint {
-    background: color-mix(in srgb, var(--t900) 4%, transparent);
-  }
-  .ifl-section h2 {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-display);
-    color: var(--ink);
-  }
-  .ifl-section p {
-    margin: 0 0 0.85rem;
-    line-height: 1.6;
-    color: var(--text);
-  }
-  .ifl-cards {
-    list-style: none;
-    margin: 1.25rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 1rem;
-  }
-  @media (min-width: 800px) {
-    .ifl-cards {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  .ifl-cards li {
-    background: var(--white);
-    border: 1px solid color-mix(in srgb, var(--t900) 12%, transparent);
-    border-radius: var(--radius);
-    padding: 1.1rem 1.15rem;
-  }
-  .ifl-cards h3 {
-    margin: 0 0 0.4rem;
-    font-size: 1.02rem;
-  }
-  .ifl-cards p {
-    margin: 0;
-  }
-  .ifl-steps {
-    list-style: none;
-    margin: 1rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 0.85rem;
-  }
-  .ifl-steps li {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.75rem;
-    background: var(--white);
-    border: 1px solid color-mix(in srgb, var(--t900) 12%, transparent);
-    border-radius: var(--radius);
-    padding: 1rem;
-  }
-  .ifl-steps__n {
-    font-weight: 800;
-    color: var(--t800);
-  }
-  .ifl-list {
-    margin: 0;
-    padding-left: 1.15rem;
-    display: grid;
-    gap: 0.55rem;
-  }
-  .ifl-list--check {
-    list-style: none;
-    padding-left: 0;
-  }
-  .ifl-faq {
-    display: grid;
-    gap: 0.6rem;
-    max-width: 48rem;
-  }
-  .ifl-faq details {
-    background: var(--white);
-    border: 1px solid color-mix(in srgb, var(--t900) 12%, transparent);
-    border-radius: var(--radius);
-    padding: 0.2rem 1rem;
-  }
-  .ifl-faq summary {
-    cursor: pointer;
-    font-weight: 700;
-    padding: 0.85rem 0;
-  }
-  .ifl-links {
-    list-style: none;
-    margin: 0.75rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 0.4rem;
-  }
-  .ifl-form-panel {
-    background: var(--white);
-    border: 1px solid color-mix(in srgb, var(--t900) 12%, transparent);
-    border-radius: var(--radius);
-    padding: 1.5rem 1.2rem 1.75rem;
-  }
-  .ifl-cta-band {
-    background: var(--t100);
-    padding: 2.25rem 0 3rem;
-  }
-  .ifl-cta-band a {
-    color: var(--t800);
-    font-weight: 700;
-  }
-  .ifl-wechat {
-    display: grid;
-    gap: 0.5rem;
-    margin: 0.75rem 0;
-  }
-  .ifl-wechat p {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem;
-    margin: 0;
-  }
-  .ifl-wechat img {
-    width: 120px;
-    height: 120px;
-  }
-  .ifl-copy {
-    min-height: 44px;
-    padding: 0.35rem 0.8rem;
-    border: 1px solid var(--t800);
-    background: var(--white);
-    color: var(--t800);
-    border-radius: 6px;
-    font: inherit;
-    cursor: pointer;
-  }
-</style>

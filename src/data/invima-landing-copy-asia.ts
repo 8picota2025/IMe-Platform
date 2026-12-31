@@ -5,11 +5,11 @@
 import type { InvimaLandingCopy } from './invima-landing-copy';
 
 export const JA: InvimaLandingCopy = {
-  heroAlt: 'INVIMA登録の準備に用いる技術資料と医療機器',
-  title: '海外メーカー向け INVIMA 医療機器登録サービス',
+  heroAlt: '診察台と診断機器がある診察室。規制サービスの参考画像',
+  title: 'コロンビアINVIMA医療機器登録 | I-ME',
   description:
     'コロンビアで医療機器・生物医学機器を販売したい海外メーカー向けの INVIMA 衛生登録サービス。製品の初期評価を依頼できます。',
-  h1: 'メーカー向け INVIMA 登録',
+  h1: 'コロンビアINVIMA医療機器登録',
   lead: '製品を評価し、書類を整えます。判断は INVIMA が行います。',
   primaryCta: '評価を依頼する',
   whatsappCta: 'WhatsApp +57 313 724 7353',
@@ -188,11 +188,11 @@ export const JA: InvimaLandingCopy = {
 };
 
 export const DE: InvimaLandingCopy = {
-  heroAlt: 'Technische Unterlagen und Medizinprodukte für die INVIMA-Registrierung',
-  title: 'INVIMA-Registrierung für ausländische Medizinproduktehersteller',
+  heroAlt: 'Behandlungsraum mit Liege und Diagnosegerät, Referenzbild des regulatorischen Dienstes',
+  title: 'INVIMA-Zulassung (Registro Sanitario) für Medizinprodukte | I-ME',
   description:
     'INVIMA-Registrierung für Hersteller, die Medizinprodukte und biomedizinische Geräte in Kolumbien verkaufen möchten. Produktbewertung anfragen.',
-  h1: 'INVIMA-Registrierung für Hersteller',
+  h1: 'INVIMA-Zulassung (Registro Sanitario) für Medizinprodukte',
   lead: 'Wir bewerten das Produkt und bereiten das Dossier vor. Die Entscheidung trifft INVIMA.',
   primaryCta: 'Bewertung anfragen',
   whatsappCta: 'WhatsApp +57 313 724 7353',
@@ -389,11 +389,11 @@ export const DE: InvimaLandingCopy = {
 };
 
 export const KO: InvimaLandingCopy = {
-  heroAlt: 'INVIMA 등록을 위해 준비하는 기술 문서와 의료기기',
-  title: '해외 제조사를 위한 INVIMA 의료기기 등록 서비스',
+  heroAlt: '진료대와 진단 장비가 있는 진료실. 규제 서비스 참고 이미지',
+  title: '콜롬비아 INVIMA 의료기기 등록 | I-ME',
   description:
     '콜롬비아에서 의료기기와 생체의공학 장비를 판매하려는 해외 제조사를 위한 INVIMA 위생 등록 서비스입니다. 제품 초기 평가를 요청할 수 있습니다.',
-  h1: '제조사를 위한 INVIMA 등록',
+  h1: '콜롬비아 INVIMA 의료기기 등록',
   lead: '제품을 평가하고 서류를 준비합니다. 결정은 INVIMA가 합니다.',
   primaryCta: '평가 요청',
   whatsappCta: 'WhatsApp +57 313 724 7353',

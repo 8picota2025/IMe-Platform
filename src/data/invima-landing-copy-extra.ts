@@ -144,11 +144,11 @@ export const ZH: InvimaLandingCopy = {
 
 export const PT: InvimaLandingCopy = {
   heroAlt:
-    'Documentos técnicos e equipamentos biomédicos preparados para o registro sanitário INVIMA',
-  title: 'Registro sanitário INVIMA para fabricantes estrangeiros',
+    'Consultório com maca e equipamento de diagnóstico, imagem de referência do serviço regulatório',
+  title: 'Registro Sanitário INVIMA de dispositivos médicos | I-ME',
   description:
     'Serviço de registro sanitário INVIMA para fabricantes que querem vender dispositivos e equipamentos biomédicos na Colômbia. Avaliação inicial do produto.',
-  h1: 'Registro sanitário INVIMA para fabricantes',
+  h1: 'Registro Sanitário INVIMA de dispositivos médicos',
   lead: 'Avaliamos o produto e preparamos o dossiê. A decisão cabe ao INVIMA.',
   primaryCta: 'Solicitar avaliação',
   whatsappCta: 'WhatsApp +57 313 724 7353',

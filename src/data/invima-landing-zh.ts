@@ -37,17 +37,17 @@ export const INVIMA_ZH_TEXTOS_RESERVADOS = {
 } as const;
 
 export const INVIMA_ZH = {
-  title: '哥伦比亚医疗器械注册服务｜INVIMA注册与持证人-I-ME',
+  title: '哥伦比亚INVIMA医疗器械注册 | 哥伦比亚医疗器械注册 | I-ME',
   description:
     '哥伦比亚医疗器械注册服务：为中国及海外制造商说明INVIMA卫生注册、销售许可、持证人与进口商安排。欢迎提交产品资料，获取初步评估与下一步。',
   keywords:
     '哥伦比亚医疗器械注册,哥伦比亚INVIMA注册,哥伦比亚INVIMA认证,医疗器械出口哥伦比亚,哥伦比亚医疗器械注册持有人,哥伦比亚医疗器械注册流程,拉美医疗器械注册,南美医疗器械准入',
-  h1: '哥伦比亚医疗器械注册',
+  h1: '哥伦比亚INVIMA医疗器械注册',
   lead: '医疗器械要在哥伦比亚销售，通常需要先取得INVIMA卫生注册；受控技术生物医学设备则需要销售许可。具体适用哪一种，需按产品确认。',
   primaryCta: '申请评估',
   whatsappCta: 'WhatsApp +57 313 724 7353',
   whatsappPrefill: '您好，我是医疗器械制造商，希望了解哥伦比亚INVIMA注册和注册证持有人安排。',
-  imageAlt: '哥伦比亚医疗器械注册服务说明图，画面为明亮的设备资料准备场景',
+  imageAlt: '诊室，可见检查床和诊断设备，用作注册服务的参考图',
   crumbHome: '首页',
   sections: [
     {

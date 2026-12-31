@@ -1,0 +1,118 @@
+---
+/**
+ * Gráficos de importación para las landings INVIMA.
+ * HTML y SVG accesibles. Sin datos distintos de UN Comtrade 2018–2024.
+ */
+import type { InvimaLandingLocale } from '../i18n/invima-landings-rutas';
+import {
+  formatoCifra,
+  INVIMA_MERCADO_COPY,
+  INVIMA_ORIGEN_2024,
+  INVIMA_TOTAL_ANUAL,
+} from '../data/invima-mercado-cifras';
+
+interface Props {
+  locale: InvimaLandingLocale;
+}
+
+const { locale } = Astro.props;
+const copy = INVIMA_MERCADO_COPY[locale];
+const maxPct = INVIMA_ORIGEN_2024[0].pct;
+const values = INVIMA_TOTAL_ANUAL.map(item => item.value);
+const min = Math.min(...values);
+const max = Math.max(...values);
+const span = max - min || 1;
+const puntos = INVIMA_TOTAL_ANUAL.map((item, index) => {
+  const x = 48 + index * 78;
+  const y = 188 - ((item.value - min) / span) * 120;
+  return { ...item, x, y };
+});
+const linea = puntos.map(punto => `${punto.x},${punto.y}`).join(' ');
+---
+
+<section class="idb-section idb-section--muted" id="mercado" aria-labelledby="idb-mercado">
+  <div class="idb-wrap">
+    <h2 id="idb-mercado">{copy.sectionTitle}</h2>
+    <div class="idb-charts">
+      <figure class="idb-chart">
+        <figcaption>{copy.origenTitle}</figcaption>
+        <ul class="idb-bars">
+          {
+            INVIMA_ORIGEN_2024.map(item => (
+              <li>
+                <span class="idb-bars__name">{copy.paises[item.key]}</span>
+                <span class="idb-bars__track" aria-hidden="true">
+                  <span class="idb-bars__fill" style={`width:${(item.pct / maxPct) * 100}%`} />
+                </span>
+                <span class="idb-bars__value">{formatoCifra(locale, item.pct)}%</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="idb-source">{copy.fuente}</p>
+      </figure>
+      <figure class="idb-chart">
+        <figcaption>{copy.totalTitle}</figcaption>
+        <svg class="idb-line" viewBox="0 0 560 240" role="img" aria-label={copy.totalTitle}>
+          <line x1="36" y1="200" x2="540" y2="200" stroke="#E3E6EA" stroke-width="1"></line>
+          <polyline points={linea} fill="none" stroke="#0A2350" stroke-width="2"></polyline>
+          {
+            puntos.map(punto => (
+              <g>
+                <circle cx={punto.x} cy={punto.y} r="3.5" fill="#0F4C5C" />
+                <text
+                  x={punto.x}
+                  y={punto.y - 10}
+                  text-anchor="middle"
+                  fill="#0A2350"
+                  font-size="12"
+                >
+                  {formatoCifra(locale, punto.value)}
+                </text>
+                <text x={punto.x} y="222" text-anchor="middle" fill="#0B1F3A" font-size="12">
+                  {punto.year}
+                </text>
+              </g>
+            ))
+          }
+        </svg>
+        <table class="idb-table visually-hidden">
+          <caption class="visually-hidden">{copy.totalTitle}</caption>
+          <thead>
+            <tr>
+              <th scope="col"
+                >{
+                  locale === 'es'
+                    ? 'Año'
+                    : locale === 'en'
+                      ? 'Year'
+                      : locale === 'pt'
+                        ? 'Ano'
+                        : locale === 'de'
+                          ? 'Jahr'
+                          : locale === 'ja'
+                            ? '年'
+                            : locale === 'ko'
+                              ? '연도'
+                              : '年份'
+                }</th
+              >
+              <th scope="col">{copy.totalTitle}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              INVIMA_TOTAL_ANUAL.map(item => (
+                <tr>
+                  <th scope="row">{item.year}</th>
+                  <td>{formatoCifra(locale, item.value)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="idb-source">{copy.fuente}</p>
+      </figure>
+    </div>
+  </div>
+</section>

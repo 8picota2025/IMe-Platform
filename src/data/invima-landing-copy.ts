@@ -104,11 +104,11 @@ const GUIDES_EN = [
 
 const ES: InvimaLandingCopy = {
   heroAlt:
-    'Documentación técnica y equipos biomédicos preparados para el registro sanitario INVIMA',
-  title: 'Registro sanitario INVIMA para fabricantes extranjeros',
+    'Consultorio con camilla y equipo de diagnóstico, imagen de referencia del servicio regulatorio',
+  title: 'Registro Sanitario INVIMA de dispositivos médicos | I-ME',
   description:
     'Servicio de registro sanitario INVIMA para fabricantes que quieren vender dispositivos y equipos biomédicos en Colombia. Evaluación inicial de su producto.',
-  h1: 'Registro sanitario INVIMA para fabricantes',
+  h1: 'Registro Sanitario INVIMA de dispositivos médicos',
   lead: 'Evaluamos el producto y preparamos el expediente. La decisión corresponde a INVIMA.',
   primaryCta: 'Solicitar evaluación',
   whatsappCta: 'WhatsApp +57 313 724 7353',
@@ -303,11 +303,11 @@ const ES: InvimaLandingCopy = {
 
 const EN: InvimaLandingCopy = {
   heroAlt:
-    'Technical documents and biomedical equipment prepared for INVIMA registration in Colombia',
-  title: 'INVIMA Registration Service for Foreign Medical Device Manufacturers',
+    'Examination room with a couch and diagnostic equipment, reference image for the regulatory service',
+  title: 'INVIMA Sanitary Registration of Medical Devices | I-ME',
   description:
     'INVIMA sanitary registration support for manufacturers that want to sell medical devices and biomedical equipment in Colombia. Request a product assessment.',
-  h1: 'INVIMA registration for manufacturers',
+  h1: 'INVIMA Sanitary Registration of Medical Devices',
   lead: 'We assess the product and prepare the dossier. INVIMA makes the decision.',
   primaryCta: 'Request assessment',
   whatsappCta: 'WhatsApp +57 313 724 7353',

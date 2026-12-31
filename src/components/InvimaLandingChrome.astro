@@ -34,7 +34,12 @@ const cookiesHref = conBaseVistaPrevia(chrome.cookiesHref);
     <header class="ilc-header">
       <div class="ilc-header__inner">
         <a class="ilc-header__logo" href={home} aria-label={chrome.logoLabel}>
-          <img src="/assets/img/logo-ime-site-240.webp" alt="" width="120" height="40" />
+          <img
+            src={conBaseVistaPrevia('/assets/img/logo-ime-site-240.webp')}
+            alt="I-ME"
+            width="120"
+            height="40"
+          />
         </a>
         <nav class="ilc-header__nav" aria-label={chrome.navLabel}>
           {INVIMA_LANDING_LOCALES.map(code => (
@@ -77,8 +82,9 @@ const cookiesHref = conBaseVistaPrevia(chrome.cookiesHref);
 
 <style>
   .ilc-header {
-    border-bottom: 1px solid var(--border);
-    background: var(--white);
+    border-bottom: 1px solid #e3e6ea;
+    background: #fff;
+    font-family: Inter, 'Inter reserva', 'Inter reserva Android', sans-serif;
   }
   .ilc-header__inner,
   .ilc-footer__inner {
@@ -103,18 +109,21 @@ const cookiesHref = conBaseVistaPrevia(chrome.cookiesHref);
     gap: 0.85rem 1.1rem;
   }
   .ilc-header__cta {
-    border: 1px solid var(--t900);
+    border: 1px solid #0a2350;
+    border-radius: 4px;
     padding: 0.35rem 0.7rem;
+    font-weight: 500;
   }
   .ilc-header__nav a,
   .ilc-footer a {
-    color: var(--t900);
-    font-weight: 650;
+    color: #0b1f3a;
+    font-weight: 500;
   }
   .ilc-footer {
-    border-top: 1px solid var(--border);
-    background: var(--white);
+    border-top: 1px solid #e3e6ea;
+    background: #f6f7f8;
     padding: 1.75rem 0 2rem;
+    font-family: Inter, 'Inter reserva', 'Inter reserva Android', sans-serif;
   }
   .ilc-footer__inner {
     display: grid;
@@ -132,7 +141,7 @@ const cookiesHref = conBaseVistaPrevia(chrome.cookiesHref);
   }
   .ilc-header a:focus-visible,
   .ilc-footer a:focus-visible {
-    outline: 2px solid var(--t900);
+    outline: 2px solid #0f4c5c;
     outline-offset: 3px;
   }
 </style>

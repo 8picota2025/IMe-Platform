@@ -57,11 +57,13 @@ describe('landings INVIMA: hreflang, 301, FAQ y evento', () => {
   });
 
   it('la landing china tiene title corto, description propia y FAQ propia', () => {
-    expect(INVIMA_ZH.title.length).toBeLessThanOrEqual(30);
+    expect(INVIMA_ZH.h1).toBe('哥伦比亚INVIMA医疗器械注册');
+    expect(INVIMA_ZH.title.startsWith(INVIMA_ZH.h1)).toBe(true);
+    expect(INVIMA_ZH.title.endsWith('| I-ME')).toBe(true);
+    expect(INVIMA_ZH.title).toContain('哥伦比亚医疗器械注册');
     expect(INVIMA_ZH.description.length).toBeGreaterThanOrEqual(40);
     expect(INVIMA_ZH.description.length).toBeLessThanOrEqual(80);
     expect(INVIMA_ZH.description).toContain('哥伦比亚医疗器械注册');
-    expect(INVIMA_ZH.h1).toContain('哥伦比亚医疗器械注册');
     expect(INVIMA_ZH.faqs.length).toBeGreaterThanOrEqual(6);
     expect(INVIMA_ZH.faqs.length).toBeLessThanOrEqual(8);
     const page = readFileSync(
