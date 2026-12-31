@@ -32,9 +32,11 @@ const links = [
 
 const altLocale: Locale = locale === 'es' ? 'en' : 'es';
 const altHref = getLocalizedPath(currentPath, altLocale);
+const catalogPath = getLocalizedPath('/catalogo', locale);
+const enCatalogo = /\/(?:es\/catalogo|en\/catalog)(?:\/|$)/.test(currentPath);
 ---
 
-<header class="navbar" id="navbar" role="banner">
+<header class:list={['navbar', { 'navbar--con-buscar': !enCatalogo }]} id="navbar" role="banner">
   <div class="navbar__inner container">
     <!-- Logo -->
     <a
@@ -83,6 +85,37 @@ const altHref = getLocalizedPath(currentPath, altLocale);
 
     <!-- Right actions -->
     <div class="navbar__actions">
+      {
+        !enCatalogo && (
+          <button
+            id="nav-buscar-btn"
+            class="navbar__icon-btn navbar__buscar-btn"
+            type="button"
+            aria-label={t(locale, 'nav.buscar')}
+            aria-expanded="false"
+            aria-controls="navbar-buscar-panel"
+            data-label-abrir={t(locale, 'nav.buscar')}
+            data-label-cerrar={t(locale, 'nav.cerrar_buscar')}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+          </button>
+        )
+      }
+
       <!-- Selector de idioma -->
       {
         !monolingual && (
@@ -262,6 +295,31 @@ const altHref = getLocalizedPath(currentPath, altLocale);
   </div>
 </header>
 
+{
+  !enCatalogo && (
+    <div id="navbar-buscar-panel" class="navbar__buscar" hidden>
+      <form class="navbar__buscar-form container" role="search" method="get" action={catalogPath}>
+        <label class="sr-only" for="navbar-buscar-q">
+          {t(locale, 'catalogo.buscar_label')}
+        </label>
+        <input
+          id="navbar-buscar-q"
+          class="navbar__buscar-input"
+          name="q"
+          type="search"
+          enterkeyhint="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder={t(locale, 'catalogo.guiado_placeholder')}
+        />
+        <button class="btn btn-primary navbar__buscar-submit" type="submit">
+          {t(locale, 'catalogo.guiado_buscar')}
+        </button>
+      </form>
+    </div>
+  )
+}
+
 <!-- Mobile menu -->
 <div
   id="mobile-menu"
@@ -429,6 +487,56 @@ const altHref = getLocalizedPath(currentPath, altLocale);
     opacity: 0.5;
     cursor: not-allowed;
   }
+  .navbar__buscar-btn {
+    display: none;
+  }
+  @media (max-width: 1023px) {
+    .navbar--con-buscar .navbar__buscar-btn {
+      display: flex;
+    }
+  }
+  .navbar__buscar {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    padding: 0.55rem 0;
+  }
+  :global([data-theme='dark']) .navbar__buscar {
+    background: rgba(11, 27, 34, 0.98);
+  }
+  .navbar__buscar[hidden] {
+    display: none;
+  }
+  .navbar__buscar-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .navbar__buscar-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    border: 1px solid var(--border-mid);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    padding: 0.55rem 0.85rem;
+  }
+  .navbar__buscar-input:focus {
+    outline: 2px solid var(--t800);
+    outline-offset: 2px;
+  }
+  .navbar__buscar-submit {
+    min-height: 44px;
+    min-width: 44px;
+    flex: none;
+  }
   .navbar__cart-badge {
     position: absolute;
     top: -4px;
@@ -504,7 +612,7 @@ const altHref = getLocalizedPath(currentPath, altLocale);
       opacity 260ms var(--ease);
   }
   /* Pantallas muy estrechas (320-400px): sin desbordamiento horizontal en la cabecera */
-  @media (max-width: 400px) {
+  @media (max-width: 430px) {
     .navbar__inner {
       gap: 0.5rem;
     }
@@ -513,6 +621,9 @@ const altHref = getLocalizedPath(currentPath, altLocale);
     }
     .navbar__logo img {
       height: 32px;
+    }
+    .navbar--con-buscar .navbar__lang-btn {
+      display: none;
     }
   }
   .navbar__hamburger[aria-expanded='true'] .hamburger-bar:nth-child(1) {
@@ -585,6 +696,9 @@ const altHref = getLocalizedPath(currentPath, altLocale);
       themeBtn: document.getElementById('theme-toggle'),
       menuToggle: document.getElementById('menu-toggle'),
       mobileMenu: document.getElementById('mobile-menu'),
+      buscarBtn: document.getElementById('nav-buscar-btn'),
+      buscarPanel: document.getElementById('navbar-buscar-panel'),
+      buscarInput: document.getElementById('navbar-buscar-q'),
       carritoBtn: document.getElementById('nav-carrito-btn'),
       carritoBadge: document.getElementById('nav-carrito-badge'),
       cotizacionBtn: document.getElementById('nav-cotizacion-btn'),
@@ -651,6 +765,28 @@ const altHref = getLocalizedPath(currentPath, altLocale);
   win.__imeSetCarritoExpanded = (expanded: boolean) =>
     setDrawerTriggerExpanded('nav-carrito-btn', expanded);
 
+  function closeSearch(options?: { restoreFocus?: boolean }) {
+    const { buscarBtn, buscarPanel } = getNavbarElements();
+    if (!buscarBtn || !buscarPanel) return;
+    buscarPanel.setAttribute('hidden', '');
+    buscarBtn.setAttribute('aria-expanded', 'false');
+    buscarBtn.setAttribute(
+      'aria-label',
+      buscarBtn.dataset['labelAbrir'] ?? buscarBtn.getAttribute('aria-label') ?? 'Buscar'
+    );
+    if (options?.restoreFocus !== false) buscarBtn.focus();
+  }
+
+  function openSearch() {
+    const { buscarBtn, buscarPanel, buscarInput, menuToggle } = getNavbarElements();
+    if (!buscarBtn || !buscarPanel) return;
+    if (menuToggle?.getAttribute('aria-expanded') === 'true') closeMenu({ restoreFocus: false });
+    buscarPanel.removeAttribute('hidden');
+    buscarBtn.setAttribute('aria-expanded', 'true');
+    buscarBtn.setAttribute('aria-label', buscarBtn.dataset['labelCerrar'] ?? 'Cerrar búsqueda');
+    if (buscarInput instanceof HTMLInputElement) buscarInput.focus();
+  }
+
   function closeMenu(options?: { restoreFocus?: boolean }) {
     const { mobileMenu, menuToggle } = getNavbarElements();
     if (!mobileMenu || !menuToggle) return;
@@ -666,6 +802,7 @@ const altHref = getLocalizedPath(currentPath, altLocale);
   function openMenu() {
     const { mobileMenu, menuToggle } = getNavbarElements();
     if (!mobileMenu || !menuToggle) return;
+    closeSearch({ restoreFocus: false });
     resetTransientUiState();
     mobileMenu.removeAttribute('hidden');
     menuToggle.setAttribute('aria-expanded', 'true');
@@ -675,7 +812,8 @@ const altHref = getLocalizedPath(currentPath, altLocale);
   }
 
   function initNavbar() {
-    const { themeBtn, menuToggle, mobileMenu, carritoBtn, cotizacionBtn } = getNavbarElements();
+    const { themeBtn, menuToggle, mobileMenu, carritoBtn, cotizacionBtn, buscarBtn } =
+      getNavbarElements();
 
     syncScrollShadow();
 
@@ -755,6 +893,15 @@ const altHref = getLocalizedPath(currentPath, altLocale);
       });
     }
 
+    if (buscarBtn && buscarBtn.dataset['imeBound'] !== 'true') {
+      buscarBtn.dataset['imeBound'] = 'true';
+      buscarBtn.addEventListener('click', () => {
+        const abierto = buscarBtn.getAttribute('aria-expanded') === 'true';
+        if (abierto) closeSearch();
+        else openSearch();
+      });
+    }
+
     if (win.__imeNavbarGetCarritoCantidad) {
       renderCarritoBadge(win.__imeNavbarGetCarritoCantidad());
     }
@@ -775,13 +922,19 @@ const altHref = getLocalizedPath(currentPath, altLocale);
     );
 
     document.addEventListener('keydown', e => {
-      const { menuToggle } = getNavbarElements();
-      if (e.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+      const { menuToggle, buscarBtn } = getNavbarElements();
+      if (e.key !== 'Escape') return;
+      if (buscarBtn?.getAttribute('aria-expanded') === 'true') {
+        closeSearch();
+        return;
+      }
+      if (menuToggle?.getAttribute('aria-expanded') === 'true') {
         closeMenu();
       }
     });
 
     document.addEventListener('astro:page-load', () => {
+      closeSearch({ restoreFocus: false });
       initNavbar();
     });
   }

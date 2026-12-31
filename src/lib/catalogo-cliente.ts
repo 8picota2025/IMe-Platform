@@ -659,9 +659,16 @@ export function initCatalogo(locale: Locale): () => void {
   }
 
   function scrollToResultados(): void {
-    if (!resultadosEl) return;
+    const toolbar = document.querySelector('.catalogo__toolbar');
+    const destino = toolbar instanceof HTMLElement ? toolbar : resultadosEl;
+    if (!destino) return;
+    const sticky = document.querySelector('.buscador-guiado');
+    const bajoSticky =
+      sticky instanceof HTMLElement ? sticky.getBoundingClientRect().bottom + 8 : 86;
+    const caja = destino.getBoundingClientRect();
+    if (caja.top >= bajoSticky && caja.top < window.innerHeight - 48) return;
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    resultadosEl.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' });
+    destino.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' });
   }
 
   function syncBuscadorResultados(): void {
@@ -1000,11 +1007,17 @@ export function initCatalogo(locale: Locale): () => void {
       }
       if (tipoLista) tipoLista.innerHTML = '';
       if (contador) {
+        let total = visibles.length;
+        if (staticPage && !hasActiveFilters()) {
+          const items = await loadCatalogoIndex();
+          if (signal.aborted) return;
+          if (items.length > 0) total = items.length;
+        }
         const etiqueta =
-          visibles.length === 1
+          total === 1
             ? t(locale, 'catalogo.resultados_un')
             : t(locale, 'catalogo.resultados_otros');
-        contador.textContent = `${visibles.length} ${etiqueta}`;
+        contador.textContent = `${total} ${etiqueta}`;
       }
       renderPaginacion(totalPaginas, state.pagina);
       syncBuscadorResultados();
@@ -1085,11 +1098,17 @@ export function initCatalogo(locale: Locale): () => void {
     });
 
     if (contador) {
+      let total = visibles.length;
+      // Sin filtros, el HTML estático solo incluye la página actual (48 fichas).
+      // El contador debe decir el total del catálogo, no el tamaño de esa página.
+      if (staticPage && !hasActiveFilters()) {
+        const items = await loadCatalogoIndex();
+        if (signal.aborted) return;
+        if (items.length > 0) total = items.length;
+      }
       const etiqueta =
-        visibles.length === 1
-          ? t(locale, 'catalogo.resultados_un')
-          : t(locale, 'catalogo.resultados_otros');
-      contador.textContent = `${visibles.length} ${etiqueta}`;
+        total === 1 ? t(locale, 'catalogo.resultados_un') : t(locale, 'catalogo.resultados_otros');
+      contador.textContent = `${total} ${etiqueta}`;
     }
 
     if (sinResultados) sinResultados.hidden = visibles.length > 0;
@@ -1746,7 +1765,15 @@ export function initCatalogo(locale: Locale): () => void {
   syncFiltrosUI();
   applyFiltros();
   initComparador();
-  if (state.q) scrollToResultados();
+  if (state.q) {
+    const toolbar = document.querySelector('.catalogo__toolbar');
+    if (
+      toolbar instanceof HTMLElement &&
+      toolbar.getBoundingClientRect().top > window.innerHeight
+    ) {
+      scrollToResultados();
+    }
+  }
 
   return () => {
     control.abort();
