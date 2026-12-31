@@ -4,8 +4,13 @@
  * No sustituye el Navbar ni el Footer del resto del sitio.
  */
 import { chromeLandingInvima, type InvimaChromeLocale } from '../data/invima-landing-chrome';
-import { buildWhatsAppHref, IME_EMAIL } from '../lib/contacto-oficial';
-import { INVIMA_LANDING_PATHS } from '../i18n/invima-landings-rutas';
+import { IME_EMAIL } from '../lib/contacto-oficial';
+import {
+  INVIMA_LANDING_LOCALES,
+  INVIMA_LANDING_NAV,
+  INVIMA_LANDING_PATHS,
+} from '../i18n/invima-landings-rutas';
+import { conBaseVistaPrevia } from '../lib/preview-base';
 
 interface Props {
   locale: InvimaChromeLocale;
@@ -13,10 +18,15 @@ interface Props {
   whatsappPrefill: string;
 }
 
-const { locale, parte, whatsappPrefill } = Astro.props;
+const { locale, parte } = Astro.props;
 const chrome = chromeLandingInvima(locale);
-const home = INVIMA_LANDING_PATHS[locale];
-const whatsappHref = buildWhatsAppHref(whatsappPrefill);
+const home =
+  locale === 'es' || locale === 'en'
+    ? conBaseVistaPrevia(`/${locale}/`)
+    : conBaseVistaPrevia(INVIMA_LANDING_PATHS[locale]);
+const privacyHref = conBaseVistaPrevia(chrome.privacyHref);
+const habeasHref = conBaseVistaPrevia(chrome.habeasHref);
+const cookiesHref = conBaseVistaPrevia(chrome.cookiesHref);
 ---
 
 {
@@ -27,9 +37,18 @@ const whatsappHref = buildWhatsAppHref(whatsappPrefill);
           <img src="/assets/img/logo-ime-site-240.webp" alt="" width="120" height="40" />
         </a>
         <nav class="ilc-header__nav" aria-label={chrome.navLabel}>
-          <a href="#invima-fabricantes-form">{chrome.navForm}</a>
-          <a href={whatsappHref}>{chrome.navWhatsapp}</a>
-          <a href={`mailto:${IME_EMAIL}`}>{chrome.navEmail}</a>
+          {INVIMA_LANDING_LOCALES.map(code => (
+            <a
+              href={conBaseVistaPrevia(INVIMA_LANDING_PATHS[code])}
+              hreflang={code === 'zh' ? 'zh-Hans' : code}
+              aria-current={code === locale ? 'page' : undefined}
+            >
+              {INVIMA_LANDING_NAV[code]}
+            </a>
+          ))}
+          <a class="ilc-header__cta" href="#invima-fabricantes-form">
+            {chrome.navForm}
+          </a>
         </nav>
       </div>
     </header>
@@ -43,14 +62,14 @@ const whatsappHref = buildWhatsAppHref(whatsappPrefill);
         <p>
           <a href={`mailto:${IME_EMAIL}`}>{IME_EMAIL}</a>
           {' · '}
-          <a href={whatsappHref}>+57 313 724 7353</a>
+          <a href="tel:+573137247353">+57 313 724 7353</a>
         </p>
         <nav aria-label={chrome.footerLabel}>
-          <a href={chrome.privacyHref}>{chrome.privacy}</a>
-          <a href={chrome.habeasHref}>{chrome.habeas}</a>
-          <a href={chrome.cookiesHref}>{chrome.cookies}</a>
+          <a href={privacyHref}>{chrome.privacy}</a>
+          <a href={habeasHref}>{chrome.habeas}</a>
+          <a href={cookiesHref}>{chrome.cookies}</a>
         </nav>
-        <p class="ilc-footer__note">{chrome.legalNote}</p>
+        {chrome.legalNote && <p class="ilc-footer__note">{chrome.legalNote}</p>}
       </div>
     </footer>
   )
@@ -82,6 +101,10 @@ const whatsappHref = buildWhatsAppHref(whatsappPrefill);
     display: flex;
     flex-wrap: wrap;
     gap: 0.85rem 1.1rem;
+  }
+  .ilc-header__cta {
+    border: 1px solid var(--t900);
+    padding: 0.35rem 0.7rem;
   }
   .ilc-header__nav a,
   .ilc-footer a {

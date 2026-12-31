@@ -62,7 +62,8 @@ describe('landings INVIMA: hreflang, 301, FAQ y evento', () => {
     expect(INVIMA_ZH.description.length).toBeLessThanOrEqual(80);
     expect(INVIMA_ZH.description).toContain('哥伦比亚医疗器械注册');
     expect(INVIMA_ZH.h1).toContain('哥伦比亚医疗器械注册');
-    expect(INVIMA_ZH.faqs.length).toBeGreaterThanOrEqual(12);
+    expect(INVIMA_ZH.faqs.length).toBeGreaterThanOrEqual(6);
+    expect(INVIMA_ZH.faqs.length).toBeLessThanOrEqual(8);
     const page = readFileSync(
       new URL('../pages/zh/invima-zhuce-zhizaoshang.astro', import.meta.url),
       'utf8'

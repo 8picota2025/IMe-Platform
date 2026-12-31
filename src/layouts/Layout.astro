@@ -19,10 +19,8 @@ import InvimaLandingChrome from '../components/InvimaLandingChrome.astro';
 import '../styles/recorrido.css';
 import type { Locale } from '../i18n/utils';
 import { t } from '../i18n/utils';
-import {
-  chromeLandingInvima,
-  type InvimaChromeLocale,
-} from '../data/invima-landing-chrome';
+import { chromeLandingInvima, type InvimaChromeLocale } from '../data/invima-landing-chrome';
+import { conBaseVistaPrevia } from '../lib/preview-base';
 
 interface Props {
   title: string;
@@ -51,6 +49,7 @@ interface Props {
   /** Landing ZH: no cargar scripts de Google en el render. */
   sinAnaliticaGoogle?: boolean;
   baidu?: { keywords: string };
+  omitirDescubrimientoIa?: boolean;
   /** Solo landings INVIMA ZH/PT/JA/DE/KO: chrome propio y sin chat ni carrito. */
   chromeInvima?: InvimaChromeLocale | undefined;
   chromeWhatsappPrefill?: string;
@@ -80,6 +79,7 @@ const {
   alternatesOverride,
   sinAnaliticaGoogle = false,
   baidu,
+  omitirDescubrimientoIa = false,
   chromeInvima,
   chromeWhatsappPrefill = '',
 } = Astro.props;
@@ -117,6 +117,7 @@ const commercialBarAllowed =
       monolingual={monolingual}
       {...alternatesOverride !== undefined ? { alternatesOverride } : {}}
       {...baidu !== undefined ? { baidu } : {}}
+      omitirDescubrimientoIa={omitirDescubrimientoIa}
       {...lcpImage !== undefined ? { lcpImage } : {}}
     />
     {!sinAnaliticaGoogle && <AnalyticsHead />}
@@ -132,7 +133,13 @@ const commercialBarAllowed =
          define el orden de Tab; al final del body quedaba a >100 Tabs. -->
     {
       chromeLanding && chromeInvima ? (
-        <ConsentBanner locale={locale} textos={chromeLanding.consent} />
+        <ConsentBanner
+          locale={locale}
+          textos={{
+            ...chromeLanding.consent,
+            cookiesHref: conBaseVistaPrevia(chromeLanding.consent.cookiesHref),
+          }}
+        />
       ) : (
         !sinAnaliticaGoogle && <ConsentBanner locale={locale} />
       )

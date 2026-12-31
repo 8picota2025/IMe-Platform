@@ -68,6 +68,7 @@ jobs:
           PUBLIC_ASESOR_TURNSTILE: ${{ secrets.PUBLIC_ASESOR_TURNSTILE }}
           # La vista previa se sirve en una carpeta del dominio de producción: nunca debe indexarse.
           PUBLIC_NOINDEX: '1'
+          PUBLIC_PREVIEW_BASE: /${{ github.event.pull_request.number }}
 
       - name: Marcar la vista previa como no indexable
         run: |

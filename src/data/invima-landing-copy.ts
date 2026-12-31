@@ -82,47 +82,23 @@ export interface InvimaLandingCopy {
 
 const GUIDES_ES = [
   {
-    title: 'Guías INVIMA: regulación y consulta',
-    href: '/es/conocimiento/tema/invima-regulacion/',
-  },
-  {
     title: 'Registro sanitario INVIMA de equipos biomédicos',
     href: '/es/conocimiento/registro-sanitario-invima-equipos-biomedicos/',
-  },
-  {
-    title: 'Checklist INVIMA para comprar equipos médicos',
-    href: '/es/conocimiento/checklist-invima-compra-equipos-medicos/',
   },
   {
     title: 'Clasificación de riesgo de dispositivos médicos',
     href: '/es/conocimiento/clasificacion-riesgo-dispositivos-medicos/',
   },
-  {
-    title: 'Renovación y modificación del registro INVIMA',
-    href: '/es/conocimiento/renovacion-modificacion-registro-invima/',
-  },
 ];
 
 const GUIDES_EN = [
-  {
-    title: 'INVIMA guides: rules and registration checks',
-    href: '/en/knowledge/topic/invima-regulation/',
-  },
   {
     title: 'INVIMA registration for biomedical equipment',
     href: '/en/knowledge/invima-registration-biomedical-equipment/',
   },
   {
-    title: 'INVIMA checklist for buying medical equipment',
-    href: '/en/knowledge/invima-checklist-buying-medical-equipment/',
-  },
-  {
     title: 'How medical devices are classified by risk in Colombia',
     href: '/en/medical-device-classification-colombia/',
-  },
-  {
-    title: 'INVIMA registration validity, renewal and modification',
-    href: '/en/knowledge/invima-registration-renewal-modification/',
   },
 ];
 
@@ -132,9 +108,9 @@ const ES: InvimaLandingCopy = {
   title: 'Registro sanitario INVIMA para fabricantes extranjeros',
   description:
     'Servicio de registro sanitario INVIMA para fabricantes que quieren vender dispositivos y equipos biomédicos en Colombia. Evaluación inicial de su producto.',
-  h1: 'Registro sanitario INVIMA para fabricantes extranjeros de dispositivos médicos',
-  lead: 'I-ME acompaña a fabricantes de China y de otros países que quieren vender dispositivos y equipos biomédicos en Colombia. El servicio cubre la evaluación del producto, el expediente, y las opciones de titular, importador y CCAA. La decisión corresponde a INVIMA.',
-  primaryCta: 'Solicitar evaluación de mi producto',
+  h1: 'Registro sanitario INVIMA para fabricantes',
+  lead: 'Evaluamos el producto y preparamos el expediente. La decisión corresponde a INVIMA.',
+  primaryCta: 'Solicitar evaluación',
   whatsappCta: 'WhatsApp +57 313 724 7353',
   whatsappPrefill:
     'Hola, soy fabricante y quiero evaluar el registro sanitario INVIMA de mi producto con I-ME.',
@@ -251,24 +227,12 @@ const ES: InvimaLandingCopy = {
       a: 'Un fabricante extranjero puede figurar como titular en la práctica, aunque el decreto no lo dice de forma expresa. Para vender en Colombia necesita, además, que el fabricante autorice a quien importe o comercialice, que normalmente es un establecimiento en Colombia. I-ME revisa esa ruta en la evaluación.',
     },
     {
-      q: '¿Necesito una empresa o un importador en Colombia?',
-      a: 'Para importar y vender en Colombia suele hacer falta un importador habilitado. Si además hace falta una empresa local como titular o representante, se define en la evaluación. No hay un esquema único para todos los fabricantes.',
-    },
-    {
       q: '¿Qué es el CCAA y quién debe tenerlo?',
       a: 'El CCAA es el certificado de capacidad de almacenamiento y acondicionamiento que expide INVIMA. Los establecimientos importadores y comercializadores de dispositivos médicos deben cumplir los requisitos de capacidad de almacenamiento y acondicionamiento. I-ME tiene CCAA (Certificado de Capacidad de Almacenamiento y Acondicionamiento). Si su esquema de importación tiene alguna particularidad, se revisa con el producto y con la norma vigente.',
     },
     {
-      q: '¿Qué documentos necesito y en qué idioma?',
-      a: 'Lo habitual incluye certificado de venta libre, autorización del fabricante, evidencia técnica y datos del producto. El expediente se presenta en español. Si un documento oficial no está en castellano, requiere traducción oficial. La información técnica o científica puede presentarse en inglés con traducción oficial al castellano. La lista exacta se confirma por producto.',
-    },
-    {
       q: '¿Hay que apostillar los documentos?',
       a: 'Los documentos oficiales expedidos en el extranjero, como el certificado de venta libre, deben estar apostillados o legalizados por vía consular, y si no están en castellano requieren traducción oficial.',
-    },
-    {
-      q: '¿Si ya tengo FDA o CE, necesito registro INVIMA?',
-      a: 'FDA o CE pueden servir como evidencia, pero no sustituyen el registro INVIMA ni abren por sí solos una vía abreviada. Cada producto se evalúa con la norma colombiana vigente.',
     },
     {
       q: '¿Cómo se clasifica mi producto?',
@@ -277,18 +241,6 @@ const ES: InvimaLandingCopy = {
     {
       q: '¿Cuánto tarda el registro?',
       a: 'No hay un plazo único ni un plazo garantizado. Influyen la clase, la calidad del expediente y los requerimientos de la autoridad. El calendario orientativo de la propuesta describe la preparación del servicio de I-ME. No es la fecha en que INVIMA expide el registro.',
-    },
-    {
-      q: '¿Cuánto cuesta?',
-      a: 'En esta página no publicamos cifras. Las tasas oficiales de INVIMA son independientes del servicio de I-ME. El valor del acompañamiento se confirma en la propuesta, según producto, referencias y documentos.',
-    },
-    {
-      q: '¿Cuánto dura el registro?',
-      a: 'La FAQ de INVIMA indica una vigencia de 10 años para dispositivos médicos y equipos biomédicos, con base en el Decreto 4725 de 2005. Es un dato orientativo: se confirma con la norma vigente y con el acto concreto.',
-    },
-    {
-      q: '¿Cómo se renueva o se modifica el registro?',
-      a: 'La renovación y las modificaciones siguen las reglas vigentes y deben tramitarse con el registro en el estado que la norma exija. La antelación y los documentos se confirman en la propuesta. No publicamos un calendario fijo.',
     },
     {
       q: '¿Puedo cambiar de importador?',
@@ -302,23 +254,14 @@ const ES: InvimaLandingCopy = {
       q: '¿Varios modelos pueden ir en un solo registro?',
       a: 'Varios modelos pueden ir en un solo registro si comparten titular, fabricante, clase de riesgo, denominación genérica y uso previsto, y sus diferencias no afectan la seguridad (Decreto 4725 de 2005, art. 28, y Circular 500-1298-2013). Si no, cada modelo necesita su propio registro.',
     },
-    {
-      q: '¿I-ME garantiza la aprobación?',
-      a: 'No. I-ME prepara y acompaña el trámite. La decisión corresponde a INVIMA. No prometemos aprobación, plazos ni un resultado regulatorio.',
-    },
-    {
-      q: '¿I-ME también distribuye o vende mis equipos en Colombia?',
-      a: 'I-ME es importador y distribuidor de equipos biomédicos. Quiere ser un distribuidor más, no exclusivo, para que la marca del fabricante crezca todo lo posible en Colombia. La distribución se evalúa aparte del registro y no lo sustituye. I-ME no es dueño del registro de la marca.',
-    },
   ],
   guidesTitle: 'Guías informativas',
   guides: GUIDES_ES,
   formTitle: 'Solicite la evaluación de su producto',
-  formIntro:
-    'Indique empresa, país, fabricante, tipo de producto y referencias. Respondemos con el alcance posible y el siguiente paso. La propuesta confirma el servicio.',
+  formIntro: 'Indique empresa, país, fabricante y tipo de producto.',
   closeTitle: 'Hablemos de su producto',
   closeBody:
-    'International Medical Enterprise IME S.A.S. · CR 43 A 1 50, Medellín · +57 313 724 7353 · info@i-me.com.co · NIT 901871720-1',
+    'Antes de recibir la documentación técnica, ofrecemos un acuerdo de confidencialidad (NDA). International Medical Enterprise IME S.A.S. · CR 43 A 1 50, Medellín · NIT 901871720-1',
   companyLine: 'Sede en Medellín. Atención comercial por formulario, correo o WhatsApp.',
   langNavLabel: 'Idioma de esta página',
   form: {
@@ -364,9 +307,9 @@ const EN: InvimaLandingCopy = {
   title: 'INVIMA Registration Service for Foreign Medical Device Manufacturers',
   description:
     'INVIMA sanitary registration support for manufacturers that want to sell medical devices and biomedical equipment in Colombia. Request a product assessment.',
-  h1: 'INVIMA registration service for foreign medical device manufacturers',
-  lead: 'I-ME works with manufacturers in China and other countries that want to sell medical devices and biomedical equipment in Colombia. The service covers product assessment, the dossier, and holder, importer and CCAA options. INVIMA makes the decision.',
-  primaryCta: 'Request an assessment of my product',
+  h1: 'INVIMA registration for manufacturers',
+  lead: 'We assess the product and prepare the dossier. INVIMA makes the decision.',
+  primaryCta: 'Request assessment',
   whatsappCta: 'WhatsApp +57 313 724 7353',
   whatsappPrefill:
     'Hello, I am a manufacturer and I want I-ME to assess INVIMA registration for my product.',
@@ -483,24 +426,12 @@ const EN: InvimaLandingCopy = {
       a: 'A foreign manufacturer can be named as holder in practice, although the decree does not state this expressly. To sell in Colombia, the manufacturer must also authorize whoever imports or markets the device, which is usually an establishment in Colombia. I-ME reviews that route in the assessment.',
     },
     {
-      q: 'Do I need a company or an importer in Colombia?',
-      a: 'Importing and selling in Colombia usually requires an authorized importer. Whether a local company is also needed as holder or representative is defined in the assessment. There is no single setup for every manufacturer.',
-    },
-    {
       q: 'What is the CCAA and who must hold it?',
       a: 'The CCAA is the storage and conditioning capacity certificate issued by INVIMA. Establishments that import and market medical devices must meet the storage and conditioning capacity requirements. I-ME holds a CCAA (storage and conditioning capacity certificate). If your import setup has any particular feature, we review it against the product and the current rules.',
     },
     {
-      q: 'Which documents do I need, and in which language?',
-      a: 'A typical file includes a certificate of free sale, manufacturer authorization, technical evidence and product data. The dossier is filed in Spanish. If an official document is not in Spanish, it requires an official translation. Technical or scientific information may be submitted in English with an official translation into Spanish. The exact list is confirmed per product.',
-    },
-    {
       q: 'Do documents need an apostille?',
       a: 'Official documents issued abroad, such as the certificate of free sale, must be apostilled or consularized and legalized, and if they are not in Spanish they require an official translation.',
-    },
-    {
-      q: 'If I already have FDA or CE, do I still need INVIMA registration?',
-      a: 'FDA or CE can serve as evidence, but they do not replace INVIMA registration and do not by themselves open an abbreviated route. Each product is assessed under current Colombian rules.',
     },
     {
       q: 'How is my product classified?',
@@ -509,18 +440,6 @@ const EN: InvimaLandingCopy = {
     {
       q: 'How long does registration take?',
       a: 'There is no single timeline and no guaranteed timeline. Class, dossier quality and authority queries all matter. The indicative calendar in the proposal describes preparation of the I-ME service. It is not the date on which INVIMA issues the registration.',
-    },
-    {
-      q: 'How much does it cost?',
-      a: 'This page does not publish figures. Official INVIMA fees are separate from the I-ME service. The support fee is confirmed in the proposal, based on the product, models and documents.',
-    },
-    {
-      q: 'How long does the registration last?',
-      a: 'INVIMA’s FAQ states a 10-year validity for medical devices and biomedical equipment, based on Decree 4725 of 2005. Treat this as indicative: it is confirmed against the current rule and the specific act.',
-    },
-    {
-      q: 'How is the registration renewed or modified?',
-      a: 'Renewal and modifications follow the current rules and must be filed while the registration is in the status those rules require. Timing and documents are confirmed in the proposal. We do not publish a fixed calendar.',
     },
     {
       q: 'Can I change importer?',
@@ -534,23 +453,14 @@ const EN: InvimaLandingCopy = {
       q: 'Can several models go on one registration?',
       a: 'Several models can go on one registration if they share the holder, manufacturer, risk class, generic name and intended use, and their differences do not affect safety (Decree 4725 of 2005, art. 28, and Circular 500-1298-2013). Otherwise, each model needs its own registration.',
     },
-    {
-      q: 'Does I-ME guarantee approval?',
-      a: 'No. I-ME prepares and supports the filing. INVIMA makes the decision. We do not promise approval, timelines or a regulatory outcome.',
-    },
-    {
-      q: 'Does I-ME also distribute or sell my devices in Colombia?',
-      a: 'I-ME is an importer and distributor of biomedical equipment. It wants to be one more distributor, not an exclusive one, so the manufacturer’s brand can grow as much as possible in Colombia. Distribution is assessed separately from registration and does not replace it. I-ME is not the owner of the brand’s registration.',
-    },
   ],
   guidesTitle: 'Informational guides',
   guides: GUIDES_EN,
   formTitle: 'Request an assessment of your product',
-  formIntro:
-    'Share company, country, manufacturer, product type and models. We reply with the possible scope and the next step. The proposal confirms the service.',
+  formIntro: 'Share company, country, manufacturer and product type.',
   closeTitle: 'Tell us about your product',
   closeBody:
-    'International Medical Enterprise IME S.A.S. · CR 43 A 1 50, Medellín · +57 313 724 7353 · info@i-me.com.co · NIT 901871720-1',
+    'Before we receive technical documentation, we offer a confidentiality agreement (NDA). International Medical Enterprise IME S.A.S. · CR 43 A 1 50, Medellín · NIT 901871720-1',
   companyLine: 'Office in Medellín. Commercial contact by form, email or WhatsApp.',
   langNavLabel: 'Language of this page',
   form: {

@@ -17,6 +17,7 @@ import {
   type InvimaChromeLocale,
 } from '../data/invima-landing-chrome';
 import { INVIMA_LANDING_PATHS } from '../i18n/invima-landings-rutas';
+import { conBaseVistaPrevia } from '../lib/preview-base';
 
 interface Props {
   locale: Locale;
@@ -42,8 +43,12 @@ const {
 
 const isEn = locale === 'en';
 const legal = legalLocale ?? locale;
-const privacyHref = legal === 'en' ? '/en/legal/privacy/' : '/es/legal/privacidad/';
-const habeasHref = legal === 'en' ? '/en/legal/data-authorization/' : '/es/legal/habeas-data/';
+const privacyHref = conBaseVistaPrevia(
+  legal === 'en' ? '/en/legal/privacy/' : '/es/legal/privacidad/'
+);
+const habeasHref = conBaseVistaPrevia(
+  legal === 'en' ? '/en/legal/data-authorization/' : '/es/legal/habeas-data/'
+);
 const phoneLocale: Locale = locale === 'es' ? 'es' : 'en';
 const ui = uiLocale && esChromeLandingInvima(uiLocale) ? chromeLandingInvima(uiLocale).form : null;
 const landingPath = uiLocale ? INVIMA_LANDING_PATHS[uiLocale] : '';
@@ -648,10 +653,7 @@ const turnstileSiteKey = (
       );
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = uiText(
-          'uiSavingBtn',
-          locale === 'en' ? 'Saving…' : 'Registrando…'
-        );
+        submitBtn.textContent = uiText('uiSavingBtn', locale === 'en' ? 'Saving…' : 'Registrando…');
       }
       if (whatsappFallback) whatsappFallback.hidden = true;
 

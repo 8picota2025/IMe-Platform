@@ -13,12 +13,7 @@ import {
   INVIMA_ZH_WECHAT_QR,
 } from '../../data/invima-landing-zh';
 
-import {
-  alternatesLandingInvima,
-  INVIMA_LANDING_LOCALES,
-  INVIMA_LANDING_NAV,
-  INVIMA_LANDING_PATHS,
-} from '../../i18n/invima-landings-rutas';
+import { alternatesLandingInvima, INVIMA_LANDING_PATHS } from '../../i18n/invima-landings-rutas';
 import {
   buildCanonical,
   buildFaqJsonLd,
@@ -72,6 +67,7 @@ const jsonLd = combineJsonLd(
   monolingual={true}
   sinAnaliticaGoogle={true}
   baidu={{ keywords: INVIMA_ZH.keywords }}
+  omitirDescubrimientoIa={true}
   alternatesOverride={alternatesLandingInvima().map(item => ({
     hreflang: item.hreflang,
     href: item.href,
@@ -79,26 +75,11 @@ const jsonLd = combineJsonLd(
   lcpImage="/assets/img/registro-sanitario-invima-fabricantes.webp"
 >
   <article class="zh">
-    <nav class="zh-langs" aria-label={INVIMA_ZH.langNavLabel}>
-      {
-        INVIMA_LANDING_LOCALES.map(code => (
-          <a href={INVIMA_LANDING_PATHS[code]} aria-current={code === 'zh' ? 'page' : undefined}>
-            {INVIMA_LANDING_NAV[code]}
-          </a>
-        ))
-      }
-    </nav>
-    <nav class="zh-crumb" aria-label="面包屑">
-      <a href="/en/">{INVIMA_ZH.crumbHome}</a>
-      <span aria-hidden="true"> / </span>
-      <span aria-current="page">哥伦比亚医疗器械注册</span>
-    </nav>
     <header>
       <h1>{INVIMA_ZH.h1}</h1>
       <p>{INVIMA_ZH.lead}</p>
       <p class="zh-actions">
         <a class="zh-btn" href="#invima-fabricantes-form">{INVIMA_ZH.primaryCta}</a>
-        <a href={whatsappHref}>{INVIMA_ZH.whatsappCta}</a>
       </p>
       <img
         src="/assets/img/registro-sanitario-invima-fabricantes.webp"
@@ -110,14 +91,16 @@ const jsonLd = combineJsonLd(
       />
     </header>
     {
-      INVIMA_ZH.sections.map(section => (
-        <section aria-labelledby={section.id}>
-          <h2 id={section.id}>{section.h2}</h2>
-          {section.paragraphs.map(paragraph => (
-            <p>{paragraph}</p>
-          ))}
-        </section>
-      ))
+      INVIMA_ZH.sections
+        .filter(section => ['liucheng', 'ziliao', 'chizheng'].includes(section.id))
+        .map(section => (
+          <section aria-labelledby={section.id}>
+            <h2 id={section.id}>{section.h2}</h2>
+            {section.paragraphs.map(paragraph => (
+              <p>{paragraph}</p>
+            ))}
+          </section>
+        ))
     }
     <section aria-labelledby="faq">
       <h2 id="faq">{INVIMA_ZH.faqTitle}</h2>
@@ -129,18 +112,6 @@ const jsonLd = combineJsonLd(
           </details>
         ))
       }
-    </section>
-    <section aria-labelledby="guides">
-      <h2 id="guides">{INVIMA_ZH.guidesTitle}</h2>
-      <ul>
-        {
-          INVIMA_ZH.guides.map(guide => (
-            <li>
-              <a href={guide.href}>{guide.title}</a>
-            </li>
-          ))
-        }
-      </ul>
     </section>
     {
       INVIMA_ZH_FLAGS.nda && (
@@ -154,7 +125,6 @@ const jsonLd = combineJsonLd(
       <h2 id="form-title">{INVIMA_ZH.formTitle}</h2>
       <p>{INVIMA_ZH.formIntro}</p>
       <p>{INVIMA_ZH.formNote}</p>
-      {INVIMA_ZH_FLAGS.atencionEnChino && <p>{INVIMA_ZH_TEXTOS_RESERVADOS.atencionEnChino}</p>}
       {
         wechatVisible && (
           <div class="zh-wechat">
@@ -197,35 +167,9 @@ const jsonLd = combineJsonLd(
       <p>{INVIMA_ZH.closeBody}</p>
       <p>
         <a href={`mailto:${IME_EMAIL}`}>{IME_EMAIL}</a>
+        {' · '}
+        <a href={whatsappHref}>{INVIMA_ZH.whatsappCta}</a>
       </p>
-      {
-        wechatVisible && (
-          <div class="zh-wechat">
-            <p>
-              {INVIMA_ZH_TEXTOS_RESERVADOS.wechat}: {INVIMA_ZH_WECHAT_ID}
-              <button
-                type="button"
-                class="zh-copy"
-                data-copy-wechat={INVIMA_ZH_WECHAT_ID}
-                data-copied={INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopied}
-              >
-                {INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopy}
-              </button>
-            </p>
-            {INVIMA_ZH_WECHAT_QR.trim() !== '' && (
-              <figure>
-                <img
-                  src={INVIMA_ZH_WECHAT_QR}
-                  alt={INVIMA_ZH_TEXTOS_RESERVADOS.wechatAlt}
-                  width="200"
-                  height="200"
-                />
-                <figcaption>{INVIMA_ZH_TEXTOS_RESERVADOS.wechatScan}</figcaption>
-              </figure>
-            )}
-          </div>
-        )
-      }
     </section>
   </article>
 </Layout>

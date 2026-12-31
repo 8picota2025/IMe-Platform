@@ -9,8 +9,6 @@ import type { Locale } from '../i18n/utils';
 import {
   alternatesLandingInvima,
   INVIMA_LANDING_HTML_LANG,
-  INVIMA_LANDING_LOCALES,
-  INVIMA_LANDING_NAV,
   INVIMA_LANDING_PATHS,
   type InvimaLandingLocale,
 } from '../i18n/invima-landings-rutas';
@@ -25,7 +23,7 @@ import {
   ORGANIZATION_ID,
 } from '../lib/seo';
 import { buildWhatsAppHref, IME_EMAIL } from '../lib/contacto-oficial';
-import { INVIMA_ZH_WECHAT_ID, INVIMA_ZH_WECHAT_QR } from '../data/invima-landing-zh';
+import { conBaseVistaPrevia } from '../lib/preview-base';
 import '../styles/site-faithful.css';
 
 interface Props {
@@ -37,11 +35,9 @@ const content = copyLandingInvima(locale);
 const path = INVIMA_LANDING_PATHS[locale];
 const canonical = buildCanonical(path);
 const chromeLocale: Locale = locale === 'es' ? 'es' : 'en';
-const chromeInvima =
-  locale === 'pt' || locale === 'ja' || locale === 'de' || locale === 'ko' ? locale : undefined;
+const chromeInvima = locale;
 const formAnchor = 'invima-fabricantes-form';
 const whatsappHref = buildWhatsAppHref(content.whatsappPrefill);
-const wechatId = locale === 'en' ? INVIMA_ZH_WECHAT_ID.trim() : '';
 const homeHref = locale === 'es' ? '/es/' : '/en/';
 const homeLabel = locale === 'es' ? 'Inicio' : locale === 'en' ? 'Home' : 'I-ME';
 const crumbs = [
@@ -92,23 +88,10 @@ const alternates = alternatesLandingInvima().map(item => ({
   alternatesOverride={alternates}
   chromeInvima={chromeInvima}
   chromeWhatsappPrefill={content.whatsappPrefill}
+  omitirDescubrimientoIa={true}
   lcpImage="/assets/img/registro-sanitario-invima-fabricantes.webp"
 >
   <article class="site-faithful ifl" data-ifl-root>
-    <nav class="ifl-langs container" aria-label={content.langNavLabel}>
-      {
-        INVIMA_LANDING_LOCALES.map(code => (
-          <a
-            href={INVIMA_LANDING_PATHS[code]}
-            hreflang={code === 'zh' ? 'zh-Hans' : code}
-            aria-current={code === locale ? 'page' : undefined}
-          >
-            {INVIMA_LANDING_NAV[code]}
-          </a>
-        ))
-      }
-    </nav>
-
     <header class="ifl-hero" aria-labelledby="ifl-h1">
       <div class="ifl-hero__bg">
         <img
@@ -121,80 +104,22 @@ const alternates = alternatesLandingInvima().map(item => ({
         />
       </div>
       <div class="container ifl-hero__inner">
-        <nav
-          class="breadcrumb ifl-hero__crumb"
-          aria-label={locale === 'es' ? 'Ruta' : 'Breadcrumb'}
-        >
-          <a href={homeHref}>{homeLabel}</a>
-          <span class="sep" aria-hidden="true">/</span>
-          <span aria-current="page">{content.h1}</span>
-        </nav>
         <h1 id="ifl-h1">{content.h1}</h1>
         <p class="ifl-hero__lead">{content.lead}</p>
         <div class="ifl-actions">
           <a class="btn btn-primary" href={`#${formAnchor}`} data-cta="invima-hero-primary"
             >{content.primaryCta}</a
           >
-          <a
-            class="btn btn-secondary ifl-btn-ghost"
-            href={whatsappHref}
-            data-cta="invima-hero-whatsapp"
-            target="_blank"
-            rel="noopener noreferrer">{content.whatsappCta}</a
-          >
         </div>
       </div>
     </header>
-
-    <section class="ifl-trustbar" aria-label={content.companyLine}>
-      <div class="container">
-        <ul>
-          {content.trust.map(item => <li>{item}</li>)}
-        </ul>
-      </div>
-    </section>
-
-    <section class="ifl-section" aria-labelledby="ifl-aud">
-      <div class="container">
-        <h2 id="ifl-aud">{content.audienceTitle}</h2>
-        <ul class="ifl-cards">
-          {
-            content.audience.map(item => (
-              <li>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
-    <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-svc">
-      <div class="container">
-        <header class="ifl-section__head">
-          <h2 id="ifl-svc">{content.servicesTitle}</h2>
-          <p>{content.servicesIntro}</p>
-        </header>
-        <ul class="ifl-cards">
-          {
-            content.services.map(item => (
-              <li>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
 
     <section class="ifl-section" aria-labelledby="ifl-proc">
       <div class="container">
         <h2 id="ifl-proc">{content.processTitle}</h2>
         <ol class="ifl-steps">
           {
-            content.process.map((step, i) => (
+            content.process.slice(0, 4).map((step, i) => (
               <li>
                 <span class="ifl-steps__n" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
@@ -207,18 +132,6 @@ const alternates = alternatesLandingInvima().map(item => ({
             ))
           }
         </ol>
-      </div>
-    </section>
-
-    <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-cn">
-      <div class="container">
-        <header class="ifl-section__head">
-          <h2 id="ifl-cn">{content.chinaTitle}</h2>
-          <p>{content.chinaBody}</p>
-        </header>
-        <ul class="ifl-list ifl-list--check">
-          {content.chinaPoints.map(item => <li>{item}</li>)}
-        </ul>
       </div>
     </section>
 
@@ -257,20 +170,22 @@ const alternates = alternatesLandingInvima().map(item => ({
       </div>
     </section>
 
-    <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-guides">
-      <div class="container">
-        <h2 id="ifl-guides">{content.guidesTitle}</h2>
-        <ul class="ifl-links">
-          {
-            content.guides.map(guide => (
-              <li>
-                <a href={guide.href}>{guide.title}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
+    {
+      content.guides.length > 0 && (
+        <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-guides">
+          <div class="container">
+            <h2 id="ifl-guides">{content.guidesTitle}</h2>
+            <ul class="ifl-links">
+              {content.guides.map(guide => (
+                <li>
+                  <a href={conBaseVistaPrevia(guide.href)}>{guide.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
 
     <section class="ifl-section ifl-section--form" id={formAnchor} aria-labelledby="ifl-form-title">
       <div class="container">
@@ -278,6 +193,14 @@ const alternates = alternatesLandingInvima().map(item => ({
           <header class="ifl-section__head">
             <h2 id="ifl-form-title">{content.formTitle}</h2>
             <p>{content.formIntro}</p>
+            <p>{content.closeBody}</p>
+            <p>
+              <a href={`mailto:${IME_EMAIL}`}>{IME_EMAIL}</a>
+              {' · '}
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer"
+                >{content.whatsappCta}</a
+              >
+            </p>
           </header>
           {
             locale === 'es' || locale === 'en' ? (
@@ -291,49 +214,17 @@ const alternates = alternatesLandingInvima().map(item => ({
               <InvimaFabricanteForm
                 locale={chromeLocale}
                 legalLocale={chromeLocale}
-                uiLocale={chromeInvima}
+                uiLocale={
+                  locale === 'pt' || locale === 'ja' || locale === 'de' || locale === 'ko'
+                    ? locale
+                    : undefined
+                }
                 primaryCta={content.primaryCta}
                 projectOptions={content.projectOptions}
                 labels={content.form}
               />
             )
           }
-        </div>
-      </div>
-    </section>
-
-    <section class="ifl-cta-band" aria-labelledby="ifl-close">
-      <div class="container">
-        <h2 id="ifl-close">{content.closeTitle}</h2>
-        <p>{content.closeBody}</p>
-        <p>{content.companyLine}</p>
-        <p>
-          <a href={`mailto:${IME_EMAIL}`}>{IME_EMAIL}</a>
-          {' · '}
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">{content.whatsappCta}</a>
-        </p>
-        {
-          wechatId && (
-            <div class="ifl-wechat">
-              <p>
-                WeChat for manufacturers in Asia: {wechatId}
-                <button
-                  type="button"
-                  class="ifl-copy"
-                  data-copy-wechat={wechatId}
-                  data-copied="Copied"
-                >
-                  Copy WeChat ID
-                </button>
-              </p>
-              {INVIMA_ZH_WECHAT_QR.trim() !== '' && (
-                <img src={INVIMA_ZH_WECHAT_QR} alt="I-ME WeChat QR code" width="120" height="120" />
-              )}
-            </div>
-          )
-        }
-        <div class="ifl-actions">
-          <a class="btn btn-primary" href={`#${formAnchor}`}>{content.primaryCta}</a>
         </div>
       </div>
     </section>
