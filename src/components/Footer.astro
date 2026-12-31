@@ -169,6 +169,10 @@ const gruposFooterBase: Array<{
 ];
 
 const year = new Date().getFullYear();
+const condicionesGenerales = {
+  href: locale === 'en' ? '/en/legal/general-conditions/' : '/es/legal/condiciones-generales/',
+  label: locale === 'en' ? 'General conditions' : 'Condiciones generales',
+};
 const legalLinks: Array<{ kind: LegalKind; label: string }> = [
   { kind: 'privacidad', label: t(locale, 'footer.privacidad') },
   { kind: 'habeas-data', label: t(locale, 'footer.habeas_data') },
@@ -362,6 +366,7 @@ const gruposFooter = (
         }
       </div>
       <nav class="footer__legal" aria-label={t(locale, 'footer.legal')}>
+        <a href={condicionesGenerales.href}>{condicionesGenerales.label}</a>
         {
           legalLinks.map(link => (
             <a href={`/${locale}/legal/${getLegalSlug(link.kind, locale)}/`}>{link.label}</a>

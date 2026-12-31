@@ -1,5 +1,5 @@
 /** Consultas de precio de registrar-cotizacion. Nunca lanzan: sin precio, la solicitud sigue. */
-import { getServerSupabase } from '../_shared/supabase-server.ts';
+import type { getServerSupabase } from '../_shared/supabase-server.ts';
 import { bearerToken } from '../_shared/service-auth.ts';
 import type {
   EstadoB2b,

@@ -17,14 +17,11 @@ import {
   cargarIntentoPrevio,
   COTIZACION_YA_PAGADA,
   type IntentoPrevioRow,
+  type SupabaseLike,
 } from './cotizacion-pedido.ts';
 import { liquidarSiYaSePago } from './pago-confirmado.ts';
 import { errorResponse, internalError } from './errors.ts';
 import { verificarNoEnviar } from './guarda-envio.ts';
-
-type SupabaseLike = {
-  from: (table: string) => any;
-};
 
 export async function cargarCotizacionPagable(
   supabase: SupabaseLike,

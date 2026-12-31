@@ -133,6 +133,7 @@ const LEGAL_SLUG_PAIRS: Array<{ es: string; en: string }> = [
   { es: 'devoluciones', en: 'returns' },
   { es: 'garantias', en: 'warranty' },
   { es: 'copyright', en: 'copyright' },
+  { es: 'condiciones-generales', en: 'general-conditions' },
 ];
 
 /**

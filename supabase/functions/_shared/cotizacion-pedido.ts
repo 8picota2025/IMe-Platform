@@ -34,8 +34,30 @@ import {
 import { desgloseDeLineas } from './cotizacion-pago.ts';
 import { getGatewayByProvider } from './payment-gateway.ts';
 
-type SupabaseLike = {
-  from: (table: string) => any;
+type QueryResult = PromiseLike<{
+  data: unknown;
+  error: { message?: string; code?: string } | null;
+}>;
+
+type FilterBuilder = QueryResult & {
+  eq: (column: string, value: unknown) => FilterBuilder;
+  neq: (column: string, value: unknown) => FilterBuilder;
+  in: (column: string, values: readonly unknown[]) => FilterBuilder;
+  is: (column: string, value: unknown) => FilterBuilder;
+  limit: (count: number) => FilterBuilder;
+  select: (columns?: string) => FilterBuilder;
+  maybeSingle: () => QueryResult;
+  single: () => QueryResult;
+};
+
+export type SupabaseLike = {
+  from: (table: string) => {
+    select: (columns: string) => FilterBuilder;
+    insert: (values: unknown) => QueryResult;
+    update: (values: unknown) => FilterBuilder;
+    upsert: (values: unknown, options?: { onConflict: string }) => FilterBuilder;
+    delete: () => FilterBuilder;
+  };
 };
 
 export interface IntentoPrevioRow extends IntentoPrevio {

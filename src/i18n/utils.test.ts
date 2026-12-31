@@ -50,6 +50,15 @@ describe('getLocalizedPath · carrito, cuenta, pago y cotización', () => {
     expect(getLocalizedPath('/en/payment/result/', 'es')).toBe('/es/pago/resultado/');
   });
 
+  it('condiciones generales de la oferta ↔ general conditions', () => {
+    expect(getLocalizedPath('/es/legal/condiciones-generales/', 'en')).toBe(
+      '/en/legal/general-conditions/'
+    );
+    expect(getLocalizedPath('/en/legal/general-conditions/', 'es')).toBe(
+      '/es/legal/condiciones-generales/'
+    );
+  });
+
   it('cotizacion/formalizar ↔ quote/formalize', () => {
     expect(getLocalizedPath('/es/cotizacion/formalizar/', 'en')).toBe('/en/quote/formalize/');
     expect(getLocalizedPath('/en/quote/formalize/', 'es')).toBe('/es/cotizacion/formalizar/');

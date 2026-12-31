@@ -38,7 +38,7 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.{ts,tsx,astro}": ["eslint --fix --max-warnings 0"],
+    "*.{ts,tsx,astro}": ["eslint --fix --max-warnings 0 --no-warn-ignored"],
     "*.{ts,tsx,astro,css,md,json}": ["prettier --write"]
   },
   "dependencies": {

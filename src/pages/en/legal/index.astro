@@ -25,6 +25,12 @@ const pages = getLegalPages(locale);
       </p>
 
       <div class="legal-hub__grid">
+        <a class="legal-hub__card" href="/en/legal/general-conditions/">
+          <strong>General conditions of the offer</strong>
+          <span>General conditions of the offer of INTERNATIONAL MEDICAL ENTERPRISE IME S.A.S.</span
+          >
+          <small>Updated: 2026-12-17</small>
+        </a>
         {
           pages.map(page => (
             <a class="legal-hub__card" href={`/en/legal/${page.slug}/`}>

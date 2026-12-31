@@ -29,12 +29,7 @@
       "Cuidados intermedios",
       "Rehabilitación"
     ],
-    "aplicaciones_en": [
-      "Outpatient care",
-      "Emergency care",
-      "Intermediate care",
-      "Rehabilitation"
-    ],
+    "aplicaciones_en": ["Outpatient care", "Emergency care", "Intermediate care", "Rehabilitation"],
     "faq_es": [
       {
         "q": "¿Qué pantalla tiene?",
@@ -176,14 +171,8 @@
     ],
     "valor_es": "Un monitor de signos vitales portátil con conectividad a estación central, con un año de garantía.",
     "valor_en": "A portable vital signs monitor with central station connectivity, with a one-year warranty.",
-    "aplicaciones_es": [
-      "Toma de decisiones clínicas",
-      "Seguridad del paciente"
-    ],
-    "aplicaciones_en": [
-      "Clinical decision-making",
-      "Patient safety"
-    ],
+    "aplicaciones_es": ["Toma de decisiones clínicas", "Seguridad del paciente"],
+    "aplicaciones_en": ["Clinical decision-making", "Patient safety"],
     "faq_es": [
       {
         "q": "¿Qué parámetros mide?",
@@ -331,12 +320,7 @@
       "Cuidados intermedios",
       "Rehabilitación"
     ],
-    "aplicaciones_en": [
-      "Ambulatory care",
-      "Emergency care",
-      "Intermediate care",
-      "Rehabilitation"
-    ],
+    "aplicaciones_en": ["Ambulatory care", "Emergency care", "Intermediate care", "Rehabilitation"],
     "faq_es": [
       {
         "q": "¿Para qué entornos está pensado?",
@@ -473,14 +457,8 @@
     ],
     "valor_es": "Un monitor modular plug-and-play para cuidados críticos y anestesia con opcionales avanzados, con un año de garantía.",
     "valor_en": "A plug-and-play modular monitor for critical care and anaesthesia with advanced options, with a one-year warranty.",
-    "aplicaciones_es": [
-      "Cuidados críticos",
-      "Monitorización en anestesia"
-    ],
-    "aplicaciones_en": [
-      "Critical care",
-      "Anesthesia monitoring"
-    ],
+    "aplicaciones_es": ["Cuidados críticos", "Monitorización en anestesia"],
+    "aplicaciones_en": ["Critical care", "Anesthesia monitoring"],
     "faq_es": [
       {
         "q": "¿Es modular?",
@@ -617,12 +595,8 @@
     ],
     "valor_es": "Un electrocardiógrafo de 12 canales con interpretación, pantalla a color y batería de respaldo, con un año de garantía.",
     "valor_en": "A 12-channel electrocardiograph with interpretation, colour display and backup battery, with a one-year warranty.",
-    "aplicaciones_es": [
-      "Cardiología"
-    ],
-    "aplicaciones_en": [
-      "Cardiology"
-    ],
+    "aplicaciones_es": ["Cardiología"],
+    "aplicaciones_en": ["Cardiology"],
     "faq_es": [
       {
         "q": "¿Cuántos canales tiene?",
@@ -918,12 +892,8 @@
     ],
     "valor_es": "Una incubadora de transporte con control de temperatura de aire y piel, alarmas integrales y alimentación AC/DC, respaldada por un año de garantía.",
     "valor_en": "A transport incubator with air and skin temperature control, comprehensive alarms and AC/DC power, backed by a one-year warranty.",
-    "aplicaciones_es": [
-      "Transporte neonatal"
-    ],
-    "aplicaciones_en": [
-      "Neonatal transport"
-    ],
+    "aplicaciones_es": ["Transporte neonatal"],
+    "aplicaciones_en": ["Neonatal transport"],
     "faq_es": [
       {
         "q": "¿Sirve para transporte aéreo y terrestre?",
@@ -1067,14 +1037,8 @@
     ],
     "valor_es": "Una cuna de calor radiante con servocontrol, acceso a rayos X y fototerapia integrable, con un año de garantía.",
     "valor_en": "A radiant warmer with servo control, X-ray access and integrable phototherapy, with a one-year warranty.",
-    "aplicaciones_es": [
-      "Neonatología",
-      "Cuidados intensivos neonatales"
-    ],
-    "aplicaciones_en": [
-      "Neonatology",
-      "Neonatal intensive care"
-    ],
+    "aplicaciones_es": ["Neonatología", "Cuidados intensivos neonatales"],
+    "aplicaciones_en": ["Neonatology", "Neonatal intensive care"],
     "faq_es": [
       {
         "q": "¿Qué opciones de pantalla tiene?",
@@ -1216,12 +1180,8 @@
     ],
     "valor_es": "Un ecógrafo portátil con Doppler color y conectividad DICOM, con garantía del fabricante.",
     "valor_en": "A portable ultrasound with colour Doppler and DICOM connectivity, backed by the manufacturer warranty.",
-    "aplicaciones_es": [
-      "Diagnóstico por imagen"
-    ],
-    "aplicaciones_en": [
-      "Diagnostic imaging"
-    ],
+    "aplicaciones_es": ["Diagnóstico por imagen"],
+    "aplicaciones_en": ["Diagnostic imaging"],
     "faq_es": [
       {
         "q": "¿Qué modos de imagen ofrece?",
@@ -1363,12 +1323,8 @@
     ],
     "valor_es": "Un ecógrafo compacto con Doppler completo y herramientas avanzadas de imagen, respaldado por un año de garantía.",
     "valor_en": "A compact ultrasound with full Doppler and advanced imaging tools, backed by a one-year warranty.",
-    "aplicaciones_es": [
-      "Diagnóstico por imagen"
-    ],
-    "aplicaciones_en": [
-      "Medical imaging"
-    ],
+    "aplicaciones_es": ["Diagnóstico por imagen"],
+    "aplicaciones_en": ["Medical imaging"],
     "faq_es": [
       {
         "q": "¿Qué transductores admite?",
@@ -1505,12 +1461,8 @@
     ],
     "valor_es": "Un ecógrafo portátil versátil con Doppler pulsado y conectividad DICOM, con un año de garantía.",
     "valor_en": "A versatile portable ultrasound with pulsed Doppler and DICOM connectivity, with a one-year warranty.",
-    "aplicaciones_es": [
-      "Diagnóstico por imagen"
-    ],
-    "aplicaciones_en": [
-      "Medical imaging"
-    ],
+    "aplicaciones_es": ["Diagnóstico por imagen"],
+    "aplicaciones_en": ["Medical imaging"],
     "faq_es": [
       {
         "q": "¿Qué tamaño de pantalla tiene?",
@@ -1806,14 +1758,8 @@
     ],
     "valor_es": "Una cama eléctrica de ocho funciones con batería de respaldo y control dual para paciente y personal, con un año de garantía.",
     "valor_en": "An eight-function electric bed with backup battery and dual patient/staff control, with a one-year warranty.",
-    "aplicaciones_es": [
-      "Hospitalización",
-      "Cuidados médicos"
-    ],
-    "aplicaciones_en": [
-      "Inpatient care",
-      "Medical care"
-    ],
+    "aplicaciones_es": ["Hospitalización", "Cuidados médicos"],
+    "aplicaciones_en": ["Inpatient care", "Medical care"],
     "faq_es": [
       {
         "q": "¿Cuántas funciones motorizadas tiene?",

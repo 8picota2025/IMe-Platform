@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import type { Locale } from '../i18n/utils';
+import { buildCanonical, buildPageTitle, getInstitutionalOgImage } from '../lib/seo';
+import {
+  CIERRE_EN,
+  CIERRE_ES,
+  CLAUSULAS_EN,
+  CLAUSULAS_ES,
+  FRASE_POLITICA_DATOS,
+  TITULO_CONDICIONES_EN,
+  TITULO_CONDICIONES_ES,
+  urlPoliticaDatos,
+} from '../lib/condiciones-generales-oferta';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const en = locale === 'en';
+const titulo = en ? TITULO_CONDICIONES_EN : TITULO_CONDICIONES_ES;
+const clausulas = en ? CLAUSULAS_EN : CLAUSULAS_ES;
+const cierre = en ? CIERRE_EN : CIERRE_ES;
+const frase = FRASE_POLITICA_DATOS[locale];
+const politica = urlPoliticaDatos(locale);
+const currentPath = en ? '/en/legal/general-conditions' : '/es/legal/condiciones-generales';
+const description = en
+  ? 'General conditions of the offer of INTERNATIONAL MEDICAL ENTERPRISE IME S.A.S.'
+  : 'Condiciones generales de la oferta de INTERNATIONAL MEDICAL ENTERPRISE IME S.A.S.';
+
+function partes(texto: string): { antes: string; frase: string; despues: string } | null {
+  const indice = texto.indexOf(frase);
+  if (indice < 0) return null;
+  return {
+    antes: texto.slice(0, indice),
+    frase,
+    despues: texto.slice(indice + frase.length),
+  };
+}
+---
+
+<Layout
+  title={buildPageTitle(
+    en ? 'General conditions of the offer' : 'Condiciones generales de la oferta'
+  )}
+  description={description}
+  canonical={buildCanonical(currentPath)}
+  locale={locale}
+  currentPath={currentPath}
+  ogImage={getInstitutionalOgImage()}
+>
+  <article class="legal-page">
+    <div class="container legal-page__inner">
+      <p class="legal-page__badge">{en ? 'Offer conditions' : 'Condiciones de la oferta'}</p>
+      <h1>{titulo}</h1>
+      <p class="legal-page__updated">
+        {
+          en
+            ? 'Reviewed by Legal: 17 December 2026'
+            : 'Revisado por Jurídico: 17 de diciembre de 2026'
+        }
+      </p>
+      {
+        clausulas.map(clausula => {
+          const enlace = partes(clausula);
+          return (
+            <p>
+              {enlace ? (
+                <>
+                  {enlace.antes}
+                  <a href={politica}>{enlace.frase}</a>
+                  {enlace.despues}
+                </>
+              ) : (
+                clausula
+              )}
+            </p>
+          );
+        })
+      }
+      {
+        cierre.map(parrafo => (
+          <p>
+            <strong>{parrafo}</strong>
+          </p>
+        ))
+      }
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .legal-page {
+    padding-block: 130px var(--space-2xl);
+    background: var(--white);
+  }
+  .legal-page__inner {
+    max-width: 860px;
+  }
+  .legal-page__badge {
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--t900);
+    background: var(--off);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .legal-page h1 {
+    margin: 0 0 1rem;
+    color: var(--ink);
+    font-size: var(--step-2);
+  }
+  .legal-page__updated {
+    color: var(--text-mid);
+  }
+  .legal-page p {
+    color: var(--text-mid);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .legal-page a {
+    color: var(--t900);
+  }
+  .legal-page a:focus-visible {
+    outline: 2px solid var(--t900);
+    outline-offset: 2px;
+  }
+</style>
