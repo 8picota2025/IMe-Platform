@@ -659,9 +659,16 @@ export function initCatalogo(locale: Locale): () => void {
   }
 
   function scrollToResultados(): void {
-    if (!resultadosEl) return;
+    const toolbar = document.querySelector('.catalogo__toolbar');
+    const destino = toolbar instanceof HTMLElement ? toolbar : resultadosEl;
+    if (!destino) return;
+    const sticky = document.querySelector('.buscador-guiado');
+    const bajoSticky =
+      sticky instanceof HTMLElement ? sticky.getBoundingClientRect().bottom + 8 : 86;
+    const caja = destino.getBoundingClientRect();
+    if (caja.top >= bajoSticky && caja.top < window.innerHeight - 48) return;
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    resultadosEl.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' });
+    destino.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' });
   }
 
   function syncBuscadorResultados(): void {
@@ -1746,7 +1753,15 @@ export function initCatalogo(locale: Locale): () => void {
   syncFiltrosUI();
   applyFiltros();
   initComparador();
-  if (state.q) scrollToResultados();
+  if (state.q) {
+    const toolbar = document.querySelector('.catalogo__toolbar');
+    if (
+      toolbar instanceof HTMLElement &&
+      toolbar.getBoundingClientRect().top > window.innerHeight
+    ) {
+      scrollToResultados();
+    }
+  }
 
   return () => {
     control.abort();

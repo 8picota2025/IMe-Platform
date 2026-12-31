@@ -181,31 +181,28 @@ const chips: Array<{ label: string; familia?: string; href?: string }> = [
 
 <style is:global>
   .buscador-guiado {
-    background: var(--off);
-    padding: 8.25rem 0 2.25rem;
-  }
-  .buscador-guiado--resultados {
     position: sticky;
     top: 70px;
     z-index: 45;
-    padding-top: 0.85rem;
-    padding-bottom: 0.85rem;
+    background: var(--off);
+    margin-top: 70px;
+    padding: 0.55rem 0 0.6rem;
     box-shadow: var(--shadow-sm);
   }
-  .buscador-guiado--resultados h1,
-  .buscador-guiado--resultados .buscador-guiado__subtitulo,
-  .buscador-guiado--resultados .buscador-guiado__nota {
+  .buscador-guiado h1,
+  .buscador-guiado__subtitulo,
+  .buscador-guiado__nota {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
   }
-  .buscador-guiado--resultados .buscador-guiado__form {
+  .buscador-guiado__form {
     margin-top: 0;
   }
   #catalogo-resultados {
-    scroll-margin-top: 11.5rem;
+    scroll-margin-top: 12.5rem;
   }
   .buscador-guiado__caja {
     max-width: 1040px;
@@ -213,26 +210,12 @@ const chips: Array<{ label: string; familia?: string; href?: string }> = [
   }
   .buscador-guiado h1 {
     margin: 0;
-    text-align: center;
-    font-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.75rem);
-    letter-spacing: -0.02em;
   }
   .buscador-guiado__titulo-movil {
     display: none;
   }
-  .buscador-guiado__subtitulo,
-  .buscador-guiado__nota {
-    text-align: center;
-    color: var(--text-mid);
-    max-width: 42rem;
-    margin: 0.85rem auto 0;
-  }
-  .buscador-guiado__nota {
-    margin-top: 0.35rem;
-    font-size: 0.92rem;
-  }
-  .buscador-guiado__form {
-    margin-top: 1.35rem;
+  .buscador-guiado__chips {
+    margin-top: 0.5rem;
   }
   .buscador-guiado__campo {
     position: relative;
@@ -497,9 +480,12 @@ const chips: Array<{ label: string; familia?: string; href?: string }> = [
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem;
-    margin-top: 0.95rem;
+    margin-top: 0.5rem;
   }
   .buscador-guiado__chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     border: 1px solid var(--border-mid);
     background: var(--white);
     color: var(--t900);
@@ -533,15 +519,7 @@ const chips: Array<{ label: string; familia?: string; href?: string }> = [
   }
   @media (max-width: 720px) {
     .buscador-guiado {
-      padding: 6.5rem 0 1.25rem;
-    }
-    .buscador-guiado--resultados {
-      top: 70px;
-      padding-top: 0.65rem;
-      padding-bottom: 0.65rem;
-    }
-    .buscador-guiado--resultados .buscador-guiado__chips {
-      display: none;
+      padding: 0.45rem 0 0.5rem;
     }
     .buscador-guiado__titulo-pc {
       display: none;
@@ -593,7 +571,8 @@ const chips: Array<{ label: string; familia?: string; href?: string }> = [
       overflow-x: auto;
       scroll-snap-type: x proximity;
       scrollbar-width: none;
-      padding-bottom: 0.2rem;
+      padding-bottom: 0.15rem;
+      margin-top: 0.4rem;
     }
     .buscador-guiado__chips::-webkit-scrollbar {
       display: none;

@@ -55,12 +55,12 @@ const jsonLd = combineJsonLd(
   <BuscadorGuiado locale={locale} />
 
   <div class="container">
-    <CatalogoGuias locale="es" />
     <CatalogoExplorer
       locale={locale}
       items={catalogPage.items}
       page={catalogPage.page}
       pageCount={catalogPage.pageCount}
     />
+    <CatalogoGuias locale="es" />
   </div>
 </Layout>
