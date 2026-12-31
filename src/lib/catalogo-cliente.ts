@@ -20,7 +20,12 @@ import {
   COMPARADOR_EVENT,
 } from './comparador';
 import { bindBuscadorGuiado } from './buscador-guiado-ui';
-import { empujarUrl, olvidarSiReabre, reemplazarUrl } from './historial';
+import {
+  debeCrearEntradaDeBusqueda,
+  empujarUrl,
+  olvidarSiReabre,
+  reemplazarUrl,
+} from './historial';
 
 const PAGE_SIZE = 48;
 const SEARCH_SYNONYMS: Record<string, string[]> = {
@@ -1096,19 +1101,21 @@ export function initCatalogo(locale: Locale): () => void {
   }
 
   let empujarSiguienteUrl = false;
+  /** Tras confirmar, el debounce no debe pisar esa entrada: Atrás tiene que recuperar esa consulta. */
+  let consultaConfirmada = state.q;
 
   function escribirUrl(): void {
     // Con una navegación en curso, la entrada actual ya puede ser la de otra página.
     if (saliendo) return;
     const siguiente = buildUrl();
-    const actual = `${window.location.pathname}${window.location.search}`;
-    const normalizar = (url: string) => url.replace(/\/(?=\?|$)/, '/');
-    if (empujarSiguienteUrl && normalizar(siguiente) !== normalizar(actual)) {
+    if (debeCrearEntradaDeBusqueda(empujarSiguienteUrl)) {
       empujarSiguienteUrl = false;
       empujarUrl(siguiente, { imeFamilia: state.familia });
+      consultaConfirmada = state.q;
       return;
     }
-    empujarSiguienteUrl = false;
+    // Mientras se escribe otra consulta, no reemplazar la búsqueda ya confirmada.
+    if (consultaConfirmada && state.q !== consultaConfirmada) return;
     reemplazarUrl(siguiente, { imeFamilia: state.familia });
   }
 
@@ -1728,6 +1735,8 @@ export function initCatalogo(locale: Locale): () => void {
     state.pagina = siguiente.pagina;
     state.todos = siguiente.todos || (staticPage && !shouldShowGrid(siguiente));
     state.orden = siguiente.orden;
+    consultaConfirmada = state.q;
+    empujarSiguienteUrl = false;
     syncFiltrosUI();
     void applyFiltros();
   };

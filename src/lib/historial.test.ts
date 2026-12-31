@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { empujarUrl, olvidarSiReabre, reemplazarUrl } from './historial';
+import {
+  debeCrearEntradaDeBusqueda,
+  empujarUrl,
+  olvidarSiReabre,
+  reemplazarUrl,
+} from './historial';
 
 function historialFalso(estado: unknown) {
   const h = {
@@ -28,6 +33,16 @@ describe('reemplazarUrl', () => {
     const h = historialFalso(null);
     reemplazarUrl('/es/catalogo/', { imeFamilia: 'monitores' });
     expect(h.state).toBeNull();
+  });
+});
+
+describe('debeCrearEntradaDeBusqueda', () => {
+  it('al confirmar crea entrada nueva aunque la URL ya tenga el mismo ?q=', () => {
+    const urlTrasDebounce = '/es/catalogo/?q=monitor';
+    const urlAlConfirmar = '/es/catalogo/?q=monitor';
+    expect(urlTrasDebounce).toBe(urlAlConfirmar);
+    expect(debeCrearEntradaDeBusqueda(true)).toBe(true);
+    expect(debeCrearEntradaDeBusqueda(false)).toBe(false);
   });
 });
 

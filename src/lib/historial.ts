@@ -13,6 +13,14 @@ export function reemplazarUrl(url: string, extra: Record<string, unknown> = {}):
  * Conserva el estado de Astro e incrementa `index` para que Atrás restaure
  * la consulta anterior en lugar de salir del catálogo.
  */
+/**
+ * Confirmar una búsqueda siempre crea una entrada nueva, aunque el debounce
+ * de 220 ms ya haya escrito el mismo `?q=` con replaceState.
+ */
+export function debeCrearEntradaDeBusqueda(confirmar: boolean): boolean {
+  return confirmar;
+}
+
 export function empujarUrl(url: string, extra: Record<string, unknown> = {}): void {
   const actual = history.state as Record<string, unknown> | null;
   if (!actual) {

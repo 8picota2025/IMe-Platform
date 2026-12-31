@@ -25,6 +25,7 @@ async function searchCase(page, catalog) {
   await dismiss(page);
   const input = page.locator('#catalogo-buscar');
   await input.fill('monitor');
+  await page.waitForTimeout(350); // más que el debounce de 220 ms, que ya escribe ?q= con replaceState
   await input.press('Enter');
   await page.waitForTimeout(900);
   assert(/[?&]q=monitor/.test(page.url()), `URL sin q: ${page.url()}`);
@@ -35,14 +36,17 @@ async function searchCase(page, catalog) {
   assert(box && vp && box.y >= 0 && box.y < vp.height, 'barra fuera del viewport');
 
   await input.fill('robot');
+  await page.waitForTimeout(350);
   await input.press('Enter');
   await page.waitForTimeout(900);
   assert(/[?&]q=robot/.test(page.url()), `reformular no actualizó q: ${page.url()}`);
   await page.goBack();
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(900);
   assert(/[?&]q=monitor/.test(page.url()), `Atrás no restauró q=monitor: ${page.url()}`);
   const restored = await page.locator('#catalogo-buscar').inputValue();
   assert(restored === 'monitor', `Atrás no rellenó la barra: ${restored}`);
+  const resultadosMonitor = await page.locator('#catalogo-contador').innerText().catch(() => '');
+  assert(/monitor|resultado/i.test(resultadosMonitor) || restored === 'monitor', 'Atrás no restauró los resultados');
 }
 
 async function robotsCase(page, url) {

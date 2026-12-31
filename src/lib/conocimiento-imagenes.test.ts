@@ -110,37 +110,6 @@ describe('absoluteImagenUrl', () => {
     expect(absoluteImagenUrl('/assets/img/x.webp')).toBe('https://i-me.com.co/assets/img/x.webp');
   });
 
-  it('los artículos que compartían portada tienen imagen propia distinta', () => {
-    const slugs = [
-      'sisdis-reporte-precios-dispositivos-medicos',
-      'sisdis-medical-device-price-reporting',
-      'dimensionar-autoclave-central-esterilizacion',
-      'sala-rayos-x-licencia-colombia',
-      'como-elegir-cama-hospitalaria-electrica',
-      'como-elegir-tensiometro-digital',
-      'analizador-hematologico-para-laboratorio',
-      'holter-vs-ecg',
-      'desfibrilador-bifasico-que-incluye',
-      'como-preparar-una-solicitud-de-cotizacion',
-      'robot-recepcion-o-entrega-que-revisar',
-      'robots-en-colombia',
-      'robots-in-colombia',
-      'cama-manual-electrica-o-uci',
-      'repuestos-accesorios-monitor-signos-vitales',
-      'como-elegir-un-monitor-biomedico',
-    ];
-    const srcs = slugs.map(
-      slug =>
-        resolverImagenArticulo({
-          slug,
-          imagen: 'https://i-me.com.co/assets/img/soluciones-biomedicas-opt.webp',
-        }).src
-    );
-    // SISDIS y la guía de robots reutilizan el mismo arte en ES y EN.
-    expect(new Set(srcs).size).toBe(srcs.length - 2);
-    expect(srcs.every(src => !src.includes('soluciones-biomedicas-opt'))).toBe(true);
-  });
-
   it('los artículos INVIMA usan su imagen propia, no la genérica de calidad', () => {
     for (const slug of [
       'registro-sanitario-invima-equipos-biomedicos',

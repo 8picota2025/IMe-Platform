@@ -173,7 +173,15 @@ const phoneLabel = isEn ? 'Call +57 313 724 7353' : 'Llamar al +57 313 724 7353'
     mobileCommercialAbort = null;
 
     const bar = document.querySelector<HTMLElement>('[data-mobile-commercial-bar]');
-    if (!bar) return;
+    if (!bar) {
+      document.body.classList.remove('mobile-commercial-bar-visible');
+      return;
+    }
+    const marcarBarraVisible = () => {
+      const barraVisible = window.getComputedStyle(bar).display !== 'none';
+      document.body.classList.toggle('mobile-commercial-bar-visible', barraVisible);
+    };
+    marcarBarraVisible();
 
     // En fichas de producto, sticky CTA debe conservar contexto de producto.
     // Contexto vive en landing para que funcione también con View Transitions.
@@ -236,6 +244,7 @@ const phoneLabel = isEn ? 'Call +57 313 724 7353' : 'Llamar al +57 313 724 7353'
     }
 
     mobileCommercialAbort = new AbortController();
+    window.addEventListener('resize', marcarBarraVisible, { signal: mobileCommercialAbort.signal });
     const label = trigger?.dataset.label ?? '';
     trigger?.setAttribute('aria-label', label);
     trigger?.addEventListener(
