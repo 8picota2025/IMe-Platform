@@ -82,7 +82,7 @@ export interface InvimaLandingCopy {
 
 const GUIDES_ES = [
   {
-    title: 'Registro sanitario INVIMA de equipos biomédicos',
+    title: 'Guía: cómo verificar el registro INVIMA de un equipo biomédico',
     href: '/es/conocimiento/registro-sanitario-invima-equipos-biomedicos/',
   },
   {
@@ -93,7 +93,7 @@ const GUIDES_ES = [
 
 const GUIDES_EN = [
   {
-    title: 'INVIMA registration for biomedical equipment',
+    title: "Guide: how to verify a device's INVIMA registration",
     href: '/en/knowledge/invima-registration-biomedical-equipment/',
   },
   {
@@ -105,9 +105,9 @@ const GUIDES_EN = [
 const ES: InvimaLandingCopy = {
   heroAlt:
     'Consultorio con camilla y equipo de diagnóstico, imagen de referencia del servicio regulatorio',
-  title: 'Registro Sanitario INVIMA de dispositivos médicos | I-ME',
+  title: 'Registro Sanitario INVIMA de dispositivos médicos para fabricantes | I-ME',
   description:
-    'Servicio de registro sanitario INVIMA para fabricantes que quieren vender dispositivos y equipos biomédicos en Colombia. Evaluación inicial de su producto.',
+    'Servicio de registro sanitario INVIMA para fabricantes y exportadores que quieren vender dispositivos médicos en Colombia. Evaluación inicial del producto.',
   h1: 'Registro Sanitario INVIMA de dispositivos médicos',
   lead: 'Evaluamos el producto y preparamos el expediente. La decisión corresponde a INVIMA.',
   primaryCta: 'Solicitar evaluación',
@@ -304,9 +304,9 @@ const ES: InvimaLandingCopy = {
 const EN: InvimaLandingCopy = {
   heroAlt:
     'Examination room with a couch and diagnostic equipment, reference image for the regulatory service',
-  title: 'INVIMA Sanitary Registration of Medical Devices | I-ME',
+  title: 'INVIMA Sanitary Registration of Medical Devices for Manufacturers | I-ME',
   description:
-    'INVIMA sanitary registration support for manufacturers that want to sell medical devices and biomedical equipment in Colombia. Request a product assessment.',
+    'INVIMA sanitary registration service for manufacturers and exporters that want to sell medical devices in Colombia. Request a product assessment.',
   h1: 'INVIMA Sanitary Registration of Medical Devices',
   lead: 'We assess the product and prepare the dossier. INVIMA makes the decision.',
   primaryCta: 'Request assessment',

@@ -160,8 +160,8 @@ function relatedFor(locale: Locale, current: InvimaClusterKey): InvimaClusterLin
     {
       key: 'pillar',
       label: isEn
-        ? 'Medical device registration in Colombia'
-        : 'Registro sanitario INVIMA para fabricantes',
+        ? 'INVIMA registration service for manufacturers'
+        : 'servicio de registro INVIMA para fabricantes',
       href: INVIMA_PILLAR_PATHS[locale],
     },
     {
@@ -234,8 +234,8 @@ function classificationCopy(locale: Locale): InvimaClusterCopy {
       ? 'This guide explains risk classification only: who assigns the class, the four classes, the article 7 rules and published examples. It is not the manufacturer registration service and it is not the buyer checklist for an already marketed model.'
       : 'Esta guía explica solo la clasificación por riesgo: quién asigna la clase, las cuatro clases, las reglas del artículo 7 y ejemplos publicados. No es el servicio de registro para fabricantes ni el checklist del comprador de un modelo ya comercializado.',
     pillarCta: isEn
-      ? 'See the manufacturer registration service'
-      : 'Ver el servicio de registro para fabricantes',
+      ? 'INVIMA registration service for manufacturers'
+      : 'servicio de registro INVIMA para fabricantes',
     sections: [
       {
         id: 'who-classifies',
@@ -409,8 +409,8 @@ function timelinesCopy(locale: Locale): InvimaClusterCopy {
       ? 'This guide covers what happens after an INVIMA act exists: statutory validity, renewal, modification and later review. It is not the manufacturer registration service and it is not the checklist for buying equipment. Any figures below are legal references. I-ME does not promise a decision date, a fee or an approval.'
       : 'Esta guía cubre lo que ocurre cuando ya existe un acto INVIMA: vigencia legal, renovación, modificación y revisión posterior. No es el servicio de registro para fabricantes ni el checklist para comprar equipos. Cualquier cifra siguiente es una referencia legal. I-ME no promete una fecha de decisión, una tarifa ni una aprobación.',
     pillarCta: isEn
-      ? 'See the manufacturer registration service'
-      : 'Ver el servicio de registro para fabricantes',
+      ? 'INVIMA registration service for manufacturers'
+      : 'servicio de registro INVIMA para fabricantes',
     sections: [
       {
         id: 'statutory-terms',

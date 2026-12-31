@@ -37,9 +37,9 @@ export const INVIMA_ZH_TEXTOS_RESERVADOS = {
 } as const;
 
 export const INVIMA_ZH = {
-  title: '哥伦比亚INVIMA医疗器械注册 | 哥伦比亚医疗器械注册 | I-ME',
+  title: '哥伦比亚INVIMA医疗器械注册（面向制造商） | 哥伦比亚医疗器械注册 | I-ME',
   description:
-    '哥伦比亚医疗器械注册服务：为中国及海外制造商说明INVIMA卫生注册、销售许可、持证人与进口商安排。欢迎提交产品资料，获取初步评估与下一步。',
+    '哥伦比亚医疗器械注册服务：为制造商和出口商说明INVIMA卫生注册、销售许可、持证人与进口商安排。欢迎提交产品资料，获取初步评估。',
   keywords:
     '哥伦比亚医疗器械注册,哥伦比亚INVIMA注册,哥伦比亚INVIMA认证,医疗器械出口哥伦比亚,哥伦比亚医疗器械注册持有人,哥伦比亚医疗器械注册流程,拉美医疗器械注册,南美医疗器械准入',
   h1: '哥伦比亚INVIMA医疗器械注册',

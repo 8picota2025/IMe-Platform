@@ -6,9 +6,9 @@ import type { InvimaLandingCopy } from './invima-landing-copy';
 
 export const JA: InvimaLandingCopy = {
   heroAlt: '診察台と診断機器がある診察室。規制サービスの参考画像',
-  title: 'コロンビアINVIMA医療機器登録 | I-ME',
+  title: 'コロンビアINVIMA医療機器登録（メーカー向け） | I-ME',
   description:
-    'コロンビアで医療機器・生物医学機器を販売したい海外メーカー向けの INVIMA 衛生登録サービス。製品の初期評価を依頼できます。',
+    'コロンビアで医療機器を販売したいメーカーと輸出者向けの INVIMA 衛生登録サービス。製品の初期評価を依頼できます。',
   h1: 'コロンビアINVIMA医療機器登録',
   lead: '製品を評価し、書類を整えます。判断は INVIMA が行います。',
   primaryCta: '評価を依頼する',
@@ -189,9 +189,9 @@ export const JA: InvimaLandingCopy = {
 
 export const DE: InvimaLandingCopy = {
   heroAlt: 'Behandlungsraum mit Liege und Diagnosegerät, Referenzbild des regulatorischen Dienstes',
-  title: 'INVIMA-Zulassung (Registro Sanitario) für Medizinprodukte | I-ME',
+  title: 'INVIMA-Zulassung (Registro Sanitario) für Medizinprodukte für Hersteller | I-ME',
   description:
-    'INVIMA-Registrierung für Hersteller, die Medizinprodukte und biomedizinische Geräte in Kolumbien verkaufen möchten. Produktbewertung anfragen.',
+    'INVIMA-Registrierung für Hersteller und Exporteure, die Medizinprodukte in Kolumbien verkaufen möchten. Produktbewertung anfragen.',
   h1: 'INVIMA-Zulassung (Registro Sanitario) für Medizinprodukte',
   lead: 'Wir bewerten das Produkt und bereiten das Dossier vor. Die Entscheidung trifft INVIMA.',
   primaryCta: 'Bewertung anfragen',
@@ -390,9 +390,9 @@ export const DE: InvimaLandingCopy = {
 
 export const KO: InvimaLandingCopy = {
   heroAlt: '진료대와 진단 장비가 있는 진료실. 규제 서비스 참고 이미지',
-  title: '콜롬비아 INVIMA 의료기기 등록 | I-ME',
+  title: '콜롬비아 INVIMA 의료기기 등록(제조사용) | I-ME',
   description:
-    '콜롬비아에서 의료기기와 생체의공학 장비를 판매하려는 해외 제조사를 위한 INVIMA 위생 등록 서비스입니다. 제품 초기 평가를 요청할 수 있습니다.',
+    '콜롬비아에서 의료기기를 판매하려는 제조사와 수출업체를 위한 INVIMA 위생 등록 서비스입니다. 제품 초기 평가를 요청할 수 있습니다.',
   h1: '콜롬비아 INVIMA 의료기기 등록',
   lead: '제품을 평가하고 서류를 준비합니다. 결정은 INVIMA가 합니다.',
   primaryCta: '평가 요청',

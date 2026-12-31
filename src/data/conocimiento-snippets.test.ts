@@ -12,7 +12,8 @@ describe('snippets de conocimiento con CTR bajo', () => {
       expect(snippet.description.length).toBeLessThanOrEqual(155);
       expect(snippet.h1.length).toBeGreaterThan(10);
     }
-    expect(invima!.title.toLowerCase()).toContain('registro sanitario invima');
+    expect(invima!.title.toLowerCase()).toContain('verificar el registro invima');
+    expect(invima!.h1.toLowerCase()).toContain('verificar el registro invima');
     expect(invima!.description).not.toMatch(/coste|costo|tiempo|tarifa/i);
     expect(monitor!.title.toLowerCase()).toBe(
       'how to choose a blood pressure monitor in colombia | i-me'
