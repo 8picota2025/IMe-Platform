@@ -21,6 +21,38 @@ const GUIAS: readonly GuiaFicha[] = [
     label_es: 'Guía: autoclave y central de esterilización',
     label_en: 'Guide: autoclave and sterile processing',
   },
+  {
+    slugs: [
+      'monitor-de-paciente-ref-s12-biolight',
+      'monitor-de-paciente-ref-m12-biolight',
+      'monitor-de-signos-vitales-ref-vsm-300-advanced',
+      'monitor-de-transporte-prehospitalario',
+      'monitor-central-uci-multicama',
+      'monitor-de-paciente-ref-sk-em001-saikang',
+      'monitor-de-paciente-ref-sk-em005-saikang',
+      'monitor-de-paciente-ref-sk-em401-saikang',
+      'monitor-de-paciente-ref-sk-em402-saikang',
+      'monitor-de-paciente-ref-sk-em403-saikang',
+      'monitor-de-paciente-ref-sk-em404-saikang',
+      'monitor-modular-de-paciente-ref-pm-200m-advanced',
+    ],
+    href_es: '/es/familias/monitores/',
+    href_en: '/en/families/monitores/',
+    label_es: 'Monitores de signos vitales: modelos y precio',
+    label_en: 'Vital signs monitors: models and price',
+  },
+  {
+    slugs: [
+      'autoclave-horizontal-ref-5075-tuttnauer',
+      'autoclave-ref-t-max-6-tuttnauer',
+      'esterilizador-de-vapor-ref-sdl-d0313-saikang',
+      'esterilizador-de-mesa-ref-sdl-d0450-saikang',
+    ],
+    href_es: '/es/esterilizacion/autoclaves-hospitalarios/',
+    href_en: '/en/sterilization/autoclaves-hospitalarios/',
+    label_es: 'Autoclaves hospitalarios: modelos y precio',
+    label_en: 'Hospital autoclaves: models and price',
+  },
 ];
 
 export function enlacesGuiaFicha(

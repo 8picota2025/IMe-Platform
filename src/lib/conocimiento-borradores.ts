@@ -105,11 +105,11 @@ async function articulosPublicadosEnRepo(locale: Locale): Promise<Articulo[]> {
 }
 
 export async function getArticulosConocimiento(locale: Locale): Promise<Articulo[]> {
-  const publicados = (await getArticulos(locale)).map(articulo =>
-    locale === 'en' && articulo.slug === SLUG_ROBOTS_ES
-      ? { ...articulo, slug: SLUG_ROBOTS_EN }
-      : articulo
-  );
+  const publicados = (await getArticulos(locale)).map(articulo => {
+    if (locale !== 'en') return articulo;
+    if (articulo.slug === SLUG_ROBOTS_ES) return { ...articulo, slug: SLUG_ROBOTS_EN };
+    return articulo;
+  });
   const deRepo = await articulosPublicadosEnRepo(locale);
   const slugs = new Set(publicados.map(articulo => articulo.slug));
   const base = [...deRepo.filter(articulo => !slugs.has(articulo.slug)), ...publicados];

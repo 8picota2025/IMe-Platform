@@ -1242,16 +1242,22 @@ const FAMILIA_HUB_LINKS: Record<string, FamiliaHubLink[]> = {
       label_en: 'Biomedical equipment spare parts',
     },
     {
-      href_es: '/es/productos/monitor-de-paciente-ref-s12-biolight/',
-      href_en: '/en/products/monitor-de-paciente-ref-s12-biolight/',
-      label_es: 'Monitor Biolight S12',
-      label_en: 'Biolight S12 patient monitor',
+      href_es: '/es/productos/monitor-modular-de-paciente-ref-pm-200m-advanced/',
+      href_en: '/en/products/monitor-modular-de-paciente-ref-pm-200m-advanced/',
+      label_es: 'Monitor modular PM-200M',
+      label_en: 'PM-200M modular patient monitor',
     },
     {
       href_es: '/es/productos/monitor-de-paciente-ref-m12-biolight/',
       href_en: '/en/products/monitor-de-paciente-ref-m12-biolight/',
       label_es: 'Monitor Biolight M12',
       label_en: 'Biolight M12 patient monitor',
+    },
+    {
+      href_es: '/es/productos/monitor-de-paciente-ref-s12-biolight/',
+      href_en: '/en/products/monitor-de-paciente-ref-s12-biolight/',
+      label_es: 'Monitor Biolight S12',
+      label_en: 'Biolight S12 patient monitor',
     },
     {
       href_es: '/es/dotacion-monitoreo-uci/',
