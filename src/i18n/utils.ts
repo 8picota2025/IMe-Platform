@@ -1,5 +1,12 @@
 import es from './es.json';
 import en from './en.json';
+import { alternatesLandingInvima, esRutaLandingInvima } from './invima-landings-rutas';
+import {
+  slugCmsArticulo,
+  slugCmsTema,
+  slugPublicoArticulo,
+  slugPublicoTema,
+} from '../lib/conocimiento-slugs-publicos';
 
 export type Locale = 'es' | 'en';
 
@@ -117,6 +124,18 @@ const NESTED_SLUG_PAIRS: Array<{
     en: 'sisdis-medical-device-price-reporting',
   },
   {
+    sectionEs: 'conocimiento',
+    sectionEn: 'knowledge',
+    es: 'registro-sanitario-invima-equipos-biomedicos',
+    en: 'invima-registration-biomedical-equipment',
+  },
+  {
+    sectionEs: 'conocimiento',
+    sectionEn: 'knowledge',
+    es: 'checklist-invima-compra-equipos-medicos',
+    en: 'invima-checklist-buying-medical-equipment',
+  },
+  {
     sectionEs: 'robotica-rehabilitacion',
     sectionEn: 'robotics-rehabilitation',
     es: 'comunicacion-videollamada',
@@ -146,7 +165,7 @@ const FULL_PATH_PAIRS: Array<{ es: string; en: string }> = [
   },
   {
     es: '/es/conocimiento/renovacion-modificacion-registro-invima/',
-    en: '/en/invima-registration-timelines-renewals/',
+    en: '/en/knowledge/invima-registration-renewal-modification/',
   },
 ];
 
@@ -205,6 +224,25 @@ export function getLocalizedPath(path: string, targetLocale: Locale): string {
     if (legalPair) segments[1] = legalPair[targetLocale];
   }
   localizeNestedSlugs(segments, targetLocale);
+  if (
+    (segments[0] === 'conocimiento' || segments[0] === 'knowledge') &&
+    (segments[1] === 'tema' || segments[1] === 'topic') &&
+    segments[2]
+  ) {
+    const origenEn = path.startsWith('/en/') || path.startsWith('en/');
+    const cms = slugCmsTema(origenEn ? 'en' : 'es', segments[2]);
+    segments[2] = slugPublicoTema(targetLocale, cms);
+  } else if (
+    (segments[0] === 'conocimiento' || segments[0] === 'knowledge') &&
+    segments[1] &&
+    segments[1] !== 'tema' &&
+    segments[1] !== 'topic' &&
+    segments[1] !== 'publicar' &&
+    segments[1] !== 'publish'
+  ) {
+    const cms = slugCmsArticulo(segments[0] === 'knowledge' ? 'en' : 'es', segments[1]);
+    segments[1] = slugPublicoArticulo(targetLocale, cms);
+  }
 
   return withTrailingSlash(`/${targetLocale}/${segments.join('/')}`);
 }
@@ -215,7 +253,10 @@ export function getLocalizedPath(path: string, targetLocale: Locale): string {
  */
 export function getAlternateLinks(
   currentPath: string
-): Array<{ locale: Locale | 'x-default'; hreflang: string; href: string }> {
+): Array<{ locale: string; hreflang: string; href: string }> {
+  if (esRutaLandingInvima(currentPath)) {
+    return alternatesLandingInvima();
+  }
   const base = 'https://i-me.com.co';
   const esPath = getLocalizedPath(currentPath, 'es');
   const enPath = getLocalizedPath(currentPath, 'en');

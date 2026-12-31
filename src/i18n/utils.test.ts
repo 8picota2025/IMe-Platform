@@ -17,6 +17,18 @@ describe('getLocalizedPath · Centro de Conocimiento', () => {
     );
   });
 
+  it('los slugs EN de las guías INVIMA pasan a inglés', () => {
+    expect(
+      getLocalizedPath('/es/conocimiento/registro-sanitario-invima-equipos-biomedicos/', 'en')
+    ).toBe('/en/knowledge/invima-registration-biomedical-equipment/');
+    expect(getLocalizedPath('/en/knowledge/invima-checklist-buying-medical-equipment/', 'es')).toBe(
+      '/es/conocimiento/checklist-invima-compra-equipos-medicos/'
+    );
+    expect(getLocalizedPath('/en/knowledge/topic/invima-regulation/', 'es')).toBe(
+      '/es/conocimiento/tema/invima-regulacion/'
+    );
+  });
+
   it('publicar ↔ publish sigue funcionando', () => {
     expect(getLocalizedPath('/en/knowledge/publish', 'es')).toBe('/es/conocimiento/publicar/');
   });
@@ -67,12 +79,12 @@ describe('getLocalizedPath · subpáginas INVIMA del clúster', () => {
   });
 
   it('plazos EN ↔ renovación ES', () => {
-    expect(getLocalizedPath('/en/invima-registration-timelines-renewals/', 'es')).toBe(
+    expect(getLocalizedPath('/en/knowledge/invima-registration-renewal-modification/', 'es')).toBe(
       '/es/conocimiento/renovacion-modificacion-registro-invima/'
     );
     expect(
       getLocalizedPath('/es/conocimiento/renovacion-modificacion-registro-invima/', 'en')
-    ).toBe('/en/invima-registration-timelines-renewals/');
+    ).toBe('/en/knowledge/invima-registration-renewal-modification/');
   });
 });
 

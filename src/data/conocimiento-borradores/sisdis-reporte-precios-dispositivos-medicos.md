@@ -74,7 +74,7 @@ Under article 37, 15-02-2027 applies only to the October to December 2026 quarte
 
 [Talk to our regulatory team](/en/contact/) or write on [WhatsApp at +57 313 724 7353](https://wa.me/573137247353).
 
-Product registration is a separate topic. See [what INVIMA is and how to check a registration](/en/knowledge/registro-sanitario-invima-equipos-biomedicos/) and [support for manufacturers](/en/medical-device-registration-colombia/).
+Product registration is a separate topic. See [what INVIMA is and how to check a registration](/en/knowledge/invima-registration-biomedical-equipment/) and [support for manufacturers](/en/medical-device-registration-colombia/).
 
 ## Frequently asked questions
 

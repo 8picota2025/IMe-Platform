@@ -20,7 +20,7 @@ export const INVIMA_CLUSTER_PATHS = {
   },
   timelines: {
     es: '/es/conocimiento/renovacion-modificacion-registro-invima/',
-    en: '/en/invima-registration-timelines-renewals/',
+    en: '/en/knowledge/invima-registration-renewal-modification/',
   },
 } as const;
 
@@ -184,14 +184,14 @@ function relatedFor(locale: Locale, current: InvimaClusterKey): InvimaClusterLin
         ? 'INVIMA checklist for buying equipment'
         : 'Checklist INVIMA para comprar equipos médicos',
       href: isEn
-        ? '/en/knowledge/checklist-invima-compra-equipos-medicos/'
+        ? '/en/knowledge/invima-checklist-buying-medical-equipment/'
         : '/es/conocimiento/checklist-invima-compra-equipos-medicos/',
     },
     {
       key: 'hub',
       label: isEn ? 'INVIMA knowledge hub' : 'Tema INVIMA en el Centro de Conocimiento',
       href: isEn
-        ? '/en/knowledge/topic/invima-regulacion/'
+        ? '/en/knowledge/topic/invima-regulation/'
         : '/es/conocimiento/tema/invima-regulacion/',
     },
   ];

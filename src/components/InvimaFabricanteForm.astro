@@ -5,6 +5,7 @@
  */
 import type { Locale } from '../i18n/utils';
 import type { CampaignOption } from '../data/comercial-landings';
+import type { InvimaLandingFormLabels } from '../data/invima-landing-copy';
 import {
   INVIMA_FABRICANTES_CAMPAIGN,
   INVIMA_FABRICANTES_FAMILIA,
@@ -16,13 +17,25 @@ interface Props {
   primaryCta: string;
   projectOptions: CampaignOption[];
   formId?: string;
+  /** Textos del formulario en landings que no son ES/EN. El envío sigue igual. */
+  labels?: InvimaLandingFormLabels;
+  legalLocale?: Locale;
 }
 
-const { locale, primaryCta, projectOptions, formId = 'invima-fabricante-form' } = Astro.props;
+const {
+  locale,
+  primaryCta,
+  projectOptions,
+  formId = 'invima-fabricante-form',
+  labels,
+  legalLocale,
+} = Astro.props;
 
 const isEn = locale === 'en';
-const privacyHref = isEn ? '/en/legal/privacy/' : '/es/legal/privacidad/';
-const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-data/';
+const legal = legalLocale ?? locale;
+const privacyHref = legal === 'en' ? '/en/legal/privacy/' : '/es/legal/privacidad/';
+const habeasHref = legal === 'en' ? '/en/legal/data-authorization/' : '/es/legal/habeas-data/';
+const phoneLocale: Locale = locale === 'es' ? 'es' : 'en';
 const turnstileSiteKey = (
   (import.meta.env['PUBLIC_TURNSTILE_SITE_KEY'] as string | undefined) ?? ''
 ).trim();
@@ -37,7 +50,8 @@ const turnstileSiteKey = (
   data-campaign={INVIMA_FABRICANTES_CAMPAIGN}
   data-familia={INVIMA_FABRICANTES_FAMILIA}
   data-turnstile-site-key={turnstileSiteKey}
-  aria-label={isEn ? 'INVIMA manufacturer assessment form' : 'Formulario de evaluación INVIMA'}
+  aria-label={labels?.aria ??
+    (isEn ? 'INVIMA manufacturer assessment form' : 'Formulario de evaluación INVIMA')}
 >
   <input type="hidden" name="familia_slug" value={INVIMA_FABRICANTES_FAMILIA} />
   <input type="hidden" name="tipo_slug" value="fabricantes" />
@@ -49,19 +63,23 @@ const turnstileSiteKey = (
 
   <fieldset class="lqf-step">
     <legend class="lqf-legend"
-      >{isEn ? 'Manufacturer & product details' : 'Fabricante y producto'}</legend
+      >{
+        labels?.legend ?? (isEn ? 'Manufacturer & product details' : 'Fabricante y producto')
+      }</legend
     >
 
     <div class="lqf-grid">
       <div class="lqf-field">
         <label for={`${formId}-nombre`}
-          >{isEn ? 'Name' : 'Nombre'} <span class="req" aria-hidden="true">*</span></label
+          >{labels?.name ?? (isEn ? 'Name' : 'Nombre')}
+          <span class="req" aria-hidden="true">*</span></label
         >
         <input id={`${formId}-nombre`} name="nombre" type="text" autocomplete="name" required />
       </div>
       <div class="lqf-field">
         <label for={`${formId}-institucion`}
-          >{isEn ? 'Company' : 'Empresa'} <span class="req" aria-hidden="true">*</span></label
+          >{labels?.company ?? (isEn ? 'Company' : 'Empresa')}
+          <span class="req" aria-hidden="true">*</span></label
         >
         <input
           id={`${formId}-institucion`}
@@ -76,7 +94,8 @@ const turnstileSiteKey = (
       </div>
       <div class="lqf-field">
         <label for={`${formId}-ciudad`}
-          >{isEn ? 'Country' : 'País'} <span class="req" aria-hidden="true">*</span></label
+          >{labels?.country ?? (isEn ? 'Country' : 'País')}
+          <span class="req" aria-hidden="true">*</span></label
         >
         <input
           id={`${formId}-ciudad`}
@@ -84,31 +103,33 @@ const turnstileSiteKey = (
           type="text"
           autocomplete="country-name"
           required
-          placeholder={isEn ? 'e.g. Germany, USA, China…' : 'Ej. Alemania, EE. UU., China…'}
+          placeholder={labels?.countryPlaceholder ??
+            (isEn ? 'e.g. Germany, USA, China…' : 'Ej. Alemania, EE. UU., China…')}
         />
       </div>
       <div class="lqf-field">
         <label for={`${formId}-email`}
-          >{isEn ? 'Corporate email' : 'Email corporativo'}
+          >{labels?.email ?? (isEn ? 'Corporate email' : 'Email corporativo')}
           <span class="req" aria-hidden="true">*</span></label
         >
         <input id={`${formId}-email`} name="email" type="email" autocomplete="email" required />
       </div>
       <div class="lqf-field">
-        <label for={`${formId}-telefono`}>{isEn ? 'Phone (optional)' : 'Teléfono (opcional)'}</label
+        <label for={`${formId}-telefono`}
+          >{labels?.phone ?? (isEn ? 'Phone (optional)' : 'Teléfono (opcional)')}</label
         >
-        <PhoneField id={`${formId}-telefono`} locale={locale} />
+        <PhoneField id={`${formId}-telefono`} locale={phoneLocale} />
       </div>
       <div class="lqf-field">
         <label for={`${formId}-fabricante`}
-          >{isEn ? 'Manufacturer / brand' : 'Fabricante / marca'}
+          >{labels?.manufacturer ?? (isEn ? 'Manufacturer / brand' : 'Fabricante / marca')}
           <span class="req" aria-hidden="true">*</span></label
         >
         <input id={`${formId}-fabricante`} name="fabricante" type="text" required />
       </div>
       <div class="lqf-field">
         <label for={`${formId}-tipo_producto`}
-          >{isEn ? 'Product type' : 'Tipo de producto'}
+          >{labels?.productType ?? (isEn ? 'Product type' : 'Tipo de producto')}
           <span class="req" aria-hidden="true">*</span></label
         >
         <input
@@ -116,53 +137,60 @@ const turnstileSiteKey = (
           name="tipo_producto"
           type="text"
           required
-          placeholder={isEn
-            ? 'e.g. patient monitor, autoclave…'
-            : 'Ej. monitor de signos, autoclave…'}
+          placeholder={labels?.productPlaceholder ??
+            (isEn ? 'e.g. patient monitor, autoclave…' : 'Ej. monitor de signos, autoclave…')}
         />
       </div>
       <div class="lqf-field">
         <label for={`${formId}-referencias`}
-          >{isEn ? 'Approx. number of SKUs' : 'Referencias (aprox.)'}</label
+          >{labels?.skus ?? (isEn ? 'Approx. number of SKUs' : 'Referencias (aprox.)')}</label
         >
         <input
           id={`${formId}-referencias`}
           name="referencias"
           type="text"
           inputmode="numeric"
-          placeholder={isEn ? 'e.g. 3, 12, 40…' : 'Ej. 3, 12, 40…'}
+          placeholder={labels?.skusPlaceholder ?? (isEn ? 'e.g. 3, 12, 40…' : 'Ej. 3, 12, 40…')}
         />
       </div>
       <div class="lqf-field lqf-field--full">
         <label for={`${formId}-tipo_proyecto`}
-          >{isEn ? 'Request type' : 'Tipo de solicitud'}
+          >{labels?.requestType ?? (isEn ? 'Request type' : 'Tipo de solicitud')}
           <span class="req" aria-hidden="true">*</span></label
         >
         <select id={`${formId}-tipo_proyecto`} name="tipo_proyecto" required class="lqf-select">
-          <option value="">{isEn ? 'Select…' : 'Selecciona…'}</option>
+          <option value="">{labels?.select ?? (isEn ? 'Select…' : 'Selecciona…')}</option>
           {projectOptions.map(opt => <option value={opt.value}>{opt.label}</option>)}
         </select>
       </div>
       <div class="lqf-field">
         <label for={`${formId}-horizonte`}
-          >{isEn ? 'Timeline' : 'Horizonte'} <span class="req" aria-hidden="true">*</span></label
+          >{labels?.timeline ?? (isEn ? 'Timeline' : 'Horizonte')}
+          <span class="req" aria-hidden="true">*</span></label
         >
         <select id={`${formId}-horizonte`} name="horizonte" required class="lqf-select">
-          <option value="">{isEn ? 'Select…' : 'Selecciona…'}</option>
-          <option value="0-3">{isEn ? '0–3 months' : '0–3 meses'}</option>
-          <option value="4-12">{isEn ? '4–12 months' : '4–12 meses'}</option>
-          <option value="exploracion">{isEn ? 'Early exploration' : 'Exploración temprana'}</option>
+          <option value="">{labels?.select ?? (isEn ? 'Select…' : 'Selecciona…')}</option>
+          <option value="0-3">{labels?.timeline03 ?? (isEn ? '0–3 months' : '0–3 meses')}</option>
+          <option value="4-12"
+            >{labels?.timeline412 ?? (isEn ? '4–12 months' : '4–12 meses')}</option
+          >
+          <option value="exploracion"
+            >{
+              labels?.timelineExplore ?? (isEn ? 'Early exploration' : 'Exploración temprana')
+            }</option
+          >
         </select>
       </div>
       <div class="lqf-field lqf-field--full">
-        <label for={`${formId}-mensaje`}>{isEn ? 'Message' : 'Mensaje'}</label>
+        <label for={`${formId}-mensaje`}>{labels?.message ?? (isEn ? 'Message' : 'Mensaje')}</label>
         <textarea
           id={`${formId}-mensaje`}
           name="mensaje"
           rows="3"
-          placeholder={isEn
-            ? 'Intended use, target class if known, available certificates…'
-            : 'Uso previsto, clase si la conoce, certificados disponibles…'}></textarea>
+          placeholder={labels?.messagePlaceholder ??
+            (isEn
+              ? 'Intended use, target class if known, available certificates…'
+              : 'Uso previsto, clase si la conoce, certificados disponibles…')}></textarea>
       </div>
     </div>
 
@@ -171,7 +199,19 @@ const turnstileSiteKey = (
         <input type="checkbox" name="consentimiento" value="1" required />
         <span>
           {
-            isEn ? (
+            labels ? (
+              <>
+                {labels.consentBefore}
+                <a href={privacyHref} target="_blank" rel="noopener noreferrer">
+                  {labels.privacy}
+                </a>
+                {labels.consentAnd}
+                <a href={habeasHref} target="_blank" rel="noopener noreferrer">
+                  {labels.habeas}
+                </a>
+                {labels.consentAfter}
+              </>
+            ) : isEn ? (
               <>
                 I authorize contact regarding this regulatory assessment, per the{' '}
                 <a href={privacyHref} target="_blank" rel="noopener noreferrer">
@@ -218,7 +258,7 @@ const turnstileSiteKey = (
     target="_blank"
     rel="noopener noreferrer"
   >
-    {isEn ? 'Open WhatsApp' : 'Abrir WhatsApp'}
+    {labels?.whatsappFallback ?? (isEn ? 'Open WhatsApp' : 'Abrir WhatsApp')}
   </a>
 </form>
 

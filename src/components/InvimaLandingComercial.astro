@@ -1,0 +1,509 @@
+---
+/**
+ * Landing comercial INVIMA para fabricantes.
+ * Contenido en HTML del servidor. Sin promesa de aprobación ni tarifas.
+ */
+import Layout from '../layouts/Layout.astro';
+import InvimaFabricanteForm from './InvimaFabricanteForm.astro';
+import type { Locale } from '../i18n/utils';
+import {
+  alternatesLandingInvima,
+  INVIMA_LANDING_HTML_LANG,
+  INVIMA_LANDING_LOCALES,
+  INVIMA_LANDING_NAV,
+  INVIMA_LANDING_PATHS,
+  type InvimaLandingLocale,
+} from '../i18n/invima-landings-rutas';
+import { copyLandingInvima } from '../data/invima-landing-copy-resolver';
+import {
+  buildCanonical,
+  buildFaqJsonLd,
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+  combineJsonLd,
+  getInstitutionalOgImage,
+  ORGANIZATION_ID,
+} from '../lib/seo';
+import { buildWhatsAppHref, IME_EMAIL } from '../lib/contacto-oficial';
+import '../styles/site-faithful.css';
+
+interface Props {
+  locale: Exclude<InvimaLandingLocale, 'zh'>;
+}
+
+const { locale } = Astro.props;
+const content = copyLandingInvima(locale);
+const path = INVIMA_LANDING_PATHS[locale];
+const canonical = buildCanonical(path);
+const chromeLocale: Locale = locale === 'es' ? 'es' : 'en';
+const formAnchor = 'invima-fabricantes-form';
+const whatsappHref = buildWhatsAppHref(content.whatsappPrefill);
+const homeHref = locale === 'es' ? '/es/' : '/en/';
+const homeLabel = locale === 'es' ? 'Inicio' : locale === 'en' ? 'Home' : 'I-ME';
+const crumbs = [
+  { name: homeLabel, url: `https://i-me.com.co${homeHref}` },
+  { name: content.h1, url: canonical },
+];
+const inLanguage =
+  locale === 'es' ? 'es-CO' : locale === 'pt' ? 'pt-BR' : locale === 'en' ? 'en' : locale;
+
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  buildBreadcrumbJsonLd(crumbs),
+  buildFaqJsonLd(content.faqs, canonical),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: content.h1,
+    serviceType: content.title,
+    description: content.description,
+    url: canonical,
+    inLanguage,
+    provider: { '@id': ORGANIZATION_ID },
+    areaServed: { '@type': 'Country', name: 'Colombia' },
+    audience: {
+      '@type': 'BusinessAudience',
+      audienceType:
+        locale === 'es' ? 'Fabricantes de dispositivos médicos' : 'Medical device manufacturers',
+    },
+  }
+);
+
+const alternates = alternatesLandingInvima().map(item => ({
+  hreflang: item.hreflang,
+  href: item.href,
+}));
+---
+
+<Layout
+  title={content.title}
+  description={content.description}
+  canonical={canonical}
+  locale={chromeLocale}
+  currentPath={path.replace(/\/$/, '')}
+  htmlLang={INVIMA_LANDING_HTML_LANG[locale]}
+  ogImage={getInstitutionalOgImage()}
+  jsonLd={jsonLd}
+  monolingual={locale !== 'es' && locale !== 'en'}
+  alternatesOverride={alternates}
+  lcpImage="/assets/img/registro-sanitario-invima-fabricantes.webp"
+>
+  <article class="site-faithful ifl" data-ifl-root>
+    <nav class="ifl-langs container" aria-label={content.langNavLabel}>
+      {
+        INVIMA_LANDING_LOCALES.map(code => (
+          <a
+            href={INVIMA_LANDING_PATHS[code]}
+            hreflang={code === 'zh' ? 'zh-CN' : code}
+            aria-current={code === locale ? 'page' : undefined}
+          >
+            {INVIMA_LANDING_NAV[code]}
+          </a>
+        ))
+      }
+    </nav>
+
+    <header class="ifl-hero" aria-labelledby="ifl-h1">
+      <div class="ifl-hero__bg" aria-hidden="true">
+        <img
+          src="/assets/img/registro-sanitario-invima-fabricantes.webp"
+          alt=""
+          width="1600"
+          height="900"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+      <div class="container ifl-hero__inner">
+        <nav
+          class="breadcrumb ifl-hero__crumb"
+          aria-label={locale === 'es' ? 'Ruta' : 'Breadcrumb'}
+        >
+          <a href={homeHref}>{homeLabel}</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">{content.h1}</span>
+        </nav>
+        <h1 id="ifl-h1">{content.h1}</h1>
+        <p class="ifl-hero__lead">{content.lead}</p>
+        <div class="ifl-actions">
+          <a class="btn btn-primary" href={`#${formAnchor}`} data-cta="invima-hero-primary"
+            >{content.primaryCta}</a
+          >
+          <a
+            class="btn btn-secondary ifl-btn-ghost"
+            href={whatsappHref}
+            data-cta="invima-hero-whatsapp"
+            target="_blank"
+            rel="noopener noreferrer">{content.whatsappCta}</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <section class="ifl-trustbar" aria-label={content.companyLine}>
+      <div class="container">
+        <ul>
+          {content.trust.map(item => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="ifl-section" aria-labelledby="ifl-aud">
+      <div class="container">
+        <h2 id="ifl-aud">{content.audienceTitle}</h2>
+        <ul class="ifl-cards">
+          {
+            content.audience.map(item => (
+              <li>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-svc">
+      <div class="container">
+        <header class="ifl-section__head">
+          <h2 id="ifl-svc">{content.servicesTitle}</h2>
+          <p>{content.servicesIntro}</p>
+        </header>
+        <ul class="ifl-cards">
+          {
+            content.services.map(item => (
+              <li>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="ifl-section" aria-labelledby="ifl-proc">
+      <div class="container">
+        <h2 id="ifl-proc">{content.processTitle}</h2>
+        <ol class="ifl-steps">
+          {
+            content.process.map((step, i) => (
+              <li>
+                <span class="ifl-steps__n" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-cn">
+      <div class="container">
+        <header class="ifl-section__head">
+          <h2 id="ifl-cn">{content.chinaTitle}</h2>
+          <p>{content.chinaBody}</p>
+        </header>
+        <ul class="ifl-list ifl-list--check">
+          {content.chinaPoints.map(item => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="ifl-section" aria-labelledby="ifl-roles">
+      <div class="container">
+        <h2 id="ifl-roles">{content.rolesTitle}</h2>
+        {content.rolesBody.map(paragraph => <p>{paragraph}</p>)}
+      </div>
+    </section>
+
+    <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-docs">
+      <div class="container">
+        <header class="ifl-section__head">
+          <h2 id="ifl-docs">{content.docsTitle}</h2>
+          <p>{content.docsIntro}</p>
+        </header>
+        <ul class="ifl-list ifl-list--check">
+          {content.docs.map(item => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="ifl-section" aria-labelledby="ifl-faq">
+      <div class="container">
+        <h2 id="ifl-faq">{content.faqTitle}</h2>
+        <div class="ifl-faq">
+          {
+            content.faqs.map(item => (
+              <details>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="ifl-section ifl-section--tint" aria-labelledby="ifl-guides">
+      <div class="container">
+        <h2 id="ifl-guides">{content.guidesTitle}</h2>
+        <ul class="ifl-links">
+          {
+            content.guides.map(guide => (
+              <li>
+                <a href={guide.href}>{guide.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="ifl-section ifl-section--form" id={formAnchor} aria-labelledby="ifl-form-title">
+      <div class="container">
+        <div class="ifl-form-panel">
+          <header class="ifl-section__head">
+            <h2 id="ifl-form-title">{content.formTitle}</h2>
+            <p>{content.formIntro}</p>
+          </header>
+          {
+            locale === 'es' || locale === 'en' ? (
+              <InvimaFabricanteForm
+                locale={chromeLocale}
+                legalLocale={chromeLocale}
+                primaryCta={content.primaryCta}
+                projectOptions={content.projectOptions}
+              />
+            ) : (
+              <InvimaFabricanteForm
+                locale={chromeLocale}
+                legalLocale={chromeLocale}
+                primaryCta={content.primaryCta}
+                projectOptions={content.projectOptions}
+                labels={content.form}
+              />
+            )
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="ifl-cta-band" aria-labelledby="ifl-close">
+      <div class="container">
+        <h2 id="ifl-close">{content.closeTitle}</h2>
+        <p>{content.closeBody}</p>
+        <p>{content.companyLine}</p>
+        <p>
+          <a href={`mailto:${IME_EMAIL}`}>{IME_EMAIL}</a>
+          {' · '}
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">{content.whatsappCta}</a>
+        </p>
+        <div class="ifl-actions">
+          <a class="btn btn-primary" href={`#${formAnchor}`}>{content.primaryCta}</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .ifl {
+    padding-top: 5.5rem;
+  }
+  .ifl-langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.85rem;
+    padding-top: 1rem;
+  }
+  .ifl-langs a {
+    color: var(--t800);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .ifl-langs a[aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .ifl-hero {
+    position: relative;
+    min-height: 28rem;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .ifl-hero__bg,
+  .ifl-hero__bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ifl-hero__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--off) 28%,
+      color-mix(in srgb, var(--off) 35%, transparent)
+    );
+  }
+  .ifl-hero__inner {
+    position: relative;
+    z-index: 1;
+    padding-block: 5rem 2.5rem;
+  }
+  .ifl-hero h1 {
+    margin: 0.75rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem);
+    line-height: 1.15;
+    max-width: 22ch;
+    color: var(--ink);
+  }
+  .ifl-hero__lead {
+    margin: 1rem 0 0;
+    max-width: 40rem;
+    line-height: 1.55;
+  }
+  .ifl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .ifl-trustbar {
+    background: var(--t900);
+    color: var(--white);
+    padding: 0.9rem 0;
+  }
+  .ifl-trustbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-weight: 600;
+  }
+  .ifl-trustbar li {
+    max-width: 100%;
+  }
+  .ifl-section {
+    padding: 3.25rem 0;
+  }
+  .ifl-section--tint {
+    background: color-mix(in srgb, var(--t900) 4%, transparent);
+  }
+  .ifl-section h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    color: var(--ink);
+  }
+  .ifl-section p {
+    margin: 0 0 0.85rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .ifl-cards {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 800px) {
+    .ifl-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .ifl-cards li {
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--t900) 12%, transparent);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.15rem;
+  }
+  .ifl-cards h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.02rem;
+  }
+  .ifl-cards p {
+    margin: 0;
+  }
+  .ifl-steps {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .ifl-steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--t900) 12%, transparent);
+    border-radius: var(--radius);
+    padding: 1rem;
+  }
+  .ifl-steps__n {
+    font-weight: 800;
+    color: var(--t800);
+  }
+  .ifl-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .ifl-list--check {
+    list-style: none;
+    padding-left: 0;
+  }
+  .ifl-faq {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 48rem;
+  }
+  .ifl-faq details {
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--t900) 12%, transparent);
+    border-radius: var(--radius);
+    padding: 0.2rem 1rem;
+  }
+  .ifl-faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0.85rem 0;
+  }
+  .ifl-links {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .ifl-form-panel {
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--t900) 12%, transparent);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.2rem 1.75rem;
+  }
+  .ifl-cta-band {
+    background: var(--t100);
+    padding: 2.25rem 0 3rem;
+  }
+  .ifl-cta-band a {
+    color: var(--t800);
+    font-weight: 700;
+  }
+</style>

@@ -14,9 +14,9 @@ export const INVIMA_TOPIC_ES = {
 
 export const INVIMA_TOPIC_EN = {
   title: 'INVIMA: medical devices in Colombia | I-ME',
-  h1: 'INVIMA: medical device regulation in Colombia',
+  h1: 'INVIMA guides: medical device rules in Colombia',
   description:
-    'INVIMA device registration in Colombia: steps, risk classes and documents to review. Request a quote from I-ME.',
+    'Informational INVIMA guides for Colombia: how device rules work, how to check a registration and what buyers review. The filing service is a separate page.',
 } as const;
 
 export const INVIMA_CHECKLIST_EN = {

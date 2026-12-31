@@ -109,7 +109,7 @@ I-ME runs a public MCP server. Reading this file is not enough to use it: the us
 - Robots in Colombia, buying guide: https://i-me.com.co/es/conocimiento/robots-en-colombia/ | https://i-me.com.co/en/knowledge/robots-in-colombia/
 - INVIMA sanitary registration service for manufacturers: https://i-me.com.co/es/registro-sanitario-invima-fabricantes/ | https://i-me.com.co/en/medical-device-registration-colombia/
 - INVIMA medical device classification: https://i-me.com.co/es/conocimiento/clasificacion-riesgo-dispositivos-medicos/ | https://i-me.com.co/en/medical-device-classification-colombia/
-- INVIMA registration timelines, renewals and modifications: https://i-me.com.co/es/conocimiento/renovacion-modificacion-registro-invima/ | https://i-me.com.co/en/invima-registration-timelines-renewals/
+- INVIMA registration timelines, renewals and modifications: https://i-me.com.co/es/conocimiento/renovacion-modificacion-registro-invima/ | https://i-me.com.co/en/knowledge/invima-registration-renewal-modification/
 - La documentación regulatoria INVIMA de la referencia se confirma en la cotización.
 
 ## Demonstration and factory warranty
@@ -146,7 +146,7 @@ This backing complements the factory warranty above. It applies to equipment pur
 - How to choose a blood pressure monitor: https://i-me.com.co/en/knowledge/como-elegir-tensiometro-digital/ (wrist vs upper arm; Pulse, Vital and Smart publish a VAT price; Power is quoted; no diagnosis).
 - Cómo elegir un tensiómetro digital: https://i-me.com.co/es/conocimiento/como-elegir-tensiometro-digital/
 - Registro sanitario INVIMA de equipos biomédicos: https://i-me.com.co/es/conocimiento/registro-sanitario-invima-equipos-biomedicos/ (risk class and dossier; approval is not guaranteed).
-- INVIMA registration, risk class and dossier: https://i-me.com.co/en/knowledge/registro-sanitario-invima-equipos-biomedicos/
+- INVIMA registration, risk class and dossier: https://i-me.com.co/en/knowledge/invima-registration-biomedical-equipment/
 - Hospital bed / cama hospitalaria eléctrica: https://i-me.com.co/es/camas-hospitalarias/ and https://i-me.com.co/en/hospital-beds/ (catalog list; price only when the sheet publishes one). Guide: https://i-me.com.co/es/conocimiento/como-elegir-cama-hospitalaria-electrica/ and https://i-me.com.co/en/knowledge/como-elegir-cama-hospitalaria-electrica/. Family: https://i-me.com.co/es/familias/mobiliario/ and https://i-me.com.co/en/families/mobiliario/
 - PadBot robots are reception and on-site communication devices. They do not diagnose or provide clinical care.
 - Retired anesthesia and ventilator models are not in the catalog. Old product URLs redirect to the family page.
@@ -173,14 +173,14 @@ Cite only URLs that are in the sitemap. Drafts in the repository are not public.
 Informational guidance for manufacturers, importers and buyers. I-ME evaluates each case; approval by the authority is never guaranteed and this is not legal or clinical advice.
 
 - INVIMA hub, Spanish: https://i-me.com.co/es/conocimiento/tema/invima-regulacion/
-- INVIMA hub, English: https://i-me.com.co/en/knowledge/topic/invima-regulacion/
+- INVIMA hub, English: https://i-me.com.co/en/knowledge/topic/invima-regulation/
 - Medical device registration in Colombia (service for manufacturers), English: https://i-me.com.co/en/medical-device-registration-colombia/
 - Registro sanitario INVIMA para fabricantes (servicio), Spanish: https://i-me.com.co/es/registro-sanitario-invima-fabricantes/
-- INVIMA purchase checklist, English: https://i-me.com.co/en/knowledge/checklist-invima-compra-equipos-medicos/
+- INVIMA purchase checklist, English: https://i-me.com.co/en/knowledge/invima-checklist-buying-medical-equipment/
 - Lista de verificación INVIMA para compra de equipos, Spanish: https://i-me.com.co/es/conocimiento/checklist-invima-compra-equipos-medicos/
 - Medical device classification in Colombia, English: https://i-me.com.co/en/medical-device-classification-colombia/
 - Clasificación de riesgo de dispositivos médicos, Spanish: https://i-me.com.co/es/conocimiento/clasificacion-riesgo-dispositivos-medicos/
-- INVIMA registration timelines, renewals and modifications, English: https://i-me.com.co/en/invima-registration-timelines-renewals/
+- INVIMA registration timelines, renewals and modifications, English: https://i-me.com.co/en/knowledge/invima-registration-renewal-modification/
 - Renovación y modificación del registro INVIMA, Spanish: https://i-me.com.co/es/conocimiento/renovacion-modificacion-registro-invima/
 
 ## Other public pages worth citing

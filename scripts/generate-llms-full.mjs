@@ -46,7 +46,7 @@ La dirección oficial y el teléfono +57 313 724 7353 son los datos de contacto 
 - Service and reception robots: https://i-me.com.co/es/distribuidores-de-robots-e-ingenieria-robotica-en-colombia-y-latinoamerica/ | https://i-me.com.co/en/robot-distributors-and-robotics-engineering-in-colombia-and-latin-america/
 - INVIMA sanitary registration service for manufacturers: https://i-me.com.co/es/registro-sanitario-invima-fabricantes/ | https://i-me.com.co/en/medical-device-registration-colombia/
 - INVIMA medical device classification: https://i-me.com.co/es/conocimiento/clasificacion-riesgo-dispositivos-medicos/ | https://i-me.com.co/en/medical-device-classification-colombia/
-- INVIMA registration timelines, renewals and modifications: https://i-me.com.co/es/conocimiento/renovacion-modificacion-registro-invima/ | https://i-me.com.co/en/invima-registration-timelines-renewals/
+- INVIMA registration timelines, renewals and modifications: https://i-me.com.co/es/conocimiento/renovacion-modificacion-registro-invima/ | https://i-me.com.co/en/knowledge/invima-registration-renewal-modification/
 - La demostración se ofrece en eventos puntuales o cuando un cliente la solicita con una justificación.
 - A demonstration is offered at specific events, or when a client requests one with a justification. Contact: https://i-me.com.co/es/contacto/ or https://i-me.com.co/en/contact/ or WhatsApp +57 313 724 7353.
 - La garantía de fábrica cubre reparación o reposición durante el primer año después de la compra. Además, ofrecemos servicio de reparación durante un mínimo de cinco años después de terminada la garantía.

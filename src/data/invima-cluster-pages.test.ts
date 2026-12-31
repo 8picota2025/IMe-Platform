@@ -43,6 +43,9 @@ describe('invima-cluster-pages', () => {
     expect(INVIMA_CLUSTER_PATHS.classification.en).toBe(
       '/en/medical-device-classification-colombia/'
     );
+    expect(INVIMA_CLUSTER_PATHS.timelines.en).toBe(
+      '/en/knowledge/invima-registration-renewal-modification/'
+    );
     expect(INVIMA_CLUSTER_PATHS.timelines.es).toBe(
       '/es/conocimiento/renovacion-modificacion-registro-invima/'
     );

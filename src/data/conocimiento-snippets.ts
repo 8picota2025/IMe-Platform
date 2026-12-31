@@ -42,7 +42,7 @@ const REGISTRO_EN: ConocimientoSnippet = {
     'Risk class, the dossier and what to check before making or buying biomedical equipment in Colombia. I-ME reviews the case. Approval is not guaranteed.',
   links: [
     {
-      href: '/en/knowledge/checklist-invima-compra-equipos-medicos/',
+      href: '/en/knowledge/invima-checklist-buying-medical-equipment/',
       label: 'INVIMA checklist before you buy',
     },
     {
@@ -341,7 +341,7 @@ const SISDIS_EN: ConocimientoSnippet = {
     'SISDIS under External Circular 023 of 2026: who reports and the 15-02-2027 deadline for October to December 2026.',
   links: [
     {
-      href: '/en/knowledge/registro-sanitario-invima-equipos-biomedicos/',
+      href: '/en/knowledge/invima-registration-biomedical-equipment/',
       label: 'INVIMA registration for biomedical equipment',
     },
     {

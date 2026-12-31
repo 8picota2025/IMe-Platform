@@ -92,7 +92,7 @@ describe('GSC 10–16 oct 2026', () => {
   it('la variante sin barra de INVIMA y de /es redirige a la URL con barra', () => {
     const htaccess = readFileSync('public/.htaccess', 'utf8');
     expect(htaccess).toContain(
-      'RewriteRule ^en/knowledge/topic/invima-regulacion$ /en/knowledge/topic/invima-regulacion/ [R=301,L]'
+      'RewriteRule ^en/knowledge/topic/invima-regulacion/?$ /en/knowledge/topic/invima-regulation/ [R=301,L]'
     );
     expect(htaccess).toContain(
       'RewriteRule ^es/conocimiento/tema/invima-regulacion$ /es/conocimiento/tema/invima-regulacion/ [R=301,L]'
@@ -102,7 +102,7 @@ describe('GSC 10–16 oct 2026', () => {
 
   it('el hreflang de INVIMA es recíproco y x-default apunta al español', () => {
     const es = getAlternateLinks('/es/conocimiento/tema/invima-regulacion/');
-    const en = getAlternateLinks('/en/knowledge/topic/invima-regulacion/');
+    const en = getAlternateLinks('/en/knowledge/topic/invima-regulation/');
     expect(es).toEqual(en);
     expect(es).toEqual([
       {
@@ -118,7 +118,7 @@ describe('GSC 10–16 oct 2026', () => {
       {
         locale: 'en',
         hreflang: 'en',
-        href: 'https://i-me.com.co/en/knowledge/topic/invima-regulacion/',
+        href: 'https://i-me.com.co/en/knowledge/topic/invima-regulation/',
       },
       {
         locale: 'x-default',
