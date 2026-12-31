@@ -89,17 +89,41 @@
 }
 
 @media (max-width: 767px) {
-  body.has-mobile-commercial-bar {
+  body.mobile-commercial-bar-visible {
     padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
   }
 
-  body.has-mobile-commercial-bar .asesor-fab {
-    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  /* El chat queda por encima de la barra comercial y no cubre el CTA del hero. */
+  .asesor-fab {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
   }
 
-  body.has-mobile-commercial-bar .asesor-dialog {
+  body.mobile-commercial-bar-visible .asesor-fab {
+    bottom: calc(5.75rem + env(safe-area-inset-bottom));
+  }
+
+  body.mobile-commercial-bar-visible .asesor-dialog {
     bottom: calc(8.75rem + env(safe-area-inset-bottom));
     max-height: calc(100vh - 10rem - env(safe-area-inset-bottom));
+  }
+
+  body:has(#cta-sticky:not([hidden])) .asesor-fab {
+    bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* Solo si la barra comercial se ve. En la ficha está oculta y no debe dejar hueco. */
+  body.mobile-commercial-bar-visible .ime-consent-banner {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    padding-bottom: 0.5rem;
+  }
+
+  .hr-cta {
+    padding-inline-end: 3.75rem;
   }
 }
 

@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { olvidarSiReabre, reemplazarUrl } from './historial';
+import {
+  debeCrearEntradaDeBusqueda,
+  empujarUrl,
+  olvidarSiReabre,
+  reemplazarUrl,
+} from './historial';
 
 function historialFalso(estado: unknown) {
   const h = {
@@ -28,6 +33,35 @@ describe('reemplazarUrl', () => {
     const h = historialFalso(null);
     reemplazarUrl('/es/catalogo/', { imeFamilia: 'monitores' });
     expect(h.state).toBeNull();
+  });
+});
+
+describe('debeCrearEntradaDeBusqueda', () => {
+  it('al confirmar crea entrada nueva aunque la URL ya tenga el mismo ?q=', () => {
+    const urlTrasDebounce = '/es/catalogo/?q=monitor';
+    const urlAlConfirmar = '/es/catalogo/?q=monitor';
+    expect(urlTrasDebounce).toBe(urlAlConfirmar);
+    expect(debeCrearEntradaDeBusqueda(true)).toBe(true);
+    expect(debeCrearEntradaDeBusqueda(false)).toBe(false);
+  });
+});
+
+describe('empujarUrl', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('crea una entrada nueva e incrementa el índice de Astro', () => {
+    const h = {
+      state: { index: 3, scrollX: 0, scrollY: 120 } as Record<string, unknown>,
+      url: '',
+      pushState(nuevo: unknown, _titulo: string, url: string) {
+        h.state = nuevo as Record<string, unknown>;
+        h.url = url;
+      },
+    };
+    vi.stubGlobal('history', h);
+    empujarUrl('/es/catalogo/?q=monitor', { imeFamilia: '' });
+    expect(h.url).toBe('/es/catalogo/?q=monitor');
+    expect(h.state).toMatchObject({ index: 4, imeFamilia: '', scrollY: 0 });
   });
 });
 

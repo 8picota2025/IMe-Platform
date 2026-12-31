@@ -303,6 +303,7 @@ export function bindBuscadorGuiado(
   let timer: ReturnType<typeof setTimeout> | undefined;
   let serie = 0;
   let activo = -1;
+  let silenciarApertura = false;
 
   function cargarIndice(): Promise<CatalogoIndexItem[]> {
     if (indice) return Promise.resolve(indice);
@@ -386,9 +387,13 @@ export function bindBuscadorGuiado(
       resultados.replaceChildren();
       return;
     }
+    if (silenciarApertura) return;
     abrir();
     const items = await cargarIndice();
-    if (id !== serie) return;
+    if (id !== serie || silenciarApertura) {
+      cerrar();
+      return;
+    }
     const data = buscarGuiado(items, query, locale);
     pintar(resultados, data, locale);
     marcarActivo(seleccionarPrimero ? 0 : -1);
@@ -404,9 +409,13 @@ export function bindBuscadorGuiado(
     }, DEBOUNCE_MS);
   }
 
-  const onInput = () => programar();
+  const onInput = () => {
+    silenciarApertura = false;
+    programar();
+  };
   const onFocus = () => {
     void cargarIndice();
+    if (silenciarApertura) return;
     if (tokensConsulta(input.value).length > 0) programar();
   };
   const onKeyDown = (evento: KeyboardEvent) => {
@@ -438,6 +447,9 @@ export function bindBuscadorGuiado(
   };
   const onSubmit = (evento: Event) => {
     evento.preventDefault();
+    silenciarApertura = true;
+    if (timer) clearTimeout(timer);
+    serie += 1;
     acciones.onCommitQuery(input.value);
     cerrar();
   };
