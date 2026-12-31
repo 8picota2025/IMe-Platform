@@ -13,6 +13,14 @@ describe('landing comercial INVIMA', () => {
       '/en/knowledge/invima-registration-biomedical-equipment/',
       '/en/medical-device-classification-colombia/',
     ]);
+    expect(es.guides[0]?.title).toBe('Guía: verificar el registro INVIMA de un equipo');
+    expect(en.guides[0]?.title).toBe("Guide: how to verify a device's INVIMA registration");
+    expect(es.guides.map(item => item.title).join(' ')).not.toMatch(
+      /Registro sanitario INVIMA de equipos biomédicos/
+    );
+    expect(en.guides.map(item => item.title).join(' ')).not.toMatch(
+      /INVIMA registration for biomedical equipment/
+    );
     expect(es.faqs.length).toBeGreaterThanOrEqual(6);
     expect(es.faqs.length).toBeLessThanOrEqual(8);
     expect(en.faqs.length).toBeGreaterThanOrEqual(6);

@@ -82,7 +82,7 @@ export interface InvimaLandingCopy {
 
 const GUIDES_ES = [
   {
-    title: 'Guía: cómo verificar el registro INVIMA de un equipo biomédico',
+    title: 'Guía: verificar el registro INVIMA de un equipo',
     href: '/es/conocimiento/registro-sanitario-invima-equipos-biomedicos/',
   },
   {
