@@ -128,6 +128,20 @@ async function mobileCatalogCase(browser) {
     guiasBox && productoBox && guiasBox.y > productoBox.y,
     'las guías no quedaron debajo del listado'
   );
+  await page.waitForFunction(
+    () => {
+      const texto = document.querySelector('#catalogo-contador')?.textContent ?? '';
+      const total = Number.parseInt(texto, 10);
+      return Number.isFinite(total) && total > 48;
+    },
+    null,
+    { timeout: 15000 }
+  );
+  const totalCatalogo = await page.locator('#catalogo-contador').innerText();
+  assert(
+    !/^48\b/.test(totalCatalogo),
+    `el contador se quedó en la página estática: ${totalCatalogo}`
+  );
 
   await input.fill('monitor');
   await page.waitForTimeout(350);

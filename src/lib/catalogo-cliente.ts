@@ -1007,11 +1007,17 @@ export function initCatalogo(locale: Locale): () => void {
       }
       if (tipoLista) tipoLista.innerHTML = '';
       if (contador) {
+        let total = visibles.length;
+        if (staticPage && !hasActiveFilters()) {
+          const items = await loadCatalogoIndex();
+          if (signal.aborted) return;
+          if (items.length > 0) total = items.length;
+        }
         const etiqueta =
-          visibles.length === 1
+          total === 1
             ? t(locale, 'catalogo.resultados_un')
             : t(locale, 'catalogo.resultados_otros');
-        contador.textContent = `${visibles.length} ${etiqueta}`;
+        contador.textContent = `${total} ${etiqueta}`;
       }
       renderPaginacion(totalPaginas, state.pagina);
       syncBuscadorResultados();
@@ -1092,11 +1098,17 @@ export function initCatalogo(locale: Locale): () => void {
     });
 
     if (contador) {
+      let total = visibles.length;
+      // Sin filtros, el HTML estático solo incluye la página actual (48 fichas).
+      // El contador debe decir el total del catálogo, no el tamaño de esa página.
+      if (staticPage && !hasActiveFilters()) {
+        const items = await loadCatalogoIndex();
+        if (signal.aborted) return;
+        if (items.length > 0) total = items.length;
+      }
       const etiqueta =
-        visibles.length === 1
-          ? t(locale, 'catalogo.resultados_un')
-          : t(locale, 'catalogo.resultados_otros');
-      contador.textContent = `${visibles.length} ${etiqueta}`;
+        total === 1 ? t(locale, 'catalogo.resultados_un') : t(locale, 'catalogo.resultados_otros');
+      contador.textContent = `${total} ${etiqueta}`;
     }
 
     if (sinResultados) sinResultados.hidden = visibles.length > 0;
