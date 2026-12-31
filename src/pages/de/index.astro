@@ -1,5 +1,8 @@
 ---
+import { buildOrganizationJsonLd } from '../../lib/seo';
+
 const destino = '/de/invima-registrierung-medizinprodukte/';
+const jsonLd = JSON.stringify(buildOrganizationJsonLd());
 ---
 
 <!doctype html>
@@ -10,6 +13,7 @@ const destino = '/de/invima-registrierung-medizinprodukte/';
     <link rel="canonical" href={`https://i-me.com.co${destino}`} />
     <meta name="robots" content="noindex, nofollow" />
     <title>INVIMA-Registrierung</title>
+    <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
     <p><a href={destino}>INVIMA-Registrierung</a></p>
