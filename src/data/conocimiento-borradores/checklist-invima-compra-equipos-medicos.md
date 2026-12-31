@@ -124,7 +124,7 @@ Before buying medical equipment in Colombia, confirm that it has a valid sanitar
 - [ ] Product name, model and manufacturer match across all documents received.
 - [ ] Any open questions are answered in writing before signing.
 
-If you would like us to review the offer with you, write to us on WhatsApp at [+57 313 724 7353](https://wa.me/573137247353) or [talk to an I-ME advisor](/en/contact/). To understand the manufacturer route, read the [guide to INVIMA sanitary registration for biomedical equipment](/en/knowledge/registro-sanitario-invima-equipos-biomedicos).
+If you would like us to review the offer with you, write to us on WhatsApp at [+57 313 724 7353](https://wa.me/573137247353) or [talk to an I-ME advisor](/en/contact/). To understand the manufacturer route, read the [guide to INVIMA sanitary registration for biomedical equipment](/en/knowledge/invima-registration-biomedical-equipment).
 
 ## Frequently asked questions
 

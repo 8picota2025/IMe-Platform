@@ -17,6 +17,8 @@ import {
   classifyLead,
   isKnownCampaign,
   isTurnstileOptionalCampaign,
+  isTurnstileOptionalInvimaZh,
+  invimaZhFormTooFast,
   validateCommercialLead,
   type CommercialLeadInput,
   type HorizonteCompra,
@@ -55,6 +57,7 @@ interface LeadBody extends Partial<CommercialLeadInput> {
   documentacion_origen?: string;
   representacion_colombia?: string;
   landing_path?: string;
+  formStartedAt?: number;
   referrer?: string;
   analytics_session_id?: string;
   utm_source?: string;
@@ -451,8 +454,10 @@ Deno.serve(
     // rate-limit por IP. Turnstile puede entrar en loop 600* en navegadores o
     // redes legítimas; no bloquear el registro por un challenge no resuelto.
     const turnstile = await verifyTurnstile(body.turnstileToken, ip);
+    const turnstileZhOpcional = isTurnstileOptionalInvimaZh(campaign, body.landing_path);
     if (
       !isTurnstileOptionalCampaign(campaign) &&
+      !turnstileZhOpcional &&
       !turnstile.success &&
       turnstile.reason !== 'not_configured'
     ) {
@@ -461,6 +466,14 @@ Deno.serve(
         origin,
         400
       );
+    }
+    if (
+      turnstileZhOpcional &&
+      !turnstile.success &&
+      turnstile.reason !== 'not_configured' &&
+      invimaZhFormTooFast(body.formStartedAt)
+    ) {
+      return jsonResponse({ ok: false, error: 'Solicitud invalida' }, origin, 400);
     }
 
     const phone = resolveSubmittedPhone({

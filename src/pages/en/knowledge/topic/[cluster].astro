@@ -2,13 +2,14 @@
 import PaginaTema from '../../../../components/conocimiento/PaginaTema.astro';
 import { getArticulosConocimiento } from '../../../../lib/conocimiento-borradores';
 import { agruparPorTema, type TemaConArticulos } from '../../../../lib/conocimiento-clusters';
+import { slugPublicoTema } from '../../../../lib/conocimiento-slugs-publicos';
 import type { Articulo } from '../../../../lib/datos';
 
 export async function getStaticPaths() {
   const articulos = await getArticulosConocimiento('en');
   const temas = agruparPorTema(articulos);
   return temas.map(tema => ({
-    params: { cluster: tema.cluster.slug },
+    params: { cluster: slugPublicoTema('en', tema.cluster.slug) },
     props: { tema, temas, total: articulos.length },
   }));
 }

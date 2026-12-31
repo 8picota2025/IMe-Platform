@@ -125,7 +125,7 @@ describe('agent-ready', () => {
     const llms = readFileSync(join(process.cwd(), 'public', 'llms.txt'), 'utf8');
     expect(llms).toContain('## INVIMA and regulatory hubs');
     expect(llms).toContain('https://i-me.com.co/es/conocimiento/tema/invima-regulacion/');
-    expect(llms).toContain('https://i-me.com.co/en/knowledge/topic/invima-regulacion/');
+    expect(llms).toContain('https://i-me.com.co/en/knowledge/topic/invima-regulation/');
     expect(llms).not.toContain('https://i-me.com.co/evento/');
     expect(llms).not.toMatch(/equitronic|northern|monnal|crius|\bT75\b|telepresen/i);
     const phones = llms.match(/\+\d[\d ]{8,}\d/g) ?? [];

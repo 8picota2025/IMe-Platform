@@ -15,10 +15,10 @@ export interface ConocimientoSnippet {
 }
 
 const REGISTRO_ES: ConocimientoSnippet = {
-  title: 'Registro sanitario INVIMA de equipos biomédicos | I-ME',
-  h1: 'Registro sanitario INVIMA para equipos biomédicos',
+  title: 'Guía: verificar el registro INVIMA de un equipo | I-ME',
+  h1: 'Guía: cómo verificar el registro INVIMA de un equipo biomédico',
   description:
-    'Registro sanitario INVIMA: clase de riesgo, dossier y qué revisar antes de comprar equipos biomédicos. I-ME evalúa el caso. La aprobación no se garantiza.',
+    'Guía para compradores: cómo verificar el registro INVIMA de un equipo biomédico, la clase de riesgo y qué revisar antes de comprar en Colombia.',
   links: [
     {
       href: '/es/conocimiento/checklist-invima-compra-equipos-medicos/',
@@ -26,7 +26,7 @@ const REGISTRO_ES: ConocimientoSnippet = {
     },
     {
       href: '/es/registro-sanitario-invima-fabricantes/',
-      label: 'Evaluación para fabricantes',
+      label: 'servicio de registro INVIMA para fabricantes',
     },
     {
       href: '/es/familias/mobiliario/',
@@ -36,18 +36,18 @@ const REGISTRO_ES: ConocimientoSnippet = {
 };
 
 const REGISTRO_EN: ConocimientoSnippet = {
-  title: 'INVIMA registration: risk class and dossier | I-ME',
-  h1: 'INVIMA registration for biomedical equipment',
+  title: "Guide: how to verify a device's INVIMA registration | I-ME",
+  h1: "Guide: how to verify a device's INVIMA registration",
   description:
-    'Risk class, the dossier and what to check before making or buying biomedical equipment in Colombia. I-ME reviews the case. Approval is not guaranteed.',
+    'Buyer guide: how to verify a device’s INVIMA registration, its risk class and what to check before buying equipment in Colombia.',
   links: [
     {
-      href: '/en/knowledge/checklist-invima-compra-equipos-medicos/',
+      href: '/en/knowledge/invima-checklist-buying-medical-equipment/',
       label: 'INVIMA checklist before you buy',
     },
     {
       href: '/en/medical-device-registration-colombia/',
-      label: 'Assessment for manufacturers',
+      label: 'INVIMA registration service for manufacturers',
     },
     {
       href: '/en/families/mobiliario/',
@@ -329,7 +329,7 @@ const SISDIS_ES: ConocimientoSnippet = {
     },
     {
       href: '/es/registro-sanitario-invima-fabricantes/',
-      label: 'Registro sanitario para fabricantes',
+      label: 'servicio de registro INVIMA para fabricantes',
     },
   ],
 };
@@ -341,12 +341,12 @@ const SISDIS_EN: ConocimientoSnippet = {
     'SISDIS under External Circular 023 of 2026: who reports and the 15-02-2027 deadline for October to December 2026.',
   links: [
     {
-      href: '/en/knowledge/registro-sanitario-invima-equipos-biomedicos/',
+      href: '/en/knowledge/invima-registration-biomedical-equipment/',
       label: 'INVIMA registration for biomedical equipment',
     },
     {
       href: '/en/medical-device-registration-colombia/',
-      label: 'Medical device registration for manufacturers',
+      label: 'INVIMA registration service for manufacturers',
     },
   ],
 };

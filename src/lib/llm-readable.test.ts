@@ -191,7 +191,7 @@ describe('built agent corpus', () => {
       'es/nosotros/index.md',
       'es/index.md',
       'es/familias/monitores/index.md',
-      'es/conocimiento/como-elegir-un-monitor-biomedico/index.md',
+      'es/conocimiento/monitor-signos-vitales-por-servicio/index.md',
       'es/repuestos-equipos-biomedicos/index.md',
       'es/productos/lampara-cielitica-ref-led-x36-ilumitec/index.md',
     ];

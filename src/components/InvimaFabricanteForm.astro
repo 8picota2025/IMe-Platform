@@ -5,24 +5,51 @@
  */
 import type { Locale } from '../i18n/utils';
 import type { CampaignOption } from '../data/comercial-landings';
+import type { InvimaLandingFormLabels } from '../data/invima-landing-copy';
 import {
   INVIMA_FABRICANTES_CAMPAIGN,
   INVIMA_FABRICANTES_FAMILIA,
 } from '../data/invima-fabricantes-landing';
-import PhoneField from './PhoneField.astro';
+import {
+  chromeLandingInvima,
+  esChromeLandingInvima,
+  type InvimaChromeLocale,
+} from '../data/invima-landing-chrome';
+import { INVIMA_LANDING_PATHS } from '../i18n/invima-landings-rutas';
+import { conBaseVistaPrevia } from '../lib/preview-base';
 
 interface Props {
   locale: Locale;
   primaryCta: string;
   projectOptions: CampaignOption[];
   formId?: string;
+  /** Textos del formulario en landings que no son ES/EN. El envío sigue igual. */
+  labels?: InvimaLandingFormLabels;
+  legalLocale?: Locale;
+  /** Idioma de la interfaz cuando la landing no es ES/EN. */
+  uiLocale?: InvimaChromeLocale | undefined;
 }
 
-const { locale, primaryCta, projectOptions, formId = 'invima-fabricante-form' } = Astro.props;
+const {
+  locale,
+  primaryCta,
+  formId = 'invima-fabricante-form',
+  labels,
+  legalLocale,
+  uiLocale,
+} = Astro.props;
 
 const isEn = locale === 'en';
-const privacyHref = isEn ? '/en/legal/privacy/' : '/es/legal/privacidad/';
-const habeasHref = isEn ? '/en/legal/data-authorization/' : '/es/legal/habeas-data/';
+const legal = legalLocale ?? locale;
+const privacyHref = conBaseVistaPrevia(
+  legal === 'en' ? '/en/legal/privacy/' : '/es/legal/privacidad/'
+);
+const habeasHref = conBaseVistaPrevia(
+  legal === 'en' ? '/en/legal/data-authorization/' : '/es/legal/habeas-data/'
+);
+const ui = uiLocale && esChromeLandingInvima(uiLocale) ? chromeLandingInvima(uiLocale).form : null;
+const landingPath = uiLocale ? INVIMA_LANDING_PATHS[uiLocale] : '';
+const turnstileOpcional = uiLocale === 'zh';
 const turnstileSiteKey = (
   (import.meta.env['PUBLIC_TURNSTILE_SITE_KEY'] as string | undefined) ?? ''
 ).trim();
@@ -37,31 +64,63 @@ const turnstileSiteKey = (
   data-campaign={INVIMA_FABRICANTES_CAMPAIGN}
   data-familia={INVIMA_FABRICANTES_FAMILIA}
   data-turnstile-site-key={turnstileSiteKey}
-  aria-label={isEn ? 'INVIMA manufacturer assessment form' : 'Formulario de evaluación INVIMA'}
+  data-landing-path={landingPath}
+  data-turnstile-opcional={turnstileOpcional ? '1' : undefined}
+  data-ui-unavailable={ui?.unavailable}
+  data-ui-turnstile={ui?.turnstile}
+  data-ui-saving={ui?.saving}
+  data-ui-saving-btn={ui?.savingBtn}
+  data-ui-saved={ui?.saved}
+  data-ui-fail={ui?.fail}
+  data-ui-unexpected={ui?.unexpected}
+  data-ui-email={ui?.emailSent}
+  data-ui-rate={ui?.rateLimited}
+  data-ui-sla-p1={ui?.slaP1}
+  data-ui-sla-p2={ui?.slaP2}
+  data-ui-sla-p3={ui?.slaP3}
+  data-err-nombre={ui?.errNombre}
+  data-err-institucion={ui?.errEmpresa}
+  data-err-ciudad={ui?.errPais}
+  data-err-email={ui?.errEmail}
+  data-err-contacto={ui?.errContacto}
+  data-err-tipo_proyecto={ui?.errTipo}
+  data-err-horizonte={ui?.errHorizonte}
+  data-err-necesidad={ui?.errNecesidad}
+  data-err-consentimiento={ui?.errConsent}
+  aria-label={labels?.aria ??
+    (isEn ? 'INVIMA manufacturer assessment form' : 'Formulario de evaluación INVIMA')}
 >
   <input type="hidden" name="familia_slug" value={INVIMA_FABRICANTES_FAMILIA} />
   <input type="hidden" name="tipo_slug" value="fabricantes" />
   <input type="hidden" name="campaign" value={INVIMA_FABRICANTES_CAMPAIGN} />
+  <input type="hidden" name="form_started_at" value="" data-form-started />
+  <input type="hidden" name="tipo_proyecto" value="evaluacion_producto" />
+  <input type="hidden" name="horizonte" value="exploracion" />
+  <input type="hidden" name="fabricante" value="" />
   <label class="lqf-honeypot" aria-hidden="true">
-    Website
+    {ui?.honeypot ?? 'Website'}
     <input name="website" type="text" tabindex="-1" autocomplete="off" />
   </label>
 
   <fieldset class="lqf-step">
     <legend class="lqf-legend"
-      >{isEn ? 'Manufacturer & product details' : 'Fabricante y producto'}</legend
+      >{
+        labels?.legend ?? (isEn ? 'Manufacturer & product details' : 'Fabricante y producto')
+      }</legend
     >
 
     <div class="lqf-grid">
       <div class="lqf-field">
         <label for={`${formId}-nombre`}
-          >{isEn ? 'Name' : 'Nombre'} <span class="req" aria-hidden="true">*</span></label
+          >{labels?.name ?? (isEn ? 'Name' : 'Nombre')}
+          <span class="req" aria-hidden="true">*</span></label
         >
         <input id={`${formId}-nombre`} name="nombre" type="text" autocomplete="name" required />
       </div>
       <div class="lqf-field">
         <label for={`${formId}-institucion`}
-          >{isEn ? 'Company' : 'Empresa'} <span class="req" aria-hidden="true">*</span></label
+          >{labels?.company ?? (isEn ? 'Company' : 'Empresa')}
+          <span class="req" aria-hidden="true">*</span></label
         >
         <input
           id={`${formId}-institucion`}
@@ -69,14 +128,14 @@ const turnstileSiteKey = (
           type="text"
           autocomplete="organization"
           required
-          placeholder={isEn
-            ? 'Your company / manufacturer name'
-            : 'Nombre de su empresa / fabricante'}
+          placeholder={ui?.companyPlaceholder ??
+            (isEn ? 'Your company / manufacturer name' : 'Nombre de su empresa / fabricante')}
         />
       </div>
       <div class="lqf-field">
         <label for={`${formId}-ciudad`}
-          >{isEn ? 'Country' : 'País'} <span class="req" aria-hidden="true">*</span></label
+          >{labels?.country ?? (isEn ? 'Country' : 'País')}
+          <span class="req" aria-hidden="true">*</span></label
         >
         <input
           id={`${formId}-ciudad`}
@@ -84,31 +143,20 @@ const turnstileSiteKey = (
           type="text"
           autocomplete="country-name"
           required
-          placeholder={isEn ? 'e.g. Germany, USA, China…' : 'Ej. Alemania, EE. UU., China…'}
+          placeholder={labels?.countryPlaceholder ??
+            (isEn ? 'e.g. Germany, USA, China…' : 'Ej. Alemania, EE. UU., China…')}
         />
       </div>
       <div class="lqf-field">
         <label for={`${formId}-email`}
-          >{isEn ? 'Corporate email' : 'Email corporativo'}
+          >{labels?.email ?? (isEn ? 'Corporate email' : 'Email corporativo')}
           <span class="req" aria-hidden="true">*</span></label
         >
         <input id={`${formId}-email`} name="email" type="email" autocomplete="email" required />
       </div>
-      <div class="lqf-field">
-        <label for={`${formId}-telefono`}>{isEn ? 'Phone (optional)' : 'Teléfono (opcional)'}</label
-        >
-        <PhoneField id={`${formId}-telefono`} locale={locale} />
-      </div>
-      <div class="lqf-field">
-        <label for={`${formId}-fabricante`}
-          >{isEn ? 'Manufacturer / brand' : 'Fabricante / marca'}
-          <span class="req" aria-hidden="true">*</span></label
-        >
-        <input id={`${formId}-fabricante`} name="fabricante" type="text" required />
-      </div>
-      <div class="lqf-field">
+      <div class="lqf-field lqf-field--full">
         <label for={`${formId}-tipo_producto`}
-          >{isEn ? 'Product type' : 'Tipo de producto'}
+          >{labels?.productType ?? (isEn ? 'Product' : 'Producto')}
           <span class="req" aria-hidden="true">*</span></label
         >
         <input
@@ -116,53 +164,20 @@ const turnstileSiteKey = (
           name="tipo_producto"
           type="text"
           required
-          placeholder={isEn
-            ? 'e.g. patient monitor, autoclave…'
-            : 'Ej. monitor de signos, autoclave…'}
-        />
-      </div>
-      <div class="lqf-field">
-        <label for={`${formId}-referencias`}
-          >{isEn ? 'Approx. number of SKUs' : 'Referencias (aprox.)'}</label
-        >
-        <input
-          id={`${formId}-referencias`}
-          name="referencias"
-          type="text"
-          inputmode="numeric"
-          placeholder={isEn ? 'e.g. 3, 12, 40…' : 'Ej. 3, 12, 40…'}
+          placeholder={labels?.productPlaceholder ??
+            (isEn ? 'e.g. patient monitor, autoclave…' : 'Ej. monitor de signos, autoclave…')}
         />
       </div>
       <div class="lqf-field lqf-field--full">
-        <label for={`${formId}-tipo_proyecto`}
-          >{isEn ? 'Request type' : 'Tipo de solicitud'}
-          <span class="req" aria-hidden="true">*</span></label
-        >
-        <select id={`${formId}-tipo_proyecto`} name="tipo_proyecto" required class="lqf-select">
-          <option value="">{isEn ? 'Select…' : 'Selecciona…'}</option>
-          {projectOptions.map(opt => <option value={opt.value}>{opt.label}</option>)}
-        </select>
-      </div>
-      <div class="lqf-field">
-        <label for={`${formId}-horizonte`}
-          >{isEn ? 'Timeline' : 'Horizonte'} <span class="req" aria-hidden="true">*</span></label
-        >
-        <select id={`${formId}-horizonte`} name="horizonte" required class="lqf-select">
-          <option value="">{isEn ? 'Select…' : 'Selecciona…'}</option>
-          <option value="0-3">{isEn ? '0–3 months' : '0–3 meses'}</option>
-          <option value="4-12">{isEn ? '4–12 months' : '4–12 meses'}</option>
-          <option value="exploracion">{isEn ? 'Early exploration' : 'Exploración temprana'}</option>
-        </select>
-      </div>
-      <div class="lqf-field lqf-field--full">
-        <label for={`${formId}-mensaje`}>{isEn ? 'Message' : 'Mensaje'}</label>
+        <label for={`${formId}-mensaje`}>{labels?.message ?? (isEn ? 'Message' : 'Mensaje')}</label>
         <textarea
           id={`${formId}-mensaje`}
           name="mensaje"
           rows="3"
-          placeholder={isEn
-            ? 'Intended use, target class if known, available certificates…'
-            : 'Uso previsto, clase si la conoce, certificados disponibles…'}></textarea>
+          placeholder={labels?.messagePlaceholder ??
+            (isEn
+              ? 'Intended use, target class if known, available certificates…'
+              : 'Uso previsto, clase si la conoce, certificados disponibles…')}></textarea>
       </div>
     </div>
 
@@ -171,7 +186,19 @@ const turnstileSiteKey = (
         <input type="checkbox" name="consentimiento" value="1" required />
         <span>
           {
-            isEn ? (
+            labels ? (
+              <>
+                {labels.consentBefore}
+                <a href={privacyHref} target="_blank" rel="noopener noreferrer">
+                  {labels.privacy}
+                </a>
+                {labels.consentAnd}
+                <a href={habeasHref} target="_blank" rel="noopener noreferrer">
+                  {labels.habeas}
+                </a>
+                {labels.consentAfter}
+              </>
+            ) : isEn ? (
               <>
                 I authorize contact regarding this regulatory assessment, per the{' '}
                 <a href={privacyHref} target="_blank" rel="noopener noreferrer">
@@ -218,7 +245,7 @@ const turnstileSiteKey = (
     target="_blank"
     rel="noopener noreferrer"
   >
-    {isEn ? 'Open WhatsApp' : 'Abrir WhatsApp'}
+    {labels?.whatsappFallback ?? (isEn ? 'Open WhatsApp' : 'Abrir WhatsApp')}
   </a>
 </form>
 
@@ -433,8 +460,15 @@ const turnstileSiteKey = (
     const status = form.querySelector<HTMLElement>('[data-status]');
     const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit]');
     const whatsappFallback = form.querySelector<HTMLAnchorElement>('[data-whatsapp-fallback]');
+    const started = form.querySelector<HTMLInputElement>('[data-form-started]');
+    if (started && !started.value) started.value = String(Date.now());
     let enviando = false;
     let began = false;
+
+    function uiText(key: string, fallback: string): string {
+      const value = form.dataset[key]?.trim();
+      return value || fallback;
+    }
 
     function showStatus(message: string, kind: 'ok' | 'err' | null) {
       if (!status) return;
@@ -448,16 +482,9 @@ const turnstileSiteKey = (
       // name=institucion/ciudad (API); fallback empresa/pais por si hay HTML cacheado.
       const institucion = String(fd.get('institucion') ?? fd.get('empresa') ?? '').trim();
       const ciudad = String(fd.get('ciudad') ?? fd.get('pais') ?? '').trim();
-      const fabricante = String(fd.get('fabricante') ?? '').trim();
       const tipoProducto = String(fd.get('tipo_producto') ?? '').trim();
-      const referencias = String(fd.get('referencias') ?? '').trim();
       const mensaje = String(fd.get('mensaje') ?? '').trim();
-      const necesidad = [
-        `Fabricante/marca: ${fabricante}`,
-        `Tipo de producto: ${tipoProducto}`,
-        referencias ? `Referencias aprox.: ${referencias}` : null,
-        mensaje ? `Mensaje: ${mensaje}` : null,
-      ]
+      const necesidad = [`Producto: ${tipoProducto}`, mensaje ? `Mensaje: ${mensaje}` : null]
         .filter(Boolean)
         .join('\n');
 
@@ -500,7 +527,10 @@ const turnstileSiteKey = (
       const result = validateCommercialLead(data);
       if (!result.valid) {
         const firstKey = Object.keys(result.errors)[0];
-        showStatus((firstKey && result.errors[firstKey]) || 'Error', 'err');
+        const localized = firstKey
+          ? form.dataset[`err${firstKey[0]?.toUpperCase()}${firstKey.slice(1)}`]
+          : '';
+        showStatus(localized || (firstKey && result.errors[firstKey]) || 'Error', 'err');
         if (firstKey) {
           form.querySelector<HTMLElement>(`[name="${firstKey}"]`)?.focus({ preventScroll: false });
         }
@@ -516,9 +546,12 @@ const turnstileSiteKey = (
       const supabase = supabaseModule?.getSupabaseClient();
       if (!supabase) {
         showStatus(
-          locale === 'en'
-            ? 'The request service is unavailable. Please try again.'
-            : 'El servicio de solicitudes no está disponible. Intenta de nuevo.',
+          uiText(
+            'uiUnavailable',
+            locale === 'en'
+              ? 'The request service is unavailable. Please try again.'
+              : 'El servicio de solicitudes no está disponible. Intenta de nuevo.'
+          ),
           'err'
         );
         return;
@@ -526,11 +559,15 @@ const turnstileSiteKey = (
 
       const sitekey = form.dataset.turnstileSiteKey?.trim();
       const turnstileToken = await ensureTurnstile(form).catch(() => undefined);
-      if (sitekey && !turnstileToken) {
+      const turnstileOpcional = form.dataset.turnstileOpcional === '1';
+      if (sitekey && !turnstileToken && !turnstileOpcional) {
         showStatus(
-          locale === 'en'
-            ? 'Complete the security verification.'
-            : 'Completa la verificación de seguridad.',
+          uiText(
+            'uiTurnstile',
+            locale === 'en'
+              ? 'Complete the security verification.'
+              : 'Completa la verificación de seguridad.'
+          ),
           'err'
         );
         return;
@@ -540,10 +577,13 @@ const turnstileSiteKey = (
       const attribution = captureCommercialAttribution(data.campaign);
       const originalSubmitText = submitBtn?.textContent ?? '';
       enviando = true;
-      showStatus(locale === 'en' ? 'Saving request…' : 'Registrando solicitud…', null);
+      showStatus(
+        uiText('uiSaving', locale === 'en' ? 'Saving request…' : 'Registrando solicitud…'),
+        null
+      );
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = locale === 'en' ? 'Saving…' : 'Registrando…';
+        submitBtn.textContent = uiText('uiSavingBtn', locale === 'en' ? 'Saving…' : 'Registrando…');
       }
       if (whatsappFallback) whatsappFallback.hidden = true;
 
@@ -561,9 +601,11 @@ const turnstileSiteKey = (
               idempotencyKey: form.dataset.idempotencyKey,
               turnstileToken,
               landing_path:
-                locale === 'en'
+                form.dataset.landingPath ||
+                (locale === 'en'
                   ? '/en/medical-device-registration-colombia/'
-                  : '/es/registro-sanitario-invima-fabricantes/',
+                  : '/es/registro-sanitario-invima-fabricantes/'),
+              formStartedAt: Number(started?.value || Date.now()),
             },
           }
         );
@@ -572,11 +614,22 @@ const turnstileSiteKey = (
           const edgeError = saved?.error?.trim()
             ? saved.error
             : await interpretarErrorEdgeFunction(error, response);
+          const rateLimited = /Demasiadas solicitudes|429/i.test(edgeError ?? '');
           showStatus(
-            edgeError ||
-              (locale === 'en'
-                ? 'We could not register the request. Please try again.'
-                : 'No pudimos registrar la solicitud. Intenta de nuevo.'),
+            rateLimited
+              ? uiText(
+                  'uiRate',
+                  locale === 'en'
+                    ? 'Too many requests. Please try again later.'
+                    : 'Demasiadas solicitudes. Intenta más tarde.'
+                )
+              : uiText(
+                  'uiFail',
+                  edgeError ||
+                    (locale === 'en'
+                      ? 'We could not register the request. Please try again.'
+                      : 'No pudimos registrar la solicitud. Intenta de nuevo.')
+                ),
             'err'
           );
           if (submitBtn) {
@@ -594,17 +647,23 @@ const turnstileSiteKey = (
         rememberCommercialLead(saved.leadId, data.campaign);
         emitAnalyticsEvent('quote_success', { origin: 'invima_fabricantes', locale });
         const priority = saved.priority ?? classifyLead(data.horizonte);
-        let successMessage = slaForPriority(priority, locale);
+        const slaKey = priority === 'P1' ? 'uiSlaP1' : priority === 'P2' ? 'uiSlaP2' : 'uiSlaP3';
+        let successMessage = uiText(slaKey, slaForPriority(priority, locale));
         if (saved.emails?.cliente) {
-          successMessage +=
+          successMessage += uiText(
+            'uiEmail',
             locale === 'en'
               ? ' We sent a confirmation to your email.'
-              : ' Enviamos confirmación a tu correo.';
+              : ' Enviamos confirmación a tu correo.'
+          );
         }
         showStatus(successMessage, 'ok');
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = locale === 'en' ? 'Request saved' : 'Solicitud registrada';
+          submitBtn.textContent = uiText(
+            'uiSaved',
+            locale === 'en' ? 'Request saved' : 'Solicitud registrada'
+          );
         }
         const popup = window.open(url, '_blank', 'noopener,noreferrer');
         if (whatsappFallback) {
@@ -613,9 +672,12 @@ const turnstileSiteKey = (
         }
       } catch {
         showStatus(
-          locale === 'en'
-            ? 'Unexpected error. Please try again.'
-            : 'Error inesperado. Intenta de nuevo.',
+          uiText(
+            'uiUnexpected',
+            locale === 'en'
+              ? 'Unexpected error. Please try again.'
+              : 'Error inesperado. Intenta de nuevo.'
+          ),
           'err'
         );
         if (submitBtn) {

@@ -91,10 +91,11 @@ describe('snippets INVIMA EN', () => {
   });
 
   it('el tema INVIMA en español abre con la consulta y nombra Colombia', () => {
-    expect(INVIMA_TOPIC_ES.title).toBe('INVIMA: registro sanitario en Colombia | I-ME');
+    expect(INVIMA_TOPIC_ES.title).toBe('INVIMA para compradores de equipos médicos: guías | I-ME');
     expect(INVIMA_TOPIC_ES.title.length).toBeLessThanOrEqual(60);
     expect(INVIMA_TOPIC_ES.h1.startsWith('INVIMA')).toBe(true);
     expect(INVIMA_TOPIC_ES.description.startsWith('INVIMA')).toBe(true);
+    expect(INVIMA_TOPIC_ES.h1.toLowerCase()).toContain('compradores');
     expect(INVIMA_TOPIC_ES.description).toContain('Colombia');
     expect(INVIMA_TOPIC_ES.description).toContain('Decreto 4725');
     expect(INVIMA_TOPIC_ES.description.length).toBeLessThanOrEqual(155);

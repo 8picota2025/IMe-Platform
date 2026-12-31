@@ -1,0 +1,21 @@
+---
+import { buildOrganizationJsonLd } from '../../lib/seo';
+
+const destino = '/zh/invima-zhuce-zhizaoshang/';
+const jsonLd = JSON.stringify(buildOrganizationJsonLd());
+---
+
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${destino}`} />
+    <link rel="canonical" href={`https://i-me.com.co${destino}`} />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>哥伦比亚医疗器械注册</title>
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <p><a href={destino}>哥伦比亚医疗器械注册</a></p>
+  </body>
+</html>

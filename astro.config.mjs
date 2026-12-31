@@ -37,8 +37,13 @@ const i18nDisabled = process.env.ASTRO_NO_I18N === '1';
 const MODULOS_COMUNES =
   /vite[\\/]preload-helper|[\\/]src[\\/]lib[\\/](?:motion|consent|analytics|enlace-privado|carrito|cotizacion-equipos|cotizacion-submit|visitor-phone-field|format|contacto-oficial|commercial-attribution|comercial-leads)\.ts$/;
 
+const previewBase = (process.env.PUBLIC_PREVIEW_BASE ?? '').trim().replace(/\/$/, '');
+
 export default defineConfig({
   site: 'https://i-me.com.co',
+  // La vista previa se publica en /<PR>/. Sin esta base, el CSS y el JS del build
+  // se piden en la raíz del dominio y la copia queda sin estilos.
+  base: previewBase ? `${previewBase}/` : '/',
   output: 'static',
   trailingSlash: 'always',
   integrations: [

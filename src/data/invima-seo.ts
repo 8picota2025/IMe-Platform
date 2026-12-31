@@ -6,17 +6,17 @@ import type { Locale } from '../i18n/utils';
  * documents, and a quote. No fees, timelines, or registration numbers.
  */
 export const INVIMA_TOPIC_ES = {
-  title: 'INVIMA: registro sanitario en Colombia | I-ME',
-  h1: 'INVIMA en Colombia: registro sanitario de dispositivos médicos',
+  title: 'INVIMA para compradores de equipos médicos: guías | I-ME',
+  h1: 'INVIMA para compradores de equipos médicos: guías',
   description:
-    'INVIMA en Colombia: consulte registros y planifique el registro sanitario de dispositivos médicos (Decreto 4725 de 2005). I-ME.',
+    'INVIMA para compradores: guías para consultar el registro de un equipo médico en Colombia y revisar el Decreto 4725 de 2005 antes de comprar.',
 } as const;
 
 export const INVIMA_TOPIC_EN = {
-  title: 'INVIMA: medical devices in Colombia | I-ME',
-  h1: 'INVIMA: medical device regulation in Colombia',
+  title: 'INVIMA for medical equipment buyers: guides | I-ME',
+  h1: 'INVIMA for medical equipment buyers: guides',
   description:
-    'INVIMA device registration in Colombia: steps, risk classes and documents to review. Request a quote from I-ME.',
+    'INVIMA guides for buyers of medical equipment in Colombia: how to check a registration and what to review before purchase.',
 } as const;
 
 export const INVIMA_CHECKLIST_EN = {
@@ -36,8 +36,8 @@ export const INVIMA_REGISTRATION_EN = {
 /** Search snippets for the manufacturer guides; their URLs remain unchanged. */
 const descriptions: Record<string, Record<Locale, string>> = {
   'registro-sanitario-invima-equipos-biomedicos': {
-    es: 'Clase de riesgo, dossier y qué revisar antes de fabricar o comprar equipos biomédicos en Colombia. I-ME evalúa el caso. La aprobación no se garantiza.',
-    en: 'Risk class, the dossier and what to check before making or buying biomedical equipment in Colombia. I-ME reviews the case. Approval is not guaranteed.',
+    es: 'Guía para compradores: cómo verificar el registro INVIMA de un equipo biomédico, la clase de riesgo y qué revisar antes de comprar en Colombia.',
+    en: 'Buyer guide: how to verify a device’s INVIMA registration, its risk class and what to check before buying equipment in Colombia.',
   },
   'checklist-invima-compra-equipos-medicos': {
     es: 'Antes de firmar, verifique el registro INVIMA del modelo, titular, importador, garantía y documentos técnicos del equipo. Lista para comprar en Colombia.',

@@ -5,6 +5,8 @@ import {
   classifyLead,
   isKnownCampaign,
   isTurnstileOptionalCampaign,
+  isTurnstileOptionalInvimaZh,
+  invimaZhFormTooFast,
   validateCommercialLead,
 } from './comercial-leads';
 import { listCampaignLandings } from '../data/comercial-landings';
@@ -150,7 +152,27 @@ describe('isTurnstileOptionalCampaign', () => {
 
   it('sigue exigiendo Turnstile en landings consultivas', () => {
     expect(isTurnstileOptionalCampaign('torres_laparoscopia')).toBe(false);
+    expect(isTurnstileOptionalCampaign('invima_fabricantes')).toBe(false);
     expect(isTurnstileOptionalCampaign(undefined)).toBe(false);
+  });
+});
+
+describe('Turnstile opcional solo en la landing china', () => {
+  it('acepta la ruta ZH y rechaza las demás landings INVIMA', () => {
+    expect(isTurnstileOptionalInvimaZh('invima_fabricantes', '/zh/invima-zhuce-zhizaoshang/')).toBe(
+      true
+    );
+    expect(
+      isTurnstileOptionalInvimaZh('invima_fabricantes', '/en/medical-device-registration-colombia/')
+    ).toBe(false);
+    expect(isTurnstileOptionalInvimaZh('evento', '/zh/invima-zhuce-zhizaoshang/')).toBe(false);
+  });
+
+  it('rechaza un envío ZH demasiado rápido o sin marca de tiempo', () => {
+    const now = 1_700_000_000_000;
+    expect(invimaZhFormTooFast(now - 500, now)).toBe(true);
+    expect(invimaZhFormTooFast(undefined, now)).toBe(true);
+    expect(invimaZhFormTooFast(now - 4000, now)).toBe(false);
   });
 });
 

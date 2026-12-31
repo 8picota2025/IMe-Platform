@@ -15,6 +15,10 @@ import { esGuiaRobots, itemsRobotsGuia } from '../../../data/robots-colombia-gui
 import type { Articulo } from '../../../lib/datos';
 import { getArticulosConocimiento, esBorrador } from '../../../lib/conocimiento-borradores';
 import { relacionadosEnTema, rutasConocimiento } from '../../../lib/conocimiento-clusters';
+import {
+  reescribirRutasConocimientoEn,
+  slugPublicoArticulo,
+} from '../../../lib/conocimiento-slugs-publicos';
 import RelacionadosTema from '../../../components/conocimiento/RelacionadosTema.astro';
 import GuiaRelacionada from '../../../components/GuiaRelacionada.astro';
 import { guiasCruzadasDeArticulo } from '../../../data/guias-relacionadas';
@@ -42,7 +46,7 @@ const locale = 'en';
 export async function getStaticPaths() {
   const articulos = await getArticulosConocimiento('en');
   return articulos.map(articulo => ({
-    params: { slug: articulo.slug },
+    params: { slug: slugPublicoArticulo('en', articulo.slug) },
     props: { articulo, relacionados: relacionadosEnTema(articulo, articulos) },
   }));
 }
@@ -71,7 +75,8 @@ const ctaLabel = esSisdis
     : esArticuloInvima
       ? 'Request INVIMA assessment'
       : t(locale, 'conocimiento.cta_contacto');
-const canonical = buildCanonical(`/en/knowledge/${articulo.slug}`);
+const rutaPublica = rutasConocimiento.articulo('en', articulo.slug);
+const canonical = buildCanonical(rutaPublica);
 const snippet = snippetConocimiento(articulo.slug, locale);
 // Checklist INVIMA: title ≤60 chars (brand suffix included), same wording as the ES page.
 const esChecklistInvima = articulo.slug === 'checklist-invima-compra-equipos-medicos';
@@ -85,7 +90,9 @@ const description =
   snippet?.description ??
   descripcionInvima(articulo.slug, locale) ??
   truncateMetaDescription(stripMarkdown(articulo.cuerpo || articulo.titulo));
-const cuerpo = snippet ? quitarEncabezadoInicial(articulo.cuerpo) : articulo.cuerpo;
+const cuerpo = reescribirRutasConocimientoEn(
+  snippet ? quitarEncabezadoInicial(articulo.cuerpo) : articulo.cuerpo
+);
 const faqsCuerpo = extraerPreguntasFrecuentes(articulo.cuerpo);
 const faqs = faqsCuerpo.length > 0 ? faqsCuerpo : (snippet?.faq ?? []);
 const imagen = resolverImagenArticulo(articulo, locale);
@@ -128,7 +135,7 @@ const jsonLd = combineJsonLd(
   description={description}
   canonical={canonical}
   locale={locale}
-  currentPath={`/en/knowledge/${articulo.slug}`}
+  currentPath={rutaPublica.replace(/\/$/, '')}
   ogImage={ogImage}
   ogImageWidth={ogImagen.width}
   ogImageHeight={ogImagen.height}
@@ -202,13 +209,13 @@ const jsonLd = combineJsonLd(
               <p>Check each model's registration before requesting a quote. Related pages:</p>
               <ul>
                 <li>
-                  <a href="/en/knowledge/topic/invima-regulacion/">
+                  <a href="/en/knowledge/topic/invima-regulation/">
                     INVIMA: medical device regulation in Colombia
                   </a>
                 </li>
                 <li>
                   <a href="/en/medical-device-registration-colombia/">
-                    Medical device registration in Colombia
+                    INVIMA registration service for manufacturers
                   </a>
                 </li>
                 <li>

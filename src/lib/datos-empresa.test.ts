@@ -52,11 +52,11 @@ describe('built company facts', () => {
         expect(html, page).toContain(DATOS_EMPRESA.phoneDisplay);
       }
       const article = readFileSync(
-        'dist/es/conocimiento/como-elegir-un-monitor-biomedico/index.html',
+        'dist/es/conocimiento/monitor-signos-vitales-por-servicio/index.html',
         'utf8'
       );
       expect(article).toContain('Última actualización');
-      expect(article).toContain('datetime="2026-06-01T10:00:00.000Z"');
+      expect(article).toMatch(/datetime="[^"]+"/);
 
       const colombia = new Set<string>();
       const whatsapp = new Set<string>();

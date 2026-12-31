@@ -1,0 +1,21 @@
+---
+import { buildOrganizationJsonLd } from '../../lib/seo';
+
+const destino = '/ko/invima-deungrok-colombia/';
+const jsonLd = JSON.stringify(buildOrganizationJsonLd());
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${destino}`} />
+    <link rel="canonical" href={`https://i-me.com.co${destino}`} />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>INVIMA 등록</title>
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <p><a href={destino}>INVIMA 등록</a></p>
+  </body>
+</html>

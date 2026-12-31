@@ -84,9 +84,38 @@ const FULL_PATH_PAIRS = [
   },
   {
     es: '/es/conocimiento/renovacion-modificacion-registro-invima/',
-    en: '/en/invima-registration-timelines-renewals/',
+    en: '/en/knowledge/invima-registration-renewal-modification/',
   },
 ];
+
+/** Landings comerciales INVIMA. x-default de este grupo: inglés. */
+const INVIMA_LANDING_PATHS = {
+  es: '/es/registro-sanitario-invima-fabricantes/',
+  en: '/en/medical-device-registration-colombia/',
+  zh: '/zh/invima-zhuce-zhizaoshang/',
+  pt: '/pt/registro-sanitario-invima-fabricantes/',
+  ja: '/ja/invima-touroku-colombia/',
+  de: '/de/invima-registrierung-medizinprodukte/',
+  ko: '/ko/invima-deungrok-colombia/',
+};
+const INVIMA_LANDING_HREFLANG = {
+  es: 'es',
+  en: 'en',
+  zh: 'zh-Hans',
+  pt: 'pt-BR',
+  ja: 'ja',
+  de: 'de',
+  ko: 'ko',
+};
+const INVIMA_LANDING_PATH_SET = new Set(Object.values(INVIMA_LANDING_PATHS));
+
+const SLUG_ARTICULO_EN = {
+  'registro-sanitario-invima-equipos-biomedicos': 'invima-registration-biomedical-equipment',
+  'checklist-invima-compra-equipos-medicos': 'invima-checklist-buying-medical-equipment',
+};
+const SLUG_TEMA_EN = {
+  'invima-regulacion': 'invima-regulation',
+};
 
 const PATH_SEGMENT_LOOKUP = new Map();
 for (const pair of PATH_SEGMENT_PAIRS) {
@@ -123,6 +152,18 @@ const NESTED_SLUG_PAIRS = [
     sectionEn: 'knowledge',
     es: 'sisdis-reporte-precios-dispositivos-medicos',
     en: 'sisdis-medical-device-price-reporting',
+  },
+  {
+    sectionEs: 'conocimiento',
+    sectionEn: 'knowledge',
+    es: 'registro-sanitario-invima-equipos-biomedicos',
+    en: 'invima-registration-biomedical-equipment',
+  },
+  {
+    sectionEs: 'conocimiento',
+    sectionEn: 'knowledge',
+    es: 'checklist-invima-compra-equipos-medicos',
+    en: 'invima-checklist-buying-medical-equipment',
   },
   {
     sectionEs: 'robotica-rehabilitacion',
@@ -214,6 +255,18 @@ function getLocalizedPath(path, targetLocale) {
     if (legalPair) segments[1] = legalPair[targetLocale];
   }
   localizeNestedSlugs(segments, targetLocale);
+  if (
+    (segments[0] === 'conocimiento' || segments[0] === 'knowledge') &&
+    (segments[1] === 'tema' || segments[1] === 'topic') &&
+    segments[2]
+  ) {
+    const origenEn = path.startsWith('/en/') || path.startsWith('en/');
+    const cms = origenEn
+      ? (Object.entries(SLUG_TEMA_EN).find(([, publico]) => publico === segments[2])?.[0] ??
+        segments[2])
+      : segments[2];
+    segments[2] = targetLocale === 'en' ? (SLUG_TEMA_EN[cms] ?? cms) : cms;
+  }
 
   return withTrailingSlash(`/${targetLocale}/${segments.join('/')}`);
 }
@@ -232,6 +285,21 @@ function isHighPriority(pathname) {
 }
 
 function hreflangLinks(pathname) {
+  if (INVIMA_LANDING_PATH_SET.has(pathname)) {
+    const es = `${SITE}${INVIMA_LANDING_PATHS.es}`;
+    const links = [
+      { url: es, lang: 'es' },
+      { url: es, lang: 'es-CO' },
+    ];
+    for (const locale of ['en', 'zh', 'pt', 'ja', 'de', 'ko']) {
+      links.push({
+        url: `${SITE}${INVIMA_LANDING_PATHS[locale]}`,
+        lang: INVIMA_LANDING_HREFLANG[locale],
+      });
+    }
+    links.push({ url: `${SITE}${INVIMA_LANDING_PATHS.en}`, lang: 'x-default' });
+    return links;
+  }
   if (RUTAS_SOLO_ES.has(pathname)) return undefined;
   if (pathname.includes('/repuestos-accesorios-monitor-signos-vitales')) {
     const esPath = '/es/conocimiento/repuestos-accesorios-monitor-signos-vitales/';
@@ -241,7 +309,7 @@ function hreflangLinks(pathname) {
       { url: `${SITE}${esPath}`, lang: 'x-default' },
     ];
   }
-  if (!/^\/(es|en)(\/|$)/.test(pathname)) return undefined;
+  if (!/^\/(es|en|zh|pt|ja|de|ko)(\/|$)/.test(pathname)) return undefined;
   const esPath = getLocalizedPath(pathname, 'es');
   const enPath = getLocalizedPath(pathname, 'en');
   return [
@@ -254,6 +322,7 @@ function hreflangLinks(pathname) {
 
 function priorityFor(pathname) {
   if (pathname === '/es/' || pathname === '/en/') return 1;
+  if (INVIMA_LANDING_PATH_SET.has(pathname)) return 0.9;
   if (isHighPriority(pathname)) return 0.9;
   if (/\/(?:es|en)\/(?:familias|families)\//.test(pathname)) return 0.85;
   if (/\/(?:es|en)\/(?:fabricantes|manufacturers)\//.test(pathname)) return 0.8;

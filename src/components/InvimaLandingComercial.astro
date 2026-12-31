@@ -1,0 +1,250 @@
+---
+/**
+ * Landing comercial INVIMA para fabricantes.
+ * Contenido en HTML del servidor. Sin promesa de aprobación ni tarifas.
+ */
+import Layout from '../layouts/Layout.astro';
+import InvimaFabricanteForm from './InvimaFabricanteForm.astro';
+import type { Locale } from '../i18n/utils';
+import {
+  alternatesLandingInvima,
+  INVIMA_LANDING_HTML_LANG,
+  INVIMA_LANDING_PATHS,
+  type InvimaLandingLocale,
+} from '../i18n/invima-landings-rutas';
+import { copyLandingInvima } from '../data/invima-landing-copy-resolver';
+import {
+  buildCanonical,
+  buildFaqJsonLd,
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+  combineJsonLd,
+  getInstitutionalOgImage,
+  ORGANIZATION_ID,
+} from '../lib/seo';
+import { buildWhatsAppHref, IME_EMAIL } from '../lib/contacto-oficial';
+import { conBaseVistaPrevia } from '../lib/preview-base';
+import InvimaMercadoCifras from './InvimaMercadoCifras.astro';
+import InvimaLandingFoto from './InvimaLandingFoto.astro';
+import { INVIMA_LANDING_FOTO_ALTS } from '../data/invima-landing-fotos';
+import '../styles/invima-direccion-b.css';
+
+interface Props {
+  locale: Exclude<InvimaLandingLocale, 'zh'>;
+}
+
+const { locale } = Astro.props;
+const content = copyLandingInvima(locale);
+const path = INVIMA_LANDING_PATHS[locale];
+const canonical = buildCanonical(path);
+const chromeLocale: Locale = locale === 'es' ? 'es' : 'en';
+const chromeInvima = locale;
+const formAnchor = 'invima-fabricantes-form';
+const fotos = INVIMA_LANDING_FOTO_ALTS[locale];
+const whatsappHref = buildWhatsAppHref(content.whatsappPrefill);
+const homeHref = locale === 'es' ? '/es/' : '/en/';
+const homeLabel = locale === 'es' ? 'Inicio' : locale === 'en' ? 'Home' : 'I-ME';
+const crumbs = [
+  { name: homeLabel, url: `https://i-me.com.co${homeHref}` },
+  { name: content.h1, url: canonical },
+];
+const inLanguage =
+  locale === 'es' ? 'es-CO' : locale === 'pt' ? 'pt-BR' : locale === 'en' ? 'en' : locale;
+
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  buildBreadcrumbJsonLd(crumbs),
+  buildFaqJsonLd(content.faqs, canonical),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: content.h1,
+    serviceType: content.title,
+    description: content.description,
+    url: canonical,
+    inLanguage,
+    provider: { '@id': ORGANIZATION_ID },
+    areaServed: { '@type': 'Country', name: 'Colombia' },
+    audience: {
+      '@type': 'BusinessAudience',
+      audienceType:
+        locale === 'es' ? 'Fabricantes de dispositivos médicos' : 'Medical device manufacturers',
+    },
+  }
+);
+
+const alternates = alternatesLandingInvima().map(item => ({
+  hreflang: item.hreflang,
+  href: item.href,
+}));
+---
+
+<Layout
+  title={content.title}
+  description={content.description}
+  canonical={canonical}
+  locale={chromeLocale}
+  currentPath={path.replace(/\/$/, '')}
+  htmlLang={INVIMA_LANDING_HTML_LANG[locale]}
+  ogImage={getInstitutionalOgImage()}
+  jsonLd={jsonLd}
+  monolingual={locale !== 'es' && locale !== 'en'}
+  alternatesOverride={alternates}
+  chromeInvima={chromeInvima}
+  chromeWhatsappPrefill={content.whatsappPrefill}
+  omitirDescubrimientoIa={true}
+  lcpImage={[
+    {
+      href: conBaseVistaPrevia('/assets/img/invima-landings/hero-1-movil.webp'),
+      media: '(max-width: 860px)',
+    },
+    {
+      href: conBaseVistaPrevia('/assets/img/invima-landings/hero-1.webp'),
+      media: '(min-width: 861px)',
+    },
+  ]}
+>
+  <article class="idb">
+    <header class="idb-hero" aria-labelledby="ifl-h1">
+      <div class="idb-wrap idb-hero__grid">
+        <div class="idb-hero__copy">
+          <h1 id="ifl-h1">{content.h1}</h1>
+          <p>{content.lead}</p>
+          <a class="idb-btn" href={`#${formAnchor}`} data-cta="invima-hero-primary"
+            >{content.primaryCta}</a
+          >
+        </div>
+        <div class="idb-hero__media">
+          <InvimaLandingFoto hueco="hero" alt={fotos.hero} />
+        </div>
+      </div>
+    </header>
+
+    <section class="idb-section" aria-labelledby="ifl-proc">
+      <div class="idb-wrap idb-split">
+        <figure>
+          <InvimaLandingFoto hueco="expediente" alt={fotos.expediente} />
+        </figure>
+        <div>
+          <h2 id="ifl-proc">{content.processTitle}</h2>
+          <ol class="idb-steps">
+            {
+              content.process.slice(0, 4).map((step, i) => (
+                <li>
+                  <span class="idb-steps__n" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="idb-navy" aria-labelledby="ifl-roles">
+      <div class="idb-wrap idb-navy__grid">
+        <h2 id="ifl-roles">{content.rolesTitle}</h2>
+        <ul>
+          {content.rolesBody.map(paragraph => <li>{paragraph}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <InvimaMercadoCifras locale={locale} />
+
+    <section class="idb-section" aria-labelledby="ifl-docs">
+      <div class="idb-wrap idb-split">
+        <div>
+          <h2 id="ifl-docs">{content.docsTitle}</h2>
+          <p>{content.docsIntro}</p>
+          <ul class="idb-list">
+            {content.docs.map(item => <li>{item}</li>)}
+          </ul>
+        </div>
+        <figure>
+          <InvimaLandingFoto hueco="documentacion" alt={fotos.documentacion} />
+        </figure>
+      </div>
+    </section>
+
+    <section class="idb-section idb-section--muted" aria-labelledby="ifl-faq">
+      <div class="idb-wrap idb-split">
+        <h2 id="ifl-faq">{content.faqTitle}</h2>
+        <div class="idb-faq">
+          {
+            content.faqs.map(item => (
+              <details>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    {
+      content.guides.length > 0 && (
+        <section class="idb-section" aria-labelledby="ifl-guides">
+          <div class="idb-wrap">
+            <h2 id="ifl-guides">{content.guidesTitle}</h2>
+            <ul class="idb-links">
+              {content.guides.map(guide => (
+                <li>
+                  <a href={conBaseVistaPrevia(guide.href)}>{guide.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="idb-section" id={formAnchor} aria-labelledby="ifl-form-title">
+      <div class="idb-wrap idb-contact">
+        <div>
+          <h2 id="ifl-form-title">{content.formTitle}</h2>
+          <p>{content.formIntro}</p>
+          <p>{content.closeBody}</p>
+          <p>
+            <a href={`mailto:${IME_EMAIL}`}>{IME_EMAIL}</a>
+            {' · '}
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer"
+              >{content.whatsappCta}</a
+            >
+          </p>
+        </div>
+        <div>
+          {
+            locale === 'es' || locale === 'en' ? (
+              <InvimaFabricanteForm
+                locale={chromeLocale}
+                legalLocale={chromeLocale}
+                primaryCta={content.primaryCta}
+                projectOptions={content.projectOptions}
+              />
+            ) : (
+              <InvimaFabricanteForm
+                locale={chromeLocale}
+                legalLocale={chromeLocale}
+                uiLocale={
+                  locale === 'pt' || locale === 'ja' || locale === 'de' || locale === 'ko'
+                    ? locale
+                    : undefined
+                }
+                primaryCta={content.primaryCta}
+                projectOptions={content.projectOptions}
+                labels={content.form}
+              />
+            )
+          }
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>

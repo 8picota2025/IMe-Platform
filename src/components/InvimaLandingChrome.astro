@@ -1,0 +1,218 @@
+---
+/**
+ * Cabecera mínima y pie de las landings INVIMA en ZH, PT, JA, DE y KO.
+ * No sustituye el Navbar ni el Footer del resto del sitio.
+ */
+import { chromeLandingInvima, type InvimaChromeLocale } from '../data/invima-landing-chrome';
+import { IME_EMAIL } from '../lib/contacto-oficial';
+import {
+  INVIMA_LANDING_LOCALES,
+  INVIMA_LANDING_NAV,
+  INVIMA_LANDING_PATHS,
+} from '../i18n/invima-landings-rutas';
+import { conBaseVistaPrevia } from '../lib/preview-base';
+
+interface Props {
+  locale: InvimaChromeLocale;
+  parte: 'header' | 'footer';
+  whatsappPrefill: string;
+}
+
+const { locale, parte } = Astro.props;
+const chrome = chromeLandingInvima(locale);
+const home =
+  locale === 'es' || locale === 'en'
+    ? conBaseVistaPrevia(`/${locale}/`)
+    : conBaseVistaPrevia(INVIMA_LANDING_PATHS[locale]);
+const privacyHref = conBaseVistaPrevia(chrome.privacyHref);
+const habeasHref = conBaseVistaPrevia(chrome.habeasHref);
+const cookiesHref = conBaseVistaPrevia(chrome.cookiesHref);
+---
+
+{
+  parte === 'header' ? (
+    <header class="ilc-header">
+      <div class="ilc-header__inner">
+        <a class="ilc-header__logo" href={home} aria-label={chrome.logoLabel}>
+          <img
+            src={conBaseVistaPrevia('/assets/img/logo-ime-site-240.webp')}
+            alt="I-ME"
+            width="120"
+            height="40"
+          />
+        </a>
+        <nav class="ilc-header__nav" aria-label={chrome.navLabel}>
+          {INVIMA_LANDING_LOCALES.map(code => (
+            <a
+              href={conBaseVistaPrevia(INVIMA_LANDING_PATHS[code])}
+              hreflang={code === 'zh' ? 'zh-Hans' : code}
+              aria-current={code === locale ? 'page' : undefined}
+            >
+              {INVIMA_LANDING_NAV[code]}
+            </a>
+          ))}
+        </nav>
+        <details class="ilc-header__langs">
+          <summary aria-label={chrome.navLabel}>{locale.toUpperCase()} ▾</summary>
+          <div>
+            {INVIMA_LANDING_LOCALES.map(code => (
+              <a
+                href={conBaseVistaPrevia(INVIMA_LANDING_PATHS[code])}
+                hreflang={code === 'zh' ? 'zh-Hans' : code}
+                aria-current={code === locale ? 'page' : undefined}
+              >
+                {code.toUpperCase()}
+              </a>
+            ))}
+          </div>
+        </details>
+        <a class="ilc-header__cta" href="#invima-fabricantes-form">
+          {chrome.navForm}
+        </a>
+      </div>
+    </header>
+  ) : (
+    <footer class="ilc-footer" aria-label={chrome.footerLabel}>
+      <div class="ilc-footer__inner">
+        <p>
+          <strong>{chrome.company}</strong>
+        </p>
+        <p>{chrome.address}</p>
+        <p>
+          <a href={`mailto:${IME_EMAIL}`}>{IME_EMAIL}</a>
+          {' · '}
+          <a href="tel:+573137247353">+57 313 724 7353</a>
+        </p>
+        <nav aria-label={chrome.footerLabel}>
+          <a href={privacyHref}>{chrome.privacy}</a>
+          <a href={habeasHref}>{chrome.habeas}</a>
+          <a href={cookiesHref}>{chrome.cookies}</a>
+        </nav>
+        {chrome.legalNote && <p class="ilc-footer__note">{chrome.legalNote}</p>}
+      </div>
+    </footer>
+  )
+}
+
+<style>
+  .ilc-header {
+    border-bottom: 1px solid #e3e6ea;
+    background: #fff;
+    font-family: Inter, 'Inter reserva', 'Inter reserva Android', sans-serif;
+  }
+  .ilc-header__inner,
+  .ilc-footer__inner {
+    width: min(1120px, calc(100% - 2rem));
+    margin-inline: auto;
+  }
+  .ilc-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4rem;
+  }
+  .ilc-header__logo img {
+    display: block;
+    width: 120px;
+    height: auto;
+  }
+  .ilc-header__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.1rem;
+  }
+  .ilc-header__cta {
+    border: 1px solid #0a2350;
+    border-radius: 4px;
+    padding: 0.35rem 0.7rem;
+    font-weight: 500;
+  }
+  .ilc-header__nav a,
+  .ilc-footer a {
+    color: #0b1f3a;
+    font-weight: 500;
+  }
+  .ilc-footer {
+    border-top: 1px solid #e3e6ea;
+    background: #f6f7f8;
+    padding: 1.75rem 0 2rem;
+    font-family: Inter, 'Inter reserva', 'Inter reserva Android', sans-serif;
+  }
+  .ilc-footer__inner {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .ilc-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-top: 0.4rem;
+  }
+  .ilc-footer__note {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+  .ilc-header a:focus-visible,
+  .ilc-footer a:focus-visible,
+  .ilc-header__langs summary:focus-visible {
+    outline: 2px solid #0f4c5c;
+    outline-offset: 3px;
+  }
+  .ilc-header__langs {
+    display: none;
+    position: relative;
+  }
+  .ilc-header__langs summary {
+    list-style: none;
+    cursor: pointer;
+    border: 1px solid #e3e6ea;
+    border-radius: 4px;
+    padding: 0.3rem 0.5rem;
+    color: #0b1f3a;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .ilc-header__langs summary::-webkit-details-marker {
+    display: none;
+  }
+  .ilc-header__langs div {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    z-index: 5;
+    display: grid;
+    min-width: 5.5rem;
+    padding: 0.35rem;
+    border: 1px solid #e3e6ea;
+    border-radius: 4px;
+    background: #fff;
+  }
+  .ilc-header__langs a {
+    padding: 0.35rem 0.45rem;
+    color: #0b1f3a;
+    text-decoration: none;
+  }
+  @media (max-width: 860px) {
+    .ilc-header__inner {
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      min-height: 3.5rem;
+    }
+    .ilc-header__logo img {
+      width: 84px;
+    }
+    .ilc-header__nav {
+      display: none;
+    }
+    .ilc-header__langs {
+      display: block;
+      margin-left: auto;
+    }
+    .ilc-header__cta {
+      white-space: nowrap;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.5rem;
+    }
+  }
+</style>

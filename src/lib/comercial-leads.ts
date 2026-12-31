@@ -120,6 +120,31 @@ export function isTurnstileOptionalCampaign(campaign?: string | null): boolean {
   return Boolean(campaign && OPTIONAL_TURNSTILE_CAMPAIGNS.has(campaign as CampaignLandingId));
 }
 
+const INVIMA_ZH_LANDING = '/zh/invima-zhuce-zhizaoshang';
+
+/**
+ * Solo la landing china: Turnstile puede no cargar desde China continental.
+ * El resto de formularios INVIMA sigue exigiendo el token.
+ * Sin token, el servidor exige honeypot, tiempo mínimo y el rate-limit ya existente.
+ */
+export function isTurnstileOptionalInvimaZh(
+  campaign?: string | null,
+  landingPath?: string | null
+): boolean {
+  if (campaign !== 'invima_fabricantes') return false;
+  const path = (landingPath ?? '').trim().replace(/\/+$/, '');
+  return path === INVIMA_ZH_LANDING;
+}
+
+export const INVIMA_ZH_MIN_FORM_MS = 3000;
+
+export function invimaZhFormTooFast(startedAt: unknown, now = Date.now()): boolean {
+  const started = typeof startedAt === 'number' ? startedAt : Number(startedAt);
+  if (!Number.isFinite(started) || started <= 0) return true;
+  const elapsed = now - started;
+  return elapsed < INVIMA_ZH_MIN_FORM_MS || elapsed > 2 * 60 * 60 * 1000;
+}
+
 export function classifyLead(horizonte: HorizonteCompra): LeadPriority {
   if (horizonte === '0-3') return 'P1';
   if (horizonte === '4-12') return 'P2';

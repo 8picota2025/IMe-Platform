@@ -29,6 +29,11 @@ interface Props {
   fontAwesome?: boolean;
   monolingual?: boolean;
   lcpImage?: ImagenLcp;
+  /** Si viene, sustituye el hreflang ES/EN. Solo el grupo de landings INVIMA. */
+  alternatesOverride?: Array<{ hreflang: string; href: string }>;
+  baidu?: { keywords: string };
+  /** Landings de fabricantes: no enlazar llms.txt ni openapi.json. */
+  omitirDescubrimientoIa?: boolean;
 }
 
 const {
@@ -47,9 +52,12 @@ const {
   fontAwesome,
   monolingual = false,
   lcpImage,
+  alternatesOverride,
+  baidu,
+  omitirDescubrimientoIa = false,
 } = Astro.props;
 const precargas = typeof lcpImage === 'string' ? [{ href: lcpImage }] : (lcpImage ?? []);
-const alternates = monolingual ? [] : getAlternateLinks(currentPath);
+const alternates = alternatesOverride ?? (monolingual ? [] : getAlternateLinks(currentPath));
 const ogImageUrl = ogImage ?? 'https://i-me.com.co/assets/img/og-default-ime.png?v=20260629e';
 const ogImagePath = ogImageUrl.split('?')[0];
 const ogImageType = ogImagePath.endsWith('.svg')
@@ -99,13 +107,34 @@ const searchConsoleVerification = resolveSearchConsoleVerification();
 <!-- Primary Meta -->
 <title>{title}</title>
 <meta name="description" content={description} />
+{
+  baidu && (
+    <>
+      <meta name="keywords" content={baidu.keywords} />
+      <meta http-equiv="Cache-Control" content="no-transform" />
+      <meta http-equiv="content-language" content="zh-Hans" />
+      <meta name="applicable-device" content="pc,mobile" />
+    </>
+  )
+}
 <link rel="canonical" href={canonical} />
-<link rel="alternate" type="text/plain" href="https://i-me.com.co/llms.txt" title="llms.txt" />
-<link
-  rel="service-desc"
-  type="application/vnd.oai.openapi+json"
-  href="https://i-me.com.co/openapi.json"
-/>
+{
+  !omitirDescubrimientoIa && (
+    <>
+      <link
+        rel="alternate"
+        type="text/plain"
+        href="https://i-me.com.co/llms.txt"
+        title="llms.txt"
+      />
+      <link
+        rel="service-desc"
+        type="application/vnd.oai.openapi+json"
+        href="https://i-me.com.co/openapi.json"
+      />
+    </>
+  )
+}
 <meta name="robots" content={robotsContent} />
 {
   searchConsoleVerification && (

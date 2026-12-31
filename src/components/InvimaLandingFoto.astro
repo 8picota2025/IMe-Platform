@@ -1,0 +1,84 @@
+---
+/**
+ * Fotos aprobadas de la dirección B.
+ * El hero usa recorte de escritorio y de móvil. El resto carga en diferido.
+ */
+import { conBaseVistaPrevia } from '../lib/preview-base';
+
+interface Props {
+  hueco: 'hero' | 'expediente' | 'documentacion';
+  alt: string;
+}
+
+const { hueco, alt } = Astro.props;
+const base = '/assets/img/invima-landings';
+
+const fotos = {
+  hero: {
+    src: `${base}/hero-1.webp`,
+    srcset: `${base}/hero-1-1200.webp 1200w, ${base}/hero-1.webp 2400w`,
+    sizes: '(max-width: 860px) 100vw, 50vw',
+    width: 2400,
+    height: 988,
+    movilSrcset: `${base}/hero-1-movil-780.webp 780w, ${base}/hero-1-movil.webp 1229w`,
+  },
+  expediente: {
+    src: `${base}/expediente-2.webp`,
+    srcset: `${base}/expediente-2-800.webp 800w, ${base}/expediente-2.webp 1800w`,
+    sizes: '(max-width: 860px) calc(100vw - 2rem), 477px',
+    width: 1800,
+    height: 1208,
+  },
+  documentacion: {
+    src: `${base}/documentacion-2.webp`,
+    srcset: `${base}/documentacion-2-800.webp 800w, ${base}/documentacion-2.webp 1800w`,
+    sizes: '(max-width: 860px) calc(100vw - 2rem), 477px',
+    width: 1800,
+    height: 1449,
+  },
+} as const;
+
+const foto = fotos[hueco];
+const esHero = hueco === 'hero';
+const movilSrcset = hueco === 'hero' ? fotos.hero.movilSrcset : '';
+
+function conBaseSrcset(srcset: string): string {
+  return srcset
+    .split(', ')
+    .map(parte => {
+      const [ruta, ancho] = parte.split(' ');
+      return `${conBaseVistaPrevia(ruta ?? '')} ${ancho ?? ''}`.trim();
+    })
+    .join(', ');
+}
+---
+
+{
+  esHero ? (
+    <picture>
+      <source media="(max-width: 860px)" srcset={conBaseSrcset(movilSrcset)} sizes="100vw" />
+      <source srcset={conBaseSrcset(foto.srcset)} sizes={foto.sizes} />
+      <img
+        src={conBaseVistaPrevia(foto.src)}
+        alt={alt}
+        width={foto.width}
+        height={foto.height}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+  ) : (
+    <img
+      src={conBaseVistaPrevia(foto.src)}
+      srcset={conBaseSrcset(foto.srcset)}
+      sizes={foto.sizes}
+      alt={alt}
+      width={foto.width}
+      height={foto.height}
+      loading="lazy"
+      decoding="async"
+      fetchpriority="low"
+    />
+  )
+}

@@ -1,0 +1,361 @@
+---
+/**
+ * Landing china independiente para Baidu, 360 y Sogou.
+ * Contenido en HTML. Sin scripts de Google. Fuentes del sistema.
+ */
+import Layout from '../../layouts/Layout.astro';
+import InvimaFabricanteForm from '../../components/InvimaFabricanteForm.astro';
+import {
+  INVIMA_ZH,
+  INVIMA_ZH_FLAGS,
+  INVIMA_ZH_TEXTOS_RESERVADOS,
+  INVIMA_ZH_WECHAT_ID,
+  INVIMA_ZH_WECHAT_QR,
+} from '../../data/invima-landing-zh';
+
+import { alternatesLandingInvima, INVIMA_LANDING_PATHS } from '../../i18n/invima-landings-rutas';
+import {
+  buildCanonical,
+  buildFaqJsonLd,
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+  combineJsonLd,
+  ORGANIZATION_ID,
+} from '../../lib/seo';
+import { buildWhatsAppHref, IME_EMAIL } from '../../lib/contacto-oficial';
+import { conBaseVistaPrevia } from '../../lib/preview-base';
+import InvimaMercadoCifras from '../../components/InvimaMercadoCifras.astro';
+import InvimaLandingFoto from '../../components/InvimaLandingFoto.astro';
+import { INVIMA_LANDING_FOTO_ALTS } from '../../data/invima-landing-fotos';
+import '../../styles/invima-direccion-b.css';
+
+const fotos = INVIMA_LANDING_FOTO_ALTS.zh;
+
+const wechatVisible =
+  INVIMA_ZH_FLAGS.wechat &&
+  (INVIMA_ZH_WECHAT_ID.trim() !== '' || INVIMA_ZH_WECHAT_QR.trim() !== '');
+
+const path = INVIMA_LANDING_PATHS.zh;
+const canonical = buildCanonical(path);
+const whatsappHref = buildWhatsAppHref(INVIMA_ZH.whatsappPrefill);
+const faqs = INVIMA_ZH.faqs.map(item => ({ q: item.q, a: item.a }));
+const jsonLd = combineJsonLd(
+  buildOrganizationJsonLd(),
+  buildBreadcrumbJsonLd([
+    { name: INVIMA_ZH.crumbHome, url: 'https://i-me.com.co/en/' },
+    { name: INVIMA_ZH.h1, url: canonical },
+  ]),
+  buildFaqJsonLd(faqs, canonical),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: INVIMA_ZH.h1,
+    serviceType: '哥伦比亚医疗器械注册',
+    description: INVIMA_ZH.description,
+    url: canonical,
+    inLanguage: 'zh-Hans',
+    provider: { '@id': ORGANIZATION_ID },
+    areaServed: { '@type': 'Country', name: 'Colombia' },
+    audience: { '@type': 'BusinessAudience', audienceType: '医疗器械制造商' },
+  }
+);
+---
+
+<Layout
+  title={INVIMA_ZH.title}
+  description={INVIMA_ZH.description}
+  canonical={canonical}
+  locale="en"
+  currentPath={path.replace(/\/$/, '')}
+  htmlLang="zh-Hans"
+  chromeInvima="zh"
+  chromeWhatsappPrefill={INVIMA_ZH.whatsappPrefill}
+  jsonLd={jsonLd}
+  monolingual={true}
+  sinAnaliticaGoogle={true}
+  baidu={{ keywords: INVIMA_ZH.keywords }}
+  omitirDescubrimientoIa={true}
+  alternatesOverride={alternatesLandingInvima().map(item => ({
+    hreflang: item.hreflang,
+    href: item.href,
+  }))}
+  lcpImage={[
+    {
+      href: conBaseVistaPrevia('/assets/img/invima-landings/hero-1-movil.webp'),
+      media: '(max-width: 860px)',
+    },
+    {
+      href: conBaseVistaPrevia('/assets/img/invima-landings/hero-1.webp'),
+      media: '(min-width: 861px)',
+    },
+  ]}
+>
+  <article class="idb">
+    <header class="idb-hero" aria-labelledby="zh-h1">
+      <div class="idb-wrap idb-hero__grid">
+        <div class="idb-hero__copy">
+          <h1 id="zh-h1">{INVIMA_ZH.h1}</h1>
+          <p>{INVIMA_ZH.lead}</p>
+          <a class="idb-btn" href="#invima-fabricantes-form">{INVIMA_ZH.primaryCta}</a>
+        </div>
+        <div class="idb-hero__media">
+          <InvimaLandingFoto hueco="hero" alt={fotos.hero} />
+        </div>
+      </div>
+    </header>
+    {
+      INVIMA_ZH.sections
+        .filter(section => section.id === 'liucheng')
+        .map(section => (
+          <section class="idb-section" aria-labelledby={section.id}>
+            <div class="idb-wrap idb-split">
+              <figure>
+                <InvimaLandingFoto hueco="expediente" alt={fotos.expediente} />
+              </figure>
+              <div>
+                <h2 id={section.id}>{section.h2}</h2>
+                <ul class="idb-list">
+                  {section.paragraphs.map(paragraph => (
+                    <li>{paragraph}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        ))
+    }
+    {
+      INVIMA_ZH.sections
+        .filter(section => section.id === 'chizheng')
+        .map(section => (
+          <section class="idb-navy" aria-labelledby={section.id}>
+            <div class="idb-wrap idb-navy__grid">
+              <h2 id={section.id}>{section.h2}</h2>
+              <ul>
+                {section.paragraphs.map(paragraph => (
+                  <li>{paragraph}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))
+    }
+    <InvimaMercadoCifras locale="zh" />
+    {
+      INVIMA_ZH.sections
+        .filter(section => section.id === 'ziliao')
+        .map(section => (
+          <section class="idb-section" aria-labelledby={section.id}>
+            <div class="idb-wrap idb-split">
+              <div>
+                <h2 id={section.id}>{section.h2}</h2>
+                <ul class="idb-list">
+                  {section.paragraphs.map(paragraph => (
+                    <li>{paragraph}</li>
+                  ))}
+                </ul>
+              </div>
+              <figure>
+                <InvimaLandingFoto hueco="documentacion" alt={fotos.documentacion} />
+              </figure>
+            </div>
+          </section>
+        ))
+    }
+    <section class="idb-section idb-section--muted" aria-labelledby="faq">
+      <div class="idb-wrap idb-split">
+        <h2 id="faq">{INVIMA_ZH.faqTitle}</h2>
+        <div class="idb-faq">
+          {
+            INVIMA_ZH.faqs.map(item => (
+              <details>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+    <section class="idb-section" id="invima-fabricantes-form" aria-labelledby="form-title">
+      <div class="idb-wrap idb-contact">
+        <div>
+          <h2 id="form-title">{INVIMA_ZH.formTitle}</h2>
+          <p>{INVIMA_ZH.formIntro}</p>
+          <p>{INVIMA_ZH.formNote}</p>
+          {INVIMA_ZH_FLAGS.nda && <p>{INVIMA_ZH_TEXTOS_RESERVADOS.ndaBody}</p>}
+          <p>
+            <a href={`mailto:${IME_EMAIL}`}>{IME_EMAIL}</a>
+            {' · '}
+            <a href={whatsappHref}>{INVIMA_ZH.whatsappCta}</a>
+          </p>
+          {
+            wechatVisible && (
+              <div class="idb-wechat">
+                <p>
+                  {INVIMA_ZH_TEXTOS_RESERVADOS.wechat}: {INVIMA_ZH_WECHAT_ID}
+                  <button
+                    type="button"
+                    class="zh-copy"
+                    data-copy-wechat={INVIMA_ZH_WECHAT_ID}
+                    data-copied={INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopied}
+                  >
+                    {INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopy}
+                  </button>
+                </p>
+                {INVIMA_ZH_WECHAT_QR.trim() !== '' && (
+                  <figure>
+                    <img
+                      src={conBaseVistaPrevia(INVIMA_ZH_WECHAT_QR)}
+                      alt={INVIMA_ZH_TEXTOS_RESERVADOS.wechatAlt}
+                      width="200"
+                      height="200"
+                    />
+                    <figcaption>{INVIMA_ZH_TEXTOS_RESERVADOS.wechatScan}</figcaption>
+                  </figure>
+                )}
+              </div>
+            )
+          }
+        </div>
+        <InvimaFabricanteForm
+          locale="en"
+          legalLocale="en"
+          uiLocale="zh"
+          primaryCta={INVIMA_ZH.primaryCta}
+          projectOptions={[...INVIMA_ZH.projectOptions]}
+          labels={INVIMA_ZH.form}
+        />
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  import { enCadaPagina } from '../../lib/ciclo-pagina';
+
+  enCadaPagina<HTMLButtonElement>('wechat-copy', '[data-copy-wechat]', (button, signal) => {
+    button.addEventListener(
+      'click',
+      async () => {
+        const id = button.dataset.copyWechat ?? '';
+        if (!id) return;
+        try {
+          await navigator.clipboard.writeText(id);
+          button.textContent = button.dataset.copied ?? button.textContent;
+        } catch {
+          button.textContent = id;
+        }
+      },
+      { signal }
+    );
+  });
+</script>
+
+<style>
+  .zh {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 5.5rem 1rem 3rem;
+    color: #1d3a47;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    line-height: 1.7;
+  }
+  .zh :global(h1),
+  .zh :global(h2),
+  .zh h1,
+  .zh h2 {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    color: #0b1b22;
+    line-height: 1.35;
+  }
+  .zh-langs,
+  .zh-crumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.8rem;
+    margin-bottom: 0.75rem;
+  }
+  .zh-langs a[aria-current='page'] {
+    font-weight: 700;
+  }
+  .zh h1 {
+    font-size: 1.7rem;
+    margin: 0.5rem 0 0.75rem;
+  }
+  .zh h2 {
+    font-size: 1.25rem;
+    margin: 1.75rem 0 0.6rem;
+  }
+  .zh img {
+    width: 100%;
+    height: auto;
+    margin-top: 1rem;
+  }
+  .zh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: center;
+  }
+  .zh-wechat {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.75rem 0;
+  }
+  .zh-wechat p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .zh-wechat figure {
+    margin: 0;
+  }
+  .zh-wechat img {
+    width: 200px;
+    height: 200px;
+  }
+  .zh-wechat figcaption {
+    margin-top: 0.35rem;
+    font-weight: 700;
+  }
+  .zh-copy {
+    min-height: 44px;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid #0f4c5c;
+    background: #fff;
+    color: #0f4c5c;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .zh-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    background: #0f4c5c;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+  .zh-nda {
+    margin-top: 1.5rem;
+    padding: 1rem 1.1rem;
+    background: #e6eff3;
+    border-radius: 8px;
+  }
+  .zh-nda h2 {
+    margin-top: 0;
+  }
+  .zh details {
+    border-bottom: 1px solid #d5e0e4;
+    padding: 0.4rem 0;
+  }
+  .zh summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 44px;
+  }
+</style>
