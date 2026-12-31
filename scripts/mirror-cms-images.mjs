@@ -61,10 +61,19 @@ async function writeManifest(manifest) {
   await writeFile(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, 'utf-8');
 }
 
+function esArchivoMirror(name) {
+  return (
+    name.includes('-conocimiento-equipos-biomedicos-ime-') ||
+    name.includes('-og-red-social-equipos-biomedicos-ime-')
+  );
+}
+
 async function clearOutDir() {
   await mkdir(OUT_DIR, { recursive: true });
   const existing = await readdir(OUT_DIR).catch(() => []);
-  await Promise.all(existing.map(name => unlink(path.join(OUT_DIR, name)).catch(() => {})));
+  await Promise.all(
+    existing.filter(esArchivoMirror).map(name => unlink(path.join(OUT_DIR, name)).catch(() => {}))
+  );
 }
 
 function seoFilename(slug, hash8, suffix = 'conocimiento-equipos-biomedicos-ime') {

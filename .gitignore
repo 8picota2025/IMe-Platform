@@ -13,7 +13,9 @@ test-results/
 .idea/
 supabase/.temp/
 .claude/worktrees/
-public/assets/img/conocimiento/
+# Mirror CMS generado en build; las fotos editoriales por slug sí se versionan.
+public/assets/img/conocimiento/*-conocimiento-equipos-biomedicos-ime-*.webp
+public/assets/img/conocimiento/*-og-red-social-equipos-biomedicos-ime-*.webp
 src/data/generated/
 .dropship-tokens.json
 .gstack/

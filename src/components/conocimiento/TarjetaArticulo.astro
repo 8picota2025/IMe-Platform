@@ -4,7 +4,7 @@ import type { Articulo } from '../../lib/datos';
 import type { Locale } from '../../i18n/utils';
 import { t } from '../../i18n/utils';
 import { stripMarkdown } from '../../lib/markdown';
-import { resolverImagenArticulo } from '../../lib/conocimiento-imagenes';
+import { altImagenArticulo, resolverImagenArticulo } from '../../lib/conocimiento-imagenes';
 import { esPilar, rutasConocimiento } from '../../lib/conocimiento-clusters';
 
 interface Props {
@@ -18,6 +18,7 @@ interface Props {
 const { articulo, locale, index, mostrarTema = true } = Astro.props;
 const href = rutasConocimiento.articulo(locale, articulo.slug);
 const imagen = resolverImagenArticulo(articulo, locale);
+const altImagen = altImagenArticulo(articulo, locale, articulo.titulo);
 const resumen = stripMarkdown(articulo.cuerpo);
 const fecha = new Date(articulo.updated_at || articulo.created_at).toLocaleDateString(
   locale === 'en' ? 'en-US' : 'es-CO',
@@ -30,7 +31,7 @@ const retraso = index % 3 === 1 ? 'd1' : index % 3 === 2 ? 'd2' : '';
   <a class="knowledge-card-img" href={href} tabindex="-1" aria-hidden="true">
     <img
       src={imagen.src}
-      alt=""
+      alt={altImagen}
       width={imagen.width}
       height={imagen.height}
       class:list={{ 'foto-entera': Number(imagen.width) < Number(imagen.height) * 1.2 }}

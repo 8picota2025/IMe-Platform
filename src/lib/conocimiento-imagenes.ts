@@ -12,7 +12,11 @@ export interface ImagenArticulo {
   src: string;
   width: number;
   height: number;
+  alt_es?: string;
+  alt_en?: string;
 }
+
+const EDITORIAL = { width: 1600, height: 900 } as const;
 
 const POR_SLUG: Record<string, ImagenArticulo> = {
   'guia-monitores-multiparametricos-hospitalarios-colombia': {
@@ -91,9 +95,12 @@ const POR_SLUG: Record<string, ImagenArticulo> = {
     height: 784,
   },
   'robots-asistenciales-atencion-reduccion-carga-personal': {
-    src: '/assets/img/robots-asistenciales-atencion-institucional-colombia.webp',
-    width: 1168,
-    height: 784,
+    src: '/assets/img/conocimiento/robots-asistenciales-atencion-reduccion-carga-personal.webp',
+    ...EDITORIAL,
+    alt_es:
+      'Robot autónomo de reparto con contenedores de suministros en el pasillo de un hospital, junto a un puesto de enfermería',
+    alt_en:
+      'Autonomous delivery robot carrying supply bins along a hospital corridor, next to a nursing station',
   },
   'caminadores-para-adultos-guia-compra-colombia': {
     src: '/assets/img/guia-compra-caminadores-es.webp',
@@ -105,7 +112,104 @@ const POR_SLUG: Record<string, ImagenArticulo> = {
     width: 1400,
     height: 787,
   },
+  'sisdis-reporte-precios-dispositivos-medicos': {
+    src: '/assets/img/conocimiento/sisdis-reporte-precios-dispositivos-medicos.webp',
+    ...EDITORIAL,
+    alt_es:
+      'Portátil con gráficos, oxímetro de pulso, tensiómetro y documentos sobre un escritorio, en alusión al reporte de precios de dispositivos médicos',
+    alt_en:
+      'Laptop with charts, pulse oximeter, blood pressure monitor and documents on a desk, representing medical device price reporting',
+  },
+  'dimensionar-autoclave-central-esterilizacion': {
+    src: '/assets/img/conocimiento/dimensionar-autoclave-central-esterilizacion.webp',
+    ...EDITORIAL,
+    alt_es:
+      'Autoclave de vapor de acero inoxidable con la puerta abierta y un carro con cestas de instrumental envuelto en una central de esterilización',
+    alt_en:
+      'Stainless steel steam autoclave with open door and a cart with baskets of wrapped instruments in a sterile processing department',
+  },
+  'sala-rayos-x-licencia-colombia': {
+    src: '/assets/img/conocimiento/sala-rayos-x-licencia-colombia.webp',
+    ...EDITORIAL,
+    alt_es:
+      'Sala de rayos X vacía con equipo suspendido del techo, mesa de exploración y ventana de vidrio plomado hacia la zona de control',
+    alt_en:
+      'Empty X-ray room with ceiling-suspended unit, examination table and lead-glass window to the control area',
+  },
+  'como-elegir-cama-hospitalaria-electrica': {
+    src: '/assets/img/conocimiento/como-elegir-cama-hospitalaria-electrica.webp',
+    ...EDITORIAL,
+    alt_es:
+      'Cama hospitalaria eléctrica con barandas y mando de control en una habitación luminosa',
+    alt_en: 'Electric hospital bed with side rails and hand control in a bright room',
+  },
+  'como-elegir-tensiometro-digital': {
+    src: '/assets/img/conocimiento/como-elegir-tensiometro-digital.webp',
+    ...EDITORIAL,
+    alt_es:
+      'Tensiómetro digital de brazo con brazalete y fonendoscopio sobre una mesa de consultorio',
+    alt_en:
+      'Digital upper-arm blood pressure monitor with cuff and stethoscope on a consultation room table',
+  },
+  'analizador-hematologico-para-laboratorio': {
+    src: '/assets/img/conocimiento/analizador-hematologico-para-laboratorio.webp',
+    ...EDITORIAL,
+    alt_es:
+      'Analizador hematológico de mesa junto a gradillas con tubos de muestras de sangre en un laboratorio clínico',
+    alt_en:
+      'Benchtop hematology analyzer next to racks of blood sample tubes in a clinical laboratory',
+  },
+  'holter-vs-ecg': {
+    src: '/assets/img/conocimiento/holter-vs-ecg.webp',
+    ...EDITORIAL,
+    alt_es:
+      'Grabadora Holter portátil con electrodos junto a un electrocardiógrafo que imprime un trazado de ECG',
+    alt_en:
+      'Portable Holter recorder with electrodes next to an electrocardiograph printing an ECG trace',
+  },
+  'desfibrilador-bifasico-que-incluye': {
+    src: '/assets/img/conocimiento/desfibrilador-bifasico-que-incluye.webp',
+    ...EDITORIAL,
+    alt_es: 'Desfibrilador con palas laterales y parches adhesivos sobre un carro de emergencias',
+    alt_en: 'Defibrillator with side paddles and adhesive pads on an emergency cart',
+  },
+  'robot-recepcion-o-entrega-que-revisar': {
+    src: '/assets/img/conocimiento/robot-recepcion-o-entrega-que-revisar.webp',
+    ...EDITORIAL,
+    alt_es:
+      'Robot de recepción con pantalla en el vestíbulo de una clínica, junto al mostrador y frente a un ascensor',
+    alt_en:
+      'Reception robot with a screen in a clinic lobby, next to the front desk and facing an elevator',
+  },
+  'robots-en-colombia': {
+    src: '/assets/img/conocimiento/robots-en-colombia.webp',
+    ...EDITORIAL,
+    alt_es:
+      'Tres tipos de robots de servicio en un vestíbulo: robot de recepción con pantalla, robot de entrega con estantes y robot móvil autónomo',
+    alt_en:
+      'Three types of service robots in a lobby: reception robot with screen, shelf delivery robot and autonomous mobile robot',
+  },
+  'cama-manual-electrica-o-uci': {
+    src: '/assets/img/conocimiento/cama-manual-electrica-o-uci.webp',
+    ...EDITORIAL,
+    alt_es:
+      'Tres camas hospitalarias en una sala de exhibición: manual con manivelas, eléctrica con mando y de UCI con monitor',
+    alt_en:
+      'Three hospital beds in a showroom: manual crank bed, electric bed with hand control and ICU bed with monitor',
+  },
+  'repuestos-accesorios-monitor-signos-vitales': {
+    src: '/assets/img/conocimiento/repuestos-accesorios-monitor-signos-vitales.webp',
+    ...EDITORIAL,
+    alt_es:
+      'Repuestos y accesorios de un monitor de signos vitales: brazalete, oxímetro de dedo, latiguillos de ECG, sonda de temperatura y adaptador de corriente',
+    alt_en:
+      'Spare parts and accessories for a vital signs monitor: cuff, finger pulse oximeter, ECG leads, temperature probe and power adapter',
+  },
 };
+
+POR_SLUG['sisdis-medical-device-price-reporting'] =
+  POR_SLUG['sisdis-reporte-precios-dispositivos-medicos']!;
+POR_SLUG['robots-in-colombia'] = POR_SLUG['robots-en-colombia']!;
 
 const POR_PALABRA: Array<{ patron: RegExp; imagen: ImagenArticulo }> = [
   {
@@ -227,4 +331,21 @@ export function resolverOgImagenArticulo(
     return { ...hero, ...OG_SOCIAL_SIZE };
   }
   return { ...hero, ...OG_SOCIAL_SIZE };
+}
+
+/**
+ * Alt de la foto del artículo. Si el slug tiene texto propio y esa es la
+ * imagen resuelta, se usa; si no, el título (o H1) que ya mostraba la página.
+ */
+export function altImagenArticulo(
+  articulo: ArticuloImagenInput,
+  locale: 'es' | 'en',
+  fallback: string
+): string {
+  const propia = POR_SLUG[articulo.slug];
+  if (!propia) return fallback;
+  const resuelta = resolverImagenArticulo(articulo, locale);
+  if (resuelta.src !== propia.src) return fallback;
+  const alt = locale === 'en' ? propia.alt_en : propia.alt_es;
+  return alt?.trim() ? alt : fallback;
 }

@@ -29,6 +29,7 @@ import {
 import { snippetConocimiento } from '../../../data/conocimiento-snippets';
 import { familyCatalogHref } from '../../../lib/seo-urls';
 import {
+  altImagenArticulo,
   resolverImagenArticulo,
   resolverOgImagenArticulo,
   absoluteImagenUrl,
@@ -90,6 +91,7 @@ const faqs = faqsCuerpo.length > 0 ? faqsCuerpo : (snippet?.faq ?? []);
 const imagen = resolverImagenArticulo(articulo, locale);
 const ogImagen = resolverOgImagenArticulo(articulo, locale);
 const ogImage = absoluteImagenUrl(ogImagen.src);
+const altImagen = altImagenArticulo(articulo, locale, h1);
 
 const jsonLd = combineJsonLd(
   buildOrganizationJsonLd(),
@@ -179,7 +181,7 @@ const jsonLd = combineJsonLd(
             <div class="image-wrapper">
               <img
                 src={imagen.src}
-                alt={h1}
+                alt={altImagen}
                 width={imagen.width}
                 height={imagen.height}
                 loading="eager"
