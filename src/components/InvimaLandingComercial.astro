@@ -25,6 +25,7 @@ import {
   ORGANIZATION_ID,
 } from '../lib/seo';
 import { buildWhatsAppHref, IME_EMAIL } from '../lib/contacto-oficial';
+import { INVIMA_ZH_WECHAT_ID } from '../data/invima-landing-zh';
 import '../styles/site-faithful.css';
 
 interface Props {
@@ -38,6 +39,7 @@ const canonical = buildCanonical(path);
 const chromeLocale: Locale = locale === 'es' ? 'es' : 'en';
 const formAnchor = 'invima-fabricantes-form';
 const whatsappHref = buildWhatsAppHref(content.whatsappPrefill);
+const wechatId = locale === 'en' ? INVIMA_ZH_WECHAT_ID.trim() : '';
 const homeHref = locale === 'es' ? '/es/' : '/en/';
 const homeLabel = locale === 'es' ? 'Inicio' : locale === 'en' ? 'Home' : 'I-ME';
 const crumbs = [
@@ -305,6 +307,21 @@ const alternates = alternatesLandingInvima().map(item => ({
           {' · '}
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer">{content.whatsappCta}</a>
         </p>
+        {
+          wechatId && (
+            <p class="ifl-wechat">
+              WeChat for manufacturers in Asia: {wechatId}
+              <button
+                type="button"
+                class="ifl-copy"
+                data-copy-wechat={wechatId}
+                data-copied="Copied"
+              >
+                Copy WeChat ID
+              </button>
+            </p>
+          )
+        }
         <div class="ifl-actions">
           <a class="btn btn-primary" href={`#${formAnchor}`}>{content.primaryCta}</a>
         </div>
@@ -312,6 +329,27 @@ const alternates = alternatesLandingInvima().map(item => ({
     </section>
   </article>
 </Layout>
+
+<script>
+  import { enCadaPagina } from '../lib/ciclo-pagina';
+
+  enCadaPagina<HTMLButtonElement>('wechat-copy', '[data-copy-wechat]', (button, signal) => {
+    button.addEventListener(
+      'click',
+      async () => {
+        const id = button.dataset.copyWechat ?? '';
+        if (!id) return;
+        try {
+          await navigator.clipboard.writeText(id);
+          button.textContent = button.dataset.copied ?? button.textContent;
+        } catch {
+          button.textContent = id;
+        }
+      },
+      { signal }
+    );
+  });
+</script>
 
 <style>
   .ifl {
@@ -505,5 +543,21 @@ const alternates = alternatesLandingInvima().map(item => ({
   .ifl-cta-band a {
     color: var(--t800);
     font-weight: 700;
+  }
+  .ifl-wechat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .ifl-copy {
+    min-height: 44px;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--t800);
+    background: var(--white);
+    color: var(--t800);
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
   }
 </style>

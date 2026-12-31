@@ -78,7 +78,7 @@ describe('landings INVIMA: hreflang, 301, FAQ y evento', () => {
     expect(page).toContain('INVIMA_ZH_WECHAT_ID');
     const zhCopy = readFileSync(new URL('../data/invima-landing-zh.ts', import.meta.url), 'utf8');
     expect(zhCopy).toContain('保密协议');
-    expect(zhCopy).toContain("INVIMA_ZH_WECHAT_ID = ''");
+    expect(zhCopy).toContain("INVIMA_ZH_WECHAT_ID = 'I-ME_Colombia'");
   });
 
   it('/evento/ sigue con noindex y fuera del sitemap', () => {

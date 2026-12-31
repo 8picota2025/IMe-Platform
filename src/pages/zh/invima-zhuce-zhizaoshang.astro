@@ -155,11 +155,18 @@ const jsonLd = combineJsonLd(
       {INVIMA_ZH_FLAGS.atencionEnChino && <p>{INVIMA_ZH_TEXTOS_RESERVADOS.atencionEnChino}</p>}
       {
         wechatVisible && (
-          <p>
-            {INVIMA_ZH_TEXTOS_RESERVADOS.wechat}
-            {INVIMA_ZH_WECHAT_ID.trim() !== '' && <>：{INVIMA_ZH_WECHAT_ID}</>}
+          <p class="zh-wechat">
+            {INVIMA_ZH_TEXTOS_RESERVADOS.wechat}: {INVIMA_ZH_WECHAT_ID}
+            <button
+              type="button"
+              class="zh-copy"
+              data-copy-wechat={INVIMA_ZH_WECHAT_ID}
+              data-copied={INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopied}
+            >
+              {INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopy}
+            </button>
             {INVIMA_ZH_WECHAT_QR.trim() !== '' && (
-              <img src={INVIMA_ZH_WECHAT_QR} alt="I-ME企业微信二维码" width="160" height="160" />
+              <img src={INVIMA_ZH_WECHAT_QR} alt="I-ME微信二维码" width="160" height="160" />
             )}
           </p>
         )
@@ -178,9 +185,45 @@ const jsonLd = combineJsonLd(
       <p>
         <a href={`mailto:${IME_EMAIL}`}>{IME_EMAIL}</a>
       </p>
+      {
+        wechatVisible && (
+          <p class="zh-wechat">
+            {INVIMA_ZH_TEXTOS_RESERVADOS.wechat}: {INVIMA_ZH_WECHAT_ID}
+            <button
+              type="button"
+              class="zh-copy"
+              data-copy-wechat={INVIMA_ZH_WECHAT_ID}
+              data-copied={INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopied}
+            >
+              {INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopy}
+            </button>
+          </p>
+        )
+      }
     </section>
   </article>
 </Layout>
+
+<script>
+  import { enCadaPagina } from '../../lib/ciclo-pagina';
+
+  enCadaPagina<HTMLButtonElement>('wechat-copy', '[data-copy-wechat]', (button, signal) => {
+    button.addEventListener(
+      'click',
+      async () => {
+        const id = button.dataset.copyWechat ?? '';
+        if (!id) return;
+        try {
+          await navigator.clipboard.writeText(id);
+          button.textContent = button.dataset.copied ?? button.textContent;
+        } catch {
+          button.textContent = id;
+        }
+      },
+      { signal }
+    );
+  });
+</script>
 
 <style>
   .zh {
@@ -227,6 +270,22 @@ const jsonLd = combineJsonLd(
     flex-wrap: wrap;
     gap: 0.75rem 1rem;
     align-items: center;
+  }
+  .zh-wechat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .zh-copy {
+    min-height: 44px;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid #0f4c5c;
+    background: #fff;
+    color: #0f4c5c;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
   }
   .zh-btn {
     display: inline-flex;

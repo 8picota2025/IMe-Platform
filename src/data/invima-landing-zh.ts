@@ -18,7 +18,7 @@ export const INVIMA_ZH_FLAGS = {
 } as const;
 
 /** ID de WeChat de empresa. Vacío: el bloque de WeChat no se muestra. */
-export const INVIMA_ZH_WECHAT_ID = '';
+export const INVIMA_ZH_WECHAT_ID = 'I-ME_Colombia';
 
 /** Ruta del QR de WeChat, por ejemplo /assets/img/wechat-ime.webp. Vacío: no se muestra. */
 export const INVIMA_ZH_WECHAT_QR = '';
@@ -26,7 +26,9 @@ export const INVIMA_ZH_WECHAT_QR = '';
 export const INVIMA_ZH_TEXTOS_RESERVADOS = {
   atencionEnChino:
     '可用中文书面沟通：可通过邮件、微信和本页表格用中文写信，我们借助翻译处理。不提供中文电话或中文会议。',
-  wechat: '企业微信',
+  wechat: '微信',
+  wechatCopy: '复制微信号',
+  wechatCopied: '已复制',
   ndaTitle: '先签保密协议，再接收技术资料',
   ndaBody:
     '在接收产品技术资料之前，可以先签署保密协议（NDA）。我们只收取初步评估所需的资料，并按保密方式处理。',
