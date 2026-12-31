@@ -20,13 +20,15 @@ export const INVIMA_ZH_FLAGS = {
 /** ID de WeChat de empresa. Vacío: el bloque de WeChat no se muestra. */
 export const INVIMA_ZH_WECHAT_ID = 'I-ME_Colombia';
 
-/** Ruta del QR de WeChat, por ejemplo /assets/img/wechat-ime.webp. Vacío: no se muestra. */
-export const INVIMA_ZH_WECHAT_QR = '';
+/** QR de WeChat recortado. Vacío: no se muestra. */
+export const INVIMA_ZH_WECHAT_QR = '/assets/img/wechat-qr-i-me.png';
 
 export const INVIMA_ZH_TEXTOS_RESERVADOS = {
   atencionEnChino:
     '可用中文书面沟通：可通过邮件、微信和本页表格用中文写信，我们借助翻译处理。不提供中文电话或中文会议。',
   wechat: '微信',
+  wechatScan: '微信扫码添加',
+  wechatAlt: 'I-ME微信二维码，扫码添加IME Biomed Colombia',
   wechatCopy: '复制微信号',
   wechatCopied: '已复制',
   ndaTitle: '先签保密协议，再接收技术资料',

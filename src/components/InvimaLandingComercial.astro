@@ -25,7 +25,7 @@ import {
   ORGANIZATION_ID,
 } from '../lib/seo';
 import { buildWhatsAppHref, IME_EMAIL } from '../lib/contacto-oficial';
-import { INVIMA_ZH_WECHAT_ID } from '../data/invima-landing-zh';
+import { INVIMA_ZH_WECHAT_ID, INVIMA_ZH_WECHAT_QR } from '../data/invima-landing-zh';
 import '../styles/site-faithful.css';
 
 interface Props {
@@ -309,17 +309,22 @@ const alternates = alternatesLandingInvima().map(item => ({
         </p>
         {
           wechatId && (
-            <p class="ifl-wechat">
-              WeChat for manufacturers in Asia: {wechatId}
-              <button
-                type="button"
-                class="ifl-copy"
-                data-copy-wechat={wechatId}
-                data-copied="Copied"
-              >
-                Copy WeChat ID
-              </button>
-            </p>
+            <div class="ifl-wechat">
+              <p>
+                WeChat for manufacturers in Asia: {wechatId}
+                <button
+                  type="button"
+                  class="ifl-copy"
+                  data-copy-wechat={wechatId}
+                  data-copied="Copied"
+                >
+                  Copy WeChat ID
+                </button>
+              </p>
+              {INVIMA_ZH_WECHAT_QR.trim() !== '' && (
+                <img src={INVIMA_ZH_WECHAT_QR} alt="I-ME WeChat QR code" width="120" height="120" />
+              )}
+            </div>
           )
         }
         <div class="ifl-actions">
@@ -545,10 +550,20 @@ const alternates = alternatesLandingInvima().map(item => ({
     font-weight: 700;
   }
   .ifl-wechat {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+  }
+  .ifl-wechat p {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
+    margin: 0;
+  }
+  .ifl-wechat img {
+    width: 120px;
+    height: 120px;
   }
   .ifl-copy {
     min-height: 44px;

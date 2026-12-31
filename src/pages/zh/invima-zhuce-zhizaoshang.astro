@@ -155,20 +155,30 @@ const jsonLd = combineJsonLd(
       {INVIMA_ZH_FLAGS.atencionEnChino && <p>{INVIMA_ZH_TEXTOS_RESERVADOS.atencionEnChino}</p>}
       {
         wechatVisible && (
-          <p class="zh-wechat">
-            {INVIMA_ZH_TEXTOS_RESERVADOS.wechat}: {INVIMA_ZH_WECHAT_ID}
-            <button
-              type="button"
-              class="zh-copy"
-              data-copy-wechat={INVIMA_ZH_WECHAT_ID}
-              data-copied={INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopied}
-            >
-              {INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopy}
-            </button>
+          <div class="zh-wechat">
+            <p>
+              {INVIMA_ZH_TEXTOS_RESERVADOS.wechat}: {INVIMA_ZH_WECHAT_ID}
+              <button
+                type="button"
+                class="zh-copy"
+                data-copy-wechat={INVIMA_ZH_WECHAT_ID}
+                data-copied={INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopied}
+              >
+                {INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopy}
+              </button>
+            </p>
             {INVIMA_ZH_WECHAT_QR.trim() !== '' && (
-              <img src={INVIMA_ZH_WECHAT_QR} alt="I-ME微信二维码" width="160" height="160" />
+              <figure>
+                <img
+                  src={INVIMA_ZH_WECHAT_QR}
+                  alt={INVIMA_ZH_TEXTOS_RESERVADOS.wechatAlt}
+                  width="200"
+                  height="200"
+                />
+                <figcaption>{INVIMA_ZH_TEXTOS_RESERVADOS.wechatScan}</figcaption>
+              </figure>
             )}
-          </p>
+          </div>
         )
       }
       <InvimaFabricanteForm
@@ -187,17 +197,30 @@ const jsonLd = combineJsonLd(
       </p>
       {
         wechatVisible && (
-          <p class="zh-wechat">
-            {INVIMA_ZH_TEXTOS_RESERVADOS.wechat}: {INVIMA_ZH_WECHAT_ID}
-            <button
-              type="button"
-              class="zh-copy"
-              data-copy-wechat={INVIMA_ZH_WECHAT_ID}
-              data-copied={INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopied}
-            >
-              {INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopy}
-            </button>
-          </p>
+          <div class="zh-wechat">
+            <p>
+              {INVIMA_ZH_TEXTOS_RESERVADOS.wechat}: {INVIMA_ZH_WECHAT_ID}
+              <button
+                type="button"
+                class="zh-copy"
+                data-copy-wechat={INVIMA_ZH_WECHAT_ID}
+                data-copied={INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopied}
+              >
+                {INVIMA_ZH_TEXTOS_RESERVADOS.wechatCopy}
+              </button>
+            </p>
+            {INVIMA_ZH_WECHAT_QR.trim() !== '' && (
+              <figure>
+                <img
+                  src={INVIMA_ZH_WECHAT_QR}
+                  alt={INVIMA_ZH_TEXTOS_RESERVADOS.wechatAlt}
+                  width="200"
+                  height="200"
+                />
+                <figcaption>{INVIMA_ZH_TEXTOS_RESERVADOS.wechatScan}</figcaption>
+              </figure>
+            )}
+          </div>
         )
       }
     </section>
@@ -272,10 +295,26 @@ const jsonLd = combineJsonLd(
     align-items: center;
   }
   .zh-wechat {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.75rem 0;
+  }
+  .zh-wechat p {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
+  }
+  .zh-wechat figure {
+    margin: 0;
+  }
+  .zh-wechat img {
+    width: 200px;
+    height: 200px;
+  }
+  .zh-wechat figcaption {
+    margin-top: 0.35rem;
+    font-weight: 700;
   }
   .zh-copy {
     min-height: 44px;

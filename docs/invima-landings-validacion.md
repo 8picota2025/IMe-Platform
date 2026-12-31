@@ -122,5 +122,5 @@ Texto propio, no traducido de las otras landings. A validar por IMvima antes de 
 - En la landing china: «可用中文书面沟通：可通过邮件、微信和本页表格用中文写信，我们借助翻译处理。不提供中文电话或中文会议。» No se afirma personal chino.
 - En ES/EN y los demás idiomas: la atención es en inglés y español.
 - NDA: en ZH, «先签保密协议，再接收技术资料». En ES: «Antes de recibir la documentación técnica, ofrecemos un acuerdo de confidencialidad (NDA).» En EN: «Before we receive technical documentation, we offer a confidentiality agreement (NDA).»
-- WeChat: el ID de empresa es `I-ME_Colombia`. Se muestra en la landing ZH y, como opción de contacto para fabricantes asiáticos, en la landing EN. No hay QR.
+- WeChat: el ID de empresa es `I-ME_Colombia`. Se muestra en la landing ZH junto al QR recortado (`/assets/img/wechat-qr-i-me.png`, texto «微信扫码添加») y, en tamaño pequeño, en la landing EN. En móvil también está el botón para copiar el ID.
 - No se publican medios de pago.
