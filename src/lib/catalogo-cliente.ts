@@ -20,7 +20,7 @@ import {
   COMPARADOR_EVENT,
 } from './comparador';
 import { bindBuscadorGuiado } from './buscador-guiado-ui';
-import { olvidarSiReabre, reemplazarUrl } from './historial';
+import { empujarUrl, olvidarSiReabre, reemplazarUrl } from './historial';
 
 const PAGE_SIZE = 48;
 const SEARCH_SYNONYMS: Record<string, string[]> = {
@@ -659,6 +659,14 @@ export function initCatalogo(locale: Locale): () => void {
     resultadosEl.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' });
   }
 
+  function syncBuscadorResultados(): void {
+    const activo = state.q !== '';
+    document
+      .querySelector('.buscador-guiado')
+      ?.classList.toggle('buscador-guiado--resultados', activo);
+    document.body.classList.toggle('catalogo-busqueda-activa', activo);
+  }
+
   function syncFiltrosUI(): void {
     if (buscarInput && buscarInput.value.trim() !== state.q) buscarInput.value = state.q;
     document.querySelectorAll<HTMLButtonElement>('[data-buscador-chip]').forEach(btn => {
@@ -994,6 +1002,7 @@ export function initCatalogo(locale: Locale): () => void {
         contador.textContent = `${visibles.length} ${etiqueta}`;
       }
       renderPaginacion(totalPaginas, state.pagina);
+      syncBuscadorResultados();
       escribirUrl();
       return;
     }
@@ -1082,13 +1091,25 @@ export function initCatalogo(locale: Locale): () => void {
 
     renderPaginacion(totalPaginas, state.pagina);
     updateFamiliaActual();
+    syncBuscadorResultados();
     escribirUrl();
   }
+
+  let empujarSiguienteUrl = false;
 
   function escribirUrl(): void {
     // Con una navegación en curso, la entrada actual ya puede ser la de otra página.
     if (saliendo) return;
-    reemplazarUrl(buildUrl(), { imeFamilia: state.familia });
+    const siguiente = buildUrl();
+    const actual = `${window.location.pathname}${window.location.search}`;
+    const normalizar = (url: string) => url.replace(/\/(?=\?|$)/, '/');
+    if (empujarSiguienteUrl && normalizar(siguiente) !== normalizar(actual)) {
+      empujarSiguienteUrl = false;
+      empujarUrl(siguiente, { imeFamilia: state.familia });
+      return;
+    }
+    empujarSiguienteUrl = false;
+    reemplazarUrl(siguiente, { imeFamilia: state.familia });
   }
 
   function buildUrl(): string {
@@ -1118,7 +1139,7 @@ export function initCatalogo(locale: Locale): () => void {
   // Búsqueda con debounce. En la página estática, vaciar la consulta
   // vuelve al listado completo: la cabecera guiada no es un overview de familias.
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
-  function aplicarTexto(newQ: string): void {
+  function aplicarTexto(newQ: string): Promise<void> {
     if (newQ && state.familia) {
       state.familia = '';
       state.tipo = '';
@@ -1137,7 +1158,7 @@ export function initCatalogo(locale: Locale): () => void {
     state.q = newQ;
     state.pagina = 1;
     syncFiltrosUI();
-    void applyFiltros();
+    return applyFiltros();
   }
   const onBuscarInput = () => {
     if (debounceTimer) clearTimeout(debounceTimer);
@@ -1150,7 +1171,11 @@ export function initCatalogo(locale: Locale): () => void {
   const buscadorGuiado = bindBuscadorGuiado(locale, {
     onCommitQuery: query => {
       if (debounceTimer) clearTimeout(debounceTimer);
-      aplicarTexto(query.trim());
+      empujarSiguienteUrl = true;
+      void aplicarTexto(query.trim()).then(() => {
+        buscadorGuiado.close();
+        scrollToResultados();
+      });
     },
     onSelectFamilia: slug => {
       if (debounceTimer) clearTimeout(debounceTimer);
@@ -1684,10 +1709,35 @@ export function initCatalogo(locale: Locale): () => void {
     { signal }
   );
 
+  const onPopState = () => {
+    if (saliendo) return;
+    const siguiente = parseStateFromUrl();
+    state.familia = siguiente.familia || state.familia;
+    if (!siguiente.familia) {
+      const guardada = (history.state as { imeFamilia?: unknown } | null)?.imeFamilia;
+      state.familia = typeof guardada === 'string' ? guardada : '';
+    }
+    state.tipo = siguiente.tipo;
+    state.q = siguiente.q;
+    state.comercial = siguiente.comercial;
+    state.destacado = siguiente.destacado;
+    state.nuevo = siguiente.nuevo;
+    state.disponible = siguiente.disponible;
+    state.modalidades = siguiente.modalidades;
+    state.facetas = siguiente.facetas;
+    state.pagina = siguiente.pagina;
+    state.todos = siguiente.todos || (staticPage && !shouldShowGrid(siguiente));
+    state.orden = siguiente.orden;
+    syncFiltrosUI();
+    void applyFiltros();
+  };
+  window.addEventListener('popstate', onPopState, { signal });
+
   updateFiltrosToggle(false);
   syncFiltrosUI();
   applyFiltros();
   initComparador();
+  if (state.q) scrollToResultados();
 
   return () => {
     control.abort();

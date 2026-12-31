@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { olvidarSiReabre, reemplazarUrl } from './historial';
+import { empujarUrl, olvidarSiReabre, reemplazarUrl } from './historial';
 
 function historialFalso(estado: unknown) {
   const h = {
@@ -28,6 +28,25 @@ describe('reemplazarUrl', () => {
     const h = historialFalso(null);
     reemplazarUrl('/es/catalogo/', { imeFamilia: 'monitores' });
     expect(h.state).toBeNull();
+  });
+});
+
+describe('empujarUrl', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('crea una entrada nueva e incrementa el índice de Astro', () => {
+    const h = {
+      state: { index: 3, scrollX: 0, scrollY: 120 } as Record<string, unknown>,
+      url: '',
+      pushState(nuevo: unknown, _titulo: string, url: string) {
+        h.state = nuevo as Record<string, unknown>;
+        h.url = url;
+      },
+    };
+    vi.stubGlobal('history', h);
+    empujarUrl('/es/catalogo/?q=monitor', { imeFamilia: '' });
+    expect(h.url).toBe('/es/catalogo/?q=monitor');
+    expect(h.state).toMatchObject({ index: 4, imeFamilia: '', scrollY: 0 });
   });
 });
 

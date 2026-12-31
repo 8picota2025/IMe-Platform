@@ -71,19 +71,79 @@ const POR_SLUG: Record<string, ImagenArticulo> = {
     height: 1375,
   },
   'como-elegir-un-monitor-biomedico': {
-    src: '/assets/img/hospital-uci-pasillo.webp',
+    src: '/assets/img/blog-como-elegir-un-monitor-biomedico.webp',
     width: 1400,
-    height: 787,
+    height: 788,
+  },
+  'sisdis-reporte-precios-dispositivos-medicos': {
+    src: '/assets/img/blog-sisdis-reporte-precios-dispositivos-medicos.webp',
+    width: 1400,
+    height: 788,
+  },
+  'dimensionar-autoclave-central-esterilizacion': {
+    src: '/assets/img/blog-dimensionar-autoclave-central-esterilizacion.webp',
+    width: 1400,
+    height: 788,
+  },
+  'sala-rayos-x-licencia-colombia': {
+    src: '/assets/img/blog-sala-rayos-x-licencia-colombia.webp',
+    width: 1400,
+    height: 788,
+  },
+  'como-elegir-cama-hospitalaria-electrica': {
+    src: '/assets/img/blog-como-elegir-cama-hospitalaria-electrica.webp',
+    width: 1400,
+    height: 788,
+  },
+  'como-elegir-tensiometro-digital': {
+    src: '/assets/img/blog-como-elegir-tensiometro-digital.webp',
+    width: 1400,
+    height: 788,
+  },
+  'analizador-hematologico-para-laboratorio': {
+    src: '/assets/img/blog-analizador-hematologico-para-laboratorio.webp',
+    width: 1400,
+    height: 788,
+  },
+  'holter-vs-ecg': {
+    src: '/assets/img/blog-holter-vs-ecg.webp',
+    width: 1400,
+    height: 788,
+  },
+  'desfibrilador-bifasico-que-incluye': {
+    src: '/assets/img/blog-desfibrilador-bifasico-que-incluye.webp',
+    width: 1400,
+    height: 788,
+  },
+  'como-preparar-una-solicitud-de-cotizacion': {
+    src: '/assets/img/blog-como-preparar-una-solicitud-de-cotizacion.webp',
+    width: 1400,
+    height: 788,
+  },
+  'robot-recepcion-o-entrega-que-revisar': {
+    src: '/assets/img/blog-robot-recepcion-o-entrega-que-revisar.webp',
+    width: 1400,
+    height: 788,
+  },
+  'robots-en-colombia': {
+    src: '/assets/img/blog-robots-en-colombia.webp',
+    width: 1400,
+    height: 788,
+  },
+  'cama-manual-electrica-o-uci': {
+    src: '/assets/img/blog-cama-manual-electrica-o-uci.webp',
+    width: 1400,
+    height: 788,
+  },
+  'repuestos-accesorios-monitor-signos-vitales': {
+    src: '/assets/img/blog-repuestos-accesorios-monitor-signos-vitales.webp',
+    width: 1400,
+    height: 788,
   },
   'rutina-basica-de-mantenimiento-preventivo': {
     src: '/assets/img/equipamiento-biomedico-vanguardia.webp',
     width: 1200,
     height: 1200,
-  },
-  'como-preparar-una-solicitud-de-cotizacion': {
-    src: '/assets/img/soluciones-biomedicas-opt.webp',
-    width: 900,
-    height: 506,
   },
   'avances-tecnologicos-diagnostico-tratamiento-institucional': {
     src: '/assets/img/avances-tecnologicos-diagnostico-tratamiento-colombia.webp',
@@ -104,6 +164,16 @@ const POR_SLUG: Record<string, ImagenArticulo> = {
     src: '/assets/img/hospital-uci-pasillo.webp',
     width: 1400,
     height: 787,
+  },
+  'robots-in-colombia': {
+    src: '/assets/img/blog-robots-en-colombia.webp',
+    width: 1400,
+    height: 788,
+  },
+  'sisdis-medical-device-price-reporting': {
+    src: '/assets/img/blog-sisdis-reporte-precios-dispositivos-medicos.webp',
+    width: 1400,
+    height: 788,
   },
 };
 
@@ -169,6 +239,9 @@ export interface ArticuloImagenInput {
 const IMAGENES_GENERICAS = [
   '/assets/img/hospital-uci-pasillo.webp',
   '/assets/img/equipos-biomedicos-vanguardia-opt.webp',
+  '/assets/img/soluciones-biomedicas-opt.webp',
+  '/assets/img/robots-asistenciales-atencion-institucional-colombia.webp',
+  '/assets/img/soporte-tecnico-especializado-opt.webp',
 ];
 
 function esImagenGenerica(url: string): boolean {
@@ -184,7 +257,8 @@ export function resolverImagenArticulo(
   }
   const cmsUrl = typeof articulo.imagen === 'string' ? articulo.imagen.trim() : '';
   const especifica = POR_SLUG[articulo.slug];
-  if (especifica && esImagenGenerica(cmsUrl)) return especifica;
+  // Si el artículo tiene portada propia, gana frente a un relleno compartido del CMS.
+  if (especifica && (!cmsUrl || esImagenGenerica(cmsUrl))) return especifica;
   if (cmsUrl) {
     const mirrored = imagenMirrorParaArticulo(articulo.slug);
     if (mirrored) return mirrored;

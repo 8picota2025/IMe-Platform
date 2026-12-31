@@ -76,6 +76,25 @@ describe('catalogo-cliente tipo URL state', () => {
     expect(qs).not.toContain('familia=');
     expect(qs).not.toContain('cat=');
   });
+
+  it('serializa la consulta para que la URL de resultados lleve ?q=', () => {
+    const qs = serializeState({
+      familia: '',
+      tipo: '',
+      q: 'monitor',
+      comercial: new Set(),
+      destacado: false,
+      nuevo: false,
+      disponible: '',
+      modalidades: new Set(),
+      facetas: new Map(),
+      pagina: 1,
+      todos: false,
+      orden: 'relevancia',
+    });
+    expect(qs).toBe('q=monitor');
+    expect(parseStateFromUrl('?q=monitor').q).toBe('monitor');
+  });
 });
 
 describe('matchesBase tipo filter', () => {
