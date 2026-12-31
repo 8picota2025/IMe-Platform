@@ -57,12 +57,18 @@
   min-height: 100%;
 }
 
+.idb-hero__media picture,
 .idb-hero__media img,
 .idb-split img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.idb-split img {
+  height: auto;
+  aspect-ratio: auto;
 }
 
 .idb-btn {
@@ -346,8 +352,22 @@
     grid-template-columns: 1fr;
   }
 
+  .idb-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
   .idb-hero__media {
-    min-height: 14rem;
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .idb-hero__copy {
+    position: relative;
+    z-index: 1;
   }
 
   .idb-hero__copy {

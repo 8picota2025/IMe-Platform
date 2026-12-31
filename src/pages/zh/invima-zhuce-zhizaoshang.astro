@@ -25,7 +25,11 @@ import {
 import { buildWhatsAppHref, IME_EMAIL } from '../../lib/contacto-oficial';
 import { conBaseVistaPrevia } from '../../lib/preview-base';
 import InvimaMercadoCifras from '../../components/InvimaMercadoCifras.astro';
+import InvimaLandingFoto from '../../components/InvimaLandingFoto.astro';
+import { INVIMA_LANDING_FOTO_ALTS } from '../../data/invima-landing-fotos';
 import '../../styles/invima-direccion-b.css';
+
+const fotos = INVIMA_LANDING_FOTO_ALTS.zh;
 
 const wechatVisible =
   INVIMA_ZH_FLAGS.wechat &&
@@ -75,7 +79,16 @@ const jsonLd = combineJsonLd(
     hreflang: item.hreflang,
     href: item.href,
   }))}
-  lcpImage={conBaseVistaPrevia('/assets/img/invima-landings/hero-consulta.jpg')}
+  lcpImage={[
+    {
+      href: conBaseVistaPrevia('/assets/img/invima-landings/hero-1-movil.webp'),
+      media: '(max-width: 860px)',
+    },
+    {
+      href: conBaseVistaPrevia('/assets/img/invima-landings/hero-1.webp'),
+      media: '(min-width: 861px)',
+    },
+  ]}
 >
   <article class="idb">
     <header class="idb-hero" aria-labelledby="zh-h1">
@@ -86,14 +99,7 @@ const jsonLd = combineJsonLd(
           <a class="idb-btn" href="#invima-fabricantes-form">{INVIMA_ZH.primaryCta}</a>
         </div>
         <div class="idb-hero__media">
-          <img
-            src={conBaseVistaPrevia('/assets/img/invima-landings/hero-consulta.jpg')}
-            alt={INVIMA_ZH.imageAlt}
-            width="512"
-            height="286"
-            loading="eager"
-            decoding="async"
-          />
+          <InvimaLandingFoto hueco="hero" alt={fotos.hero} />
         </div>
       </div>
     </header>
@@ -104,14 +110,7 @@ const jsonLd = combineJsonLd(
           <section class="idb-section" aria-labelledby={section.id}>
             <div class="idb-wrap idb-split">
               <figure>
-                <img
-                  src={conBaseVistaPrevia('/assets/img/invima-landings/proceso-expediente.jpg')}
-                  alt={INVIMA_ZH.imageAlt}
-                  width="512"
-                  height="343"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <InvimaLandingFoto hueco="expediente" alt={fotos.expediente} />
               </figure>
               <div>
                 <h2 id={section.id}>{section.h2}</h2>
@@ -157,14 +156,7 @@ const jsonLd = combineJsonLd(
                 </ul>
               </div>
               <figure>
-                <img
-                  src={conBaseVistaPrevia('/assets/img/invima-landings/documentacion-mesa.jpg')}
-                  alt={INVIMA_ZH.imageAlt}
-                  width="512"
-                  height="343"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <InvimaLandingFoto hueco="documentacion" alt={fotos.documentacion} />
               </figure>
             </div>
           </section>

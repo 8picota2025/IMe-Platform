@@ -25,6 +25,8 @@ import {
 import { buildWhatsAppHref, IME_EMAIL } from '../lib/contacto-oficial';
 import { conBaseVistaPrevia } from '../lib/preview-base';
 import InvimaMercadoCifras from './InvimaMercadoCifras.astro';
+import InvimaLandingFoto from './InvimaLandingFoto.astro';
+import { INVIMA_LANDING_FOTO_ALTS } from '../data/invima-landing-fotos';
 import '../styles/invima-direccion-b.css';
 
 interface Props {
@@ -38,6 +40,7 @@ const canonical = buildCanonical(path);
 const chromeLocale: Locale = locale === 'es' ? 'es' : 'en';
 const chromeInvima = locale;
 const formAnchor = 'invima-fabricantes-form';
+const fotos = INVIMA_LANDING_FOTO_ALTS[locale];
 const whatsappHref = buildWhatsAppHref(content.whatsappPrefill);
 const homeHref = locale === 'es' ? '/es/' : '/en/';
 const homeLabel = locale === 'es' ? 'Inicio' : locale === 'en' ? 'Home' : 'I-ME';
@@ -90,7 +93,16 @@ const alternates = alternatesLandingInvima().map(item => ({
   chromeInvima={chromeInvima}
   chromeWhatsappPrefill={content.whatsappPrefill}
   omitirDescubrimientoIa={true}
-  lcpImage={conBaseVistaPrevia('/assets/img/invima-landings/hero-consulta.jpg')}
+  lcpImage={[
+    {
+      href: conBaseVistaPrevia('/assets/img/invima-landings/hero-1-movil.webp'),
+      media: '(max-width: 860px)',
+    },
+    {
+      href: conBaseVistaPrevia('/assets/img/invima-landings/hero-1.webp'),
+      media: '(min-width: 861px)',
+    },
+  ]}
 >
   <article class="idb">
     <header class="idb-hero" aria-labelledby="ifl-h1">
@@ -103,14 +115,7 @@ const alternates = alternatesLandingInvima().map(item => ({
           >
         </div>
         <div class="idb-hero__media">
-          <img
-            src={conBaseVistaPrevia('/assets/img/invima-landings/hero-consulta.jpg')}
-            alt={content.heroAlt}
-            width="512"
-            height="286"
-            loading="eager"
-            decoding="async"
-          />
+          <InvimaLandingFoto hueco="hero" alt={fotos.hero} />
         </div>
       </div>
     </header>
@@ -118,14 +123,7 @@ const alternates = alternatesLandingInvima().map(item => ({
     <section class="idb-section" aria-labelledby="ifl-proc">
       <div class="idb-wrap idb-split">
         <figure>
-          <img
-            src={conBaseVistaPrevia('/assets/img/invima-landings/proceso-expediente.jpg')}
-            alt={content.heroAlt}
-            width="512"
-            height="343"
-            loading="lazy"
-            decoding="async"
-          />
+          <InvimaLandingFoto hueco="expediente" alt={fotos.expediente} />
         </figure>
         <div>
           <h2 id="ifl-proc">{content.processTitle}</h2>
@@ -169,14 +167,7 @@ const alternates = alternatesLandingInvima().map(item => ({
           </ul>
         </div>
         <figure>
-          <img
-            src={conBaseVistaPrevia('/assets/img/invima-landings/documentacion-mesa.jpg')}
-            alt={content.heroAlt}
-            width="512"
-            height="343"
-            loading="lazy"
-            decoding="async"
-          />
+          <InvimaLandingFoto hueco="documentacion" alt={fotos.documentacion} />
         </figure>
       </div>
     </section>
