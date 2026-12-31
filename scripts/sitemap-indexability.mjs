@@ -72,6 +72,12 @@ export const NON_INDEXABLE_PATHS = new Set([
   // 301 a la guía ES. No tiene cuerpo en inglés.
   '/en/knowledge/repuestos-accesorios-monitor-signos-vitales/',
   '/en/order-status/',
+  // Índices de idioma: redirigen a la landing y no deben indexarse.
+  '/zh/',
+  '/pt/',
+  '/ja/',
+  '/de/',
+  '/ko/',
   '/en/quote/',
   '/en/quote/formalize/',
   '/pagoswompi/',

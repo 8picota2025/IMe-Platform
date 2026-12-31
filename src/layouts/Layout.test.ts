@@ -12,7 +12,9 @@ describe('event layout', () => {
   it('opts out of the global quote request modal without changing its default', () => {
     expect(layoutSource).toContain('showQuoteRequest?: boolean;');
     expect(layoutSource).toContain('showQuoteRequest = true');
-    expect(layoutSource).toContain('{showQuoteRequest && <QuoteRequestModal locale={locale} />}');
+    expect(layoutSource).toContain(
+      '{showQuoteRequest && !chromeInvima && <QuoteRequestModal locale={locale} />}'
+    );
     expect(eventPageSource).toContain('showQuoteRequest={false}');
   });
 

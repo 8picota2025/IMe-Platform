@@ -11,14 +11,28 @@ interface Props {
   locale: Locale;
   required?: boolean;
   maxLength?: number;
+  /** Nombres de país solo para landings INVIMA fuera de ES/EN. */
+  nombresPais?: Record<string, string>;
+  etiquetaOtro?: string;
+  etiquetaIndicativo?: string;
 }
 
-const { id, locale, required = false, maxLength = 40 } = Astro.props;
+const {
+  id,
+  locale,
+  required = false,
+  maxLength = 40,
+  nombresPais,
+  etiquetaOtro,
+  etiquetaIndicativo,
+} = Astro.props;
 const isEn = locale === 'en';
+const nombrePais = (country: (typeof VISITOR_PHONE_COUNTRIES)[number]) =>
+  nombresPais?.[country.iso] ?? (isEn ? country.en : country.es);
 const countries = [...VISITOR_PHONE_COUNTRIES].sort((a, b) => {
   if (a.iso === 'CO') return -1;
   if (b.iso === 'CO') return 1;
-  return (isEn ? a.en : a.es).localeCompare(isEn ? b.en : b.es, isEn ? 'en' : 'es');
+  return nombrePais(a).localeCompare(nombrePais(b), nombresPais ? undefined : isEn ? 'en' : 'es');
 });
 const seenDial = new Set<string>();
 ---
@@ -29,11 +43,11 @@ const seenDial = new Set<string>();
       class="visitor-phone__country"
       name="telefono_pais"
       data-visitor-phone-country
-      aria-label={isEn ? 'Country code' : 'Indicativo del país'}
+      aria-label={etiquetaIndicativo ?? (isEn ? 'Country code' : 'Indicativo del país')}
       autocomplete="tel-country-code"
     >
-      <option value="57" selected>{isEn ? 'Colombia (+57)' : 'Colombia (+57)'}</option>
-      <option value="">{isEn ? 'Other — type + or 00' : 'Otro — escribe + o 00'}</option>
+      <option value="57" selected>{nombrePais(VISITOR_PHONE_COUNTRIES[0]!)} (+57)</option>
+      <option value="">{etiquetaOtro ?? (isEn ? 'Other — type + or 00' : 'Otro — escribe + o 00')}</option>
       {
         countries
           .filter(country => country.iso !== 'CO')
@@ -43,7 +57,13 @@ const seenDial = new Set<string>();
             return true;
           })
           .map(country => (
-            <option value={country.dial}>{countryOptionLabel(country, locale)}</option>
+            <option value={country.dial}
+              >{
+                nombresPais
+                  ? `${nombrePais(country)} (+${country.dial})`
+                  : countryOptionLabel(country, locale)
+              }</option
+            >
           ))
       }
     </select>

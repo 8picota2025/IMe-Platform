@@ -6,6 +6,16 @@
  */
 import type { InvimaLandingLocale } from '../i18n/invima-landings-rutas';
 
+/**
+ * Shoky aún no confirma qué roles asume I-ME ni si su CCAA está vigente.
+ * false: la landing no afirma esos roles. true: muestra el texto afirmativo.
+ */
+export const INVIMA_AFIRMAR_ROLES_Y_CCAA = false;
+
+export function textoRutaIme(prudente: string, afirmativo: string): string {
+  return INVIMA_AFIRMAR_ROLES_Y_CCAA ? afirmativo : prudente;
+}
+
 export interface InvimaLandingFaq {
   q: string;
   a: string;
@@ -45,6 +55,7 @@ export interface InvimaLandingCopy {
   title: string;
   description: string;
   h1: string;
+  heroAlt: string;
   lead: string;
   primaryCta: string;
   whatsappCta: string;
@@ -126,6 +137,8 @@ const GUIDES_EN = [
 ];
 
 const ES: InvimaLandingCopy = {
+  heroAlt:
+    'Documentación técnica y equipos biomédicos preparados para el registro sanitario INVIMA',
   title: 'Registro sanitario INVIMA para fabricantes extranjeros',
   description:
     'Servicio de registro sanitario INVIMA para fabricantes que quieren vender dispositivos y equipos biomédicos en Colombia. Evaluación inicial de su producto.',
@@ -174,11 +187,11 @@ const ES: InvimaLandingCopy = {
     },
     {
       title: 'CCAA',
-      body: 'Revisamos si el importador debe contar con certificado de capacidad de almacenamiento y acondicionamiento, y las excepciones que apliquen al caso.',
+      body: 'El CCAA es el certificado de capacidad de almacenamiento y acondicionamiento que expide INVIMA. Los establecimientos importadores y comercializadores de dispositivos médicos deben cumplir los requisitos de capacidad de almacenamiento y acondicionamiento.',
     },
     {
       title: 'Clasificación y ruta',
-      body: 'Orientamos la clase de riesgo y si la ruta habitual es un registro automático o un registro evaluado, según el producto.',
+      body: 'La clase orienta la ruta: los dispositivos de clases I y IIa que no son de tecnología controlada requieren registro sanitario automático, y los de clases IIb y III que no son de tecnología controlada, registro sanitario con evaluación técnica. Los equipos biomédicos de tecnología controlada, incluidos los usados o repotenciados, requieren permiso de comercialización. La clase la declara el fabricante.',
     },
     {
       title: 'Expediente',
@@ -221,31 +234,31 @@ const ES: InvimaLandingCopy = {
     'Muchos fabricantes chinos necesitan el registro INVIMA para vender en Colombia y no tienen equipo local. El punto de partida es el producto concreto, no una plantilla.',
   chinaPoints: [
     'Indique modelos, uso previsto y si ya tiene CE, FDA u otro certificado de venta.',
-    'Los documentos que no estén en español suelen requerir traducción oficial. La legalización o apostilla se revisa documento por documento.',
+    'Los documentos oficiales expedidos en el extranjero, como el certificado de venta libre, deben estar apostillados o legalizados por vía consular, y si no están en castellano requieren traducción oficial.',
     'La atención es en inglés y español. Antes de recibir la documentación técnica, ofrecemos un acuerdo de confidencialidad (NDA). El expediente se presenta en el idioma que exija el trámite.',
     'El primer paso es la evaluación. El alcance, el esquema de titular e importador y la propuesta se confirman después.',
   ],
   rolesTitle: 'Titular, importador y CCAA',
   rolesBody: [
     'El titular es quien figura en el registro sanitario. El fabricante es quien produce el equipo. El importador es quien introduce el producto en Colombia. Esos papeles pueden coincidir o no, según el caso.',
-    'Un fabricante extranjero suele necesitar definir titular e importador antes de vender. I-ME puede evaluar si actúa como titular, representante o importador. Esa posibilidad se confirma en la propuesta, no en esta página.',
-    'El CCAA es el certificado de capacidad de almacenamiento y acondicionamiento. En muchos casos el importador debe tenerlo vigente. Hay excepciones: se revisan con el producto y con la norma aplicable.',
+    `Un fabricante extranjero suele necesitar definir titular e importador antes de vender. ${textoRutaIme('I-ME evalúa con usted la ruta (titularidad, importación y CCAA).', 'I-ME puede evaluar si actúa como titular, representante o importador. Esa posibilidad se confirma en la propuesta, no en esta página.')}`,
+    'El CCAA es el certificado de capacidad de almacenamiento y acondicionamiento que expide INVIMA. Los establecimientos importadores y comercializadores de dispositivos médicos deben cumplir los requisitos de capacidad de almacenamiento y acondicionamiento. Si su esquema de importación tiene alguna particularidad, se revisa con el producto y con la norma vigente.',
   ],
   docsTitle: 'Documentos habituales',
   docsIntro:
     'Lista orientativa. No todos los productos piden lo mismo. La lista definitiva se confirma en la evaluación.',
   docs: [
-    'Certificado de libre venta u otro certificado que el trámite acepte para ese origen.',
+    'Certificado de venta libre expedido por la autoridad competente del país de origen. Si el producto no se vende en el país de origen, el certificado de un país de referencia o el documento de la autoridad competente que admita la norma. Un certificado de exportación no reemplaza el certificado de venta libre.',
     'Autorización o poder del fabricante, cuando el titular no es el propio fabricante.',
     'Certificados de calidad del fabricante, si el caso los exige.',
     'Documentación técnica del producto y de su uso previsto.',
-    'Etiquetas e instrucciones. En Colombia suelen exigirse en español; se confirma por producto.',
+    'Etiquetas e instrucciones. La etiqueta del envase debe llevar en castellano la información mínima exigida, y el inserto, cuando lo haya, debe estar en castellano. En equipos importados, la etiqueta, el empaque o las instrucciones deben incluir además el nombre y la dirección del importador o del representante autorizado por el fabricante.',
   ],
   faqTitle: 'Preguntas frecuentes',
   faqs: [
     {
       q: '¿Puede un fabricante extranjero ser titular del registro sanitario?',
-      a: 'Depende de la norma vigente y del caso. Un fabricante extranjero puede necesitar un actor en Colombia para figurar como titular. I-ME revisa esa ruta en la evaluación. No afirmamos el resultado antes de ver el producto y los documentos.',
+      a: 'Un fabricante extranjero puede figurar como titular en la práctica, aunque el decreto no lo dice de forma expresa. Para vender en Colombia necesita, además, que el fabricante autorice a quien importe o comercialice, que normalmente es un establecimiento en Colombia. I-ME revisa esa ruta en la evaluación.',
     },
     {
       q: '¿Necesito una empresa o un importador en Colombia?',
@@ -253,15 +266,15 @@ const ES: InvimaLandingCopy = {
     },
     {
       q: '¿Qué es el CCAA y quién debe tenerlo?',
-      a: 'El CCAA es el certificado de capacidad de almacenamiento y acondicionamiento. En muchos casos lo debe tener el importador. Hay excepciones. I-ME revisa si aplica a su producto y a su esquema de importación.',
+      a: 'El CCAA es el certificado de capacidad de almacenamiento y acondicionamiento que expide INVIMA. Los establecimientos importadores y comercializadores de dispositivos médicos deben cumplir los requisitos de capacidad de almacenamiento y acondicionamiento. Si su esquema de importación tiene alguna particularidad, se revisa con el producto y con la norma vigente.',
     },
     {
       q: '¿Qué documentos necesito y en qué idioma?',
-      a: 'Lo habitual incluye certificado de libre venta o equivalente, autorización del fabricante, evidencia técnica y datos del producto. El expediente se presenta en español. Si un documento no está en español, suele pedirse traducción oficial. La lista exacta se confirma por producto.',
+      a: 'Lo habitual incluye certificado de venta libre, autorización del fabricante, evidencia técnica y datos del producto. El expediente se presenta en español. Si un documento oficial no está en castellano, requiere traducción oficial. La información técnica o científica puede presentarse en inglés con traducción oficial al castellano. La lista exacta se confirma por producto.',
     },
     {
       q: '¿Hay que apostillar los documentos?',
-      a: 'Los documentos extranjeros suelen requerir apostilla o consularización, según el país de origen y el tipo de documento. Lo revisamos con los archivos concretos. No damos una regla única para todos los orígenes.',
+      a: 'Los documentos oficiales expedidos en el extranjero, como el certificado de venta libre, deben estar apostillados o legalizados por vía consular, y si no están en castellano requieren traducción oficial.',
     },
     {
       q: '¿Si ya tengo FDA o CE, necesito registro INVIMA?',
@@ -269,11 +282,11 @@ const ES: InvimaLandingCopy = {
     },
     {
       q: '¿Cómo se clasifica mi producto?',
-      a: 'En Colombia los dispositivos se agrupan en clases I, IIa, IIb y III, según riesgo y reglas aplicables. La clase orienta si la ruta es un registro automático o un registro evaluado. «Automático» no significa que el expediente quede sin revisión posterior. La clase se confirma en la evaluación.',
+      a: 'En Colombia los dispositivos se agrupan en clases I, IIa, IIb y III, según riesgo y reglas aplicables. La clase orienta la ruta: los dispositivos de clases I y IIa que no son de tecnología controlada requieren registro sanitario automático, y los de clases IIb y III que no son de tecnología controlada, registro sanitario con evaluación técnica. Los equipos biomédicos de tecnología controlada, incluidos los usados o repotenciados, requieren permiso de comercialización. La clase la declara el fabricante. «Automático» no significa que el expediente quede sin revisión posterior.',
     },
     {
       q: '¿Cuánto tarda el registro?',
-      a: 'No hay un plazo único ni un plazo garantizado. Influyen la clase, la calidad del expediente y los requerimientos de la autoridad. El calendario orientativo se confirma en la propuesta, después de ver su producto.',
+      a: 'No hay un plazo único ni un plazo garantizado. Influyen la clase, la calidad del expediente y los requerimientos de la autoridad. El calendario orientativo de la propuesta describe la preparación del servicio de I-ME. No es la fecha en que INVIMA expide el registro.',
     },
     {
       q: '¿Cuánto cuesta?',
@@ -348,6 +361,8 @@ const ES: InvimaLandingCopy = {
 };
 
 const EN: InvimaLandingCopy = {
+  heroAlt:
+    'Technical documents and biomedical equipment prepared for INVIMA registration in Colombia',
   title: 'INVIMA Registration Service for Foreign Medical Device Manufacturers',
   description:
     'INVIMA sanitary registration support for manufacturers that want to sell medical devices and biomedical equipment in Colombia. Request a product assessment.',
@@ -396,11 +411,11 @@ const EN: InvimaLandingCopy = {
     },
     {
       title: 'CCAA',
-      body: 'We review whether the importer needs a storage and conditioning capacity certificate, and which exceptions may apply.',
+      body: 'The CCAA is the storage and conditioning capacity certificate issued by INVIMA. Establishments that import and market medical devices must meet the storage and conditioning capacity requirements.',
     },
     {
       title: 'Classification and route',
-      body: 'We advise on risk class and whether the usual route is an automatic registration or an evaluated registration.',
+      body: 'The class indicates the route: class I and IIa devices that are not controlled technology require an automatic sanitary registration, and class IIb and III devices that are not controlled technology require a sanitary registration with technical evaluation. Controlled-technology biomedical equipment, including used or refurbished equipment, requires a marketing permit. The manufacturer declares the class.',
     },
     {
       title: 'Dossier',
@@ -443,31 +458,31 @@ const EN: InvimaLandingCopy = {
     'Many Chinese manufacturers need INVIMA registration to sell in Colombia and do not have a local team. The starting point is the specific product, not a template.',
   chinaPoints: [
     'Share models, intended use, and whether you already have CE, FDA or another sales certificate.',
-    'Documents that are not in Spanish usually need an official translation. Legalization or apostille is checked document by document.',
+    'Official documents issued abroad, such as the certificate of free sale, must be apostilled or consularized and legalized, and if they are not in Spanish they require an official translation.',
     'Support is in English and Spanish. Before we receive technical documentation, we offer a confidentiality agreement (NDA). The dossier is filed in the language the procedure requires.',
     'The first step is the assessment. Scope, holder and importer setup, and the proposal are confirmed afterwards.',
   ],
   rolesTitle: 'Holder, importer and CCAA',
   rolesBody: [
     'The holder is the party named on the sanitary registration. The manufacturer makes the device. The importer brings the product into Colombia. Those roles may or may not be the same party.',
-    'A foreign manufacturer usually needs to define holder and importer before selling. I-ME can assess whether it acts as holder, representative or importer. That possibility is confirmed in the proposal, not on this page.',
-    'CCAA is the certificate of storage and conditioning capacity. In many cases the importer must hold a valid one. There are exceptions, reviewed against the product and the applicable rules.',
+    `A foreign manufacturer usually needs to define holder and importer before selling. ${textoRutaIme('I-ME reviews the route with you (holder, import and CCAA).', 'I-ME can assess whether it acts as holder, representative or importer. That possibility is confirmed in the proposal, not on this page.')}`,
+    'The CCAA is the storage and conditioning capacity certificate issued by INVIMA. Establishments that import and market medical devices must meet the storage and conditioning capacity requirements. If your import setup has any particular feature, we review it against the product and the current rules.',
   ],
   docsTitle: 'Documents usually requested',
   docsIntro:
     'This list is indicative. Not every product needs the same file. The final list is confirmed in the assessment.',
   docs: [
-    'Certificate of free sale, or another certificate the procedure accepts for that origin.',
+    'Certificate of free sale issued by the competent authority of the country of origin. If the product is not sold in the country of origin, a certificate from a reference country or the competent-authority document that the rules allow. An export certificate does not replace the certificate of free sale.',
     'Manufacturer authorization or power of attorney, when the holder is not the manufacturer.',
     'Manufacturer quality certificates, if the case requires them.',
     'Technical documentation and intended use.',
-    'Labels and instructions. In Colombia these are usually required in Spanish; this is confirmed per product.',
+    'Labels and instructions. The container label must carry the required minimum information in Spanish, and the insert, where there is one, must be in Spanish. For imported devices, the label, packaging or instructions must also include the name and address of the importer or of the representative authorized by the manufacturer.',
   ],
   faqTitle: 'Frequently asked questions',
   faqs: [
     {
       q: 'Can a foreign manufacturer be the holder of the sanitary registration?',
-      a: 'It depends on the current rules and on the case. A foreign manufacturer may need a party in Colombia in order to be named as holder. I-ME reviews that route in the assessment. We do not state the outcome before seeing the product and the documents.',
+      a: 'A foreign manufacturer can be named as holder in practice, although the decree does not state this expressly. To sell in Colombia, the manufacturer must also authorize whoever imports or markets the device, which is usually an establishment in Colombia. I-ME reviews that route in the assessment.',
     },
     {
       q: 'Do I need a company or an importer in Colombia?',
@@ -475,15 +490,15 @@ const EN: InvimaLandingCopy = {
     },
     {
       q: 'What is the CCAA and who must hold it?',
-      a: 'CCAA is the certificate of storage and conditioning capacity. In many cases the importer must hold it. There are exceptions. I-ME reviews whether it applies to your product and import setup.',
+      a: 'The CCAA is the storage and conditioning capacity certificate issued by INVIMA. Establishments that import and market medical devices must meet the storage and conditioning capacity requirements. If your import setup has any particular feature, we review it against the product and the current rules.',
     },
     {
       q: 'Which documents do I need, and in which language?',
-      a: 'A typical file includes a free sale certificate or equivalent, manufacturer authorization, technical evidence and product data. The dossier is filed in Spanish. If a document is not in Spanish, an official translation is usually required. The exact list is confirmed per product.',
+      a: 'A typical file includes a certificate of free sale, manufacturer authorization, technical evidence and product data. The dossier is filed in Spanish. If an official document is not in Spanish, it requires an official translation. Technical or scientific information may be submitted in English with an official translation into Spanish. The exact list is confirmed per product.',
     },
     {
       q: 'Do documents need an apostille?',
-      a: 'Foreign documents usually need an apostille or consular legalization, depending on the country of origin and the document. We review the actual files. We do not give one rule for every origin.',
+      a: 'Official documents issued abroad, such as the certificate of free sale, must be apostilled or consularized and legalized, and if they are not in Spanish they require an official translation.',
     },
     {
       q: 'If I already have FDA or CE, do I still need INVIMA registration?',
@@ -491,11 +506,11 @@ const EN: InvimaLandingCopy = {
     },
     {
       q: 'How is my product classified?',
-      a: 'In Colombia, devices are grouped as class I, IIa, IIb or III, according to risk and the applicable rules. The class indicates whether the usual route is an automatic registration or an evaluated registration. “Automatic” does not mean the file is free of later review. The class is confirmed in the assessment.',
+      a: 'In Colombia, devices are grouped as class I, IIa, IIb or III, according to risk and the applicable rules. The class indicates the route: class I and IIa devices that are not controlled technology require an automatic sanitary registration, and class IIb and III devices that are not controlled technology require a sanitary registration with technical evaluation. Controlled-technology biomedical equipment, including used or refurbished equipment, requires a marketing permit. The manufacturer declares the class. “Automatic” does not mean the file is free of later review.',
     },
     {
       q: 'How long does registration take?',
-      a: 'There is no single timeline and no guaranteed timeline. Class, dossier quality and authority queries all matter. An indicative calendar is confirmed in the proposal, after we see your product.',
+      a: 'There is no single timeline and no guaranteed timeline. Class, dossier quality and authority queries all matter. The indicative calendar in the proposal describes preparation of the I-ME service. It is not the date on which INVIMA issues the registration.',
     },
     {
       q: 'How much does it cost?',

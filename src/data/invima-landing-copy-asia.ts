@@ -2,21 +2,46 @@
  * Copias JA, DE y KO de la landing INVIMA para fabricantes.
  * La versión china vive en su propio archivo y no se genera desde aquí.
  */
-import type { InvimaLandingCopy } from './invima-landing-copy';
+import { textoRutaIme, type InvimaLandingCopy } from './invima-landing-copy';
 
-const GUIDES_EN = [
-  { title: 'INVIMA guides (English)', href: '/en/knowledge/topic/invima-regulation/' },
+const GUIDES_JA = [
+  { title: 'INVIMAガイド（英語）', href: '/en/knowledge/topic/invima-regulation/' },
   {
-    title: 'INVIMA registration for biomedical equipment (English)',
+    title: '生物医学機器のINVIMA登録（英語）',
     href: '/en/knowledge/invima-registration-biomedical-equipment/',
   },
   {
-    title: 'INVIMA checklist for buying equipment (English)',
+    title: '医療機器購入時のINVIMAチェックリスト（英語）',
+    href: '/en/knowledge/invima-checklist-buying-medical-equipment/',
+  },
+];
+
+const GUIDES_DE = [
+  { title: 'INVIMA-Leitfäden (Englisch)', href: '/en/knowledge/topic/invima-regulation/' },
+  {
+    title: 'INVIMA-Registrierung biomedizinischer Geräte (Englisch)',
+    href: '/en/knowledge/invima-registration-biomedical-equipment/',
+  },
+  {
+    title: 'INVIMA-Checkliste für den Gerätekauf (Englisch)',
+    href: '/en/knowledge/invima-checklist-buying-medical-equipment/',
+  },
+];
+
+const GUIDES_KO = [
+  { title: 'INVIMA 안내서(영어)', href: '/en/knowledge/topic/invima-regulation/' },
+  {
+    title: '생체의공학 장비 INVIMA 등록(영어)',
+    href: '/en/knowledge/invima-registration-biomedical-equipment/',
+  },
+  {
+    title: '의료기기 구매 INVIMA 점검표(영어)',
     href: '/en/knowledge/invima-checklist-buying-medical-equipment/',
   },
 ];
 
 export const JA: InvimaLandingCopy = {
+  heroAlt: 'INVIMA登録の準備に用いる技術資料と医療機器',
   title: '海外メーカー向け INVIMA 医療機器登録サービス',
   description:
     'コロンビアで医療機器・生物医学機器を販売したい海外メーカー向けの INVIMA 衛生登録サービス。製品の初期評価を依頼できます。',
@@ -65,9 +90,9 @@ export const JA: InvimaLandingCopy = {
     },
     {
       title: 'CCAA',
-      body: '輸入者に保管・保管条件の能力証明が必要か、案件に当てはまる例外があるかを確認します。',
+      body: 'CCAA は INVIMA が交付する保管・調整能力証明（CCAA）です。医療機器を輸入し販売する事業所は、保管・調整能力の要件を満たす必要があります。',
     },
-    { title: '分類と経路', body: 'リスククラスと、通常の経路が自動登録か審査登録かを案内します。' },
+    { title: '分類と経路', body: 'クラスが経路を示します。管理技術に当たらないクラス I および IIa の機器は自動の衛生登録、管理技術に当たらないクラス IIb および III の機器は技術評価を伴う衛生登録が必要です。中古または再生品を含む管理技術の生物医学機器は販売許可が必要です。クラスはメーカーが申告します。' },
     { title: '申請書類', body: '手元の書類と不足を確認し、提出前に書類を整えます。' },
     { title: '更新と変更', body: '合意した範囲で、登録の更新と変更を支援します。' },
     {
@@ -97,31 +122,31 @@ export const JA: InvimaLandingCopy = {
     'コロンビアで販売するには INVIMA 登録が必要でも、現地チームがないメーカーは少なくありません。出発点は個別の製品であり、汎用のひな形ではありません。',
   chinaPoints: [
     '型式、使用目的、CE・FDA など既存の販売証明の有無を知らせてください。',
-    'スペイン語以外の書類は、通常、公式翻訳が必要です。認証やアポスティーユは書類ごとに確認します。',
+    '自由販売証明など、外国で発行された公文書はアポスティーユまたは領事認証と合法化が必要で、スペイン語でない場合は公式翻訳が必要です。',
     '対応言語は英語とスペイン語です。技術資料を受け取る前に、秘密保持契約（NDA）を締結できます。申請言語は手続きの要件に従います。',
     '最初の一歩は評価です。範囲、名義人と輸入者の組み立て、提案はその後に確定します。',
   ],
   rolesTitle: '名義人、輸入者、CCAA',
   rolesBody: [
     '名義人は衛生登録に記載される当事者です。メーカーは機器を製造します。輸入者は製品をコロンビアに持ち込みます。これらの役割は同じ当事者のことも、別の当事者のこともあります。',
-    '海外メーカーは、販売前に名義人と輸入者を決める必要があるのが一般的です。I-ME は、名義人、代表、輸入者として関与できるかを評価できます。可否は提案で確認し、このページでは断定しません。',
-    'CCAA は保管・保管条件の能力証明です。多くの場合、輸入者が有効な証明を持つ必要があります。例外は製品と適用規則に照らして確認します。',
+    `海外メーカーは、販売前に名義人と輸入者を決める必要があるのが一般的です。${textoRutaIme('I-ME は、名義、輸入、CCAA の経路を一緒に評価します。', 'I-ME は、名義人、代表、輸入者として関与できるかを評価できます。可否は提案で確認し、このページでは断定しません。')}`,
+    'CCAA は INVIMA が交付する保管・調整能力証明（CCAA）です。医療機器を輸入し販売する事業所は、保管・調整能力の要件を満たす必要があります。輸入の組み立てに特別な事情がある場合は、製品と現行規則に照らして確認します。',
   ],
   docsTitle: 'よく求められる書類',
   docsIntro:
     '参考リストです。すべての製品が同じ書類を求めるわけではありません。最終リストは評価で確認します。',
   docs: [
-    '自由販売証明、またはその原産地の手続きが認める他の証明。',
+    '原産国の権限ある当局が発行した自由販売証明。製品が原産国で販売されていない場合は、参照国の証明、または規則が認める権限当局の文書。輸出証明は自由販売証明の代わりにはなりません。',
     '名義人がメーカー自身でない場合の、メーカー授権または委任。',
     '案件が求める場合の、メーカーの品質証明。',
     '製品の技術資料と使用目的。',
-    '表示と取扱説明。コロンビアでは通常スペイン語が求められ、製品ごとに確認します。',
+    '表示と取扱説明。容器の表示には、求められる最小限の情報をスペイン語で記載し、添付文書がある場合はスペイン語でなければなりません。輸入機器では、表示、包装または取扱説明に、輸入者またはメーカーが授権した代表者の名称と住所も含める必要があります。',
   ],
   faqTitle: 'よくある質問',
   faqs: [
     {
       q: '海外メーカーは衛生登録の名義人になれますか？',
-      a: '現行規則と案件によります。海外メーカーが名義人として記載されるには、コロンビア側の当事者が必要になる場合があります。I-ME は評価でその経路を確認します。製品と書類を見る前に結果は述べません。',
+      a: '海外メーカーは、政令が明示していなくても、実務上は名義人として記載され得ます。コロンビアで販売するには、さらにメーカーが輸入または販売する者を授権する必要があり、通常それはコロンビアの事業所です。I-ME は評価でその経路を確認します。',
     },
     {
       q: 'コロンビアに会社や輸入者が必要ですか？',
@@ -129,15 +154,15 @@ export const JA: InvimaLandingCopy = {
     },
     {
       q: 'CCAA とは何ですか。誰が持つ必要がありますか？',
-      a: 'CCAA は保管・保管条件の能力証明です。多くの場合、輸入者が持つ必要があります。例外もあります。I-ME は、製品と輸入の組み立てに当てはまるかを確認します。',
+      a: 'CCAA は INVIMA が交付する保管・調整能力証明（CCAA）です。医療機器を輸入し販売する事業所は、保管・調整能力の要件を満たす必要があります。輸入の組み立てに特別な事情がある場合は、製品と現行規則に照らして確認します。',
     },
     {
       q: 'どの書類が必要で、何語ですか？',
-      a: '一般的には自由販売証明または同等の証明、メーカー授権、技術的根拠、製品情報が含まれます。申請書類はスペイン語です。書類がスペイン語でない場合、通常は公式翻訳が求められます。正確なリストは製品ごとに確認します。',
+      a: '一般的には自由販売証明、メーカー授権、技術的根拠、製品情報が含まれます。申請書類はスペイン語です。公文書がスペイン語でない場合、公式翻訳が必要です。技術情報または科学情報は、スペイン語の公式翻訳を付けて英語で提出できます。正確なリストは製品ごとに確認します。',
     },
     {
       q: '書類にアポスティーユは必要ですか？',
-      a: '外国の書類は、原産国と書類の種類により、アポスティーユまたは領事認証が必要なことが一般的です。実際のファイルを確認します。すべての原産地に同じ規則は示しません。',
+      a: '自由販売証明など、外国で発行された公文書はアポスティーユまたは領事認証と合法化が必要で、スペイン語でない場合は公式翻訳が必要です。',
     },
     {
       q: 'すでに FDA や CE がある場合も INVIMA 登録は必要ですか？',
@@ -145,11 +170,11 @@ export const JA: InvimaLandingCopy = {
     },
     {
       q: '製品はどのように分類されますか？',
-      a: 'コロンビアでは、リスクと適用規則によりクラス I、IIa、IIb、III に分かれます。クラスは、通常の経路が自動登録か審査登録かを示します。「自動」は、その後の確認がないという意味ではありません。クラスは評価で確認します。',
+      a: 'コロンビアでは、リスクと適用規則によりクラス I、IIa、IIb、III に分かれます。クラスが経路を示します。管理技術に当たらないクラス I および IIa の機器は自動の衛生登録、管理技術に当たらないクラス IIb および III の機器は技術評価を伴う衛生登録が必要です。中古または再生品を含む管理技術の生物医学機器は販売許可が必要です。クラスはメーカーが申告します。「自動」は、その後の確認がないという意味ではありません。',
     },
     {
       q: '登録にはどのくらいかかりますか？',
-      a: '単一の期間も、保証された期間もありません。クラス、書類の質、当局の照会が影響します。目安の日程は、製品を確認したあとの提案で示します。',
+      a: '単一の期間も、保証された期間もありません。クラス、書類の質、当局の照会が影響します。提案に示す目安の日程は、I-ME のサービス準備を説明するものです。INVIMA が登録を交付する日付ではありません。',
     },
     {
       q: '費用はいくらですか？',
@@ -177,7 +202,7 @@ export const JA: InvimaLandingCopy = {
     },
   ],
   guidesTitle: '参考ガイド',
-  guides: GUIDES_EN,
+  guides: GUIDES_JA,
   formTitle: '製品評価を依頼する',
   formIntro:
     '会社、国、メーカー、製品種別、型式を記入してください。可能な範囲と次の一歩を返信します。サービス内容は提案で確定します。',
@@ -224,6 +249,7 @@ export const JA: InvimaLandingCopy = {
 };
 
 export const DE: InvimaLandingCopy = {
+  heroAlt: 'Technische Unterlagen und Medizinprodukte für die INVIMA-Registrierung',
   title: 'INVIMA-Registrierung für ausländische Medizinproduktehersteller',
   description:
     'INVIMA-Registrierung für Hersteller, die Medizinprodukte und biomedizinische Geräte in Kolumbien verkaufen möchten. Produktbewertung anfragen.',
@@ -250,7 +276,7 @@ export const DE: InvimaLandingCopy = {
       body: 'Ihre Geräte erreichen den Markt über einen Dritten, und Sie möchten prüfen, wer Inhaber ist und wie der Import aufgesetzt ist.',
     },
     {
-      title: 'Registrierung auf einen Dritten',
+      title: 'Registrierung auf den Namen eines Dritten',
       body: 'Eine Registrierung besteht, aber nicht auf den Hersteller. Wir prüfen Inhaber- und Importeur-Optionen für diesen Fall.',
     },
     {
@@ -272,11 +298,11 @@ export const DE: InvimaLandingCopy = {
     },
     {
       title: 'CCAA',
-      body: 'Wir prüfen, ob der Importeur ein Zertifikat über Lager- und Konditionierungskapazität braucht und welche Ausnahmen greifen können.',
+      body: 'Das CCAA ist das von INVIMA ausgestellte Zertifikat über Lager- und Konditionierungskapazität. Betriebe, die Medizinprodukte einführen und vertreiben, müssen die Anforderungen an Lager- und Konditionierungskapazität erfüllen.',
     },
     {
       title: 'Klassifizierung und Weg',
-      body: 'Wir ordnen die Risikoklasse ein und ob der übliche Weg eine automatische oder eine geprüfte Registrierung ist.',
+      body: 'Die Klasse zeigt den Weg: Produkte der Klassen I und IIa, die keine kontrollierte Technologie sind, brauchen eine automatische Gesundheitsregistrierung, und Produkte der Klassen IIb und III, die keine kontrollierte Technologie sind, eine Gesundheitsregistrierung mit technischer Bewertung. Biomedizinische Geräte kontrollierter Technologie, einschließlich gebrauchter oder wiederaufbereiteter Geräte, brauchen eine Vermarktungserlaubnis. Die Klasse erklärt der Hersteller.',
     },
     {
       title: 'Dossier',
@@ -319,31 +345,31 @@ export const DE: InvimaLandingCopy = {
     'Viele chinesische Hersteller brauchen die INVIMA-Registrierung für den Verkauf in Kolumbien und haben kein lokales Team. Ausgangspunkt ist das konkrete Produkt, keine Vorlage.',
   chinaPoints: [
     'Nennen Sie Modelle, Zweckbestimmung und ob CE, FDA oder ein anderes Verkaufszertifikat vorliegt.',
-    'Unterlagen, die nicht auf Spanisch sind, brauchen in der Regel eine amtliche Übersetzung. Legalisation oder Apostille prüfen wir Dokument für Dokument.',
+    'Amtliche Dokumente, die im Ausland ausgestellt wurden, etwa das Freiverkaufszertifikat, müssen apostilliert oder konsularisch legalisiert sein und, wenn sie nicht auf Spanisch sind, eine amtliche Übersetzung haben.',
     'Die Betreuung erfolgt auf Englisch und Spanisch. Vor dem Erhalt technischer Unterlagen bieten wir eine Geheimhaltungsvereinbarung (NDA) an. Die Einreichung erfolgt in der Sprache, die das Verfahren verlangt.',
     'Der erste Schritt ist die Bewertung. Umfang, Inhaber- und Importeur-Aufbau und das Angebot werden danach bestätigt.',
   ],
   rolesTitle: 'Inhaber, Importeur und CCAA',
   rolesBody: [
     'Der Inhaber ist die Partei auf der Gesundheitsregistrierung. Der Hersteller fertigt das Gerät. Der Importeur bringt das Produkt nach Kolumbien. Diese Rollen können zusammenfallen oder getrennt sein.',
-    'Ein ausländischer Hersteller muss Inhaber und Importeur in der Regel vor dem Verkauf festlegen. I-ME kann prüfen, ob es als Inhaber, Vertreter oder Importeur auftritt. Das wird im Angebot bestätigt, nicht auf dieser Seite.',
-    'CCAA ist das Zertifikat über Lager- und Konditionierungskapazität. In vielen Fällen muss der Importeur ein gültiges Zertifikat haben. Ausnahmen prüfen wir am Produkt und an den geltenden Regeln.',
+    `Ein ausländischer Hersteller muss Inhaber und Importeur in der Regel vor dem Verkauf festlegen. ${textoRutaIme('I-ME bewertet mit Ihnen den Weg (Inhaberschaft, Import und CCAA).', 'I-ME kann prüfen, ob es als Inhaber, Vertreter oder Importeur auftritt. Das wird im Angebot bestätigt, nicht auf dieser Seite.')}`,
+    'Das CCAA ist das von INVIMA ausgestellte Zertifikat über Lager- und Konditionierungskapazität. Betriebe, die Medizinprodukte einführen und vertreiben, müssen die Anforderungen an Lager- und Konditionierungskapazität erfüllen. Hat Ihr Importaufbau eine Besonderheit, prüfen wir sie am Produkt und an den geltenden Regeln.',
   ],
   docsTitle: 'Übliche Unterlagen',
   docsIntro:
     'Die Liste ist orientierend. Nicht jedes Produkt braucht dieselben Unterlagen. Die endgültige Liste wird in der Bewertung bestätigt.',
   docs: [
-    'Freiverkaufszertifikat oder ein anderes Zertifikat, das das Verfahren für diese Herkunft akzeptiert.',
+    'Freiverkaufszertifikat der zuständigen Behörde des Ursprungslands. Wird das Produkt im Ursprungsland nicht verkauft, das Zertifikat eines Referenzlands oder das von der Regel zugelassene Dokument der zuständigen Behörde. Ein Exportzertifikat ersetzt das Freiverkaufszertifikat nicht.',
     'Herstellerautorisierung oder Vollmacht, wenn der Inhaber nicht der Hersteller ist.',
     'Qualitätszertifikate des Herstellers, wenn der Fall sie verlangt.',
     'Technische Unterlagen und Zweckbestimmung.',
-    'Kennzeichnung und Gebrauchsanweisung. In Kolumbien werden sie in der Regel auf Spanisch verlangt; das wird je Produkt bestätigt.',
+    'Kennzeichnung und Gebrauchsanweisung. Das Etikett der Verpackung muss die geforderten Mindestangaben auf Spanisch tragen, und die Packungsbeilage, soweit vorhanden, muss auf Spanisch sein. Bei eingeführten Geräten müssen Etikett, Verpackung oder Gebrauchsanweisung außerdem Namen und Anschrift des Importeurs oder des vom Hersteller bevollmächtigten Vertreters enthalten.',
   ],
   faqTitle: 'Häufige Fragen',
   faqs: [
     {
       q: 'Kann ein ausländischer Hersteller Inhaber der Gesundheitsregistrierung sein?',
-      a: 'Das hängt von den geltenden Regeln und vom Fall ab. Ein ausländischer Hersteller kann eine Partei in Kolumbien brauchen, um als Inhaber genannt zu werden. I-ME prüft diesen Weg in der Bewertung. Wir nennen kein Ergebnis, bevor wir Produkt und Unterlagen gesehen haben.',
+      a: 'Ein ausländischer Hersteller kann in der Praxis als Inhaber genannt werden, auch wenn das Dekret dies nicht ausdrücklich sagt. Für den Verkauf in Kolumbien muss der Hersteller außerdem denjenigen bevollmächtigen, der einführt oder vertreibt; das ist in der Regel ein Betrieb in Kolumbien. I-ME prüft diesen Weg in der Bewertung.',
     },
     {
       q: 'Brauche ich ein Unternehmen oder einen Importeur in Kolumbien?',
@@ -351,15 +377,15 @@ export const DE: InvimaLandingCopy = {
     },
     {
       q: 'Was ist das CCAA und wer muss es haben?',
-      a: 'CCAA ist das Zertifikat über Lager- und Konditionierungskapazität. In vielen Fällen muss der Importeur es haben. Es gibt Ausnahmen. I-ME prüft, ob es auf Ihr Produkt und Ihren Importaufbau zutrifft.',
+      a: 'Das CCAA ist das von INVIMA ausgestellte Zertifikat über Lager- und Konditionierungskapazität. Betriebe, die Medizinprodukte einführen und vertreiben, müssen die Anforderungen an Lager- und Konditionierungskapazität erfüllen. Hat Ihr Importaufbau eine Besonderheit, prüfen wir sie am Produkt und an den geltenden Regeln.',
     },
     {
       q: 'Welche Unterlagen brauche ich und in welcher Sprache?',
-      a: 'Üblich sind Freiverkaufszertifikat oder gleichwertiger Nachweis, Herstellerautorisierung, technische Belege und Produktdaten. Das Dossier wird auf Spanisch eingereicht. Ist ein Dokument nicht auf Spanisch, wird in der Regel eine amtliche Übersetzung verlangt. Die genaue Liste wird je Produkt bestätigt.',
+      a: 'Üblich sind Freiverkaufszertifikat, Herstellerautorisierung, technische Belege und Produktdaten. Das Dossier wird auf Spanisch eingereicht. Ist ein amtliches Dokument nicht auf Spanisch, braucht es eine amtliche Übersetzung. Technische oder wissenschaftliche Angaben dürfen auf Englisch mit amtlicher Übersetzung ins Spanische eingereicht werden. Die genaue Liste wird je Produkt bestätigt.',
     },
     {
       q: 'Müssen die Unterlagen apostilliert werden?',
-      a: 'Ausländische Unterlagen brauchen in der Regel eine Apostille oder eine konsularische Legalisation, je nach Herkunftsland und Dokument. Wir prüfen die konkreten Dateien. Wir geben keine einheitliche Regel für jede Herkunft.',
+      a: 'Amtliche Dokumente, die im Ausland ausgestellt wurden, etwa das Freiverkaufszertifikat, müssen apostilliert oder konsularisch legalisiert sein und, wenn sie nicht auf Spanisch sind, eine amtliche Übersetzung haben.',
     },
     {
       q: 'Wenn ich schon FDA oder CE habe, brauche ich trotzdem die INVIMA-Registrierung?',
@@ -367,11 +393,11 @@ export const DE: InvimaLandingCopy = {
     },
     {
       q: 'Wie wird mein Produkt klassifiziert?',
-      a: 'In Kolumbien werden Produkte nach Risiko und geltenden Regeln in die Klassen I, IIa, IIb und III eingeteilt. Die Klasse zeigt, ob der übliche Weg eine automatische oder eine geprüfte Registrierung ist. „Automatisch“ heißt nicht, dass die Unterlagen später ungeprüft bleiben. Die Klasse wird in der Bewertung bestätigt.',
+      a: 'In Kolumbien werden Produkte nach Risiko und geltenden Regeln in die Klassen I, IIa, IIb und III eingeteilt. Die Klasse zeigt den Weg: Produkte der Klassen I und IIa, die keine kontrollierte Technologie sind, brauchen eine automatische Gesundheitsregistrierung, und Produkte der Klassen IIb und III, die keine kontrollierte Technologie sind, eine Gesundheitsregistrierung mit technischer Bewertung. Biomedizinische Geräte kontrollierter Technologie, einschließlich gebrauchter oder wiederaufbereiteter Geräte, brauchen eine Vermarktungserlaubnis. Die Klasse erklärt der Hersteller. „Automatisch“ heißt nicht, dass die Unterlagen später ungeprüft bleiben.',
     },
     {
       q: 'Wie lange dauert die Registrierung?',
-      a: 'Es gibt keine einheitliche und keine garantierte Frist. Klasse, Qualität des Dossiers und Rückfragen der Behörde spielen eine Rolle. Ein orientierender Zeitplan wird im Angebot bestätigt, nachdem wir Ihr Produkt gesehen haben.',
+      a: 'Es gibt keine einheitliche und keine garantierte Frist. Klasse, Qualität des Dossiers und Rückfragen der Behörde spielen eine Rolle. Der orientierende Zeitplan im Angebot beschreibt die Vorbereitung der Leistung von I-ME. Er ist nicht das Datum, an dem INVIMA die Registrierung ausstellt.',
     },
     {
       q: 'Was kostet es?',
@@ -399,7 +425,7 @@ export const DE: InvimaLandingCopy = {
     },
   ],
   guidesTitle: 'Informationsleitfäden',
-  guides: GUIDES_EN,
+  guides: GUIDES_DE,
   formTitle: 'Bewertung Ihres Produkts anfragen',
   formIntro:
     'Nennen Sie Unternehmen, Land, Hersteller, Produktart und Modelle. Wir antworten mit dem möglichen Umfang und dem nächsten Schritt. Das Angebot bestätigt den Service.',
@@ -448,6 +474,7 @@ export const DE: InvimaLandingCopy = {
 };
 
 export const KO: InvimaLandingCopy = {
+  heroAlt: 'INVIMA 등록을 위해 준비하는 기술 문서와 의료기기',
   title: '해외 제조사를 위한 INVIMA 의료기기 등록 서비스',
   description:
     '콜롬비아에서 의료기기와 생체의공학 장비를 판매하려는 해외 제조사를 위한 INVIMA 위생 등록 서비스입니다. 제품 초기 평가를 요청할 수 있습니다.',
@@ -493,11 +520,11 @@ export const KO: InvimaLandingCopy = {
     { title: '수입자', body: '수입자의 역할과 명의자 및 콜롬비아 반입과의 관계를 정리합니다.' },
     {
       title: 'CCAA',
-      body: '수입자에게 보관·보관 조건 능력 증명이 필요한지, 사안에 해당하는 예외가 있는지 검토합니다.',
+      body: 'CCAA는 INVIMA가 발급하는 보관·조정 능력 증명(CCAA)입니다. 의료기기를 수입하고 판매하는 사업장은 보관·조정 능력 요건을 충족해야 합니다.',
     },
     {
       title: '분류와 경로',
-      body: '위험 등급과 일반 경로가 자동 등록인지 심사 등록인지 안내합니다.',
+      body: '등급이 경로를 가리킵니다. 관리 기술에 해당하지 않는 I 및 IIa 등급 기기는 자동 위생 등록이 필요하고, 관리 기술에 해당하지 않는 IIb 및 III 등급 기기는 기술 평가를 거친 위생 등록이 필요합니다. 중고 또는 재생 장비를 포함한 관리 기술 생체의공학 장비는 판매 허가가 필요합니다. 등급은 제조사가 신고합니다.',
     },
     {
       title: '신청 서류',
@@ -534,31 +561,31 @@ export const KO: InvimaLandingCopy = {
     '콜롬비아에서 판매하려면 INVIMA 등록이 필요하지만 현지 팀이 없는 제조사가 많습니다. 출발점은 구체 제품이며, 일반 서식이 아닙니다.',
   chinaPoints: [
     '모델, 사용 목적, CE·FDA 등 기존 판매 증명 여부를 알려 주십시오.',
-    '스페인어가 아닌 서류는 보통 공식 번역이 필요합니다. 인증이나 아포스티유는 서류별로 확인합니다.',
+    '자유판매증명처럼 외국에서 발급된 공식 서류는 아포스티유 또는 영사 인증과 합법화가 필요하며, 스페인어가 아니면 공식 번역이 필요합니다.',
     '상담은 영어와 스페인어로 진행합니다. 기술 자료를 받기 전에 비밀유지계약(NDA)을 체결할 수 있습니다. 제출 언어는 절차 요건을 따릅니다.',
     '첫 단계는 평가입니다. 범위, 명의자와 수입자 구성, 제안은 그 다음에 확정합니다.',
   ],
   rolesTitle: '명의자, 수입자, CCAA',
   rolesBody: [
     '명의자는 위생 등록에 기재된 당사자입니다. 제조사는 장비를 생산합니다. 수입자는 제품을 콜롬비아로 반입합니다. 이 역할은 같을 수도, 다를 수도 있습니다.',
-    '해외 제조사는 보통 판매 전에 명의자와 수입자를 정해야 합니다. I-ME는 명의자, 대리인, 수입자로 참여할 수 있는지 평가할 수 있습니다. 가능 여부는 제안서에서 확인하며, 이 페이지에서 단정하지 않습니다.',
-    'CCAA는 보관 및 보관 조건 능력 증명입니다. 많은 경우 수입자가 유효한 증명을 보유해야 합니다. 예외는 제품과 적용 규칙에 비추어 확인합니다.',
+    `해외 제조사는 보통 판매 전에 명의자와 수입자를 정해야 합니다. ${textoRutaIme('I-ME는 명의, 수입, CCAA 경로를 함께 평가합니다.', 'I-ME는 명의자, 대리인, 수입자로 참여할 수 있는지 평가할 수 있습니다. 가능 여부는 제안서에서 확인하며, 이 페이지에서 단정하지 않습니다.')}`,
+    'CCAA는 INVIMA가 발급하는 보관·조정 능력 증명(CCAA)입니다. 의료기기를 수입하고 판매하는 사업장은 보관·조정 능력 요건을 충족해야 합니다. 수입 구성에 특별한 사정이 있으면 제품과 현행 규칙에 비추어 확인합니다.',
   ],
   docsTitle: '자주 요청되는 서류',
   docsIntro:
     '참고 목록입니다. 모든 제품이 같은 서류를 요구하지는 않습니다. 최종 목록은 평가에서 확인합니다.',
   docs: [
-    '자유판매증명, 또는 해당 원산지 절차가 인정하는 다른 증명.',
+    '원산국 관할 당국이 발급한 자유판매증명. 제품이 원산국에서 판매되지 않으면 참조국 증명 또는 규칙이 인정하는 관할 당국 문서. 수출 증명은 자유판매증명을 대체하지 않습니다.',
     '명의자가 제조사 본인이 아닐 때의 제조사 권한 또는 위임.',
     '사안이 요구하는 경우의 제조사 품질 증명.',
     '제품 기술 자료와 사용 목적.',
-    '표시와 사용 설명. 콜롬비아에서는 보통 스페인어가 요구되며, 제품별로 확인합니다.',
+    '표시와 사용 설명. 포장 표시에는 요구되는 최소 정보를 스페인어로 적어야 하고, 첨부 문서가 있으면 스페인어여야 합니다. 수입 장비의 경우 표시, 포장 또는 사용 설명에 수입자 또는 제조사가 권한을 준 대리인의 이름과 주소도 포함해야 합니다.',
   ],
   faqTitle: '자주 묻는 질문',
   faqs: [
     {
       q: '해외 제조사가 위생 등록 명의자가 될 수 있습니까?',
-      a: '현행 규칙과 사안에 따라 다릅니다. 해외 제조사가 명의자로 기재되려면 콜롬비아 측 당사자가 필요할 수 있습니다. I-ME는 평가에서 그 경로를 확인합니다. 제품과 서류를 보기 전에 결과를 말하지 않습니다.',
+      a: '해외 제조사는 시행령이 명시하지 않았더라도 실무상 명의자로 기재될 수 있습니다. 콜롬비아에서 판매하려면 제조사가 수입하거나 판매하는 자에게 권한을 주어야 하며, 보통 콜롬비아의 사업장입니다. I-ME는 평가에서 그 경로를 확인합니다.',
     },
     {
       q: '콜롬비아에 회사나 수입자가 필요합니까?',
@@ -566,15 +593,15 @@ export const KO: InvimaLandingCopy = {
     },
     {
       q: 'CCAA란 무엇이며 누가 보유해야 합니까?',
-      a: 'CCAA는 보관 및 보관 조건 능력 증명입니다. 많은 경우 수입자가 보유해야 합니다. 예외도 있습니다. I-ME는 제품과 수입 구성에 해당하는지 확인합니다.',
+      a: 'CCAA는 INVIMA가 발급하는 보관·조정 능력 증명(CCAA)입니다. 의료기기를 수입하고 판매하는 사업장은 보관·조정 능력 요건을 충족해야 합니다. 수입 구성에 특별한 사정이 있으면 제품과 현행 규칙에 비추어 확인합니다.',
     },
     {
       q: '어떤 서류가 필요하고 어떤 언어입니까?',
-      a: '일반적으로 자유판매증명 또는 이에 준하는 증명, 제조사 권한, 기술 근거, 제품 정보가 포함됩니다. 신청 서류는 스페인어입니다. 서류가 스페인어가 아니면 보통 공식 번역이 요구됩니다. 정확한 목록은 제품별로 확인합니다.',
+      a: '일반적으로 자유판매증명, 제조사 권한, 기술 근거, 제품 정보가 포함됩니다. 신청 서류는 스페인어입니다. 공식 서류가 스페인어가 아니면 공식 번역이 필요합니다. 기술 또는 과학 정보는 스페인어 공식 번역을 붙여 영어로 제출할 수 있습니다. 정확한 목록은 제품별로 확인합니다.',
     },
     {
       q: '서류에 아포스티유가 필요합니까?',
-      a: '외국 서류는 원산국과 서류 종류에 따라 아포스티유 또는 영사 인증이 필요한 경우가 많습니다. 실제 파일을 확인합니다. 모든 원산지에 같은 규칙을 제시하지 않습니다.',
+      a: '자유판매증명처럼 외국에서 발급된 공식 서류는 아포스티유 또는 영사 인증과 합법화가 필요하며, 스페인어가 아니면 공식 번역이 필요합니다.',
     },
     {
       q: '이미 FDA나 CE가 있어도 INVIMA 등록이 필요합니까?',
@@ -582,11 +609,11 @@ export const KO: InvimaLandingCopy = {
     },
     {
       q: '제품은 어떻게 분류됩니까?',
-      a: '콜롬비아에서는 위험과 적용 규칙에 따라 I, IIa, IIb, III 등급으로 나뉩니다. 등급은 일반 경로가 자동 등록인지 심사 등록인지를 보여 줍니다. “자동”은 이후 검토가 없다는 뜻이 아닙니다. 등급은 평가에서 확인합니다.',
+      a: '콜롬비아에서는 위험과 적용 규칙에 따라 I, IIa, IIb, III 등급으로 나뉩니다. 등급이 경로를 가리킵니다. 관리 기술에 해당하지 않는 I 및 IIa 등급 기기는 자동 위생 등록이 필요하고, 관리 기술에 해당하지 않는 IIb 및 III 등급 기기는 기술 평가를 거친 위생 등록이 필요합니다. 중고 또는 재생 장비를 포함한 관리 기술 생체의공학 장비는 판매 허가가 필요합니다. 등급은 제조사가 신고합니다. “자동”은 이후 검토가 없다는 뜻이 아닙니다.',
     },
     {
       q: '등록에는 얼마나 걸립니까?',
-      a: '단일 기간도, 보장된 기간도 없습니다. 등급, 서류 품질, 당국 질의가 영향을 줍니다. 참고 일정은 제품을 확인한 뒤 제안서에서 안내합니다.',
+      a: '단일 기간도, 보장된 기간도 없습니다. 등급, 서류 품질, 당국 질의가 영향을 줍니다. 제안서의 참고 일정은 I-ME 서비스 준비를 설명합니다. INVIMA가 등록을 발급하는 날짜가 아닙니다.',
     },
     {
       q: '비용은 얼마입니까?',
@@ -614,7 +641,7 @@ export const KO: InvimaLandingCopy = {
     },
   ],
   guidesTitle: '안내 자료',
-  guides: GUIDES_EN,
+  guides: GUIDES_KO,
   formTitle: '제품 평가를 요청하십시오',
   formIntro:
     '회사, 국가, 제조사, 제품 유형, 모델을 적어 주십시오. 가능한 범위와 다음 단계를 회신합니다. 서비스 내용은 제안서에서 확정합니다.',

@@ -2,24 +2,10 @@
  * Copias ZH, PT, JA, DE y KO de la landing INVIMA para fabricantes.
  * Mismo esquema que español e inglés. Sin tarifas ni promesa de aprobación.
  */
-import type { InvimaLandingCopy } from './invima-landing-copy';
-
-const GUIDES_EN = [
-  {
-    title: 'INVIMA guides (English)',
-    href: '/en/knowledge/topic/invima-regulation/',
-  },
-  {
-    title: 'INVIMA registration for biomedical equipment (English)',
-    href: '/en/knowledge/invima-registration-biomedical-equipment/',
-  },
-  {
-    title: 'INVIMA checklist for buying equipment (English)',
-    href: '/en/knowledge/invima-checklist-buying-medical-equipment/',
-  },
-];
+import { textoRutaIme, type InvimaLandingCopy } from './invima-landing-copy';
 
 export const ZH: InvimaLandingCopy = {
+  heroAlt: '哥伦比亚医疗器械注册服务说明图，画面为设备资料准备场景',
   title: '哥伦比亚 INVIMA 医疗器械注册服务',
   description:
     '面向希望在哥伦比亚销售医疗器械和生物医学设备的海外制造商，提供 INVIMA 卫生注册服务。可先申请产品评估。',
@@ -156,7 +142,17 @@ export const ZH: InvimaLandingCopy = {
     },
   ],
   guidesTitle: '说明性指南',
-  guides: GUIDES_EN,
+  guides: [
+    { title: '英文指南：INVIMA 法规', href: '/en/knowledge/topic/invima-regulation/' },
+    {
+      title: '英文指南：生物医学设备注册',
+      href: '/en/knowledge/invima-registration-biomedical-equipment/',
+    },
+    {
+      title: '英文指南：采购医疗设备核对清单',
+      href: '/en/knowledge/invima-checklist-buying-medical-equipment/',
+    },
+  ],
   formTitle: '申请产品评估',
   formIntro:
     '请填写公司、国家、制造商、产品类型和型号。我们会回复可能的范围和下一步。服务内容以方案为准。',
@@ -203,6 +199,8 @@ export const ZH: InvimaLandingCopy = {
 };
 
 export const PT: InvimaLandingCopy = {
+  heroAlt:
+    'Documentos técnicos e equipamentos biomédicos preparados para o registro sanitário INVIMA',
   title: 'Registro sanitário INVIMA para fabricantes estrangeiros',
   description:
     'Serviço de registro sanitário INVIMA para fabricantes que querem vender dispositivos e equipamentos biomédicos na Colômbia. Avaliação inicial do produto.',
@@ -251,11 +249,11 @@ export const PT: InvimaLandingCopy = {
     },
     {
       title: 'CCAA',
-      body: 'Revisamos se o importador precisa do certificado de capacidade de armazenamento e acondicionamento, e quais exceções podem caber.',
+      body: 'O CCAA é o certificado de capacidade de armazenamento e acondicionamento expedido pelo INVIMA. Os estabelecimentos importadores e comercializadores de dispositivos médicos devem cumprir os requisitos de capacidade de armazenamento e acondicionamento.',
     },
     {
       title: 'Classificação e rota',
-      body: 'Orientamos a classe de risco e se a rota habitual é um registro automático ou um registro avaliado.',
+      body: 'A classe orienta a rota: os dispositivos das classes I e IIa que não são de tecnologia controlada exigem registro sanitário automático, e os das classes IIb e III que não são de tecnologia controlada, registro sanitário com avaliação técnica. Os equipamentos biomédicos de tecnologia controlada, inclusive os usados ou recondicionados, exigem permissão de comercialização. A classe é declarada pelo fabricante.',
     },
     {
       title: 'Dossiê',
@@ -298,31 +296,31 @@ export const PT: InvimaLandingCopy = {
     'Muitos fabricantes chineses precisam do registro INVIMA para vender na Colômbia e não têm equipe local. O ponto de partida é o produto concreto, não um modelo genérico.',
   chinaPoints: [
     'Informe modelos, uso pretendido e se já tem CE, FDA ou outro certificado de venda.',
-    'Documentos que não estejam em espanhol costumam exigir tradução oficial. A legalização ou apostila é revista documento por documento.',
+    'Os documentos oficiais emitidos no exterior, como o certificado de livre venda, devem estar apostilados ou legalizados por via consular e, se não estiverem em espanhol, exigem tradução oficial.',
     'O atendimento é em inglês e espanhol. Antes de receber a documentação técnica, oferecemos um acordo de confidencialidade (NDA). O dossiê é apresentado no idioma exigido pelo trâmite.',
     'O primeiro passo é a avaliação. Alcance, esquema de titular e importador e a proposta são confirmados depois.',
   ],
   rolesTitle: 'Titular, importador e CCAA',
   rolesBody: [
     'O titular é quem figura no registro sanitário. O fabricante produz o equipamento. O importador introduz o produto na Colômbia. Esses papéis podem coincidir ou não.',
-    'Um fabricante estrangeiro costuma precisar definir titular e importador antes de vender. A I-ME pode avaliar se atua como titular, representante ou importador. Essa possibilidade é confirmada na proposta, não nesta página.',
-    'O CCAA é o certificado de capacidade de armazenamento e acondicionamento. Em muitos casos o importador deve tê-lo vigente. Há exceções, revistas com o produto e com a norma aplicável.',
+    `Um fabricante estrangeiro costuma precisar definir titular e importador antes de vender. ${textoRutaIme('A I-ME avalia com você a rota (titularidade, importação e CCAA).', 'A I-ME pode avaliar se atua como titular, representante ou importador. Essa possibilidade é confirmada na proposta, não nesta página.')}`,
+    'O CCAA é o certificado de capacidade de armazenamento e acondicionamento expedido pelo INVIMA. Os estabelecimentos importadores e comercializadores de dispositivos médicos devem cumprir os requisitos de capacidade de armazenamento e acondicionamento. Se o seu esquema de importação tiver alguma particularidade, ela é revista com o produto e com a norma vigente.',
   ],
   docsTitle: 'Documentos habituais',
   docsIntro:
     'Lista orientativa. Nem todo produto pede o mesmo conjunto. A lista final é confirmada na avaliação.',
   docs: [
-    'Certificado de livre venda ou outro certificado que o trâmite aceite para essa origem.',
+    'Certificado de livre venda expedido pela autoridade competente do país de origem. Se o produto não for vendido no país de origem, o certificado de um país de referência ou o documento da autoridade competente admitido pela norma. Um certificado de exportação não substitui o certificado de livre venda.',
     'Autorização ou procuração do fabricante, quando o titular não é o próprio fabricante.',
     'Certificados de qualidade do fabricante, se o caso os exigir.',
     'Documentação técnica do produto e do uso pretendido.',
-    'Rótulos e instruções. Na Colômbia costumam ser exigidos em espanhol; confirma-se por produto.',
+    'Rótulos e instruções. O rótulo da embalagem deve trazer em espanhol a informação mínima exigida, e o folheto, quando houver, deve estar em espanhol. Em equipamentos importados, o rótulo, a embalagem ou as instruções devem incluir também o nome e o endereço do importador ou do representante autorizado pelo fabricante.',
   ],
   faqTitle: 'Perguntas frequentes',
   faqs: [
     {
       q: 'Um fabricante estrangeiro pode ser titular do registro sanitário?',
-      a: 'Depende da norma vigente e do caso. Um fabricante estrangeiro pode precisar de uma parte na Colômbia para figurar como titular. A I-ME revisa esse caminho na avaliação. Não afirmamos o resultado antes de ver o produto e os documentos.',
+      a: 'Um fabricante estrangeiro pode figurar como titular na prática, embora o decreto não o diga de forma expressa. Para vender na Colômbia, o fabricante também precisa autorizar quem importe ou comercialize, que normalmente é um estabelecimento na Colômbia. A I-ME revisa esse caminho na avaliação.',
     },
     {
       q: 'Preciso de uma empresa ou de um importador na Colômbia?',
@@ -330,15 +328,15 @@ export const PT: InvimaLandingCopy = {
     },
     {
       q: 'O que é o CCAA e quem deve tê-lo?',
-      a: 'O CCAA é o certificado de capacidade de armazenamento e acondicionamento. Em muitos casos o importador deve tê-lo. Há exceções. A I-ME revisa se ele se aplica ao seu produto e ao seu esquema de importação.',
+      a: 'O CCAA é o certificado de capacidade de armazenamento e acondicionamento expedido pelo INVIMA. Os estabelecimentos importadores e comercializadores de dispositivos médicos devem cumprir os requisitos de capacidade de armazenamento e acondicionamento. Se o seu esquema de importação tiver alguma particularidade, ela é revista com o produto e com a norma vigente.',
     },
     {
       q: 'Quais documentos preciso e em que idioma?',
-      a: 'O habitual inclui certificado de livre venda ou equivalente, autorização do fabricante, evidência técnica e dados do produto. O dossiê é apresentado em espanhol. Se um documento não estiver em espanhol, costuma ser pedida tradução oficial. A lista exata é confirmada por produto.',
+      a: 'O habitual inclui certificado de livre venda, autorização do fabricante, evidência técnica e dados do produto. O dossiê é apresentado em espanhol. Se um documento oficial não estiver em espanhol, exige tradução oficial. A informação técnica ou científica pode ser apresentada em inglês com tradução oficial para o espanhol. A lista exata é confirmada por produto.',
     },
     {
       q: 'É preciso apostilar os documentos?',
-      a: 'Documentos estrangeiros costumam exigir apostila ou legalização consular, conforme o país de origem e o tipo de documento. Revisamos os arquivos concretos. Não damos uma regra única para todas as origens.',
+      a: 'Os documentos oficiais emitidos no exterior, como o certificado de livre venda, devem estar apostilados ou legalizados por via consular e, se não estiverem em espanhol, exigem tradução oficial.',
     },
     {
       q: 'Se já tenho FDA ou CE, preciso de registro INVIMA?',
@@ -346,11 +344,11 @@ export const PT: InvimaLandingCopy = {
     },
     {
       q: 'Como meu produto é classificado?',
-      a: 'Na Colômbia, os dispositivos são agrupados nas classes I, IIa, IIb e III, conforme o risco e as regras aplicáveis. A classe indica se a rota habitual é um registro automático ou um registro avaliado. “Automático” não significa que o dossiê fique sem revisão posterior. A classe é confirmada na avaliação.',
+      a: 'Na Colômbia, os dispositivos são agrupados nas classes I, IIa, IIb e III, conforme o risco e as regras aplicáveis. A classe orienta a rota: os dispositivos das classes I e IIa que não são de tecnologia controlada exigem registro sanitário automático, e os das classes IIb e III que não são de tecnologia controlada, registro sanitário com avaliação técnica. Os equipamentos biomédicos de tecnologia controlada, inclusive os usados ou recondicionados, exigem permissão de comercialização. A classe é declarada pelo fabricante. “Automático” não significa que o dossiê fique sem revisão posterior.',
     },
     {
       q: 'Quanto tempo leva o registro?',
-      a: 'Não há um prazo único nem um prazo garantido. Influem a classe, a qualidade do dossiê e as exigências da autoridade. O calendário orientativo é confirmado na proposta, depois de ver o seu produto.',
+      a: 'Não há um prazo único nem um prazo garantido. Influem a classe, a qualidade do dossiê e as exigências da autoridade. O calendário orientativo da proposta descreve a preparação do serviço da I-ME. Não é a data em que o INVIMA expede o registro.',
     },
     {
       q: 'Quanto custa?',
@@ -378,7 +376,17 @@ export const PT: InvimaLandingCopy = {
     },
   ],
   guidesTitle: 'Guias informativos',
-  guides: GUIDES_EN,
+  guides: [
+    { title: 'Guias INVIMA (em inglês)', href: '/en/knowledge/topic/invima-regulation/' },
+    {
+      title: 'Registro INVIMA de equipamentos biomédicos (em inglês)',
+      href: '/en/knowledge/invima-registration-biomedical-equipment/',
+    },
+    {
+      title: 'Checklist INVIMA para comprar equipamentos (em inglês)',
+      href: '/en/knowledge/invima-checklist-buying-medical-equipment/',
+    },
+  ],
   formTitle: 'Solicite a avaliação do seu produto',
   formIntro:
     'Informe empresa, país, fabricante, tipo de produto e modelos. Respondemos com o alcance possível e o próximo passo. A proposta confirma o serviço.',

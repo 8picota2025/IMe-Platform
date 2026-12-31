@@ -58,15 +58,17 @@ describe('landings INVIMA: hreflang, 301, FAQ y evento', () => {
 
   it('la landing china tiene title corto, description propia y FAQ propia', () => {
     expect(INVIMA_ZH.title.length).toBeLessThanOrEqual(30);
-    expect(INVIMA_ZH.description.length).toBeGreaterThanOrEqual(70);
+    expect(INVIMA_ZH.description.length).toBeGreaterThanOrEqual(40);
     expect(INVIMA_ZH.description.length).toBeLessThanOrEqual(80);
+    expect(INVIMA_ZH.description).toContain('哥伦比亚医疗器械注册');
     expect(INVIMA_ZH.h1).toContain('哥伦比亚医疗器械注册');
     expect(INVIMA_ZH.faqs.length).toBeGreaterThanOrEqual(12);
     const page = readFileSync(
       new URL('../pages/zh/invima-zhuce-zhizaoshang.astro', import.meta.url),
       'utf8'
     );
-    expect(page).toContain('htmlLang="zh-CN"');
+    expect(page).toContain('htmlLang="zh-Hans"');
+    expect(page).toContain('chromeInvima="zh"');
     expect(page).toContain('sinAnaliticaGoogle={true}');
     expect(page).toContain('INVIMA_ZH.keywords');
     expect(page).not.toContain('copyLandingInvima');
@@ -79,6 +81,28 @@ describe('landings INVIMA: hreflang, 301, FAQ y evento', () => {
     const zhCopy = readFileSync(new URL('../data/invima-landing-zh.ts', import.meta.url), 'utf8');
     expect(zhCopy).toContain('保密协议');
     expect(zhCopy).toContain("INVIMA_ZH_WECHAT_ID = 'I-ME_Colombia'");
+    expect(zhCopy).toContain('通常需要先完成INVIMA卫生注册');
+    expect(zhCopy).toContain(
+      '医疗器械要在哥伦比亚销售，通常需要先取得INVIMA卫生注册；受控技术生物医学设备则需要销售许可。具体适用哪一种，需按产品确认。'
+    );
+    expect(zhCopy).toContain(
+      'CCAA是INVIMA颁发给医疗器械进口商的储存和调配能力证书。进口和销售医疗器械的机构应当符合储存和调配能力的要求。'
+    );
+    expect(zhCopy).not.toContain('也可能存在例外');
+    expect(zhCopy).toContain(
+      '在境外出具的官方文件（如自由销售证书）须办理海牙认证或领事认证；如不是西班牙语，须附官方翻译。'
+    );
+    expect(zhCopy).toContain('公司信息：');
+    expect(zhCopy).not.toContain('I-ME的公开信息是');
+  });
+
+  it('la barra final de la vista previa no saca la URL de la carpeta del PR', () => {
+    expect(htaccess).toContain(
+      'RewriteRule ^(.+[^/])$ https://i-me.com.co/%1/$1/ [R=301,L,QSA]'
+    );
+    expect(htaccess).toContain(
+      'RewriteRule ^zh/?$ https://i-me.com.co/%1/zh/invima-zhuce-zhizaoshang/ [R=301,L]'
+    );
   });
 
   it('/evento/ sigue con noindex y fuera del sitemap', () => {

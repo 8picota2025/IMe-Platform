@@ -15,9 +15,14 @@ import QuoteRequestModal from '../components/QuoteRequestModal.astro';
 import MobileCommercialBar from '../components/MobileCommercialBar.astro';
 import PWABanner from '../components/PWABanner.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import InvimaLandingChrome from '../components/InvimaLandingChrome.astro';
 import '../styles/recorrido.css';
 import type { Locale } from '../i18n/utils';
 import { t } from '../i18n/utils';
+import {
+  chromeLandingInvima,
+  type InvimaChromeLocale,
+} from '../data/invima-landing-chrome';
 
 interface Props {
   title: string;
@@ -46,6 +51,9 @@ interface Props {
   /** Landing ZH: no cargar scripts de Google en el render. */
   sinAnaliticaGoogle?: boolean;
   baidu?: { keywords: string };
+  /** Solo landings INVIMA ZH/PT/JA/DE/KO: chrome propio y sin chat ni carrito. */
+  chromeInvima?: InvimaChromeLocale | undefined;
+  chromeWhatsappPrefill?: string;
 }
 
 const {
@@ -72,7 +80,10 @@ const {
   alternatesOverride,
   sinAnaliticaGoogle = false,
   baidu,
+  chromeInvima,
+  chromeWhatsappPrefill = '',
 } = Astro.props;
+const chromeLanding = chromeInvima ? chromeLandingInvima(chromeInvima) : null;
 
 const commercialBarAllowed =
   currentPath === '/es' ||
@@ -114,28 +125,56 @@ const commercialBarAllowed =
   <body class:list={{ 'has-mobile-commercial-bar': commercialBarAllowed }}>
     {!sinAnaliticaGoogle && <AnalyticsNoScript />}
     <!-- Skip link de accesibilidad -->
-    <a href="#main-content" class="skip-link">{t(locale, 'accesibilidad.saltar_contenido')}</a>
+    <a href="#main-content" class="skip-link"
+      >{chromeLanding?.skip ?? t(locale, 'accesibilidad.saltar_contenido')}</a
+    >
     <!-- Justo después del skip link: es position:fixed, pero su lugar en el DOM
          define el orden de Tab; al final del body quedaba a >100 Tabs. -->
-    {!sinAnaliticaGoogle && <ConsentBanner locale={locale} />}
+    {
+      chromeLanding && chromeInvima ? (
+        <ConsentBanner locale={locale} textos={chromeLanding.consent} />
+      ) : (
+        !sinAnaliticaGoogle && <ConsentBanner locale={locale} />
+      )
+    }
 
-    <Navbar locale={locale} currentPath={currentPath} monolingual={monolingual} />
+    {
+      chromeInvima ? (
+        <InvimaLandingChrome
+          locale={chromeInvima}
+          parte="header"
+          whatsappPrefill={chromeWhatsappPrefill}
+        />
+      ) : (
+        <Navbar locale={locale} currentPath={currentPath} monolingual={monolingual} />
+      )
+    }
 
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
 
-    <Footer
-      locale={locale}
-      ocultarMencionesInvima={ocultarMencionesInvima}
-      ocultarEnlaceTelepresencia={ocultarEnlaceTelepresencia}
-    />
-    {showAsesor && <Asesor locale={locale} />}
-    <Carrito locale={locale} />
-    <CotizacionDrawer locale={locale} />
-    {showQuoteRequest && <QuoteRequestModal locale={locale} />}
-    {commercialBarAllowed && <MobileCommercialBar locale={locale} />}
-    <PWABanner />
+    {
+      chromeInvima ? (
+        <InvimaLandingChrome
+          locale={chromeInvima}
+          parte="footer"
+          whatsappPrefill={chromeWhatsappPrefill}
+        />
+      ) : (
+        <Footer
+          locale={locale}
+          ocultarMencionesInvima={ocultarMencionesInvima}
+          ocultarEnlaceTelepresencia={ocultarEnlaceTelepresencia}
+        />
+      )
+    }
+    {showAsesor && !chromeInvima && <Asesor locale={locale} />}
+    {!chromeInvima && <Carrito locale={locale} />}
+    {!chromeInvima && <CotizacionDrawer locale={locale} />}
+    {showQuoteRequest && !chromeInvima && <QuoteRequestModal locale={locale} />}
+    {commercialBarAllowed && !chromeInvima && <MobileCommercialBar locale={locale} />}
+    {!chromeInvima && <PWABanner />}
 
     <!-- Lenis smooth scroll + GSAP init -->
     <script>

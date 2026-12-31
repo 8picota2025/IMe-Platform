@@ -29,7 +29,7 @@ export const INVIMA_LANDING_HREFLANG: Record<InvimaLandingLocale, string> = {
 export const INVIMA_LANDING_HTML_LANG: Record<InvimaLandingLocale, string> = {
   es: 'es',
   en: 'en',
-  zh: 'zh-CN',
+  zh: 'zh-Hans',
   pt: 'pt-BR',
   ja: 'ja',
   de: 'de',

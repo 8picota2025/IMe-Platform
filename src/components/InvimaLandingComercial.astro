@@ -37,6 +37,8 @@ const content = copyLandingInvima(locale);
 const path = INVIMA_LANDING_PATHS[locale];
 const canonical = buildCanonical(path);
 const chromeLocale: Locale = locale === 'es' ? 'es' : 'en';
+const chromeInvima =
+  locale === 'pt' || locale === 'ja' || locale === 'de' || locale === 'ko' ? locale : undefined;
 const formAnchor = 'invima-fabricantes-form';
 const whatsappHref = buildWhatsAppHref(content.whatsappPrefill);
 const wechatId = locale === 'en' ? INVIMA_ZH_WECHAT_ID.trim() : '';
@@ -88,6 +90,8 @@ const alternates = alternatesLandingInvima().map(item => ({
   jsonLd={jsonLd}
   monolingual={locale !== 'es' && locale !== 'en'}
   alternatesOverride={alternates}
+  chromeInvima={chromeInvima}
+  chromeWhatsappPrefill={content.whatsappPrefill}
   lcpImage="/assets/img/registro-sanitario-invima-fabricantes.webp"
 >
   <article class="site-faithful ifl" data-ifl-root>
@@ -96,7 +100,7 @@ const alternates = alternatesLandingInvima().map(item => ({
         INVIMA_LANDING_LOCALES.map(code => (
           <a
             href={INVIMA_LANDING_PATHS[code]}
-            hreflang={code === 'zh' ? 'zh-CN' : code}
+            hreflang={code === 'zh' ? 'zh-Hans' : code}
             aria-current={code === locale ? 'page' : undefined}
           >
             {INVIMA_LANDING_NAV[code]}
@@ -106,10 +110,10 @@ const alternates = alternatesLandingInvima().map(item => ({
     </nav>
 
     <header class="ifl-hero" aria-labelledby="ifl-h1">
-      <div class="ifl-hero__bg" aria-hidden="true">
+      <div class="ifl-hero__bg">
         <img
           src="/assets/img/registro-sanitario-invima-fabricantes.webp"
-          alt=""
+          alt={content.heroAlt}
           width="1600"
           height="900"
           loading="eager"
@@ -287,6 +291,7 @@ const alternates = alternatesLandingInvima().map(item => ({
               <InvimaFabricanteForm
                 locale={chromeLocale}
                 legalLocale={chromeLocale}
+                uiLocale={chromeInvima}
                 primaryCta={content.primaryCta}
                 projectOptions={content.projectOptions}
                 labels={content.form}

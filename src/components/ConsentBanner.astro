@@ -7,12 +7,42 @@
 import type { Locale } from '../i18n/utils';
 import { t, getLocalizedPath } from '../i18n/utils';
 
-interface Props {
-  locale: Locale;
+interface ConsentTextos {
+  titulo: string;
+  cuerpo: string;
+  aceptar: string;
+  rechazar: string;
+  personalizar: string;
+  guardar: string;
+  necesariaTitulo: string;
+  necesariaDesc: string;
+  analiticaTitulo: string;
+  analiticaDesc: string;
+  masInfo: string;
+  cookiesHref: string;
 }
 
-const { locale } = Astro.props;
-const cookiesPolicyHref = getLocalizedPath('/legal/cookies/', locale);
+interface Props {
+  locale: Locale;
+  /** Textos de las landings INVIMA que no son ES/EN. La lógica del aviso no cambia. */
+  textos?: ConsentTextos;
+}
+
+const { locale, textos } = Astro.props;
+const cookiesPolicyHref = textos?.cookiesHref ?? getLocalizedPath('/legal/cookies/', locale);
+const copy = {
+  titulo: textos?.titulo ?? t(locale, 'consent.titulo'),
+  cuerpo: textos?.cuerpo ?? t(locale, 'consent.cuerpo'),
+  aceptar: textos?.aceptar ?? t(locale, 'consent.aceptar'),
+  rechazar: textos?.rechazar ?? t(locale, 'consent.rechazar'),
+  personalizar: textos?.personalizar ?? t(locale, 'consent.personalizar'),
+  guardar: textos?.guardar ?? t(locale, 'consent.guardar_preferencias'),
+  necesariaTitulo: textos?.necesariaTitulo ?? t(locale, 'consent.categoria_necesaria_titulo'),
+  necesariaDesc: textos?.necesariaDesc ?? t(locale, 'consent.categoria_necesaria_desc'),
+  analiticaTitulo: textos?.analiticaTitulo ?? t(locale, 'consent.categoria_analitica_titulo'),
+  analiticaDesc: textos?.analiticaDesc ?? t(locale, 'consent.categoria_analitica_desc'),
+  masInfo: textos?.masInfo ?? t(locale, 'consent.mas_info'),
+};
 ---
 
 <div
@@ -25,16 +55,16 @@ const cookiesPolicyHref = getLocalizedPath('/legal/cookies/', locale);
   aria-labelledby="ime-consent-title"
 >
   <div class="ime-consent-banner__card">
-    <p id="ime-consent-title" class="ime-consent-banner__title">{t(locale, 'consent.titulo')}</p>
-    <p class="ime-consent-banner__body">{t(locale, 'consent.cuerpo')}</p>
+    <p id="ime-consent-title" class="ime-consent-banner__title">{copy.titulo}</p>
+    <p class="ime-consent-banner__body">{copy.cuerpo}</p>
 
     <div id="ime-consent-panel" class="ime-consent-banner__panel" hidden>
       <div class="ime-consent-banner__category">
         <label>
           <input type="checkbox" checked disabled />
           <span>
-            <strong>{t(locale, 'consent.categoria_necesaria_titulo')}</strong>
-            <small>{t(locale, 'consent.categoria_necesaria_desc')}</small>
+            <strong>{copy.necesariaTitulo}</strong>
+            <small>{copy.necesariaDesc}</small>
           </span>
         </label>
       </div>
@@ -42,8 +72,8 @@ const cookiesPolicyHref = getLocalizedPath('/legal/cookies/', locale);
         <label>
           <input type="checkbox" id="ime-consent-analytics-toggle" />
           <span>
-            <strong>{t(locale, 'consent.categoria_analitica_titulo')}</strong>
-            <small>{t(locale, 'consent.categoria_analitica_desc')}</small>
+            <strong>{copy.analiticaTitulo}</strong>
+            <small>{copy.analiticaDesc}</small>
           </span>
         </label>
       </div>
@@ -51,7 +81,7 @@ const cookiesPolicyHref = getLocalizedPath('/legal/cookies/', locale);
 
     <div class="ime-consent-banner__actions">
       <a href={cookiesPolicyHref} class="ime-consent-banner__link"
-        >{t(locale, 'consent.mas_info')}</a
+        >{copy.masInfo}</a
       >
       <div class="ime-consent-banner__buttons">
         <button
@@ -59,14 +89,14 @@ const cookiesPolicyHref = getLocalizedPath('/legal/cookies/', locale);
           id="ime-consent-customize"
           class="ime-consent-banner__btn ime-consent-banner__btn--ghost"
         >
-          {t(locale, 'consent.personalizar')}
+          {copy.personalizar}
         </button>
         <button
           type="button"
           id="ime-consent-reject"
           class="ime-consent-banner__btn ime-consent-banner__btn--ghost"
         >
-          {t(locale, 'consent.rechazar')}
+          {copy.rechazar}
         </button>
         <button
           type="button"
@@ -74,14 +104,14 @@ const cookiesPolicyHref = getLocalizedPath('/legal/cookies/', locale);
           class="ime-consent-banner__btn ime-consent-banner__btn--ghost"
           hidden
         >
-          {t(locale, 'consent.guardar_preferencias')}
+          {copy.guardar}
         </button>
         <button
           type="button"
           id="ime-consent-accept"
           class="ime-consent-banner__btn ime-consent-banner__btn--primary"
         >
-          {t(locale, 'consent.aceptar')}
+          {copy.aceptar}
         </button>
       </div>
     </div>
