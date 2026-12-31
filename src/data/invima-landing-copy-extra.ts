@@ -2,7 +2,7 @@
  * Copias ZH, PT, JA, DE y KO de la landing INVIMA para fabricantes.
  * Mismo esquema que español e inglés. Sin tarifas ni promesa de aprobación.
  */
-import { textoRutaIme, type InvimaLandingCopy } from './invima-landing-copy';
+import type { InvimaLandingCopy } from './invima-landing-copy';
 
 export const ZH: InvimaLandingCopy = {
   heroAlt: '哥伦比亚医疗器械注册服务说明图，画面为设备资料准备场景',
@@ -303,14 +303,14 @@ export const PT: InvimaLandingCopy = {
   rolesTitle: 'Titular, importador e CCAA',
   rolesBody: [
     'O titular é quem figura no registro sanitário. O fabricante produz o equipamento. O importador introduz o produto na Colômbia. Esses papéis podem coincidir ou não.',
-    `Um fabricante estrangeiro costuma precisar definir titular e importador antes de vender. ${textoRutaIme('A I-ME avalia com você a rota (titularidade, importação e CCAA).', 'A I-ME pode avaliar se atua como titular, representante ou importador. Essa possibilidade é confirmada na proposta, não nesta página.')}`,
-    'O CCAA é o certificado de capacidade de armazenamento e acondicionamento expedido pelo INVIMA. Os estabelecimentos importadores e comercializadores de dispositivos médicos devem cumprir os requisitos de capacidade de armazenamento e acondicionamento. Se o seu esquema de importação tiver alguma particularidade, ela é revista com o produto e com a norma vigente.',
+    'É preciso definir desde o início quem será o titular e quem será o importador, porque isso muda os documentos e a carta de autorização. A I-ME pode atuar como importadora e distribuidora e, se for necessário, como titular do registro. A I-ME quer ser mais um distribuidor, não exclusivo, para que a marca do fabricante cresça o máximo possível na Colômbia. A I-ME não é dona do registro da marca.',
+    'O CCAA é o certificado de capacidade de armazenamento e acondicionamento expedido pelo INVIMA. Os estabelecimentos importadores e comercializadores de dispositivos médicos devem cumprir os requisitos de capacidade de armazenamento e acondicionamento. A I-ME tem CCAA (Certificado de Capacidade de Armazenamento e Acondicionamento). Se o seu esquema de importação tiver alguma particularidade, ela é revista com o produto e com a norma vigente.',
   ],
   docsTitle: 'Documentos habituais',
   docsIntro:
     'Lista orientativa. Nem todo produto pede o mesmo conjunto. A lista final é confirmada na avaliação.',
   docs: [
-    'Certificado de livre venda expedido pela autoridade competente do país de origem. Se o produto não for vendido no país de origem, o certificado de um país de referência ou o documento da autoridade competente admitido pela norma. Um certificado de exportação não substitui o certificado de livre venda.',
+    'O certificado de livre venda deve listar exatamente os modelos e o fabricante. É expedido pela autoridade competente do país de origem. Se o produto não for vendido no país de origem, o certificado de um país de referência ou o documento da autoridade competente admitido pela norma. Um certificado de exportação não substitui o certificado de livre venda.',
     'Autorização ou procuração do fabricante, quando o titular não é o próprio fabricante.',
     'Certificados de qualidade do fabricante, se o caso os exigir.',
     'Documentação técnica do produto e do uso pretendido.',
@@ -328,7 +328,7 @@ export const PT: InvimaLandingCopy = {
     },
     {
       q: 'O que é o CCAA e quem deve tê-lo?',
-      a: 'O CCAA é o certificado de capacidade de armazenamento e acondicionamento expedido pelo INVIMA. Os estabelecimentos importadores e comercializadores de dispositivos médicos devem cumprir os requisitos de capacidade de armazenamento e acondicionamento. Se o seu esquema de importação tiver alguma particularidade, ela é revista com o produto e com a norma vigente.',
+      a: 'O CCAA é o certificado de capacidade de armazenamento e acondicionamento expedido pelo INVIMA. Os estabelecimentos importadores e comercializadores de dispositivos médicos devem cumprir os requisitos de capacidade de armazenamento e acondicionamento. A I-ME tem CCAA (Certificado de Capacidade de Armazenamento e Acondicionamento). Se o seu esquema de importação tiver alguma particularidade, ela é revista com o produto e com a norma vigente.',
     },
     {
       q: 'Quais documentos preciso e em que idioma?',
@@ -364,7 +364,15 @@ export const PT: InvimaLandingCopy = {
     },
     {
       q: 'Posso trocar de importador?',
-      a: 'Em muitos casos é possível incluir ou trocar importadores por meio de uma alteração do registro. É preciso rever o ato vigente e os documentos do novo importador. A I-ME avalia essa troca quando ela faz parte do serviço.',
+      a: 'Os direitos de importação e a titularidade são coisas distintas: o fabricante pode autorizar vários importadores sob o mesmo registro. Em muitos casos é possível incluir ou trocar importadores por meio de uma alteração do registro. É preciso rever o ato vigente e os documentos do novo importador. A I-ME avalia essa troca quando ela faz parte do serviço.',
+    },
+    {
+      q: 'Em nome de quem o INVIMA expede o registro?',
+      a: 'O INVIMA expede o registro em nome do titular. Quem gerencia o trâmite não se torna dono do registro, e o registro de outro país não é transferido para a Colômbia.',
+    },
+    {
+      q: 'Vários modelos podem ir em um só registro?',
+      a: 'Vários modelos podem ir em um só registro se compartilharem titular, fabricante, classe de risco, denominação genérica e uso pretendido, e se as diferenças não afetarem a segurança (Decreto 4725 de 2005, art. 28, e Circular 500-1298-2013). Caso contrário, cada modelo precisa do próprio registro.',
     },
     {
       q: 'A I-ME garante a aprovação?',
@@ -372,7 +380,7 @@ export const PT: InvimaLandingCopy = {
     },
     {
       q: 'A I-ME também distribui ou vende meus equipamentos na Colômbia?',
-      a: 'A I-ME é importadora e distribuidora de equipamentos biomédicos. A distribuição é avaliada à parte do registro e não o substitui. Se o seu projeto combina os dois, isso entra na proposta.',
+      a: 'A I-ME é importadora e distribuidora de equipamentos biomédicos. Quer ser mais um distribuidor, não exclusivo, para que a marca do fabricante cresça o máximo possível na Colômbia. A distribuição é avaliada à parte do registro e não o substitui. A I-ME não é dona do registro da marca.',
     },
   ],
   guidesTitle: 'Guias informativos',

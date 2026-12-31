@@ -6,7 +6,7 @@ Este archivo no es visible en la web.
 
 No hay tarifas, honorarios, plazos garantizados ni porcentajes de aprobación.
 
-`INVIMA_AFIRMAR_ROLES_Y_CCAA` está en `false`. La landing no afirma que I-ME asuma un rol ni que tenga CCAA vigente. El texto afirmativo queda detrás de ese flag, hasta que Shoky confirme roles y CCAA.
+Shoky confirmó el punto 20. Las landings afirman que I-ME tiene CCAA, sin número ni fecha, y que puede actuar como importador y distribuidor y, si hace falta, como titular. I-ME se presenta como un distribuidor más, no exclusivo, y no como dueño del registro de la marca.
 
 ## Lista del brief (1–21)
 
@@ -76,10 +76,12 @@ No hay tarifas, honorarios, plazos garantizados ni porcentajes de aprobación.
     - ES: «El registro colombiano aplica en Colombia; el alcance en otros países se confirma en la propuesta.»
     - EN: «A Colombian registration applies in Colombia. Scope in other countries is confirmed in the proposal.»
 
-20. **Roles que puede asumir I-ME.** Corregido en lo comercial. No se afirma CCAA vigente.
-    - Publicado: «I-ME evalúa con usted la ruta (titularidad, importación y CCAA).»
-    - EN: «I-ME reviews the route with you (holder, import and CCAA).»
-    - El texto anterior, que habla de evaluar si I-ME actúa como titular, representante o importador, queda detrás de `INVIMA_AFIRMAR_ROLES_Y_CCAA`.
+20. **Roles que puede asumir I-ME y CCAA.** Corregido. Shoky confirmó el CCAA y los roles. No se publica número ni fecha del CCAA.
+    - ES: «I-ME puede actuar como importador y distribuidor y, si hace falta, como titular del registro. I-ME quiere ser un distribuidor más, no exclusivo, para que la marca del fabricante crezca todo lo posible en Colombia. I-ME no es dueño del registro de la marca.»
+    - ES: «I-ME tiene CCAA (Certificado de Capacidad de Almacenamiento y Acondicionamiento).»
+    - EN: «I-ME can act as importer and distributor and, if needed, as holder of the registration. I-ME wants to be one more distributor, not an exclusive one, so the manufacturer’s brand can grow as much as possible in Colombia. I-ME is not the owner of the brand’s registration.»
+    - EN: «I-ME holds a CCAA (storage and conditioning capacity certificate).»
+    - El mismo mensaje está en PT, JA, DE, KO y ZH.
 
 21. **Certificado de no obligatoriedad.** OK. No se publica.
 
@@ -93,9 +95,19 @@ No hay tarifas, honorarios, plazos garantizados ni porcentajes de aprobación.
 
 24. **Coste.** OK. No publica cifras.
 
-25. **Distribución.** OK.
-    - ES: «I-ME es importador y distribuidor de equipos biomédicos. La distribución se evalúa aparte del registro y no lo sustituye.»
-    - EN: «I-ME is an importer and distributor of biomedical equipment. Distribution is assessed separately from registration and does not replace it.»
+25. **Distribución.** Corregido. La distribución no sustituye el registro, y I-ME no se presenta como distribuidor exclusivo.
+    - ES: «I-ME es importador y distribuidor de equipos biomédicos. Quiere ser un distribuidor más, no exclusivo, para que la marca del fabricante crezca todo lo posible en Colombia. La distribución se evalúa aparte del registro y no lo sustituye. I-ME no es dueño del registro de la marca.»
+    - EN: «I-ME is an importer and distributor of biomedical equipment. It wants to be one more distributor, not an exclusive one, so the manufacturer’s brand can grow as much as possible in Colombia. Distribution is assessed separately from registration and does not replace it. I-ME is not the owner of the brand’s registration.»
+
+## Preguntas añadidas tras la confirmación de roles
+
+Estas frases son generales. No nombran clientes ni casos.
+
+- **Titular del registro.** ES: «INVIMA expide el registro a nombre del titular. Quien gestiona el trámite no se convierte en dueño del registro, y el registro de otro país no se traslada a Colombia.» EN: «INVIMA issues the registration in the holder’s name. Whoever manages the filing does not become the owner of the registration, and a registration from another country is not transferred to Colombia.»
+- **Importadores y titularidad.** ES: «Los derechos de importación y la titularidad son cosas distintas: el fabricante puede autorizar varios importadores bajo el mismo registro.» EN: «Import rights and holder status are different things: the manufacturer can authorize several importers under the same registration.» Está en la FAQ de cambio de importador y entra en el FAQPage.
+- **Varios modelos.** ES: «Varios modelos pueden ir en un solo registro si comparten titular, fabricante, clase de riesgo, denominación genérica y uso previsto, y sus diferencias no afectan la seguridad (Decreto 4725 de 2005, art. 28, y Circular 500-1298-2013). Si no, cada modelo necesita su propio registro.» EN: «Several models can go on one registration if they share the holder, manufacturer, risk class, generic name and intended use, and their differences do not affect safety (Decree 4725 of 2005, art. 28, and Circular 500-1298-2013). Otherwise, each model needs its own registration.» Entra en el FAQPage.
+- **Titular e importador desde el inicio.** ES: «Hay que definir desde el principio quién será el titular y quién el importador, porque eso cambia los documentos y la carta de autorización.» EN: «The holder and the importer must be defined from the start, because that changes the documents and the authorization letter.»
+- **Certificado de venta libre.** ES: «El certificado de venta libre debe listar exactamente los modelos y el fabricante.» Se mantiene que un certificado de exportación no lo reemplaza. EN: «The certificate of free sale must list exactly the models and the manufacturer.»
 
 ## Portugués, japonés, alemán y coreano
 
@@ -115,7 +127,7 @@ Corregido. Esas landings recogen las mismas correcciones de los puntos 3, 5, 6, 
 - ZH-10. OK, y el ciclo aclara que el calendario de servicio no es la fecha de INVIMA.
 - ZH-11. OK.
 - ZH-12. OK.
-- ZH-13. OK. No promete un rol.
+- ZH-13. Corregido. «I-ME可以作为进口商和经销商，必要时也可以作为注册证持有人。I-ME希望成为众多经销商之一，而不是独家经销商，以便制造商的品牌在哥伦比亚尽可能成长。I-ME不是该品牌注册证的所有者。»
 - ZH-14. OK. «不能。审批结果由INVIMA决定。»
 
 También: «公司信息：» sustituye «I-ME的公开信息是：». `lang` y hreflang de la landing china quedan en `zh-Hans`.

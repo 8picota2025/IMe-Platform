@@ -105,6 +105,19 @@ describe('landings INVIMA: hreflang, 301, FAQ y evento', () => {
     );
   });
 
+  it('afirma CCAA y roles sin exclusividad ni número de certificado', () => {
+    const es = copyLandingInvima('es');
+    const texto = JSON.stringify(es);
+    expect(texto).toContain('I-ME tiene CCAA');
+    expect(texto).toContain('un distribuidor más, no exclusivo');
+    expect(texto).toContain('no es dueño del registro de la marca');
+    expect(texto).toContain('Circular 500-1298-2013');
+    expect(texto).not.toMatch(/CCAA\s*(n[úu]mero|No\.|Nº)\s*\d/i);
+    expect(texto).not.toContain('distribuidor exclusivo de');
+    expect(JSON.stringify(INVIMA_ZH)).toContain('I-ME持有CCAA');
+    expect(JSON.stringify(INVIMA_ZH)).toContain('不是独家经销商');
+  });
+
   it('/evento/ sigue con noindex y fuera del sitemap', () => {
     expect(eventPage).toContain('noindex={true}');
     expect(isIndexableSitemapUrl('https://i-me.com.co/evento/')).toBe(false);

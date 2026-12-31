@@ -2,7 +2,7 @@
  * Copias JA, DE y KO de la landing INVIMA para fabricantes.
  * La versión china vive en su propio archivo y no se genera desde aquí.
  */
-import { textoRutaIme, type InvimaLandingCopy } from './invima-landing-copy';
+import type { InvimaLandingCopy } from './invima-landing-copy';
 
 const GUIDES_JA = [
   { title: 'INVIMAガイド（英語）', href: '/en/knowledge/topic/invima-regulation/' },
@@ -129,14 +129,14 @@ export const JA: InvimaLandingCopy = {
   rolesTitle: '名義人、輸入者、CCAA',
   rolesBody: [
     '名義人は衛生登録に記載される当事者です。メーカーは機器を製造します。輸入者は製品をコロンビアに持ち込みます。これらの役割は同じ当事者のことも、別の当事者のこともあります。',
-    `海外メーカーは、販売前に名義人と輸入者を決める必要があるのが一般的です。${textoRutaIme('I-ME は、名義、輸入、CCAA の経路を一緒に評価します。', 'I-ME は、名義人、代表、輸入者として関与できるかを評価できます。可否は提案で確認し、このページでは断定しません。')}`,
-    'CCAA は INVIMA が交付する保管・調整能力証明（CCAA）です。医療機器を輸入し販売する事業所は、保管・調整能力の要件を満たす必要があります。輸入の組み立てに特別な事情がある場合は、製品と現行規則に照らして確認します。',
+    '名義人と輸入者は最初に決める必要があります。それによって書類と授権書が変わるためです。I-ME は輸入者および販売者として、必要な場合は登録の名義人として関与できます。I-ME は独占販売者ではなく、もう一つの販売者でありたいと考えています。メーカーのブランドがコロンビアでできるだけ伸びるようにするためです。I-ME はブランドの登録の所有者ではありません。',
+    'CCAA は INVIMA が交付する保管・調整能力証明（CCAA）です。医療機器を輸入し販売する事業所は、保管・調整能力の要件を満たす必要があります。I-ME は CCAA（保管・調整能力証明）を持っています。輸入の組み立てに特別な事情がある場合は、製品と現行規則に照らして確認します。',
   ],
   docsTitle: 'よく求められる書類',
   docsIntro:
     '参考リストです。すべての製品が同じ書類を求めるわけではありません。最終リストは評価で確認します。',
   docs: [
-    '原産国の権限ある当局が発行した自由販売証明。製品が原産国で販売されていない場合は、参照国の証明、または規則が認める権限当局の文書。輸出証明は自由販売証明の代わりにはなりません。',
+    '自由販売証明には、型式とメーカーを正確に記載する必要があります。原産国の権限ある当局が発行します。製品が原産国で販売されていない場合は、参照国の証明、または規則が認める権限当局の文書。輸出証明は自由販売証明の代わりにはなりません。',
     '名義人がメーカー自身でない場合の、メーカー授権または委任。',
     '案件が求める場合の、メーカーの品質証明。',
     '製品の技術資料と使用目的。',
@@ -154,7 +154,7 @@ export const JA: InvimaLandingCopy = {
     },
     {
       q: 'CCAA とは何ですか。誰が持つ必要がありますか？',
-      a: 'CCAA は INVIMA が交付する保管・調整能力証明（CCAA）です。医療機器を輸入し販売する事業所は、保管・調整能力の要件を満たす必要があります。輸入の組み立てに特別な事情がある場合は、製品と現行規則に照らして確認します。',
+      a: 'CCAA は INVIMA が交付する保管・調整能力証明（CCAA）です。医療機器を輸入し販売する事業所は、保管・調整能力の要件を満たす必要があります。I-ME は CCAA（保管・調整能力証明）を持っています。輸入の組み立てに特別な事情がある場合は、製品と現行規則に照らして確認します。',
     },
     {
       q: 'どの書類が必要で、何語ですか？',
@@ -190,7 +190,15 @@ export const JA: InvimaLandingCopy = {
     },
     {
       q: '輸入者を変更できますか？',
-      a: '多くの場合、登録の変更により輸入者を追加または変更できます。現行の処分と新しい輸入者の書類を確認する必要があります。サービス範囲に含まれる場合、I-ME がその変更を評価します。',
+      a: '輸入の権利と名義は別のものです。メーカーは同じ登録のもとで複数の輸入者を授権できます。多くの場合、登録の変更により輸入者を追加または変更できます。現行の処分と新しい輸入者の書類を確認する必要があります。サービス範囲に含まれる場合、I-ME がその変更を評価します。',
+    },
+    {
+      q: 'INVIMA は誰の名義で登録を交付しますか？',
+      a: 'INVIMA は名義人の名前で登録を交付します。手続きを行う者は登録の所有者にはならず、他国の登録がコロンビアへ移ることもありません。',
+    },
+    {
+      q: '複数の型式を一つの登録にまとめられますか？',
+      a: '名義人、メーカー、リスククラス、一般的名称、使用目的が同じで、違いが安全性に影響しない場合、複数の型式を一つの登録にまとめられます（2005 年政令 4725 第 28 条、および通達 500-1298-2013）。そうでない場合、各型式にそれぞれの登録が必要です。',
     },
     {
       q: 'I-ME は承認を保証しますか？',
@@ -198,7 +206,7 @@ export const JA: InvimaLandingCopy = {
     },
     {
       q: 'I-ME はコロンビアで機器の販売もしますか？',
-      a: 'I-ME は生物医学機器の輸入者であり販売者です。販売は登録とは別に評価し、登録の代わりにはなりません。両方が必要な場合は提案で扱います。',
+      a: 'I-ME は生物医学機器の輸入者であり販売者です。独占ではなく、もう一つの販売者でありたいと考えています。メーカーのブランドがコロンビアでできるだけ伸びるようにするためです。販売は登録とは別に評価し、登録の代わりにはなりません。I-ME はブランドの登録の所有者ではありません。',
     },
   ],
   guidesTitle: '参考ガイド',
@@ -352,14 +360,14 @@ export const DE: InvimaLandingCopy = {
   rolesTitle: 'Inhaber, Importeur und CCAA',
   rolesBody: [
     'Der Inhaber ist die Partei auf der Gesundheitsregistrierung. Der Hersteller fertigt das Gerät. Der Importeur bringt das Produkt nach Kolumbien. Diese Rollen können zusammenfallen oder getrennt sein.',
-    `Ein ausländischer Hersteller muss Inhaber und Importeur in der Regel vor dem Verkauf festlegen. ${textoRutaIme('I-ME bewertet mit Ihnen den Weg (Inhaberschaft, Import und CCAA).', 'I-ME kann prüfen, ob es als Inhaber, Vertreter oder Importeur auftritt. Das wird im Angebot bestätigt, nicht auf dieser Seite.')}`,
-    'Das CCAA ist das von INVIMA ausgestellte Zertifikat über Lager- und Konditionierungskapazität. Betriebe, die Medizinprodukte einführen und vertreiben, müssen die Anforderungen an Lager- und Konditionierungskapazität erfüllen. Hat Ihr Importaufbau eine Besonderheit, prüfen wir sie am Produkt und an den geltenden Regeln.',
+    'Inhaber und Importeur müssen von Anfang an feststehen, weil sich dadurch die Unterlagen und das Autorisierungsschreiben ändern. I-ME kann als Importeur und Händler auftreten und, wenn nötig, als Inhaber der Registrierung. I-ME möchte ein weiterer Händler sein, kein exklusiver, damit die Marke des Herstellers in Kolumbien so weit wie möglich wachsen kann. I-ME ist nicht Eigentümer der Registrierung der Marke.',
+    'Das CCAA ist das von INVIMA ausgestellte Zertifikat über Lager- und Konditionierungskapazität. Betriebe, die Medizinprodukte einführen und vertreiben, müssen die Anforderungen an Lager- und Konditionierungskapazität erfüllen. I-ME hat ein CCAA (Zertifikat über Lager- und Konditionierungskapazität). Hat Ihr Importaufbau eine Besonderheit, prüfen wir sie am Produkt und an den geltenden Regeln.',
   ],
   docsTitle: 'Übliche Unterlagen',
   docsIntro:
     'Die Liste ist orientierend. Nicht jedes Produkt braucht dieselben Unterlagen. Die endgültige Liste wird in der Bewertung bestätigt.',
   docs: [
-    'Freiverkaufszertifikat der zuständigen Behörde des Ursprungslands. Wird das Produkt im Ursprungsland nicht verkauft, das Zertifikat eines Referenzlands oder das von der Regel zugelassene Dokument der zuständigen Behörde. Ein Exportzertifikat ersetzt das Freiverkaufszertifikat nicht.',
+    'Das Freiverkaufszertifikat muss genau die Modelle und den Hersteller nennen. Es wird von der zuständigen Behörde des Ursprungslands ausgestellt. Wird das Produkt im Ursprungsland nicht verkauft, das Zertifikat eines Referenzlands oder das von der Regel zugelassene Dokument der zuständigen Behörde. Ein Exportzertifikat ersetzt das Freiverkaufszertifikat nicht.',
     'Herstellerautorisierung oder Vollmacht, wenn der Inhaber nicht der Hersteller ist.',
     'Qualitätszertifikate des Herstellers, wenn der Fall sie verlangt.',
     'Technische Unterlagen und Zweckbestimmung.',
@@ -377,7 +385,7 @@ export const DE: InvimaLandingCopy = {
     },
     {
       q: 'Was ist das CCAA und wer muss es haben?',
-      a: 'Das CCAA ist das von INVIMA ausgestellte Zertifikat über Lager- und Konditionierungskapazität. Betriebe, die Medizinprodukte einführen und vertreiben, müssen die Anforderungen an Lager- und Konditionierungskapazität erfüllen. Hat Ihr Importaufbau eine Besonderheit, prüfen wir sie am Produkt und an den geltenden Regeln.',
+      a: 'Das CCAA ist das von INVIMA ausgestellte Zertifikat über Lager- und Konditionierungskapazität. Betriebe, die Medizinprodukte einführen und vertreiben, müssen die Anforderungen an Lager- und Konditionierungskapazität erfüllen. I-ME hat ein CCAA (Zertifikat über Lager- und Konditionierungskapazität). Hat Ihr Importaufbau eine Besonderheit, prüfen wir sie am Produkt und an den geltenden Regeln.',
     },
     {
       q: 'Welche Unterlagen brauche ich und in welcher Sprache?',
@@ -413,7 +421,15 @@ export const DE: InvimaLandingCopy = {
     },
     {
       q: 'Kann ich den Importeur wechseln?',
-      a: 'In vielen Fällen können Importeure durch eine Änderung der Registrierung ergänzt oder gewechselt werden. Der geltende Akt und die Unterlagen des neuen Importeurs müssen geprüft werden. I-ME bewertet diesen Wechsel, wenn er Teil des Service ist.',
+      a: 'Importrechte und Inhaberschaft sind verschiedene Dinge: Der Hersteller kann mehrere Importeure unter derselben Registrierung autorisieren. In vielen Fällen können Importeure durch eine Änderung der Registrierung ergänzt oder gewechselt werden. Der geltende Akt und die Unterlagen des neuen Importeurs müssen geprüft werden. I-ME bewertet diesen Wechsel, wenn er Teil des Service ist.',
+    },
+    {
+      q: 'Auf wessen Namen stellt INVIMA die Registrierung aus?',
+      a: 'INVIMA stellt die Registrierung auf den Namen des Inhabers aus. Wer das Verfahren führt, wird dadurch nicht Eigentümer der Registrierung, und eine Registrierung aus einem anderen Land wird nicht nach Kolumbien übertragen.',
+    },
+    {
+      q: 'Können mehrere Modelle in einer Registrierung stehen?',
+      a: 'Mehrere Modelle können in einer Registrierung stehen, wenn sie Inhaber, Hersteller, Risikoklasse, Gattungsbezeichnung und Zweckbestimmung teilen und ihre Unterschiede die Sicherheit nicht berühren (Dekret 4725 von 2005, Art. 28, und Rundschreiben 500-1298-2013). Sonst braucht jedes Modell seine eigene Registrierung.',
     },
     {
       q: 'Garantiert I-ME die Zulassung?',
@@ -421,7 +437,7 @@ export const DE: InvimaLandingCopy = {
     },
     {
       q: 'Vertreibt oder verkauft I-ME meine Geräte auch in Kolumbien?',
-      a: 'I-ME ist Importeur und Händler biomedizinischer Geräte. Der Vertrieb wird getrennt von der Registrierung bewertet und ersetzt sie nicht. Wenn Ihr Projekt beides verbindet, behandeln wir das im Angebot.',
+      a: 'I-ME ist Importeur und Händler biomedizinischer Geräte. I-ME möchte ein weiterer Händler sein, kein exklusiver, damit die Marke des Herstellers in Kolumbien so weit wie möglich wachsen kann. Der Vertrieb wird getrennt von der Registrierung bewertet und ersetzt sie nicht. I-ME ist nicht Eigentümer der Registrierung der Marke.',
     },
   ],
   guidesTitle: 'Informationsleitfäden',
@@ -568,14 +584,14 @@ export const KO: InvimaLandingCopy = {
   rolesTitle: '명의자, 수입자, CCAA',
   rolesBody: [
     '명의자는 위생 등록에 기재된 당사자입니다. 제조사는 장비를 생산합니다. 수입자는 제품을 콜롬비아로 반입합니다. 이 역할은 같을 수도, 다를 수도 있습니다.',
-    `해외 제조사는 보통 판매 전에 명의자와 수입자를 정해야 합니다. ${textoRutaIme('I-ME는 명의, 수입, CCAA 경로를 함께 평가합니다.', 'I-ME는 명의자, 대리인, 수입자로 참여할 수 있는지 평가할 수 있습니다. 가능 여부는 제안서에서 확인하며, 이 페이지에서 단정하지 않습니다.')}`,
-    'CCAA는 INVIMA가 발급하는 보관·조정 능력 증명(CCAA)입니다. 의료기기를 수입하고 판매하는 사업장은 보관·조정 능력 요건을 충족해야 합니다. 수입 구성에 특별한 사정이 있으면 제품과 현행 규칙에 비추어 확인합니다.',
+    '명의자와 수입자는 처음부터 정해야 합니다. 그에 따라 서류와 권한 서한이 달라지기 때문입니다. I-ME는 수입자이자 유통사로, 필요하면 등록 명의자로 참여할 수 있습니다. I-ME는 독점 유통사가 아니라 또 하나의 유통사가 되고자 합니다. 제조사 브랜드가 콜롬비아에서 가능한 한 성장하도록 하기 위해서입니다. I-ME는 브랜드 등록의 소유자가 아닙니다.',
+    'CCAA는 INVIMA가 발급하는 보관·조정 능력 증명(CCAA)입니다. 의료기기를 수입하고 판매하는 사업장은 보관·조정 능력 요건을 충족해야 합니다. I-ME는 CCAA(보관·조정 능력 증명)를 보유하고 있습니다. 수입 구성에 특별한 사정이 있으면 제품과 현행 규칙에 비추어 확인합니다.',
   ],
   docsTitle: '자주 요청되는 서류',
   docsIntro:
     '참고 목록입니다. 모든 제품이 같은 서류를 요구하지는 않습니다. 최종 목록은 평가에서 확인합니다.',
   docs: [
-    '원산국 관할 당국이 발급한 자유판매증명. 제품이 원산국에서 판매되지 않으면 참조국 증명 또는 규칙이 인정하는 관할 당국 문서. 수출 증명은 자유판매증명을 대체하지 않습니다.',
+    '자유판매증명에는 모델과 제조사가 정확히 기재되어야 합니다. 원산국 관할 당국이 발급합니다. 제품이 원산국에서 판매되지 않으면 참조국 증명 또는 규칙이 인정하는 관할 당국 문서. 수출 증명은 자유판매증명을 대체하지 않습니다.',
     '명의자가 제조사 본인이 아닐 때의 제조사 권한 또는 위임.',
     '사안이 요구하는 경우의 제조사 품질 증명.',
     '제품 기술 자료와 사용 목적.',
@@ -593,7 +609,7 @@ export const KO: InvimaLandingCopy = {
     },
     {
       q: 'CCAA란 무엇이며 누가 보유해야 합니까?',
-      a: 'CCAA는 INVIMA가 발급하는 보관·조정 능력 증명(CCAA)입니다. 의료기기를 수입하고 판매하는 사업장은 보관·조정 능력 요건을 충족해야 합니다. 수입 구성에 특별한 사정이 있으면 제품과 현행 규칙에 비추어 확인합니다.',
+      a: 'CCAA는 INVIMA가 발급하는 보관·조정 능력 증명(CCAA)입니다. 의료기기를 수입하고 판매하는 사업장은 보관·조정 능력 요건을 충족해야 합니다. I-ME는 CCAA(보관·조정 능력 증명)를 보유하고 있습니다. 수입 구성에 특별한 사정이 있으면 제품과 현행 규칙에 비추어 확인합니다.',
     },
     {
       q: '어떤 서류가 필요하고 어떤 언어입니까?',
@@ -629,7 +645,15 @@ export const KO: InvimaLandingCopy = {
     },
     {
       q: '수입자를 바꿀 수 있습니까?',
-      a: '많은 경우 등록 변경으로 수입자를 추가하거나 바꿀 수 있습니다. 현행 처분과 새 수입자 서류를 확인해야 합니다. 서비스 범위에 포함되면 I-ME가 그 변경을 평가합니다.',
+      a: '수입 권한과 명의는 서로 다릅니다. 제조사는 같은 등록 아래 여러 수입자에게 권한을 줄 수 있습니다. 많은 경우 등록 변경으로 수입자를 추가하거나 바꿀 수 있습니다. 현행 처분과 새 수입자 서류를 확인해야 합니다. 서비스 범위에 포함되면 I-ME가 그 변경을 평가합니다.',
+    },
+    {
+      q: 'INVIMA는 누구 명의로 등록을 발급합니까?',
+      a: 'INVIMA는 명의자 이름으로 등록을 발급합니다. 절차를 진행하는 쪽이 등록의 소유자가 되지 않으며, 다른 나라의 등록이 콜롬비아로 이전되지 않습니다.',
+    },
+    {
+      q: '여러 모델을 하나의 등록에 넣을 수 있습니까?',
+      a: '명의자, 제조사, 위험 등급, 일반 명칭, 사용 목적이 같고 차이가 안전에 영향을 주지 않으면 여러 모델을 하나의 등록에 넣을 수 있습니다(2005년 법령 4725 제28조 및 회람 500-1298-2013). 그렇지 않으면 모델마다 각각의 등록이 필요합니다.',
     },
     {
       q: 'I-ME가 승인을 보장합니까?',
@@ -637,7 +661,7 @@ export const KO: InvimaLandingCopy = {
     },
     {
       q: 'I-ME가 콜롬비아에서 장비 판매도 합니까?',
-      a: 'I-ME는 생체의공학 장비의 수입자이자 유통사입니다. 유통은 등록과 별도로 평가하며 등록을 대체하지 않습니다. 둘 다 필요하면 제안서에서 다룹니다.',
+      a: 'I-ME는 생체의공학 장비의 수입자이자 유통사입니다. 독점 유통사가 아니라 또 하나의 유통사가 되고자 합니다. 제조사 브랜드가 콜롬비아에서 가능한 한 성장하도록 하기 위해서입니다. 유통은 등록과 별도로 평가하며 등록을 대체하지 않습니다. I-ME는 브랜드 등록의 소유자가 아닙니다.',
     },
   ],
   guidesTitle: '안내 자료',
