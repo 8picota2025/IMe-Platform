@@ -22,3 +22,12 @@ persistencia comercial completa siguen pendientes de evidencia.
 | Email/retry                 | parcial                                   | Alto: pérdida silenciosa posible |
 
 Usar buzón sandbox, productos fixture y cuentas de prueba antes de cualquier canary.
+
+## Admisiones y oferta (dic-2026)
+
+| Tema | Evidencia / doc |
+| ---- | ---------------- |
+| Solo productos de catálogo en formularios públicos y MCP cliente | `docs/solicitudes-publicas-admision.md`, `filtro-solicitudes.test.ts` |
+| Lista B2B en checkout solo con sesión confirmada del mismo email | `docs/pagos-lista-precios-b2b.md`, `crear-pago/precio-b2b.test.ts` |
+| `nota_correo` opcional en email de oferta (no PDF) | `docs/commercial-quote-dev.md`, `docs/mcp-ime-comercio-cotizaciones.md`, migración `20261219163000` |
+| Pendiente prod | `PENDIENTES.md`: migración `20261219183000_nota_correo_search_path.sql` (search_path del trigger; plantillas ya restauradas a mano) |

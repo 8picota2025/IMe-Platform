@@ -59,6 +59,17 @@ curl -sS -X POST "$PUBLIC_SUPABASE_URL/functions/v1/enviar-cotizacion" \
   -d "{\"cotizacion_id\":\"$COTIZACION_ID\"}"
 ```
 
+Opcional en el mismo POST (o guardado previo vía `comercial-cotizacion` / `/comercial`):
+
+```json
+"nota_correo": "Texto corto visible en el cuerpo del email. Máx. 800 caracteres."
+```
+
+- Campo BD: `solicitudes_cotizacion.nota_correo` — migración `20261219163000_nota_correo_cotizacion.sql`.
+- No entra al PDF ni sustituye `condiciones`. Distinto de `notas` / `notas_internas`.
+- HTML: `src/lib/nota-correo.ts` (`htmlNotaCorreo`, placeholder `{{nota_correo_html}}` en plantilla Resend).
+- Si la plantilla de email no declara el placeholder, el backend inserta el bloque junto al saludo sin recortar el resto (ver tests `nota-correo.test.ts`, `sql-overlay-safety`).
+
 Expect `ok: true`, `numero` like `IME-Q-2026-000001`, `estado: "enviada"`.
 
 ## Fail-closed check (Resend down)

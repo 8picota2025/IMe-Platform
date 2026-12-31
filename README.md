@@ -98,6 +98,12 @@ cada sesión. Estado de fases en AGENTS.md sección "Estado de fases".
 - `BACKLOG_V2.md` — fuera de alcance V1
 - `docs/prompts/` — prompts de fase versionados
 - `docs/mcp-ime-comercio-cotizaciones.md` — herramientas MCP `ime-comercio` para buscar, editar y enviar cotizaciones (envío oficial con asesor y Reply-To)
+- `docs/catalogo-buscador-guiado.md` — búsqueda guiada y autocompletado en catálogo ES/EN
+- `docs/catalogo-repuestos-biomedicos.md` — pilar de repuestos, precios COP y datos de build
+- `docs/solicitudes-publicas-admision.md` — filtro de catálogo y spam en formularios y MCP cliente
+- `docs/pagos-lista-precios-b2b.md` — listas negociadas en `crear-pago` con sesión verificada
+- `docs/supabase-edge-deploy-ci.md` — workflow de deploy de Edge Functions
+- `docs/contenido-garantia-anticipo.md` — copy de garantía de anticipo en páginas públicas
 
 ## MCP de comercio para agentes remotos
 
