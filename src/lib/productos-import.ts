@@ -40,6 +40,59 @@ export function leerActivoExcel(valor: unknown): { activo: boolean | null; recon
   return { activo: null, reconocido: texto === '' };
 }
 
+/**
+ * Booleanos de comercio/inventario en Excel. Vacío → null (no pisar el valor en vivo).
+ * Desconocido → null + `reconocido: false`.
+ */
+export function leerBooleanoExcel(valor: unknown): {
+  value: boolean | null;
+  reconocido: boolean;
+} {
+  const texto = String(valor ?? '')
+    .trim()
+    .toLowerCase();
+  if (!texto) return { value: null, reconocido: true };
+  if (ACTIVO_SI.has(texto)) return { value: true, reconocido: true };
+  if (ACTIVO_NO.has(texto)) return { value: false, reconocido: true };
+  return { value: null, reconocido: false };
+}
+
+/**
+ * Campos que el Excel no debe rellenar con defaults al actualizar: una celda vacía
+ * conserva stock gestionado, disponibilidad Escenario A, modo dropship, precios e IVA.
+ * En altas, omitirlos deja que la BD aplique su DEFAULT.
+ */
+export const CAMPOS_PRODUCTO_CONSERVAR_SI_NULO = [
+  'stock',
+  'gestionar_stock',
+  'stock_estado',
+  'backorder_policy',
+  'disponible',
+  'disponible_actualizado_at',
+  'fulfillment_mode',
+  'tipo_comercial',
+  'precio',
+  'precio_regular',
+  'precio_oferta',
+  'tarifa_iva_pct',
+  'retencion_fuente_pct',
+  'retencion_iva_pct',
+  'retencion_ica_pct',
+  'excluido_iva',
+  'dian_codigo',
+  'moneda',
+] as const;
+
+/** Quita `activo` no booleano y comercios nulos para no escribir NULL/default en upsert. */
+export function omitirNulosProducto(fila: FilaProducto): FilaProducto {
+  const out: FilaProducto = { ...fila };
+  if (typeof out.activo !== 'boolean') delete out.activo;
+  for (const campo of CAMPOS_PRODUCTO_CONSERVAR_SI_NULO) {
+    if (out[campo] === null || out[campo] === undefined) delete out[campo];
+  }
+  return out;
+}
+
 function clave(valor: unknown): string {
   return typeof valor === 'string' ? valor.trim() : '';
 }
@@ -90,7 +143,9 @@ export function planificarImportacionProductos(input: {
     const existente = bySku ?? bySlug ?? porId.get(clave(fila.id));
     if (!existente && (edita || !fila.id)) {
       // Sólo se publica con un valor explícito de quien edita el catálogo.
-      nuevas.push({ ...fila, activo: edita && fila.activo === true });
+      // Celdas vacías (null) se omiten → DEFAULT de BD (stock no gestionado, etc.).
+      const nueva = omitirNulosProducto({ ...fila });
+      nuevas.push({ ...nueva, activo: edita && fila.activo === true });
       continue;
     }
     if (!edita || vieneDeCotizacion(fila)) {
@@ -106,10 +161,8 @@ export function planificarImportacionProductos(input: {
           'No se importó ninguna fila.',
       };
     }
-    const cambios: FilaProducto = { ...fila, id: existente?.id };
-    // Sin un valor explícito, el producto conserva su estado de publicación.
-    if (typeof cambios.activo !== 'boolean') delete cambios.activo;
-    actualizaciones.push(cambios);
+    // Sin valor explícito: conservar publicación, stock, disponible, fulfillment y precios.
+    actualizaciones.push(omitirNulosProducto({ ...fila, id: existente?.id }));
   }
 
   return { ok: true, nuevas, actualizaciones };

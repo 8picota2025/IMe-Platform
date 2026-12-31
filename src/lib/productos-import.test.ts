@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
   agruparPorColumnas,
   leerActivoExcel,
+  leerBooleanoExcel,
+  omitirNulosProducto,
   planificarImportacionProductos,
   puedeEditarCatalogo,
 } from './productos-import';
@@ -69,6 +71,50 @@ describe('roles de catálogo', () => {
       ok: true,
       nuevas: [],
       actualizaciones: [{ slug: 'monitor-a', precio: 5, id: 'p1' }],
+    });
+  });
+
+  it('celdas vacías de stock/disponible/fulfillment no pisan el producto en vivo', () => {
+    const r = plan('catalogo', [
+      {
+        slug: 'monitor-a',
+        nombre_es: 'Monitor A',
+        stock: null,
+        gestionar_stock: null,
+        stock_estado: null,
+        disponible: null,
+        disponible_actualizado_at: null,
+        fulfillment_mode: null,
+        tipo_comercial: null,
+        precio: null,
+        excluido_iva: null,
+        moneda: null,
+      },
+    ]);
+    expect(r).toEqual({
+      ok: true,
+      nuevas: [],
+      actualizaciones: [{ slug: 'monitor-a', nombre_es: 'Monitor A', id: 'p1' }],
+    });
+  });
+
+  it('valores explícitos de stock y disponible sí se actualizan', () => {
+    const r = plan('catalogo', [
+      {
+        slug: 'monitor-a',
+        stock: 0,
+        gestionar_stock: true,
+        disponible: false,
+        fulfillment_mode: 'dropship',
+      },
+    ]);
+    expect(r.ok && r.actualizaciones[0]).toEqual({
+      slug: 'monitor-a',
+      id: 'p1',
+      stock: 0,
+      gestionar_stock: true,
+      disponible: false,
+      fulfillment_mode: 'dropship',
     });
   });
 
@@ -167,5 +213,41 @@ describe('leerActivoExcel', () => {
     const panel = readFileSync(new URL('../admin/admin-app.ts', import.meta.url), 'utf8');
     expect(panel).toContain("leerActivoExcel(get('activo'))");
     expect(panel).not.toMatch(/boolValue\('activo'/);
+  });
+});
+
+describe('leerBooleanoExcel / omitirNulosProducto', () => {
+  it.each([true, '1', 'TRUE', 'sí', 'yes'])('%j es true', valor => {
+    expect(leerBooleanoExcel(valor)).toEqual({ value: true, reconocido: true });
+  });
+
+  it.each([false, '0', 'FALSE', 'no'])('%j es false', valor => {
+    expect(leerBooleanoExcel(valor)).toEqual({ value: false, reconocido: true });
+  });
+
+  it.each([undefined, null, '', '  '])('%j queda vacío', valor => {
+    expect(leerBooleanoExcel(valor)).toEqual({ value: null, reconocido: true });
+  });
+
+  it('omitirNulosProducto quita comercios nulos y conserva explícitos', () => {
+    expect(
+      omitirNulosProducto({
+        slug: 'x',
+        stock: null,
+        gestionar_stock: true,
+        disponible: null,
+        precio: 10,
+        fulfillment_mode: null,
+      })
+    ).toEqual({ slug: 'x', gestionar_stock: true, precio: 10 });
+  });
+
+  it('el panel no rellena disponible/gestionar_stock con default al vaciar la celda', () => {
+    const panel = readFileSync(new URL('../admin/admin-app.ts', import.meta.url), 'utf8');
+    expect(panel).toContain("leerBooleanoExcel(get('gestionar_stock'))");
+    expect(panel).toContain("leerBooleanoExcel(get('disponible'))");
+    expect(panel).not.toMatch(/boolValue\('disponible',\s*true\)/);
+    expect(panel).not.toMatch(/boolValue\('gestionar_stock'\)/);
+    expect(panel).toContain('omitirNulosProducto');
   });
 });
