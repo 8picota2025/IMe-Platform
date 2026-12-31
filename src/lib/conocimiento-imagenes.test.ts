@@ -39,114 +39,108 @@ const IMAGENES_EDITORIALES: Array<{
     slugEs: 'sisdis-reporte-precios-dispositivos-medicos',
     slugEn: 'sisdis-medical-device-price-reporting',
     archivo: 'sisdis-reporte-precios-dispositivos-medicos.webp',
-    altEs:
-      'Portátil con gráficos, oxímetro de pulso, tensiómetro y documentos sobre un escritorio, en alusión al reporte de precios de dispositivos médicos',
+    altEs: 'Analista de compras revisa facturas y hoja de cálculo junto a cajas de dispositivos',
     altEn:
-      'Laptop with charts, pulse oximeter, blood pressure monitor and documents on a desk, representing medical device price reporting',
+      'Procurement analyst reviews invoices and a spreadsheet beside pulse oximeter and blood pressure monitor boxes',
   },
   {
     slugEs: 'dimensionar-autoclave-central-esterilizacion',
     slugEn: 'dimensionar-autoclave-central-esterilizacion',
     archivo: 'dimensionar-autoclave-central-esterilizacion.webp',
     altEs:
-      'Autoclave de vapor de acero inoxidable con la puerta abierta y un carro con cestas de instrumental envuelto en una central de esterilización',
+      'Técnicos de central de esterilización organizan paquetes de instrumental envueltos para planear la carga del autoclave',
     altEn:
-      'Stainless steel steam autoclave with open door and a cart with baskets of wrapped instruments in a sterile processing department',
+      'Sterile processing technicians arrange wrapped instrument packs to plan the steam sterilizer load',
   },
   {
     slugEs: 'sala-rayos-x-licencia-colombia',
     slugEn: 'sala-rayos-x-licencia-colombia',
     archivo: 'sala-rayos-x-licencia-colombia.webp',
-    altEs:
-      'Sala de rayos X vacía con equipo suspendido del techo, mesa de exploración y ventana de vidrio plomado hacia la zona de control',
+    altEs: 'Físico médico mide radiación con detector portátil en la puerta blindada de rayos X',
     altEn:
-      'Empty X-ray room with ceiling-suspended unit, examination table and lead-glass window to the control area',
+      'Medical physicist measures radiation with a handheld survey meter at a shielded X-ray room door',
   },
   {
     slugEs: 'como-elegir-cama-hospitalaria-electrica',
     slugEn: 'como-elegir-cama-hospitalaria-electrica',
     archivo: 'como-elegir-cama-hospitalaria-electrica.webp',
-    altEs: 'Cama hospitalaria eléctrica con barandas y mando de control en una habitación luminosa',
-    altEn: 'Electric hospital bed with side rails and hand control in a bright room',
+    altEs:
+      'Enfermera ajusta con el mando el espaldar de una cama hospitalaria eléctrica en una habitación',
+    altEn: 'Nurse uses the hand control to adjust the backrest of an electric hospital bed',
   },
   {
     slugEs: 'como-elegir-tensiometro-digital',
     slugEn: 'como-elegir-tensiometro-digital',
     archivo: 'como-elegir-tensiometro-digital.webp',
-    altEs:
-      'Tensiómetro digital de brazo con brazalete y fonendoscopio sobre una mesa de consultorio',
+    altEs: 'Enfermera coloca el brazalete de un tensiómetro digital de brazo en consulta',
     altEn:
-      'Digital upper-arm blood pressure monitor with cuff and stethoscope on a consultation room table',
+      "Nurse's hands fit the cuff of a digital upper-arm blood pressure monitor at a consultation desk",
   },
   {
     slugEs: 'analizador-hematologico-para-laboratorio',
     slugEn: 'analizador-hematologico-para-laboratorio',
     archivo: 'analizador-hematologico-para-laboratorio.webp',
     altEs:
-      'Analizador hematológico de mesa junto a gradillas con tubos de muestras de sangre en un laboratorio clínico',
-    altEn:
-      'Benchtop hematology analyzer next to racks of blood sample tubes in a clinical laboratory',
+      'Bacterióloga carga una gradilla de tubos de sangre en un analizador hematológico de mesa',
+    altEn: 'Laboratory technician loads a rack of blood tubes into a benchtop hematology analyzer',
   },
   {
     slugEs: 'holter-vs-ecg',
     slugEn: 'holter-vs-ecg',
     archivo: 'holter-vs-ecg.webp',
     altEs:
-      'Grabadora Holter portátil con electrodos junto a un electrocardiógrafo que imprime un trazado de ECG',
+      'Electrocardiógrafo imprime un trazado de 12 derivaciones junto a una grabadora Holter con sus cables',
     altEn:
-      'Portable Holter recorder with electrodes next to an electrocardiograph printing an ECG trace',
+      'Electrocardiograph prints a 12-lead trace next to a Holter recorder with its lead wires',
   },
   {
     slugEs: 'desfibrilador-bifasico-que-incluye',
     slugEn: 'desfibrilador-bifasico-que-incluye',
     archivo: 'desfibrilador-bifasico-que-incluye.webp',
-    altEs: 'Desfibrilador con palas laterales y parches adhesivos sobre un carro de emergencias',
-    altEn: 'Defibrillator with side paddles and adhesive pads on an emergency cart',
+    altEs: 'Técnico biomédico revisa un desfibrilador y sus parches sobre el carro de paro',
+    altEn:
+      'Biomedical technician checks a defibrillator and its pads on a crash cart with a checklist',
   },
   {
     slugEs: 'robot-recepcion-o-entrega-que-revisar',
     slugEn: 'robot-recepcion-o-entrega-que-revisar',
     archivo: 'robot-recepcion-o-entrega-que-revisar.webp',
-    altEs:
-      'Robot de recepción con pantalla en el vestíbulo de una clínica, junto al mostrador y frente a un ascensor',
+    altEs: 'Responsable de servicios generales evalúa un robot de recepción junto al mostrador',
     altEn:
-      'Reception robot with a screen in a clinic lobby, next to the front desk and facing an elevator',
+      'Facilities manager evaluates a reception robot with a screen beside a clinic front desk',
   },
   {
     slugEs: 'robots-en-colombia',
     slugEn: 'robots-in-colombia',
     archivo: 'robots-en-colombia.webp',
-    altEs:
-      'Tres tipos de robots de servicio en un vestíbulo: robot de recepción con pantalla, robot de entrega con estantes y robot móvil autónomo',
+    altEs: 'Robot de entrega recorre el vestíbulo de un edificio de oficinas en Medellín',
     altEn:
-      'Three types of service robots in a lobby: reception robot with screen, shelf delivery robot and autonomous mobile robot',
+      'Delivery robot crosses an office building lobby in Medellín with mountains in the background',
   },
   {
     slugEs: 'robots-asistenciales-atencion-reduccion-carga-personal',
     slugEn: 'robots-asistenciales-atencion-reduccion-carga-personal',
     archivo: 'robots-asistenciales-atencion-reduccion-carga-personal.webp',
     altEs:
-      'Robot autónomo de reparto con contenedores de suministros en el pasillo de un hospital, junto a un puesto de enfermería',
-    altEn:
-      'Autonomous delivery robot carrying supply bins along a hospital corridor, next to a nursing station',
+      'Auxiliar carga ropa de cama y suministros en los cajones de un robot de reparto hospitalario',
+    altEn: 'Hospital orderly loads linen and supplies into the drawers of a delivery robot',
   },
   {
     slugEs: 'cama-manual-electrica-o-uci',
     slugEn: 'cama-manual-electrica-o-uci',
     archivo: 'cama-manual-electrica-o-uci.webp',
     altEs:
-      'Tres camas hospitalarias en una sala de exhibición: manual con manivelas, eléctrica con mando y de UCI con monitor',
-    altEn:
-      'Three hospital beds in a showroom: manual crank bed, electric bed with hand control and ICU bed with monitor',
+      'Técnicos retiran el plástico protector de camas hospitalarias nuevas durante la dotación de una sala',
+    altEn: 'Technicians remove protective film from new hospital beds while equipping a ward',
   },
   {
     slugEs: 'repuestos-accesorios-monitor-signos-vitales',
     slugEn: null,
     archivo: 'repuestos-accesorios-monitor-signos-vitales.webp',
     altEs:
-      'Repuestos y accesorios de un monitor de signos vitales: brazalete, oxímetro de dedo, latiguillos de ECG, sonda de temperatura y adaptador de corriente',
+      'Técnico biomédico prueba un monitor de signos vitales con un simulador en su banco de taller',
     altEn:
-      'Spare parts and accessories for a vital signs monitor: cuff, finger pulse oximeter, ECG leads, temperature probe and power adapter',
+      'Biomedical technician tests a vital signs monitor with a simulator at his workshop bench',
   },
 ];
 
