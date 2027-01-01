@@ -102,7 +102,11 @@ import {
   bindQuoteProductIngest,
   fetchResumenCatalogo,
 } from '../lib/quote-line-tools';
-import { leerActivoExcel } from '../lib/productos-import';
+import {
+  leerActivoExcel,
+  leerBooleanoExcel,
+  omitirNulosProducto,
+} from '../lib/productos-import';
 import {
   archivarQuote,
   desarchivarQuote,
@@ -13552,8 +13556,8 @@ type ProductosExcelImportRow = Row & {
   familia: string | null;
   tipo_slug: string | null;
   tipo: string | null;
-  tipo_comercial: 'consumible' | 'equipo';
-  fulfillment_mode: 'dropship' | 'cotizacion' | 'individualizado';
+  tipo_comercial: 'consumible' | 'equipo' | null;
+  fulfillment_mode: 'dropship' | 'cotizacion' | 'individualizado' | null;
   precio: number | null;
   precio_regular: number | null;
   precio_oferta: number | null;
@@ -13562,13 +13566,13 @@ type ProductosExcelImportRow = Row & {
   retencion_fuente_pct: number | null;
   retencion_iva_pct: number | null;
   retencion_ica_pct: number | null;
-  moneda: string;
+  moneda: string | null;
   stock: number | null;
-  gestionar_stock: boolean;
-  stock_estado: 'instock' | 'outofstock' | 'onbackorder';
-  backorder_policy: 'no' | 'notify' | 'yes';
-  disponible: boolean;
-  excluido_iva: boolean;
+  gestionar_stock: boolean | null;
+  stock_estado: 'instock' | 'outofstock' | 'onbackorder' | null;
+  backorder_policy: 'no' | 'notify' | 'yes' | null;
+  disponible: boolean | null;
+  excluido_iva: boolean | null;
   activo: boolean | null;
   activo_reconocido: boolean;
   destacado: boolean;
@@ -14434,6 +14438,9 @@ function buildProductosTemplateWorkbook(): XLSX.WorkBook {
     [
       'activo: TRUE publica, FALSE borrador. Vacio: borrador si es nuevo, sin cambios si ya existe.',
     ],
+    [
+      'stock, gestionar_stock, stock_estado, disponible, fulfillment_mode, precios e IVA: vacio = sin cambios en productos existentes (no apaga el stock ni reactiva un agotado).',
+    ],
   ]);
   XLSX.utils.book_append_sheet(workbook, readme, 'instrucciones');
   return workbook;
@@ -14578,52 +14585,57 @@ async function importProductosExcel(
     );
     if (tipoResult.created) createdTypes += 1;
 
-    upserts.push({
-      slug,
-      sku: normalized.sku,
-      gtin: normalized.gtin,
-      familia_id: familyResult.id,
-      tipo_id: tipoResult.id,
-      nombre_es: normalized.nombre_es || slug,
-      nombre_en: normalized.nombre_en,
-      descripcion_corta_es: normalized.descripcion_corta_es,
-      descripcion_corta_en: normalized.descripcion_corta_en,
-      descripcion_larga_es: normalized.descripcion_larga_es,
-      descripcion_larga_en: normalized.descripcion_larga_en,
-      especificaciones: normalized.especificaciones,
-      aplicaciones_es: normalized.aplicaciones_es,
-      aplicaciones_en: normalized.aplicaciones_en,
-      ficha_pdf: normalized.ficha_pdf,
-      atributos: {
-        ...(normalized.atributos ?? {}),
-        source: 'excel_admin',
-        bulk_import_at: new Date().toISOString(),
-      },
-      peso_kg: normalized.peso_kg,
-      dimensiones_cm: normalized.dimensiones_cm,
-      tipo_comercial: normalized.tipo_comercial,
-      fulfillment_mode: normalized.fulfillment_mode,
-      precio: normalized.precio,
-      precio_regular: normalized.precio_regular,
-      precio_oferta: normalized.precio_oferta,
-      dian_codigo: normalized.dian_codigo,
-      tarifa_iva_pct: normalized.tarifa_iva_pct,
-      retencion_fuente_pct: normalized.retencion_fuente_pct,
-      retencion_iva_pct: normalized.retencion_iva_pct,
-      retencion_ica_pct: normalized.retencion_ica_pct,
-      moneda: normalized.moneda || 'COP',
-      stock: normalized.stock,
-      gestionar_stock: normalized.gestionar_stock,
-      stock_estado: normalized.stock_estado,
-      backorder_policy: normalized.backorder_policy,
-      disponible: normalized.disponible,
-      disponible_actualizado_at: new Date().toISOString(),
-      excluido_iva: normalized.excluido_iva,
-      destacado: normalized.destacado,
-      nuevo: normalized.nuevo,
-      activo: normalized.activo,
-      orden: normalized.orden,
-    });
+    // Celdas vacías van como null y se omiten: en update no se pisan stock/disponible/
+    // fulfillment/precios; en alta la BD aplica DEFAULT.
+    upserts.push(
+      omitirNulosProducto({
+        slug,
+        sku: normalized.sku,
+        gtin: normalized.gtin,
+        familia_id: familyResult.id,
+        tipo_id: tipoResult.id,
+        nombre_es: normalized.nombre_es || slug,
+        nombre_en: normalized.nombre_en,
+        descripcion_corta_es: normalized.descripcion_corta_es,
+        descripcion_corta_en: normalized.descripcion_corta_en,
+        descripcion_larga_es: normalized.descripcion_larga_es,
+        descripcion_larga_en: normalized.descripcion_larga_en,
+        especificaciones: normalized.especificaciones,
+        aplicaciones_es: normalized.aplicaciones_es,
+        aplicaciones_en: normalized.aplicaciones_en,
+        ficha_pdf: normalized.ficha_pdf,
+        atributos: {
+          ...(normalized.atributos ?? {}),
+          source: 'excel_admin',
+          bulk_import_at: new Date().toISOString(),
+        },
+        peso_kg: normalized.peso_kg,
+        dimensiones_cm: normalized.dimensiones_cm,
+        tipo_comercial: normalized.tipo_comercial,
+        fulfillment_mode: normalized.fulfillment_mode,
+        precio: normalized.precio,
+        precio_regular: normalized.precio_regular,
+        precio_oferta: normalized.precio_oferta,
+        dian_codigo: normalized.dian_codigo,
+        tarifa_iva_pct: normalized.tarifa_iva_pct,
+        retencion_fuente_pct: normalized.retencion_fuente_pct,
+        retencion_iva_pct: normalized.retencion_iva_pct,
+        retencion_ica_pct: normalized.retencion_ica_pct,
+        moneda: normalized.moneda,
+        stock: normalized.stock,
+        gestionar_stock: normalized.gestionar_stock,
+        stock_estado: normalized.stock_estado,
+        backorder_policy: normalized.backorder_policy,
+        disponible: normalized.disponible,
+        disponible_actualizado_at:
+          typeof normalized.disponible === 'boolean' ? new Date().toISOString() : null,
+        excluido_iva: normalized.excluido_iva,
+        destacado: normalized.destacado,
+        nuevo: normalized.nuevo,
+        activo: normalized.activo,
+        orden: normalized.orden,
+      })
+    );
   }
 
   if (!upserts.length) {
@@ -14649,6 +14661,14 @@ function normalizeExcelImportRow(row: Row): ProductosExcelImportRow {
   const boolValue = (key: string, fallback = false) => parseExcelBoolean(get(key), fallback);
   const numValue = (key: string) => parseExcelNumber(get(key));
   const activo = leerActivoExcel(get('activo'));
+  const gestionarStock = leerBooleanoExcel(get('gestionar_stock'));
+  const disponible = leerBooleanoExcel(get('disponible'));
+  const excluidoIva = leerBooleanoExcel(get('excluido_iva'));
+  const tipoComercialRaw = textValue('tipo_comercial');
+  const fulfillmentRaw = textValue('fulfillment_mode');
+  const stockEstadoRaw = textValue('stock_estado');
+  const backorderRaw = textValue('backorder_policy');
+  const monedaRaw = textValue('moneda');
   return {
     slug: textValue('slug'),
     sku: emptyStringToNull(textValue('sku')),
@@ -14663,12 +14683,15 @@ function normalizeExcelImportRow(row: Row): ProductosExcelImportRow {
     familia: emptyStringToNull(textValue('familia')),
     tipo_slug: emptyStringToNull(textValue('tipo_slug')),
     tipo: emptyStringToNull(textValue('tipo')),
-    tipo_comercial: textValue('tipo_comercial') === 'consumible' ? 'consumible' : 'equipo',
+    // Vacío → null: no convertir consumible→equipo ni dropship→cotizacion al reimportar.
+    tipo_comercial:
+      tipoComercialRaw === 'consumible' || tipoComercialRaw === 'equipo' ? tipoComercialRaw : null,
     fulfillment_mode:
-      textValue('fulfillment_mode') === 'dropship' ||
-      textValue('fulfillment_mode') === 'individualizado'
-        ? (textValue('fulfillment_mode') as 'dropship' | 'individualizado')
-        : 'cotizacion',
+      fulfillmentRaw === 'dropship' ||
+      fulfillmentRaw === 'individualizado' ||
+      fulfillmentRaw === 'cotizacion'
+        ? fulfillmentRaw
+        : null,
     precio: numValue('precio'),
     precio_regular: numValue('precio_regular'),
     precio_oferta: numValue('precio_oferta'),
@@ -14677,19 +14700,21 @@ function normalizeExcelImportRow(row: Row): ProductosExcelImportRow {
     retencion_fuente_pct: numValue('retencion_fuente_pct'),
     retencion_iva_pct: numValue('retencion_iva_pct'),
     retencion_ica_pct: numValue('retencion_ica_pct'),
-    moneda: textValue('moneda') || 'COP',
+    moneda: monedaRaw || null,
     stock: numValue('stock'),
-    gestionar_stock: boolValue('gestionar_stock'),
+    gestionar_stock: gestionarStock.value,
     stock_estado:
-      textValue('stock_estado') === 'outofstock' || textValue('stock_estado') === 'onbackorder'
-        ? (textValue('stock_estado') as 'outofstock' | 'onbackorder')
-        : 'instock',
+      stockEstadoRaw === 'instock' ||
+      stockEstadoRaw === 'outofstock' ||
+      stockEstadoRaw === 'onbackorder'
+        ? stockEstadoRaw
+        : null,
     backorder_policy:
-      textValue('backorder_policy') === 'notify' || textValue('backorder_policy') === 'yes'
-        ? (textValue('backorder_policy') as 'notify' | 'yes')
-        : 'no',
-    disponible: boolValue('disponible', true),
-    excluido_iva: boolValue('excluido_iva', false),
+      backorderRaw === 'no' || backorderRaw === 'notify' || backorderRaw === 'yes'
+        ? backorderRaw
+        : null,
+    disponible: disponible.value,
+    excluido_iva: excluidoIva.value,
     activo: activo.activo,
     activo_reconocido: activo.reconocido,
     destacado: boolValue('destacado'),
